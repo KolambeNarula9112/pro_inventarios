@@ -29,7 +29,7 @@ class _ForgetPageState extends State<ForgetPage> {
                 child: Container(
                   width: 0.12 * screenWidth, // Use a fraction of the screen width
                   height: 0.15 * screenWidth, // Use a fraction of the screen width
-                  //color: AppColors.primary,
+                  color: AppColors.primary,
                 ),
               ),
               Padding(
