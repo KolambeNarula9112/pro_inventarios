@@ -1,6 +1,7 @@
 
 import 'package:fabioo/login_page.dart';
 import 'package:fabioo/model/login.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -10,6 +11,7 @@ void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   Hive.registerAdapter(UserAdapter()); 
+  await Firebase.initializeApp();
   runApp(const MyApp());
 }
 
