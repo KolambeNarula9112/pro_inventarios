@@ -7,9 +7,9 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 
 void main() async{
-   await Hive.initFlutter();
-  Hive.registerAdapter(UserAdapter());
-  await Hive.openBox<User>('userBox');
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  Hive.registerAdapter(UserAdapter()); 
   runApp(const MyApp());
 }
 

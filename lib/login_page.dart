@@ -1,8 +1,12 @@
 import 'package:fabioo/forgot.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'color.dart';
+import 'inspector_page.dart';
+import 'model/login.dart';
 import 'quarter.dart';
+import 'save_data.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -16,23 +20,41 @@ class _LoginState extends State<Login> {
   final TextEditingController _passwordController = TextEditingController();
   bool _isPasswordVisible = false;
 
-  void _signin() {
-    String email = _emailController.text;
-    String password = _passwordController.text;
+void _signin() async {
+  String email = _emailController.text;
+  String password = _passwordController.text;
 
-    // Password length validation
-    if (email.isNotEmpty && password.length == 6) {
-      // Navigate to the next page or perform other actions
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => ForgetPage()),
-      );
-      // You can use Navigator to navigate to the next page
-    } else {
-      // Show an error message or perform other actions for invalid password length
-      print("Invalid password length");
-    }
+  // Password length validation
+  if (email.isNotEmpty && password.isNotEmpty && password.length == 6) {
+    // Save user data to Hive
+    User user = User()..email = email..password = password;
+    await UserRepository.saveUser(user);
+
+    // Navigate to the next page or perform other actions
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => Inspector()),
+    );
+  } else {
+    // Show an error message or perform other actions for invalid password length
+    print("Invalid password length");
   }
+}
+@override
+void initState() {
+  super.initState();
+  _checkStoredUser();
+}
+
+void _checkStoredUser() async {
+  User? storedUser = await UserRepository.getUser();
+  if (storedUser != null) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => Inspector()),
+    );
+  }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -157,6 +179,8 @@ class _LoginState extends State<Login> {
                                         // color: Colors.yellow,
                                       
                                         child: TextFormField(
+                                          //keyboardType: TextInputType.emailAddress,
+
                                           controller: _emailController,
                                           textAlignVertical:
                                               TextAlignVertical.bottom,
@@ -286,6 +310,7 @@ class _LoginState extends State<Login> {
                                       child: Container(
                                         width: passwordfieldContainerwidth,
                                         child: TextFormField(
+                                         
                                           controller: _passwordController,
                                           obscureText: !_isPasswordVisible,
                                           textAlignVertical:
@@ -347,7 +372,7 @@ class _LoginState extends State<Login> {
                                             context,
                                             MaterialPageRoute(
                                                 builder: (context) =>
-                                                    const ForgetPage()),
+                                                    const ForgetPage(),),
                                           );
                                         },
                                         child: Padding(
