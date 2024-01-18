@@ -4,21 +4,22 @@ import 'color.dart';
 
 import 'login_page.dart';
 import 'quarter.dart';
+import 'resetpage.dart';
 
 class OtpPagState extends StatefulWidget {
   const OtpPagState({super.key});
-  
 
   @override
   State<OtpPagState> createState() => _OtpPagStateState();
 }
 
 class _OtpPagStateState extends State<OtpPagState> {
-  final TextEditingController _otpController = TextEditingController();  
+  final TextEditingController _otpController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
+        double screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
       body: Column(
@@ -36,16 +37,44 @@ class _OtpPagStateState extends State<OtpPagState> {
                   color: AppColors.primary,
                 ),
               ),
+              GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).pop();
+                  },
+                  child: Image.asset(
+                    "assets/backarrow.png",
+                    width: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.1 * screenWidth
+                        : 0.2 * screenWidth,
+                    height: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.05 * screenHeight
+                        : 0.3 * screenHeight,
+                  ),
+                ),
               Padding(
-                padding: EdgeInsets.only(left: 0.195 * screenWidth, top: 0),
+                padding: EdgeInsets.only(left: 0.1 * screenWidth, top: 0),
                 child: Center(
-                  child: Text(
-                    "   Enter the Verification code we\n just to sent you on your email address",
-                    style: TextStyle(
-                      fontSize: 0.025 *
-                          screenWidth, // Use a fraction of the screen width
-                      color: AppColors.text,
-                      fontWeight: FontWeight.w600,
+                  child: RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text:
+                              "       Enter the Verification code we\n just to sent you on your ",
+                          style: TextStyle(
+                            fontSize: 0.025 * screenWidth,
+                            color: AppColors.text,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                        TextSpan(
+                          text: "email address",
+                          style: TextStyle(
+                            fontSize: 0.025 * screenWidth,
+                            color: AppColors.text,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -76,20 +105,20 @@ class _OtpPagStateState extends State<OtpPagState> {
                       0.05 * screenWidth, // Use a fraction of the screen width
                   width:
                       0.42 * screenWidth, // Use a fraction of the screen width
-                  child: TextField(
+                  child: TextFormField(
                     //controller: _emailController,
-                    textAlignVertical: TextAlignVertical.bottom,
+                    //textAlignVertical: TextAlignVertical.center,
                     decoration: InputDecoration(
                       hintText: 'Enter Your Otp',
-                      // prefixIcon: Image.asset(
-                      //   'assets/mail.png',
-                      // ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: const BorderSide(
                           color: AppColors.text,
                         ),
                       ),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 120, vertical: 10),
+                      alignLabelWithHint: true,
                     ),
                   ),
                 ),
@@ -108,14 +137,24 @@ class _OtpPagStateState extends State<OtpPagState> {
                 borderRadius: BorderRadius.circular(10),
                 color: AppColors.primary,
               ),
-              child: Center(
-                child: Text(
-                  "Verify",
-                  style: TextStyle(
-                    fontSize: 0.02 *
-                        screenWidth, // Use a fraction of the screen width
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.text,
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const ResetPage(),
+                    ),
+                  );
+                },
+                child: Center(
+                  child: Text(
+                    "Verify",
+                    style: TextStyle(
+                      fontSize: 0.02 *
+                          screenWidth, // Use a fraction of the screen width
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.text,
+                    ),
                   ),
                 ),
               ),
@@ -130,12 +169,7 @@ class _OtpPagStateState extends State<OtpPagState> {
                         top: 0.02 * screenWidth, left: 0.32 * screenWidth),
                     child: GestureDetector(
                       onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const Login(),
-                          ),
-                        );
+                        Navigator.of(context).pop();
                       },
                       child: const Icon(
                         Icons.arrow_back,

@@ -33,7 +33,7 @@ void _signin() async {
     // Navigate to the next page or perform other actions
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => Inspector()),
+      MaterialPageRoute(builder: (context) => Inspector(),),
     );
   } else {
     // Show an error message or perform other actions for invalid password length
