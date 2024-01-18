@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:fabioo/login_page.dart';
+import 'package:fabioo/optpage.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -18,29 +19,29 @@ class _ForgetPageState extends State<ForgetPage> {
   final TextEditingController _emailController = TextEditingController();
 
   // _ForgetPageState
-   Future<void> _resetPassword() async {
-    try {
-      // Generate a random 6-digit OTP
-      String otp = (100000 + Random().nextInt(900000)).toString();
+  //  Future<void> _resetPassword() async {
+  //   try {
+  //     // Generate a random 6-digit OTP
+  //     String otp = (100000 + Random().nextInt(900000)).toString();
 
-      // Save the OTP to a secure place, such as Firebase Realtime Database or Firestore
-      // For simplicity, you can print it for now
-      print("Generated OTP: $otp");
+  //     // Save the OTP to a secure place, such as Firebase Realtime Database or Firestore
+  //     // For simplicity, you can print it for now
+  //     print("Generated OTP: $otp");
 
-      // Send the OTP to the user's email
-      await FirebaseAuth.instance.sendPasswordResetEmail(
-        email: _emailController.text,
-        // You can customize the email content with the OTP
-        emailTemplate: 'email_template_with_otp', // Customize this
-      );
+  //     // Send the OTP to the user's email
+  //     await FirebaseAuth.instance.sendPasswordResetEmail(
+  //       email: _emailController.text,
+  //       // You can customize the email content with the OTP
+  //       emailTemplate: 'email_template_with_otp', // Customize this
+  //     );
 
-      // Display a success message to the user
-      print("Password reset email sent successfully!");
-    } catch (e) {
-      // Display an error message to the user
-      print("Error sending password reset email: $e");
-    }
-  }
+  //     // Display a success message to the user
+  //     print("Password reset email sent successfully!");
+  //   } catch (e) {
+  //     // Display an error message to the user
+  //     print("Error sending password reset email: $e");
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -136,7 +137,14 @@ class _ForgetPageState extends State<ForgetPage> {
               ),
               child: Center(
                 child: GestureDetector(
-                  onTap: _resetPassword,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const OtpPagState(),
+                      ),
+                    );
+                  }, //_resetPassword,
                   child: Text(
                     "Reset Password",
                     style: TextStyle(
