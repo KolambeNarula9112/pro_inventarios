@@ -18,43 +18,48 @@ class Login extends StatefulWidget {
 class _LoginState extends State<Login> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  bool _isPasswordVisible = false;
+  bool _isPasswordVisible = true;
 
-void _signin() async {
-  String email = _emailController.text;
-  String password = _passwordController.text;
+  void _signin() async {
+    String email = _emailController.text;
+    String password = _passwordController.text;
 
-  // Password length validation
-  if (email.isNotEmpty && password.isNotEmpty && password.length == 6) {
-    // Save user data to Hive
-    User user = User()..email = email..password = password;
-    await UserRepository.saveUser(user);
+    // Password length validation
+    if (email.isNotEmpty && password.isNotEmpty && password.length == 6) {
+      // Save user data to Hive
+      User user = User()
+        ..email = email
+        ..password = password;
+      await UserRepository.saveUser(user);
 
-    // Navigate to the next page or perform other actions
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => Inspector(),),
-    );
-  } else {
-    // Show an error message or perform other actions for invalid password length
-    print("Invalid password length");
+      // Navigate to the next page or perform other actions
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => Inspector(),
+        ),
+      );
+    } else {
+      // Show an error message or perform other actions for invalid password length
+      print("Invalid password length");
+    }
   }
-}
-@override
-void initState() {
-  super.initState();
-  _checkStoredUser();
-}
 
-void _checkStoredUser() async {
-  User? storedUser = await UserRepository.getUser();
-  if (storedUser != null) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => Inspector()),
-    );
+  @override
+  void initState() {
+    super.initState();
+    _checkStoredUser();
   }
-}
+
+  void _checkStoredUser() async {
+    User? storedUser = await UserRepository.getUser();
+    if (storedUser != null) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => Inspector()),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +80,7 @@ void _checkStoredUser() async {
 
           double passwordfieldContainerwidth = screenWidth * 0.2;
           double passwordfieldContainerheight = screenHeight * 0.22;
-         
+
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -130,14 +135,12 @@ void _checkStoredUser() async {
                     Column(
                       children: [
                         Container(
-                       
                           height: ContainerHeight,
                           width: ContainerWidth,
                           //color: Colors.green,
                           child: Column(
                             children: [
                               Container(
-
                                 height: emailContainerHeight,
                                 child: Row(
                                   children: [
@@ -171,13 +174,19 @@ void _checkStoredUser() async {
                                 children: [
                                   Expanded(
                                     child: Padding(
-                                        padding: EdgeInsets.only(left: MediaQuery.of(context).size.shortestSide < 600 ? 0.02 * screenWidth : 20,),
+                                      padding: EdgeInsets.only(
+                                        left: MediaQuery.of(context)
+                                                    .size
+                                                    .shortestSide <
+                                                600
+                                            ? 0.02 * screenWidth
+                                            : 20,
+                                      ),
                                       child: Container(
-                                        
                                         width: emailfieldContainerWidth,
                                         //height: yellowContainerHeight,
                                         // color: Colors.yellow,
-                                      
+
                                         child: TextFormField(
                                           //keyboardType: TextInputType.emailAddress,
 
@@ -185,11 +194,13 @@ void _checkStoredUser() async {
                                           textAlignVertical:
                                               TextAlignVertical.bottom,
                                           decoration: InputDecoration(
-                                            hintText: 'Enter Your Email Address',
+                                            hintText:
+                                                'Enter Your Email Address',
                                             prefixIcon: Image.asset(
                                               'assets/mail.png',
                                             ),
-                                            contentPadding: EdgeInsets.symmetric(
+                                            contentPadding:
+                                                EdgeInsets.symmetric(
                                               horizontal: MediaQuery.of(context)
                                                           .size
                                                           .shortestSide <
@@ -219,14 +230,12 @@ void _checkStoredUser() async {
                                   ),
                                 ],
                               ),
-                            
                               Row(
                                 children: [
                                   Flexible(
                                     child: Theme(
                                       data: ThemeData(
-                                        checkboxTheme:
-                                            const CheckboxThemeData(
+                                        checkboxTheme: const CheckboxThemeData(
                                           shape: RoundedRectangleBorder(
                                             side: BorderSide(
                                               color: AppColors.text,
@@ -306,11 +315,16 @@ void _checkStoredUser() async {
                                 children: [
                                   Expanded(
                                     child: Padding(
-                                        padding: EdgeInsets.only(left: MediaQuery.of(context).size.shortestSide < 600 ? 0.02 * screenWidth : 20),
+                                      padding: EdgeInsets.only(
+                                          left: MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600
+                                              ? 0.02 * screenWidth
+                                              : 20),
                                       child: Container(
                                         width: passwordfieldContainerwidth,
                                         child: TextFormField(
-                                         
                                           controller: _passwordController,
                                           obscureText: !_isPasswordVisible,
                                           textAlignVertical:
@@ -325,12 +339,13 @@ void _checkStoredUser() async {
                                               },
                                               child: Icon(
                                                 _isPasswordVisible
-                                                    ? Icons.visibility_outlined
-                                                    : Icons
-                                                        .visibility_off_outlined,
+                                                    ? Icons
+                                                        .visibility_outlined
+                                                    : Icons.visibility_off_outlined,
                                               ),
                                             ),
-                                            contentPadding: EdgeInsets.symmetric(
+                                            contentPadding:
+                                                EdgeInsets.symmetric(
                                               horizontal: MediaQuery.of(context)
                                                           .size
                                                           .shortestSide <
@@ -371,8 +386,9 @@ void _checkStoredUser() async {
                                           Navigator.push(
                                             context,
                                             MaterialPageRoute(
-                                                builder: (context) =>
-                                                    const ForgetPage(),),
+                                              builder: (context) =>
+                                                  const ForgetPage(),
+                                            ),
                                           );
                                         },
                                         child: Padding(
@@ -411,11 +427,11 @@ void _checkStoredUser() async {
                 children: [
                   Container(
                     width: MediaQuery.of(context).size.shortestSide < 600
-                                  ? 0.35 * screenWidth
-                                  : 0.35 * screenWidth,//500,
+                        ? 0.35 * screenWidth
+                        : 0.35 * screenWidth, //500,
                     height: MediaQuery.of(context).size.shortestSide < 600
-                                  ? 0.06 * screenWidth
-                                  : 0.06 * screenWidth,//100,
+                        ? 0.06 * screenWidth
+                        : 0.06 * screenWidth, //100,
                     // color: Colors.red,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
@@ -441,7 +457,13 @@ void _checkStoredUser() async {
                 ],
               ),
               Padding(
-                padding:  EdgeInsets.only(right: MediaQuery.of(context).size.shortestSide < 600 ? 0.02 * screenWidth : 20, top: MediaQuery.of(context).size.shortestSide < 600 ? 0.005 * screenWidth : 90),
+                padding: EdgeInsets.only(
+                    right: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.02 * screenWidth
+                        : 20,
+                    top: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.005 * screenWidth
+                        : 90),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [

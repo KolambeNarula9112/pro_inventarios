@@ -13,8 +13,9 @@ class ResetPage extends StatefulWidget {
 }
 
 class _ResetPageState extends State<ResetPage> {
-  final TextEditingController _passwordController = TextEditingController();
-  bool _isPasswordVisible = false;
+  final TextEditingController _newpasswordController = TextEditingController();
+  final TextEditingController _confirmpasswordController = TextEditingController();
+  bool _isPasswordVisible = true;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -117,7 +118,7 @@ class _ResetPageState extends State<ResetPage> {
                     width: passwordfieldContainerwidth,
                     height: passwordfieldContainerheight,
                     child: TextFormField(
-                      controller: _passwordController,
+                      controller: _newpasswordController,
                       obscureText: !_isPasswordVisible,
                       textAlignVertical: TextAlignVertical.bottom,
                       decoration: InputDecoration(
@@ -199,7 +200,7 @@ class _ResetPageState extends State<ResetPage> {
                     width: passwordfieldContainerwidth,
                     height: passwordfieldContainerheight,
                     child: TextFormField(
-                      controller: _passwordController,
+                      controller: _confirmpasswordController,
                       obscureText: !_isPasswordVisible,
                       textAlignVertical: TextAlignVertical.bottom,
                       decoration: InputDecoration(
@@ -211,7 +212,7 @@ class _ResetPageState extends State<ResetPage> {
                           },
                           child: Icon(
                             _isPasswordVisible
-                                ? Icons.visibility_outlined
+                                 ? Icons.visibility_outlined
                                 : Icons.visibility_off_outlined,
                           ),
                         ),
