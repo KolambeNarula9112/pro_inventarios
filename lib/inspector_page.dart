@@ -87,26 +87,59 @@ class _InspectorState extends State<Inspector> {
                 ),
               ),
               //button
-              const SizedBox(width: 30),
-              Container(
-                width: 100,
-                height: 30,
-                //color: Colors.blue,
-                decoration: BoxDecoration(
+              const SizedBox(width: 20),
+              GestureDetector(
+                onTap: () {},
+                child: Container(
+                  width: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.13 * screenWidth
+                      : 0.05 * screenWidth,
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.075 * screenHeight
+                      : 0.05 * screenHeight,
+                  alignment: Alignment.center,
+                  //color: Colors.blue,
+                  decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(5),
-                    //color: Colors.red,
-                    border: Border.all(color: AppColors.text)),
+                    color: AppColors.primary,
+                  ),
+                  child: Text(
+                    "Create New",
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      // fontSize: 12
+                      fontSize: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.015 * screenWidth
+                          : 0.05 * screenWidth,
+                    ),
+                  ),
+                ),
               ),
               //Notifications
-              const SizedBox(width: 30),
-              Container(
-                width: 30,
-                height: 30,
-                //color: Colors.blue,
-                decoration: BoxDecoration(
+              const SizedBox(width: 20),
+              GestureDetector(
+                onTap: () {},
+                child: Container(
+                  // width: 30,
+                  // height: 30,
+                  width: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.04 * screenWidth
+                      : 0.05 * screenWidth,
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.08 * screenHeight
+                      : 0.05 * screenHeight,
+                  //color: Colors.blue,
+                  decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(5),
-                    //color: Colors.red,
-                    border: Border.all(color: AppColors.text)),
+                    color: AppColors.primary.withOpacity(
+                      0.2,
+                    ),
+                  ),
+                  child: Image.asset(
+                    'assets/notifications.png',
+                    color: AppColors.primary,
+                  ),
+                ),
               ),
             ],
           ),
