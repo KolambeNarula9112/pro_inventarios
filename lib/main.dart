@@ -1,4 +1,5 @@
 
+import 'package:fabioo/inspector_page.dart';
 import 'package:fabioo/login_page.dart';
 import 'package:fabioo/model/login.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -31,7 +32,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const Login(),
+      home: const Inspector(),
     );
   }
 }
