@@ -144,6 +144,120 @@ class _InspectorState extends State<Inspector> {
             ],
           ),
         ),
+        body: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                      left: 0.02 * screenWidth, top: 0.02 * screenWidth),
+                  child: Container(
+                    width: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.83 * screenWidth
+                        : 0.05 * screenWidth,
+                    height: (MediaQuery.of(context).size.shortestSide < 600)
+                        ? 0.05 * screenWidth
+                        : 0.2 * screenWidth,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(5),
+                      color: AppColors.primary.withOpacity(0.2),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: 0.01 * screenWidth,
+                            //top: 0.02 * screenWidth,
+                          ),
+                          //in progress container
+                          child: Container(
+                            width:
+                                MediaQuery.of(context).size.shortestSide < 600
+                                    ? 0.11 * screenWidth
+                                    : 0.05 * screenWidth,
+                            height:
+                                (MediaQuery.of(context).size.shortestSide < 600)
+                                    ? 0.035 * screenWidth
+                                    : 0.2 * screenWidth,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(5),
+                              color: AppColors.primary,
+                            ),
+                            child: const Center(
+                              child: Text(
+                                "In Progress",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Container(
+                          width: MediaQuery.of(context).size.shortestSide < 600
+                              ? 0.11 * screenWidth
+                              : 0.05 * screenWidth,
+                          height:
+                              (MediaQuery.of(context).size.shortestSide < 600)
+                                  ? 0.035 * screenWidth
+                                  : 0.2 * screenWidth,
+                          child: const Center(
+                            child: Text(
+                              "Finalized",
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            right: 0.04 * screenWidth,
+                          ),
+                          child: Container(
+                            width:
+                                MediaQuery.of(context).size.shortestSide < 600
+                                    ? 0.11 * screenWidth
+                                    : 0.05 * screenWidth,
+                            height:
+                                (MediaQuery.of(context).size.shortestSide < 600)
+                                    ? 0.035 * screenWidth
+                                    : 0.2 * screenWidth,
+                            child: const Center(
+                              child: Text(
+                                "Templates",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            Row(
+              children: [
+                Container(
+                  width: 699,
+                  height: 40,
+                  color: Colors.green,
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
