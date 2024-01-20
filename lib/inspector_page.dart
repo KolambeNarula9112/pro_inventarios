@@ -521,6 +521,97 @@ class _InspectorState extends State<Inspector> {
                                               ),
                                             ],
                                           ),
+ if (index == 1 || index == 3)
+                                          Row(
+                                            children: [
+                                              const SizedBox(width: 10),
+                                              // Container(
+                                              //   width: 91,
+                                              //   height: 24,
+                                              //   decoration: BoxDecoration(
+                                              //     borderRadius:
+                                              //         BorderRadius.circular(5),
+                                              //     color: AppColors.primary
+                                              //         .withOpacity(0.1),
+                                              //   ),
+                                              //   child: const Center(
+                                              //     child: Text(
+                                              //       "View Summary",
+                                              //       style: TextStyle(
+                                              //         fontSize: 10,
+                                              //         fontWeight:
+                                              //             FontWeight.w400,
+                                              //       ),
+                                              //     ),
+                                              //   ),
+                                              // ),
+                                              const SizedBox(width: 10),
+                                              Container(
+                                                width: 70,
+                                                height: 24,
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
+                                                  color: AppColors.reject
+                                                      .withOpacity(0.1),
+                                                ),
+                                                child: Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: [
+                                                    Center(
+                                                      child: Image.asset(
+                                                        'assets/reject.png',
+                                                      ),
+                                                    ),
+                                                    const SizedBox(width: 5),
+                                                    const Text(
+                                                      "Reject",
+                                                      style: TextStyle(
+                                                        fontSize: 10,
+                                                        fontWeight:
+                                                            FontWeight.w400,
+                                                        color: AppColors.reject,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              const SizedBox(width: 10),
+                                              Container(
+                                                width: 70,
+                                                height: 24,
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
+                                                  color: AppColors.accept
+                                                      .withOpacity(0.1),
+                                                ),
+                                                child: Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: [
+                                                    Center(
+                                                      child: Image.asset(
+                                                        'assets/accept.png',
+                                                      ),
+                                                    ),
+                                                    const SizedBox(width: 5),
+                                                    const Text(
+                                                      "Accept",
+                                                      style: TextStyle(
+                                                        fontSize: 10,
+                                                        fontWeight:
+                                                            FontWeight.w400,
+                                                        color: AppColors.accept,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+
                                       ],
                                     ),
                                   ),
