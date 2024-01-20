@@ -1,4 +1,5 @@
 import 'package:fabioo/color.dart';
+import 'package:fabioo/drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -13,7 +14,7 @@ class Inspector extends StatelessWidget {
     double screenHeight = MediaQuery.of(context).size.height;
     return MaterialApp(
       home: Scaffold(
-        drawer: const Drawer(),
+        drawer: const MyDrawer(),
         appBar: AppBar(
           title: Row(
             children: [
