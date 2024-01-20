@@ -1,86 +1,34 @@
-import 'package:fabioo/forgot.dart';
+
+import 'package:fabioo/color.dart';
+import 'package:fabioo/routes.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
 
-import 'color.dart';
-import 'inspector_page.dart';
-import 'model/login.dart';
-import 'quarter.dart';
-import 'save_data.dart';
+import '../forget/forgot_page.dart';
+import '../../component/quarter.dart';
+import 'login_controller.dart';
 
-class Login extends StatefulWidget {
-  const Login({super.key});
-
-  @override
-  State<Login> createState() => _LoginState();
-}
-
-class _LoginState extends State<Login> {
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
-  bool _isPasswordVisible = true;
-
-  void _signin() async {
-    String email = _emailController.text;
-    String password = _passwordController.text;
-
-    // Password length validation
-    if (email.isNotEmpty && password.isNotEmpty && password.length == 6) {
-      // Save user data to Hive
-      User user = User()
-        ..email = email
-        ..password = password;
-      await UserRepository.saveUser(user);
-
-      // Navigate to the next page or perform other actions
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => Inspector(),
-        ),
-      );
-    } else {
-      // Show an error message or perform other actions for invalid password length
-      print("Invalid password length");
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _checkStoredUser();
-  }
-
-  void _checkStoredUser() async {
-    User? storedUser = await UserRepository.getUser();
-    if (storedUser != null) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => Inspector()),
-      );
-    }
-  }
+class LoginPage extends StatelessWidget {
+  final LoginController controller = Get.put(LoginController());
 
   @override
   Widget build(BuildContext context) {
-    //double screenWidth = MediaQuery.of(context).size.width;
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
+
+    double emailContainerHeight = screenHeight * 0.10;
+    double emailfieldContainerHeight = screenHeight * 0.25;
+    double emailfieldContainerWidth = screenWidth * 0.48;
+    double containerWidth = screenWidth * 0.30;
+    double containerHeight = screenHeight * 0.40;
+
+    double passwordfieldContainerWidth = screenWidth * 0.2;
+    double passwordfieldContainerHeight = screenHeight * 0.22;
+
     return Scaffold(
       body: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
-          double screenWidth = MediaQuery.of(context).size.width;
-          // double screenHeight = constraints.maxHeight;
-          double screenHeight = MediaQuery.of(context).size.height;
-          double emailContainerHeight =
-              screenHeight * 0.10; // 25% of the screen height
-          double emailfieldContainerHeight =
-              screenHeight * 0.25; // 75% of the screen height
-          double emailfieldContainerWidth = screenWidth * 0.48;
-          double ContainerWidth = screenWidth * 0.30;
-          double ContainerHeight = screenHeight * 0.40;
-
-          double passwordfieldContainerwidth = screenWidth * 0.2;
-          double passwordfieldContainerheight = screenHeight * 0.22;
-
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -95,9 +43,6 @@ class _LoginState extends State<Login> {
                       height: (MediaQuery.of(context).size.shortestSide < 600)
                           ? 0.15 * screenWidth
                           : 0.2 * screenWidth,
-
-                      // height:
-                      //     0.15 * screenWidth, // Use a fraction of the screen width
                       color: AppColors.primary,
                     ),
                   ),
@@ -135,9 +80,8 @@ class _LoginState extends State<Login> {
                     Column(
                       children: [
                         Container(
-                          height: ContainerHeight,
-                          width: ContainerWidth,
-                          //color: Colors.green,
+                          height: containerHeight,
+                          width: containerWidth,
                           child: Column(
                             children: [
                               Container(
@@ -146,14 +90,12 @@ class _LoginState extends State<Login> {
                                   children: [
                                     Expanded(
                                       child: Container(
-                                        // color: Colors.blue,
                                         child: Padding(
                                           padding:
                                               const EdgeInsets.only(left: 20),
                                           child: Text(
                                             "Your Email",
                                             style: TextStyle(
-                                              //  fontSize: 50,
                                               fontSize: MediaQuery.of(context)
                                                           .size
                                                           .shortestSide <
@@ -184,13 +126,9 @@ class _LoginState extends State<Login> {
                                       ),
                                       child: Container(
                                         width: emailfieldContainerWidth,
-                                        //height: yellowContainerHeight,
-                                        // color: Colors.yellow,
-
                                         child: TextFormField(
-                                          //keyboardType: TextInputType.emailAddress,
-
-                                          controller: _emailController,
+                                          controller:
+                                              controller.emailController,
                                           textAlignVertical:
                                               TextAlignVertical.bottom,
                                           decoration: InputDecoration(
@@ -207,14 +145,12 @@ class _LoginState extends State<Login> {
                                                       600
                                                   ? 0.01 * screenWidth
                                                   : 0.03 * screenWidth,
-                                              //50.0, // Adjust the horizontal padding
                                               vertical: MediaQuery.of(context)
                                                           .size
                                                           .shortestSide <
                                                       600
                                                   ? 0.02 * screenWidth
                                                   : 0.03 * screenWidth,
-                                              //30.0, // Adjust the vertical padding
                                             ),
                                             border: OutlineInputBorder(
                                               borderRadius:
@@ -252,7 +188,6 @@ class _LoginState extends State<Login> {
                                   Text(
                                     "Remember me",
                                     style: TextStyle(
-                                      // fontSize: 14,
                                       fontSize: MediaQuery.of(context)
                                                   .size
                                                   .shortestSide <
@@ -276,9 +211,8 @@ class _LoginState extends State<Login> {
                     Column(
                       children: [
                         Container(
-                          height: ContainerHeight,
-                          width: ContainerWidth,
-                          // color: Colors.green,
+                          height: containerHeight,
+                          width: containerWidth,
                           child: Column(
                             children: [
                               Container(
@@ -287,14 +221,12 @@ class _LoginState extends State<Login> {
                                   children: [
                                     Expanded(
                                       child: Container(
-                                        // color: Colors.blue,
                                         child: Padding(
                                           padding:
                                               const EdgeInsets.only(left: 20),
                                           child: Text(
                                             "Password",
                                             style: TextStyle(
-                                              //  fontSize: 50,
                                               fontSize: MediaQuery.of(context)
                                                           .size
                                                           .shortestSide <
@@ -323,22 +255,23 @@ class _LoginState extends State<Login> {
                                               ? 0.02 * screenWidth
                                               : 20),
                                       child: Container(
-                                        width: passwordfieldContainerwidth,
+                                        width: passwordfieldContainerWidth,
                                         child: TextFormField(
-                                          controller: _passwordController,
-                                          obscureText: !_isPasswordVisible,
+                                          controller:
+                                              controller.passwordController,
+                                          obscureText: !controller
+                                              .isPasswordVisible,
                                           textAlignVertical:
                                               TextAlignVertical.bottom,
                                           decoration: InputDecoration(
                                             suffixIcon: GestureDetector(
                                               onTap: () {
-                                                setState(() {
-                                                  _isPasswordVisible =
-                                                      !_isPasswordVisible;
-                                                });
+                                                controller.isPasswordVisible =
+                                                    !controller
+                                                        .isPasswordVisible;
                                               },
                                               child: Icon(
-                                                _isPasswordVisible
+                                                controller.isPasswordVisible
                                                     ? Icons
                                                         .visibility_outlined
                                                     : Icons.visibility_off_outlined,
@@ -352,14 +285,12 @@ class _LoginState extends State<Login> {
                                                       600
                                                   ? 0.01 * screenWidth
                                                   : 0.03 * screenWidth,
-                                              //50.0, // Adjust the horizontal padding
                                               vertical: MediaQuery.of(context)
                                                           .size
                                                           .shortestSide <
                                                       600
                                                   ? 0.02 * screenWidth
                                                   : 0.03 * screenWidth,
-                                              //30.0, // Adjust the vertical padding
                                             ),
                                             hintText: '  * * * * * * * *',
                                             border: OutlineInputBorder(
@@ -383,13 +314,7 @@ class _LoginState extends State<Login> {
                                     children: [
                                       GestureDetector(
                                         onTap: () {
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  const ForgetPage(),
-                                            ),
-                                          );
+                                         Get.toNamed(RoutesClass.forgetPage);
                                         },
                                         child: Padding(
                                           padding:
@@ -397,7 +322,6 @@ class _LoginState extends State<Login> {
                                           child: Text(
                                             "Forgot Password?",
                                             style: TextStyle(
-                                              //fontSize: 14,
                                               fontSize: MediaQuery.of(context)
                                                           .size
                                                           .shortestSide <
@@ -428,17 +352,16 @@ class _LoginState extends State<Login> {
                   Container(
                     width: MediaQuery.of(context).size.shortestSide < 600
                         ? 0.35 * screenWidth
-                        : 0.35 * screenWidth, //500,
+                        : 0.35 * screenWidth,
                     height: MediaQuery.of(context).size.shortestSide < 600
                         ? 0.06 * screenWidth
-                        : 0.06 * screenWidth, //100,
-                    // color: Colors.red,
+                        : 0.06 * screenWidth,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
                       color: AppColors.primary,
                     ),
                     child: GestureDetector(
-                      onTap: _signin,
+                      onTap: controller.signIn,
                       child: Center(
                         child: Text(
                           "Sign In",
@@ -458,21 +381,20 @@ class _LoginState extends State<Login> {
               ),
               Padding(
                 padding: EdgeInsets.only(
-                    right: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.02 * screenWidth
-                        : 20,
-                    top: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.005 * screenWidth
-                        : 90),
+                  right: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.02 * screenWidth
+                      : 20,
+                  top: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.005 * screenWidth
+                      : 90,
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Image.asset(
                       "assets/dot-rectangle.png",
-                      width: 0.1 *
-                          screenWidth, // Use a fraction of the screen width
-                      height: 0.052 *
-                          screenWidth, // Use a fraction of the screen width
+                      width: 0.1 * screenWidth,
+                      height: 0.052 * screenWidth,
                     )
                   ],
                 ),

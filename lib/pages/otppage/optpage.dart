@@ -1,25 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-import 'color.dart';
+import '../../color.dart';
+import '../../component/quarter.dart';
+import '../../routes.dart';
+import 'otp_controller.dart';
 
-import 'login_page.dart';
-import 'quarter.dart';
-import 'resetpage.dart';
 
-class OtpPagState extends StatefulWidget {
-  const OtpPagState({super.key});
-
-  @override
-  State<OtpPagState> createState() => _OtpPagStateState();
-}
-
-class _OtpPagStateState extends State<OtpPagState> {
-  final TextEditingController _otpController = TextEditingController();
+class OtpPagState extends StatelessWidget {
+  final OtpPageController controller = Get.put(OtpPageController());
 
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
-        double screenHeight = MediaQuery.of(context).size.height;
+    double screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
       body: Column(
@@ -30,27 +24,25 @@ class _OtpPagStateState extends State<OtpPagState> {
               ClipOval(
                 clipper: QuarterCircleClipper(),
                 child: Container(
-                  width:
-                      0.12 * screenWidth, // Use a fraction of the screen width
-                  height:
-                      0.15 * screenWidth, // Use a fraction of the screen width
+                  width: 0.12 * screenWidth,
+                  height: 0.15 * screenWidth,
                   color: AppColors.primary,
                 ),
               ),
               GestureDetector(
-                  onTap: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: Image.asset(
-                    "assets/backarrow.png",
-                    width: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.1 * screenWidth
-                        : 0.2 * screenWidth,
-                    height: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.05 * screenHeight
-                        : 0.3 * screenHeight,
-                  ),
+                onTap: () {
+                  Get.back();
+                },
+                child: Image.asset(
+                  "assets/backarrow.png",
+                  width: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.1 * screenWidth
+                      : 0.2 * screenWidth,
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.05 * screenHeight
+                      : 0.3 * screenHeight,
                 ),
+              ),
               Padding(
                 padding: EdgeInsets.only(left: 0.1 * screenWidth, top: 0),
                 child: Center(
@@ -101,13 +93,10 @@ class _OtpPagStateState extends State<OtpPagState> {
             child: Row(
               children: [
                 Container(
-                  height:
-                      0.05 * screenWidth, // Use a fraction of the screen width
-                  width:
-                      0.42 * screenWidth, // Use a fraction of the screen width
+                  height: 0.05 * screenWidth,
+                  width: 0.42 * screenWidth,
                   child: TextFormField(
-                    //controller: _emailController,
-                    //textAlignVertical: TextAlignVertical.center,
+                    controller: controller.otpController,
                     decoration: InputDecoration(
                       hintText: 'Enter Your Otp',
                       border: OutlineInputBorder(
@@ -131,27 +120,21 @@ class _OtpPagStateState extends State<OtpPagState> {
           Padding(
             padding: EdgeInsets.only(top: 0, left: 0.32 * screenWidth),
             child: Container(
-              height: 0.05 * screenWidth, // Use a fraction of the screen width
-              width: 0.42 * screenWidth, // Use a fraction of the screen width
+              height: 0.05 * screenWidth,
+              width: 0.42 * screenWidth,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
                 color: AppColors.primary,
               ),
               child: GestureDetector(
                 onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const ResetPage(),
-                    ),
-                  );
+                    Get.toNamed(RoutesClass.resetPage);
                 },
                 child: Center(
                   child: Text(
                     "Verify",
                     style: TextStyle(
-                      fontSize: 0.02 *
-                          screenWidth, // Use a fraction of the screen width
+                      fontSize: 0.02 * screenWidth,
                       fontWeight: FontWeight.w800,
                       color: AppColors.text,
                     ),
@@ -169,7 +152,7 @@ class _OtpPagStateState extends State<OtpPagState> {
                         top: 0.02 * screenWidth, left: 0.32 * screenWidth),
                     child: GestureDetector(
                       onTap: () {
-                        Navigator.of(context).pop();
+                        Get.back();
                       },
                       child: const Icon(
                         Icons.arrow_back,
@@ -182,8 +165,7 @@ class _OtpPagStateState extends State<OtpPagState> {
                     child: Text(
                       "Back to Login",
                       style: TextStyle(
-                        fontSize: 0.02 *
-                            screenWidth, // Use a fraction of the screen width
+                        fontSize: 0.02 * screenWidth,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -200,11 +182,9 @@ class _OtpPagStateState extends State<OtpPagState> {
               children: [
                 Image.asset(
                   "assets/dot-rectangle.png",
-                  width:
-                      0.1 * screenWidth, // Use a fraction of the screen width
-                  height:
-                      0.052 * screenWidth, // Use a fraction of the screen width
-                )
+                  width: 0.1 * screenWidth,
+                  height: 0.052 * screenWidth,
+                ),
               ],
             ),
           ),

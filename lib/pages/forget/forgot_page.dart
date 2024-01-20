@@ -1,47 +1,19 @@
 import 'dart:math';
 
-import 'package:fabioo/login_page.dart';
-import 'package:fabioo/optpage.dart';
+import 'package:fabioo/pages/login/login_page.dart';
+
+import 'package:fabioo/pages/otppage/optpage.dart';
+import 'package:fabioo/routes.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-import 'color.dart';
-import 'quarter.dart';
+import '../../color.dart';
+import '../../component/quarter.dart';
+import 'forget_controller.dart';
 
-class ForgetPage extends StatefulWidget {
-  const ForgetPage({super.key});
-
-  @override
-  State<ForgetPage> createState() => _ForgetPageState();
-}
-
-class _ForgetPageState extends State<ForgetPage> {
-  final TextEditingController _emailController = TextEditingController();
-
-  // _ForgetPageState
-  //  Future<void> _resetPassword() async {
-  //   try {
-  //     // Generate a random 6-digit OTP
-  //     String otp = (100000 + Random().nextInt(900000)).toString();
-
-  //     // Save the OTP to a secure place, such as Firebase Realtime Database or Firestore
-  //     // For simplicity, you can print it for now
-  //     print("Generated OTP: $otp");
-
-  //     // Send the OTP to the user's email
-  //     await FirebaseAuth.instance.sendPasswordResetEmail(
-  //       email: _emailController.text,
-  //       // You can customize the email content with the OTP
-  //       emailTemplate: 'email_template_with_otp', // Customize this
-  //     );
-
-  //     // Display a success message to the user
-  //     print("Password reset email sent successfully!");
-  //   } catch (e) {
-  //     // Display an error message to the user
-  //     print("Error sending password reset email: $e");
-  //   }
-  // }
+class ForgetPage extends StatelessWidget {
+  final ForgetPageController controller = Get.put(ForgetPageController());
 
   @override
   Widget build(BuildContext context) {
@@ -56,10 +28,8 @@ class _ForgetPageState extends State<ForgetPage> {
               ClipOval(
                 clipper: QuarterCircleClipper(),
                 child: Container(
-                  width:
-                      0.12 * screenWidth, // Use a fraction of the screen width
-                  height:
-                      0.15 * screenWidth, // Use a fraction of the screen width
+                  width: 0.12 * screenWidth,
+                  height: 0.15 * screenWidth,
                   color: AppColors.primary,
                 ),
               ),
@@ -69,8 +39,7 @@ class _ForgetPageState extends State<ForgetPage> {
                   child: Text(
                     "   Please Enter the Email Address\nWe will Send Your Reset Information",
                     style: TextStyle(
-                      fontSize: 0.025 *
-                          screenWidth, // Use a fraction of the screen width
+                      fontSize: 0.025 * screenWidth,
                       color: AppColors.text,
                       fontWeight: FontWeight.w600,
                     ),
@@ -80,8 +49,7 @@ class _ForgetPageState extends State<ForgetPage> {
             ],
           ),
           Padding(
-            padding: EdgeInsets.only(
-                top: 0.02 * screenWidth, left: 0.32 * screenWidth),
+            padding: EdgeInsets.only(top: 0.02 * screenWidth, left: 0.32 * screenWidth),
             child: Text(
               "Your Email",
               style: TextStyle(
@@ -99,12 +67,10 @@ class _ForgetPageState extends State<ForgetPage> {
             child: Row(
               children: [
                 Container(
-                  height:
-                      0.05 * screenWidth, // Use a fraction of the screen width
-                  width:
-                      0.42 * screenWidth, // Use a fraction of the screen width
+                  height: 0.05 * screenWidth,
+                  width: 0.42 * screenWidth,
                   child: TextField(
-                    controller: _emailController,
+                    controller: controller.emailController,
                     textAlignVertical: TextAlignVertical.bottom,
                     decoration: InputDecoration(
                       hintText: 'Enter Your Email Address',
@@ -129,8 +95,8 @@ class _ForgetPageState extends State<ForgetPage> {
           Padding(
             padding: EdgeInsets.only(top: 0, left: 0.32 * screenWidth),
             child: Container(
-              height: 0.05 * screenWidth, // Use a fraction of the screen width
-              width: 0.42 * screenWidth, // Use a fraction of the screen width
+              height: 0.05 * screenWidth,
+              width: 0.42 * screenWidth,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
                 color: AppColors.primary,
@@ -138,18 +104,12 @@ class _ForgetPageState extends State<ForgetPage> {
               child: Center(
                 child: GestureDetector(
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const OtpPagState(),
-                      ),
-                    );
-                  }, //_resetPassword,
+                      Get.toNamed(RoutesClass.otpPage);
+                  },
                   child: Text(
                     "Reset Password",
                     style: TextStyle(
-                      fontSize: 0.02 *
-                          screenWidth, // Use a fraction of the screen width
+                      fontSize: 0.02 * screenWidth,
                       fontWeight: FontWeight.w800,
                       color: AppColors.text,
                     ),
@@ -163,16 +123,10 @@ class _ForgetPageState extends State<ForgetPage> {
               Row(
                 children: [
                   Padding(
-                    padding: EdgeInsets.only(
-                        top: 0.02 * screenWidth, left: 0.32 * screenWidth),
+                    padding: EdgeInsets.only(top: 0.02 * screenWidth, left: 0.32 * screenWidth),
                     child: GestureDetector(
                       onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const Login(),
-                          ),
-                        );
+                        Get.back(); // Use Get.back() to navigate back
                       },
                       child: const Icon(
                         Icons.arrow_back,
@@ -180,13 +134,11 @@ class _ForgetPageState extends State<ForgetPage> {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.only(
-                        top: 0.02 * screenWidth, left: 0.01 * screenWidth),
+                    padding: EdgeInsets.only(top: 0.02 * screenWidth, left: 0.01 * screenWidth),
                     child: Text(
                       "Back to Login",
                       style: TextStyle(
-                        fontSize: 0.02 *
-                            screenWidth, // Use a fraction of the screen width
+                        fontSize: 0.02 * screenWidth,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -196,17 +148,14 @@ class _ForgetPageState extends State<ForgetPage> {
             ],
           ),
           Padding(
-            padding: EdgeInsets.only(
-                top: 0.01 * screenWidth, right: 0.05 * screenWidth),
+            padding: EdgeInsets.only(top: 0.01 * screenWidth, right: 0.05 * screenWidth),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Image.asset(
                   "assets/dot-rectangle.png",
-                  width:
-                      0.1 * screenWidth, // Use a fraction of the screen width
-                  height:
-                      0.052 * screenWidth, // Use a fraction of the screen width
+                  width: 0.1 * screenWidth,
+                  height: 0.052 * screenWidth,
                 )
               ],
             ),

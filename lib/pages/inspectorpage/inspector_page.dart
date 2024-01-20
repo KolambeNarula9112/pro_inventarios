@@ -1,14 +1,12 @@
 import 'package:fabioo/color.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-class Inspector extends StatefulWidget {
-  const Inspector({super.key});
+import 'inspection_controller.dart';
 
-  @override
-  State<Inspector> createState() => _InspectorState();
-}
+class Inspector extends StatelessWidget {
+  final InspectorController controller = Get.put(InspectorController());
 
-class _InspectorState extends State<Inspector> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -53,8 +51,6 @@ class _InspectorState extends State<Inspector> {
                       hintText: "Search.....",
                       suffixIcon: Image.asset(
                         'assets/search.png',
-                        // height: 16,
-                        // width: 16,
                         width: MediaQuery.of(context).size.shortestSide < 600
                             ? 0.01 * screenWidth
                             : 0.05 * screenWidth,
@@ -68,11 +64,9 @@ class _InspectorState extends State<Inspector> {
                             MediaQuery.of(context).size.shortestSide < 600
                                 ? 0.001 * screenWidth
                                 : 0.03 * screenWidth,
-                        //50.0, // Adjust the horizontal padding
                         vertical: MediaQuery.of(context).size.shortestSide < 600
                             ? 0.011 * screenWidth
                             : 0.03 * screenWidth,
-                        //30.0, // Adjust the vertical padding
                       ),
                     ),
                     style: TextStyle(
@@ -97,7 +91,6 @@ class _InspectorState extends State<Inspector> {
                       ? 0.075 * screenHeight
                       : 0.05 * screenHeight,
                   alignment: Alignment.center,
-                  //color: Colors.blue,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(5),
                     color: AppColors.primary,
@@ -119,15 +112,12 @@ class _InspectorState extends State<Inspector> {
               GestureDetector(
                 onTap: () {},
                 child: Container(
-                  // width: 30,
-                  // height: 30,
                   width: MediaQuery.of(context).size.shortestSide < 600
                       ? 0.04 * screenWidth
                       : 0.05 * screenWidth,
                   height: MediaQuery.of(context).size.shortestSide < 600
                       ? 0.08 * screenHeight
                       : 0.05 * screenHeight,
-                  //color: Colors.blue,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(5),
                     color: AppColors.primary.withOpacity(
@@ -170,7 +160,6 @@ class _InspectorState extends State<Inspector> {
                         Padding(
                           padding: EdgeInsets.only(
                             left: 0.01 * screenWidth,
-                            //top: 0.02 * screenWidth,
                           ),
                           //in progress container
                           child: Container(
@@ -521,30 +510,10 @@ class _InspectorState extends State<Inspector> {
                                               ),
                                             ],
                                           ),
- if (index == 1 || index == 3)
+                                        if (index == 1 || index == 3)
                                           Row(
                                             children: [
                                               const SizedBox(width: 10),
-                                              // Container(
-                                              //   width: 91,
-                                              //   height: 24,
-                                              //   decoration: BoxDecoration(
-                                              //     borderRadius:
-                                              //         BorderRadius.circular(5),
-                                              //     color: AppColors.primary
-                                              //         .withOpacity(0.1),
-                                              //   ),
-                                              //   child: const Center(
-                                              //     child: Text(
-                                              //       "View Summary",
-                                              //       style: TextStyle(
-                                              //         fontSize: 10,
-                                              //         fontWeight:
-                                              //             FontWeight.w400,
-                                              //       ),
-                                              //     ),
-                                              //   ),
-                                              // ),
                                               const SizedBox(width: 10),
                                               Container(
                                                 width: 70,
@@ -611,7 +580,6 @@ class _InspectorState extends State<Inspector> {
                                               ),
                                             ],
                                           ),
-
                                       ],
                                     ),
                                   ),
