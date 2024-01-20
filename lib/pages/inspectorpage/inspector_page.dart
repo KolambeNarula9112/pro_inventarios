@@ -237,8 +237,9 @@ class Inspector extends StatelessWidget {
             Expanded(
               child: ListView.builder(
                 shrinkWrap: true,
-                itemCount: 4,
+                itemCount: 5,
                 itemBuilder: (context, index) {
+                  bool isEvenIndex = index % 2 == 0;
                   return Padding(
                     padding: EdgeInsets.only(
                       left: 0.095 * screenWidth,
@@ -258,6 +259,7 @@ class Inspector extends StatelessWidget {
                         border: Border.all(
                           color: AppColors.searchfield,
                         ),
+                        color: AppColors.container,
                       ),
                       child: Column(
                         children: [
@@ -278,23 +280,41 @@ class Inspector extends StatelessWidget {
                               ),
                               Column(
                                 children: [
-                                  Padding(
-                                    padding: EdgeInsets.only(
-                                      left: 0.01 * screenWidth,
-                                      top: 0.01 * screenWidth,
-                                    ),
-                                    child: Text(
-                                      "INV 001 - POP001 - Mahipal Khandari Haridwar",
-                                      style: TextStyle(
-                                        fontSize: MediaQuery.of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                600
-                                            ? 0.015 * screenWidth
-                                            : 0.05 * screenWidth,
-                                        fontWeight: FontWeight.w700,
+                                  Row(
+                                    children: [
+                                      Column(
+                                        children: [
+                                          Padding(
+                                            padding: EdgeInsets.only(
+                                              left: 0.01 * screenWidth,
+                                              top: 0.01 * screenWidth,
+                                            ),
+                                            child: Text(
+                                              "INV 001 - POP001 - Mahipal Khandari Haridwar",
+                                              style: TextStyle(
+                                                fontSize: MediaQuery.of(context)
+                                                            .size
+                                                            .shortestSide <
+                                                        600
+                                                    ? 0.015 * screenWidth
+                                                    : 0.05 * screenWidth,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                    ),
+                                      Padding(
+                                        padding: EdgeInsets.only(
+                                           left: 0.419 * screenWidth,
+                                          top: 0.005 * screenWidth,
+                                        ),
+                                        child: const Icon(
+                                          Icons.more_vert,
+                                          size: 20,
+                                        ),
+                                      )
+                                    ],
                                   ),
                                 ],
                               ),
@@ -420,165 +440,268 @@ class Inspector extends StatelessWidget {
                                           ),
                                         ),
                                         // Adjustments for item counts 2 and 4
-                                        if (index == 0 || index == 2)
-                                          Row(
-                                            children: [
-                                              const SizedBox(width: 10),
-                                              Container(
-                                                width: 91,
-                                                height: 24,
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(5),
-                                                  color: AppColors.primary
-                                                      .withOpacity(0.1),
-                                                ),
-                                                child: const Center(
-                                                  child: Text(
-                                                    "View Summary",
-                                                    style: TextStyle(
-                                                      fontSize: 10,
-                                                      fontWeight:
-                                                          FontWeight.w400,
+                                        if (isEvenIndex)
+                                          Padding(
+                                            padding: EdgeInsets.only(
+                                              left: 0.19 * screenWidth,
+                                              right: 0.02 * screenWidth,
+                                            ),
+                                            child: Row(
+                                              children: [
+                                                const SizedBox(width: 10),
+                                                Container(
+                                                  width: MediaQuery.of(context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600
+                                                      ? 0.1 * screenWidth
+                                                      : 0.05 * screenWidth,
+                                                  height: (MediaQuery.of(
+                                                                  context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600)
+                                                      ? 0.03 * screenWidth
+                                                      : 0.2 * screenWidth,
+                                                  // width: 91,
+                                                  // height: 24,
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            5),
+                                                    color: AppColors.primary
+                                                        .withOpacity(0.1),
+                                                  ),
+                                                  child: Center(
+                                                    child: Text(
+                                                      "View Summary",
+                                                      style: TextStyle(
+                                                        // fontSize: 10,
+                                                        fontSize: MediaQuery.of(
+                                                                        context)
+                                                                    .size
+                                                                    .shortestSide <
+                                                                600
+                                                            ? 0.012 *
+                                                                screenWidth
+                                                            : 0.05 *
+                                                                screenWidth,
+                                                        fontWeight:
+                                                            FontWeight.w400,
+                                                      ),
                                                     ),
                                                   ),
                                                 ),
-                                              ),
-                                              const SizedBox(width: 10),
-                                              Container(
-                                                width: 70,
-                                                height: 24,
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(5),
-                                                  color: AppColors.reject
-                                                      .withOpacity(0.1),
-                                                ),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: [
-                                                    Center(
-                                                      child: Image.asset(
-                                                        'assets/reject.png',
+                                                const SizedBox(width: 10),
+                                                Container(
+                                                  width: MediaQuery.of(context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600
+                                                      ? 0.08 * screenWidth
+                                                      : 0.05 * screenWidth,
+                                                  height: (MediaQuery.of(
+                                                                  context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600)
+                                                      ? 0.03 * screenWidth
+                                                      : 0.2 * screenWidth,
+                                                  // width: 70,
+                                                  // height: 24,
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            5),
+                                                    color: AppColors.reject
+                                                        .withOpacity(0.1),
+                                                  ),
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    children: [
+                                                      Center(
+                                                        child: Image.asset(
+                                                          'assets/reject.png',
+                                                        ),
                                                       ),
-                                                    ),
-                                                    const SizedBox(width: 5),
-                                                    const Text(
-                                                      "Reject",
-                                                      style: TextStyle(
-                                                        fontSize: 10,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        color: AppColors.reject,
+                                                      const SizedBox(width: 5),
+                                                      Text(
+                                                        "Reject",
+                                                        style: TextStyle(
+                                                          fontSize: MediaQuery.of(
+                                                                          context)
+                                                                      .size
+                                                                      .shortestSide <
+                                                                  600
+                                                              ? 0.012 *
+                                                                  screenWidth
+                                                              : 0.05 *
+                                                                  screenWidth,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          color:
+                                                              AppColors.reject,
+                                                        ),
                                                       ),
-                                                    ),
-                                                  ],
+                                                    ],
+                                                  ),
                                                 ),
-                                              ),
-                                              const SizedBox(width: 10),
-                                              Container(
-                                                width: 70,
-                                                height: 24,
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(5),
-                                                  color: AppColors.accept
-                                                      .withOpacity(0.1),
-                                                ),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: [
-                                                    Center(
-                                                      child: Image.asset(
-                                                        'assets/accept.png',
+                                                const SizedBox(width: 10),
+                                                Container(
+                                                  width: MediaQuery.of(context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600
+                                                      ? 0.08 * screenWidth
+                                                      : 0.05 * screenWidth,
+                                                  height: (MediaQuery.of(
+                                                                  context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600)
+                                                      ? 0.03 * screenWidth
+                                                      : 0.2 * screenWidth,
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            5),
+                                                    color: AppColors.accept
+                                                        .withOpacity(0.1),
+                                                  ),
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    children: [
+                                                      Center(
+                                                        child: Image.asset(
+                                                          'assets/accept.png',
+                                                        ),
                                                       ),
-                                                    ),
-                                                    const SizedBox(width: 5),
-                                                    const Text(
-                                                      "Accept",
-                                                      style: TextStyle(
-                                                        fontSize: 10,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        color: AppColors.accept,
+                                                      const SizedBox(width: 5),
+                                                      Text(
+                                                        "Accept",
+                                                        style: TextStyle(
+                                                          fontSize: MediaQuery.of(
+                                                                          context)
+                                                                      .size
+                                                                      .shortestSide <
+                                                                  600
+                                                              ? 0.012 *
+                                                                  screenWidth
+                                                              : 0.05 *
+                                                                  screenWidth,
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          color:
+                                                              AppColors.accept,
+                                                        ),
                                                       ),
-                                                    ),
-                                                  ],
+                                                    ],
+                                                  ),
                                                 ),
-                                              ),
-                                            ],
+                                              ],
+                                            ),
                                           ),
-                                        if (index == 1 || index == 3)
-                                          Row(
-                                            children: [
-                                              const SizedBox(width: 10),
-                                              const SizedBox(width: 10),
-                                              Container(
-                                                width: 70,
-                                                height: 24,
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(5),
-                                                  color: AppColors.reject
-                                                      .withOpacity(0.1),
-                                                ),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: [
-                                                    Center(
-                                                      child: Image.asset(
-                                                        'assets/reject.png',
-                                                      ),
-                                                    ),
-                                                    const SizedBox(width: 5),
-                                                    const Text(
-                                                      "Reject",
+
+                                        if (!isEvenIndex) // Widgets for odd indices
+                                          Padding(
+                                            padding: EdgeInsets.only(
+                                              left: 0.29 * screenWidth,
+                                              right: 0.02 * screenWidth,
+                                            ),
+                                            child: Row(
+                                              children: [
+                                                const SizedBox(width: 10),
+                                                Container(
+                                                  width: MediaQuery.of(context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600
+                                                      ? 0.1 * screenWidth
+                                                      : 0.05 * screenWidth,
+                                                  height: (MediaQuery.of(
+                                                                  context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600)
+                                                      ? 0.03 * screenWidth
+                                                      : 0.2 * screenWidth,
+                                                  // width: 91,
+                                                  // height: 24,
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            5),
+                                                    color: AppColors.primary
+                                                        .withOpacity(0.1),
+                                                  ),
+                                                  child: Center(
+                                                    child: Text(
+                                                      "Finalize",
                                                       style: TextStyle(
-                                                        fontSize: 10,
+                                                        // fontSize: 10,
+                                                        fontSize: MediaQuery.of(
+                                                                        context)
+                                                                    .size
+                                                                    .shortestSide <
+                                                                600
+                                                            ? 0.012 *
+                                                                screenWidth
+                                                            : 0.05 *
+                                                                screenWidth,
                                                         fontWeight:
-                                                            FontWeight.w400,
-                                                        color: AppColors.reject,
+                                                            FontWeight.w700,
                                                       ),
                                                     ),
-                                                  ],
+                                                  ),
                                                 ),
-                                              ),
-                                              const SizedBox(width: 10),
-                                              Container(
-                                                width: 70,
-                                                height: 24,
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(5),
-                                                  color: AppColors.accept
-                                                      .withOpacity(0.1),
-                                                ),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: [
-                                                    Center(
-                                                      child: Image.asset(
-                                                        'assets/accept.png',
+                                                const SizedBox(width: 10),
+                                                Container(
+                                                  // Widgets for odd indices
+                                                  width: MediaQuery.of(context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600
+                                                      ? 0.07 * screenWidth
+                                                      : 0.05 * screenWidth,
+                                                  height: (MediaQuery.of(
+                                                                  context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600)
+                                                      ? 0.03 * screenWidth
+                                                      : 0.2 * screenWidth,
+                                                  // width: 50,
+                                                  // height: 24,
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            5),
+                                                    color: AppColors.edit
+                                                        .withOpacity(0.2),
+                                                  ),
+                                                  child: const Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    children: [
+                                                      Text(
+                                                        "Edit",
+                                                        style: TextStyle(
+                                                          fontSize: 10,
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          color: AppColors.text,
+                                                        ),
                                                       ),
-                                                    ),
-                                                    const SizedBox(width: 5),
-                                                    const Text(
-                                                      "Accept",
-                                                      style: TextStyle(
-                                                        fontSize: 10,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        color: AppColors.accept,
-                                                      ),
-                                                    ),
-                                                  ],
+                                                    ],
+                                                  ),
                                                 ),
-                                              ),
-                                            ],
+                                              ],
+                                            ),
                                           ),
                                       ],
                                     ),

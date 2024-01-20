@@ -8,6 +8,8 @@ class AppColors {
   static const Color searchfield=Color(0xff151617);
   static const Color reject=Color(0xffF35815);
   static const Color accept=Color(0xff5ED5A8);
+  static const Color edit=Color(0xff3AAFD8);
+  static const Color container=Color(0xffF8F8F8);
 
 
 ////
