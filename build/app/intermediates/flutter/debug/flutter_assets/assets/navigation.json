@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "name": "Inspection",
+      "icon": "assignment",
+      "route": "/inspection"
+    },
+    {
+      "name": "Calendar",
+      "icon": "calendar_today",
+      "route": "/calendar"
+    },
+    {
+      "name": "Support",
+      "icon": "headset",
+      "route": "/support"
+    },
+    {
+      "name": "Settings",
+      "icon": "settings",
+      "route": "/settings"
+    },
+    {
+      "name": "Reset Password",
+      "icon": "lock_open",
+      "route": "/reset_password"
+    }
+  ],
+  "iconMapping": {
+    "assignment": "assignment",
+    "calendar_today": "calendar_today",
+    "headset": "headset",
+    "settings": "settings",
+    "lock_open": "lock_open"
+  }
+}

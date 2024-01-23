@@ -28,7 +28,7 @@ class GeneralInformation extends StatelessWidget {
               
                 Expanded(
                   child: TextFormField(
-                    decoration: InputDecoration(
+                    decoration: const InputDecoration(
                   
                       hintText: 'Enter Property ID',
                     ),
