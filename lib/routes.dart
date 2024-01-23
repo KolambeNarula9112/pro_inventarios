@@ -1,4 +1,5 @@
 
+import 'package:fabioo/pages/edit/edit_screen.dart';
 import 'package:fabioo/pages/inspectorpage/inspector_page.dart';
 import 'package:fabioo/pages/login/login_page.dart';
 import 'package:get/get.dart';
@@ -13,6 +14,7 @@ class RoutesClass {
   static String forgetPage = "/forget";
   static String resetPage = "/reset";
   static String inspectorpage="/inspector";
+  static String editscreen="/edit";
 
   static String getHomeRoute() => home;
 
@@ -22,5 +24,6 @@ class RoutesClass {
     GetPage(name: forgetPage, page: () => ForgetPage()),
     GetPage(name: resetPage, page: () => ResetPage()),
     GetPage(name: inspectorpage, page: ()=>Inspector()),
+    GetPage(name: editscreen, page: ()=>const EditScreen()),
   ];
 }

@@ -1,0 +1,39 @@
+import 'package:fabioo/appbar.dart';
+import 'package:fabioo/color.dart';
+import 'package:fabioo/drawer.dart';
+import 'package:flutter/material.dart';
+
+class EditScreen extends StatefulWidget {
+  const EditScreen({super.key});
+
+  @override
+  State<EditScreen> createState() => _EditScreenState();
+}
+
+class _EditScreenState extends State<EditScreen> {
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
+    return Scaffold(
+      drawer: const MyDrawer(),
+      appBar: const MyAppBar(
+        title: "",
+      ),
+      drawerScrimColor: Colors.black.withOpacity(0.4),
+      body: Column(
+        children: [
+          Container(
+            width: MediaQuery.of(context).size.shortestSide < 600
+                ? 1 * screenWidth
+                : 1 * screenWidth,
+            height: MediaQuery.of(context).size.shortestSide < 600
+                ? 0.001 * screenHeight
+                : 0.05 * screenHeight,
+            color: AppColors.line,
+          )
+        ],
+      ),
+    );
+  }
+}

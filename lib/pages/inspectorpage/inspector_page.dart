@@ -3,6 +3,7 @@ import 'package:fabioo/drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../routes.dart';
 import 'inspection_controller.dart';
 
 class Inspector extends StatelessWidget {
@@ -307,7 +308,7 @@ class Inspector extends StatelessWidget {
                                       ),
                                       Padding(
                                         padding: EdgeInsets.only(
-                                           left: 0.419 * screenWidth,
+                                          left: 0.419 * screenWidth,
                                           top: 0.005 * screenWidth,
                                         ),
                                         child: const Icon(
@@ -684,18 +685,26 @@ class Inspector extends StatelessWidget {
                                                     color: AppColors.edit
                                                         .withOpacity(0.2),
                                                   ),
-                                                  child: const Row(
+                                                  child: Row(
                                                     mainAxisAlignment:
                                                         MainAxisAlignment
                                                             .center,
                                                     children: [
-                                                      Text(
-                                                        "Edit",
-                                                        style: TextStyle(
-                                                          fontSize: 10,
-                                                          fontWeight:
-                                                              FontWeight.w700,
-                                                          color: AppColors.text,
+                                                      GestureDetector(
+                                                        onTap: () {
+                                                          Get.toNamed(
+                                                              RoutesClass
+                                                                  .editscreen);
+                                                        },
+                                                        child: const Text(
+                                                          "Edit",
+                                                          style: TextStyle(
+                                                            fontSize: 10,
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                            color:
+                                                                AppColors.text,
+                                                          ),
                                                         ),
                                                       ),
                                                     ],
