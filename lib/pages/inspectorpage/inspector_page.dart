@@ -40,7 +40,7 @@ class Inspector extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(5),
                   border: Border.all(
-                    color: AppColors.searchborder,
+                    color: AppColors.searchfield.withOpacity(0.2),
                   ),
                 ),
                 child: Padding(

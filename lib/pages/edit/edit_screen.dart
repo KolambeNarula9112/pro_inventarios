@@ -1,6 +1,7 @@
 import 'package:fabioo/appbar.dart';
 import 'package:fabioo/color.dart';
 import 'package:fabioo/drawer.dart';
+import 'package:fabioo/tab.dart';
 import 'package:flutter/material.dart';
 
 class EditScreen extends StatefulWidget {
@@ -10,7 +11,16 @@ class EditScreen extends StatefulWidget {
   State<EditScreen> createState() => _EditScreenState();
 }
 
-class _EditScreenState extends State<EditScreen> {
+class _EditScreenState extends State<EditScreen>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 5, vsync: this);
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -31,6 +41,9 @@ class _EditScreenState extends State<EditScreen> {
                 ? 0.001 * screenHeight
                 : 0.05 * screenHeight,
             color: AppColors.line,
+          ),
+          const Expanded(
+            child: TabContent(),
           )
         ],
       ),
