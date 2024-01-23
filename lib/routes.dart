@@ -1,0 +1,29 @@
+
+import 'package:fabioo/pages/edit/edit_screen.dart';
+import 'package:fabioo/pages/inspectorpage/inspector_page.dart';
+import 'package:fabioo/pages/login/login_page.dart';
+import 'package:get/get.dart';
+
+import 'pages/forget/forgot_page.dart';
+import 'pages/otppage/optpage.dart';
+import 'pages/resetpage/resetpage.dart';
+
+class RoutesClass {
+  static String home = "/";
+  static String otpPage = "/otp";
+  static String forgetPage = "/forget";
+  static String resetPage = "/reset";
+  static String inspectorpage="/inspector";
+  static String editscreen="/edit";
+
+  static String getHomeRoute() => home;
+
+  static List<GetPage> routes = [
+    GetPage(name: home, page: () => LoginPage()),
+    GetPage(name: otpPage, page: () => OtpPagState()),
+    GetPage(name: forgetPage, page: () => ForgetPage()),
+    GetPage(name: resetPage, page: () => ResetPage()),
+    GetPage(name: inspectorpage, page: ()=>Inspector()),
+    GetPage(name: editscreen, page: ()=>const EditScreen()),
+  ];
+}

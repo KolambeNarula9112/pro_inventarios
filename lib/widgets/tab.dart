@@ -1,0 +1,127 @@
+import 'package:fabioo/theme/color.dart';
+import 'package:flutter/material.dart';
+
+import '../pages/tabpages/general.dart';
+
+class TabContent extends StatefulWidget {
+  const TabContent({Key? key}) : super(key: key);
+
+  @override
+  _TabContentState createState() => _TabContentState();
+}
+
+class _TabContentState extends State<TabContent>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 5, vsync: this);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
+    return DefaultTabController(
+      length: 5,
+      child: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.only(
+              left: 0.02 * MediaQuery.of(context).size.width,
+              top: 0.02 * MediaQuery.of(context).size.width,
+              bottom: 0.01 * MediaQuery.of(context).size.width,
+            ),
+            child: Container(
+              width: MediaQuery.of(context).size.shortestSide < 600
+                  ? 0.83 * MediaQuery.of(context).size.width
+                  : 0.05 * MediaQuery.of(context).size.width,
+              height: (MediaQuery.of(context).size.shortestSide < 600)
+                  ? 0.05 * MediaQuery.of(context).size.width
+                  : 0.2 * MediaQuery.of(context).size.width,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(5),
+                color: AppColors.primary.withOpacity(0.2),
+                border: Border.all(color: AppColors.primary),
+              ),
+              child: TabBar(
+                indicatorSize: TabBarIndicatorSize.tab,
+                controller: _tabController,
+                indicator: BoxDecoration(
+                  color: AppColors.primary,
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                indicatorPadding: const EdgeInsets.symmetric(
+                  vertical: 5,
+                  horizontal: 5,
+                ),
+                labelPadding: const EdgeInsets.symmetric(horizontal: 10),
+                labelStyle:  TextStyle(
+                 fontSize: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.015 * screenWidth
+                      : 0.05 * screenWidth,
+                  fontWeight: FontWeight.w700,
+                ),
+                unselectedLabelStyle: TextStyle(
+                  fontSize: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.015 * screenWidth
+                      : 0.05 * screenWidth,
+                  fontWeight: FontWeight.w400,
+                ),
+                labelColor: AppColors.searchfield,
+                unselectedLabelColor: AppColors.text,
+                tabs: const [
+                  Tab(
+                    text: "General Information",
+                  ),
+                  Tab(
+                    text: "Basics",
+                  ),
+                  Tab(
+                    text: "Dependencies",
+                  ),
+                  Tab(
+                    text: "Summary",
+                  ),
+                  Tab(
+                    text: "Non-Conformities",
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Expanded(
+            child: TabBarView(
+              controller: _tabController,
+              children: [
+                const GeneralInformation(),
+                // Container(
+                //   alignment: Alignment.center,
+                //   child: const Text("General Information Content"),
+                // ),
+                Container(
+                  alignment: Alignment.center,
+                  child: const Text("Basics Content"),
+                ),
+                Container(
+                  alignment: Alignment.center,
+                  child: const Text("Dependencies Content"),
+                ),
+                Container(
+                  alignment: Alignment.center,
+                  child: const Text("Summary Content"),
+                ),
+                Container(
+                  alignment: Alignment.center,
+                  child: const Text("Non-Conformities Content"),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
