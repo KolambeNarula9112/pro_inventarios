@@ -43,25 +43,26 @@ class MyDrawer extends StatelessWidget {
                 height: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.173 * screenHeight
                     : 0.05 * screenHeight,
-                child: const Column(
+                child: Column(
                   children: [
                     Padding(
                       padding: EdgeInsets.only(
-                        top: 10,
+                        top: 0.01 * screenWidth,
                       ),
                       child: CircleAvatar(
-                        radius: 18,
-                        backgroundImage: AssetImage("assets/profile_pic.png"),
+                        radius: 0.02 * screenWidth,
+                        backgroundImage:
+                            const AssetImage("assets/profile_pic.png"),
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 5,
                     ),
                     Text(
                       'Daniel Christiania',
                       style: TextStyle(
                         color: AppColors.text,
-                        fontSize: 12,
+                        fontSize: 0.015 * screenWidth,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -78,24 +79,26 @@ class MyDrawer extends StatelessWidget {
                     Row(
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(
-                              left: 20.0, top: 15, bottom: 10),
+                          padding: EdgeInsets.only(
+                            left: 0.035 * screenWidth,
+                            top: 0.017 * screenWidth,
+                            bottom: 0.01 * screenWidth,
+                          ),
                           child: _getIconData(
                             item['icon'],
-
                           ),
                         ),
-                        // const SizedBox(
-                        //   width: 8,
-                        // ),
                         Padding(
-                          padding: const EdgeInsets.only(
-                              left: 10.0, top: 15, bottom: 10),
+                          padding: EdgeInsets.only(
+                            left: 0.012 * screenWidth,
+                            top: 0.017 * screenWidth,
+                            bottom: 0.01 * screenWidth,
+                          ),
                           child: Text(
                             item['name'],
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontWeight: FontWeight.w500,
-                              fontSize: 12,
+                              fontSize: 0.015 * screenWidth,
                             ),
                           ),
                         ),
@@ -109,6 +112,120 @@ class MyDrawer extends StatelessWidget {
                     ),
                   ],
                 ),
+              SizedBox(
+                height: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.06 * screenHeight
+                    : 0.05 * screenHeight,
+              ),
+              Container(
+                width: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.125 * screenWidth
+                    : 0.05 * screenWidth,
+                height: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.09 * screenHeight
+                    : 0.05 * screenHeight,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          '1.5 GB',
+                          style: TextStyle(
+                            fontSize: 0.011 * screenWidth,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        Text(
+                          '7 GB',
+                          style: TextStyle(
+                            fontSize: 0.011 * screenWidth,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.01 * screenHeight
+                          : 0.05 * screenHeight,
+                    ),
+                    Container(
+                      width: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.125 * screenWidth
+                          : 0.05 * screenWidth,
+                      height: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.013 * screenHeight
+                          : 0.05 * screenHeight,
+                      child: LinearProgressIndicator(
+                        borderRadius: BorderRadius.circular(5),
+                        value: 0.4,
+                        backgroundColor: AppColors.lineargradient,
+                        valueColor: const AlwaysStoppedAnimation<Color>(
+                          AppColors.primary,
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      height: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.01 * screenHeight
+                          : 0.05 * screenHeight,
+                    ),
+                    Text(
+                      'Utilization',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 0.009 * screenWidth,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.0 * screenHeight
+                    : 0.05 * screenHeight,
+              ),
+              Padding(
+                padding: EdgeInsets.only(
+                  left: 0.035 * screenWidth,
+                  top: 0.02 * screenWidth,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    GestureDetector(
+                      onTap: () {},
+                      child: Image.asset(
+                        'assets/logout.png',
+                        height: 0.02 * screenWidth,
+                        width: 0.03 * screenWidth,
+                      ),
+                    ),
+                     SizedBox(
+                      width: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.005 * screenWidth
+                    : 0.05 * screenWidth,
+                    ),
+                    Column(
+                      children: [
+                        GestureDetector(
+                          onTap: () {},
+                          child:  Text(
+                            "Log Out",
+                            style: TextStyle(
+                              fontSize: 0.013 * screenWidth,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.primary,
+                            ),
+                          ),
+                        )
+                      ],
+                    )
+                  ],
+                ),
+              ),
             ],
           );
         },
@@ -133,40 +250,3 @@ Widget _getIconData(String iconName) {
       return Image.asset('assets/error_icon.png', width: 16, height: 16);
   }
 }
-//               for (var item in items)
-//                 Column(
-//                   children: [
-//                     ListTile(
-//                       dense: true,
-//                       //contentPadding: EdgeInsets.symmetric(vertical: 0),
-//                       leading: Icon(
-//                         _getIconData(
-//                           item['icon'],
-//                         ),
-//                         size: 16,
-//                       ),
-//                       title: Text(
-//                         item['name'],
-//                         style: const TextStyle(
-//                           fontWeight: FontWeight.w500,
-//                           fontSize: 10,
-//                         ),
-//                       ),
-//                       onTap: () {
-//                         Navigator.pushNamed(
-//                           context,
-//                           item['route'],
-//                         );
-//                       },
-//                     ),
-                    
-//                   ],
-//                 ),
-//             ],
-//           );
-//         },
-//       ),
-//     );
-//   }
-// }
-
