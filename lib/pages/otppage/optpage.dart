@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../color.dart';
+import '../../theme/color.dart';
 import '../../component/quarter.dart';
 import '../../routes.dart';
 import 'otp_controller.dart';

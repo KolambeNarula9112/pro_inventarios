@@ -8,7 +8,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../color.dart';
+import '../../theme/color.dart';
 import '../../component/quarter.dart';
 import 'forget_controller.dart';
 

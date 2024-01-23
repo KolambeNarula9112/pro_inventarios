@@ -1,7 +1,7 @@
-import 'package:fabioo/appbar.dart';
-import 'package:fabioo/color.dart';
-import 'package:fabioo/drawer.dart';
-import 'package:fabioo/tab.dart';
+import 'package:fabioo/widgets/appbar.dart';
+import 'package:fabioo/theme/color.dart';
+import 'package:fabioo/widgets/drawer.dart';
+import 'package:fabioo/widgets/tab.dart';
 import 'package:flutter/material.dart';
 
 class EditScreen extends StatefulWidget {

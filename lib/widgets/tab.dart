@@ -1,4 +1,4 @@
-import 'package:fabioo/color.dart';
+import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
 class TabContent extends StatefulWidget {
@@ -112,7 +112,7 @@ class _TabContentState extends State<TabContent>
                 ),
                 Container(
                   alignment: Alignment.center,
-                  child: Text("Non-Conformities Content"),
+                  child: const Text("Non-Conformities Content"),
                 ),
               ],
             ),

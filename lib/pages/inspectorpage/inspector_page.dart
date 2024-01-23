@@ -1,5 +1,5 @@
-import 'package:fabioo/color.dart';
-import 'package:fabioo/drawer.dart';
+import 'package:fabioo/theme/color.dart';
+import 'package:fabioo/widgets/drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
