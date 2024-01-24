@@ -211,7 +211,7 @@ class MyDrawer extends StatelessWidget {
                     Column(
                       children: [
                         GestureDetector(
-                          onTap: () {},
+                          onTap: () {}, 
                           child:  Text(
                             "Log Out",
                             style: TextStyle(

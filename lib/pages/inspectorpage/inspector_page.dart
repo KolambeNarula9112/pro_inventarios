@@ -126,9 +126,14 @@ class Inspector extends StatelessWidget {
                       0.2,
                     ),
                   ),
-                  child: Image.asset(
-                    'assets/notifications.png',
-                    color: AppColors.primary,
+                  child: GestureDetector(
+                    onTap: () {
+                         Get.toNamed(RoutesClass.notification);
+                    },
+                    child: Image.asset(
+                      'assets/notifications.png',
+                      color: AppColors.primary,
+                    ),
                   ),
                 ),
               ),
