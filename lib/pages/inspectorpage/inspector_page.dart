@@ -311,11 +311,78 @@ class Inspector extends StatelessWidget {
                                           left: 0.419 * screenWidth,
                                           top: 0.005 * screenWidth,
                                         ),
-                                        child: const Icon(
-                                          Icons.more_vert,
-                                          size: 20,
+                                        child: Builder(
+                                          builder: (context) => GestureDetector(
+                                            onTap: () {
+                                              showMenu(
+                                                context: context,
+                                                position:
+                                                    const RelativeRect.fromLTRB(
+                                                        1, 0, 0, 1),
+                                                items: [
+                                                  const PopupMenuItem<String>(
+                                                    value: 'copy',
+                                                    child: ListTile(
+                                                      leading: Icon(Icons.copy),
+                                                      title: Text('Copy'),
+                                                    ),
+                                                  ),
+                                                  const PopupMenuItem<String>(
+                                                    value: 'copyAll',
+                                                    child: ListTile(
+                                                      leading: Icon(Icons.copy),
+                                                      title: Text('Copy All'),
+                                                    ),
+                                                  ),
+                                                  const PopupMenuItem<String>(
+                                                    value: 'createTemplate',
+                                                    child: ListTile(
+                                                      leading: Icon(Icons.copy),
+                                                      title: Text(
+                                                          'Create Template'),
+                                                    ),
+                                                  ),
+                                                  const PopupMenuItem<String>(
+                                                    value: 'assignTemplate',
+                                                    child: ListTile(
+                                                      leading: Icon(Icons.copy),
+                                                      title: Text(
+                                                          'Assign Template'),
+                                                    ),
+                                                  ),
+                                                  const PopupMenuItem<String>(
+                                                    value: 'seeReport',
+                                                    child: ListTile(
+                                                      leading: Icon(Icons.copy),
+                                                      title: Text(
+                                                          'See Report in PDF'),
+                                                    ),
+                                                  ),
+                                                  const PopupMenuItem<String>(
+                                                    value: 'send',
+                                                    child: ListTile(
+                                                      leading: Icon(Icons.copy),
+                                                      title: Text('Send'),
+                                                    ),
+                                                  ),
+                                                  const PopupMenuItem<String>(
+                                                    value: 'delete',
+                                                    child: ListTile(
+                                                      leading:
+                                                          Icon(Icons.delete),
+                                                      title: Text('Delete'),
+                                                    ),
+                                                  ),
+                                                ],
+                                              );
+                                            },
+                                            child: const Icon(
+                                              Icons.more_vert,
+                                              size: 20,
+                                            ),
+                                          ),
                                         ),
-                                      )
+                                      ),
                                     ],
                                   ),
                                 ],

@@ -96,7 +96,7 @@ class _TabContentState extends State<TabContent>
             child: TabBarView(
               controller: _tabController,
               children: [
-                const GeneralInformation(),
+                // const GeneralInformation(),
                 // Container(
                 //   alignment: Alignment.center,
                 //   child: const Text("General Information Content"),
