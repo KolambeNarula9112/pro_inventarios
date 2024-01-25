@@ -13,6 +13,7 @@ class Basic extends StatefulWidget {
 
 class _BasicState extends State<Basic> {
   late List<String> tabNames = [];
+  int selectedTabIndex = -1;
 
   @override
   void initState() {
@@ -20,19 +21,20 @@ class _BasicState extends State<Basic> {
     loadTabNames();
   }
 
-Future<void> loadTabNames() async {
-  try {
-    final String jsonString = await rootBundle.loadString('assets/tab_data.json');
-    //print('Loaded JSON: $jsonString'); // Add this line to print the loaded JSON
-    final List<dynamic> jsonList = json.decode(jsonString);
+  Future<void> loadTabNames() async {
+    try {
+      final String jsonString =
+          await rootBundle.loadString('assets/tab_data.json');
+      //print('Loaded JSON: $jsonString'); // Add this line to print the loaded JSON
+      final List<dynamic> jsonList = json.decode(jsonString);
 
-    setState(() {
-      tabNames = jsonList.map((item) => item['name'].toString()).toList();
-    });
-  } catch (error) {
-    print("Error loading tab names: $error");
+      setState(() {
+        tabNames = jsonList.map((item) => item['name'].toString()).toList();
+      });
+    } catch (error) {
+      print("Error loading tab names: $error");
+    }
   }
-}
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +42,7 @@ Future<void> loadTabNames() async {
       debugShowCheckedModeBanner: false,
       home: DefaultTabController(
         length: 7,
-        child: Scaffold( 
+        child: Scaffold(
           body: Column(
             children: [
               Expanded(
@@ -58,10 +60,15 @@ Future<void> loadTabNames() async {
                             width: 140,
                             height: 40,
                             decoration: BoxDecoration(
-                              color: Colors.grey.withOpacity(0.1),
+                              color: selectedTabIndex == index
+                                  ? AppColors.primary
+                                  : AppColors.container.withOpacity(0.1),
                               border: Border.all(
-                                color: Colors.grey.withOpacity(0.1),
+                                color: selectedTabIndex == index
+                                  ? AppColors.primary
+                                  : AppColors.text.withOpacity(0.1),
                               ),
+                              borderRadius: BorderRadius.circular(5)
                             ),
                             child: ListTile(
                               title: Padding(
@@ -74,21 +81,24 @@ Future<void> loadTabNames() async {
                                               index < tabNames.length
                                           ? tabNames[index]
                                           : 'Tab ${index + 1}',
-                                          style: const TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w400
-                                          ),
+                                      style: const TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w400),
                                     ),
                                     const Spacer(),
-                                    const Icon(
+                                     Icon(
                                       Icons.arrow_forward_ios,
                                       size: 16,
-                                      color: Colors.grey,
+                                      color: AppColors.text.withOpacity(0.7),
                                     ),
                                   ],
                                 ),
                               ),
-                              onTap: () {},
+                              onTap: () {
+                                setState(() {
+                                  selectedTabIndex = index;
+                                });
+                              },
                             ),
                           ),
                           const Divider(
