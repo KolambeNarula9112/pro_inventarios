@@ -1,3 +1,4 @@
+import 'package:fabioo/pages/tabpages/basic.dart';
 import 'package:fabioo/pages/tabpages/general.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
@@ -98,10 +99,7 @@ class _TabContentState extends State<TabContent>
               children: [
                 const GeneralInformation(),
                
-                Container(
-                  alignment: Alignment.center,
-                  child: const Text("Basics Content"),
-                ),
+                 const Basic(),
                 Container(
                   alignment: Alignment.center,
                   child: const Text("Dependencies Content"),
