@@ -36,7 +36,7 @@ class _NotificationsState extends State<Notifications> {
                     : 0.05 * screenHeight,
               ),
             ),
-            const SizedBox(
+            const SizedBox(     
               width: 20,
             ),
             const Text(

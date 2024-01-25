@@ -3,11 +3,13 @@ import 'package:fabioo/pages/edit/edit_screen.dart';
 import 'package:fabioo/pages/inspectorpage/inspector_page.dart';
 import 'package:fabioo/pages/login/login_page.dart';
 import 'package:fabioo/pages/notification/notifications.dart';
+import 'package:fabioo/pages/support/contacts.dart';
 import 'package:get/get.dart';
 
 import 'pages/forget/forgot_page.dart';
 import 'pages/otppage/optpage.dart';
 import 'pages/resetpage/resetpage.dart';
+import 'pages/support/support.dart';
 
 class RoutesClass {
   static String home = "/";
@@ -17,6 +19,9 @@ class RoutesClass {
   static String inspectorpage="/inspector";
   static String editscreen="/edit";
   static String notification="/notifications";
+  static String support="/support";
+  static String contact="/contact";
+  
 
   static String getHomeRoute() => home;
 
@@ -28,5 +33,7 @@ class RoutesClass {
     GetPage(name: inspectorpage, page: ()=>Inspector()),
     GetPage(name: editscreen, page: ()=>const EditScreen()),
     GetPage(name: notification, page: ()=>const Notifications()),
+    GetPage(name: support, page: ()=>const Support()),
+    GetPage(name: contact, page: ()=>const Contact()),
   ];
 }

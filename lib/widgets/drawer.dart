@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+
+import '../routes.dart';
 
 class MyDrawer extends StatelessWidget {
   const MyDrawer({Key? key});
@@ -94,11 +97,16 @@ class MyDrawer extends StatelessWidget {
                             top: 0.017 * screenWidth,
                             bottom: 0.01 * screenWidth,
                           ),
-                          child: Text(
-                            item['name'],
-                            style: TextStyle(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 0.015 * screenWidth,
+                          child: GestureDetector(
+                            onTap: () {
+                                 Get.toNamed(item['route']);
+                            },
+                            child: Text(
+                              item['name'],
+                              style: TextStyle(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 0.015 * screenWidth,
+                              ),
                             ),
                           ),
                         ),
