@@ -47,7 +47,7 @@ class _ContactState extends State<Contact> {
               ),
             ),
             const SizedBox(
-              width: 400,
+              width: 380,
             ),
             GestureDetector(
               onTap: () {
@@ -93,6 +93,123 @@ class _ContactState extends State<Contact> {
             )
           ],
         ),
+      ),
+      body: Column(
+        children: [
+          Container(
+            width: MediaQuery.of(context).size.shortestSide < 600
+                ? 1 * screenWidth
+                : 1 * screenWidth,
+            height: MediaQuery.of(context).size.shortestSide < 600
+                ? 0.001 * screenHeight
+                : 0.05 * screenHeight,
+            color: AppColors.line,
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          Container(
+            width: 673,
+            height: 260,
+            //color: Colors.green,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(5),
+              border: Border.all(color: AppColors.line),
+              color: AppColors.container,
+            ),
+            child: Column(
+              children: [
+                Container(
+                  width: 673,
+                  height: 60,
+                  //color: Colors.red,
+                  child: Row(
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.only(left: 30.0),
+                        child: Icon(
+                          Icons.call,
+                          size: 23,
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 20,
+                      ),
+                      const Text(
+                        "+91 987 456 332 0",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(right: 30),
+                        child: Image.asset(
+                          'assets/Whatsapp.png',
+                          height: 30,
+                          width: 30,
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+                const Divider(),
+                Container(
+                  width: 673,
+                  height: 60,
+                  child: const Row(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(left: 30.0),
+                        child: Icon(
+                          Icons.mail,
+                          size: 23,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 20,
+                      ),
+                      Text(
+                        "infofabio@gmail.com",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Divider(),
+                Container(
+                  width: 673,
+                  height: 60,
+                  child: const Row(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(left: 30.0),
+                        child: Icon(
+                          Icons.place,
+                          size: 23,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 20,
+                      ),
+                      Text(
+                        "B /11,2nd Flr, B Wing, Hanuman Terrace Ii, Tara Temple \nLane,laminton Road, Nr Laxmi Narayan Temple,",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

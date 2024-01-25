@@ -10,7 +10,7 @@ class AppColors {
   static const Color reject=Color(0xffF35815);
   static const Color accept=Color(0xff5ED5A8);
   static const Color edit=Color(0xff3AAFD8);
-  static const Color container=Color(0xffF8F8F8);
+  static const Color container=Color(0xffF8F8F8); 
   static const Color line=Color(0xffC6C6C6);
 
 
