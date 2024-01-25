@@ -1,661 +1,802 @@
-// import 'package:flutter/material.dart';
+import 'package:fabioo/theme/color.dart';
+import 'package:flutter/material.dart';
 
-// class GeneralInformation extends StatelessWidget {
-//   const GeneralInformation({Key? key}) : super(key: key);
+class GeneralInformation extends StatelessWidget {
+  const GeneralInformation({Key? key}) : super(key: key);
 
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       body: Column(
-//         children: [
-//           Expanded(
-//             child: Row(
-//               crossAxisAlignment: CrossAxisAlignment.start,
-//               children: [
-//                 Padding(
-//                   padding: const EdgeInsets.only(left: 80),
-//                   child: Column(
-//                     children: [
-//                       //1
-//                       Container(
-//                         color: Colors.blue,
-//                         width: 310,
-//                         // height: 50,
-//                         child: Row(
-//                           children: [
-//                             const Padding(
-//                               padding: EdgeInsets.only(top: 5),
-//                               child: Text(
-//                                 "Property ID",
-//                                 style: TextStyle(
-//                                   fontSize: 14,
-//                                   fontWeight: FontWeight.w600,
-//                                 ),
-//                               ),
-//                             ),
-//                             const SizedBox(
-//                               width: 180,
-//                             ),
-//                             Expanded(
-//                               child: Padding(
-//                                 padding: const EdgeInsets.only(top: 0),
-//                                 child: TextFormField(
-//                                   decoration: const InputDecoration(
-//                                     isDense: true,
-//                                     hintText: "Location",
-//                                     hintStyle: TextStyle(
-//                                       fontSize: 12,
-//                                       fontWeight: FontWeight.w400,
-//                                     ),
-//                                     border: InputBorder.none,
-//                                   ),
-//                                 ),
-//                               ),
-//                             ),
-//                           ],
-//                         ),
-//                       ),
-//                       Container(
-//                         width: 330,
-//                         height: 1,
-//                         color: Colors.red,
-//                       ),
-// //2
-//                      Container(
-//                         color: Colors.blue,
-//                         width: 310,
-//                         // height: 50,
-//                         child: Row(
-//                           children: [
-//                             const Padding(
-//                               padding: EdgeInsets.only(top: 5),
-//                               child: Text(
-//                                 "Property ID",
-//                                 style: TextStyle(
-//                                   fontSize: 14,
-//                                   fontWeight: FontWeight.w600,
-//                                 ),
-//                               ),
-//                             ),
-//                             const SizedBox(
-//                               width: 180,
-//                             ),
-//                             Expanded(
-//                               child: Padding(
-//                                 padding: const EdgeInsets.only(top: 0),
-//                                 child: TextFormField(
-//                                   decoration: const InputDecoration(
-//                                     isDense: true,
-//                                     hintText: "Location",
-//                                     hintStyle: TextStyle(
-//                                       fontSize: 12,
-//                                       fontWeight: FontWeight.w400,
-//                                     ),
-//                                     border: InputBorder.none,
-//                                   ),
-//                                 ),
-//                               ),
-//                             ),
-//                           ],
-//                         ),
-//                       ),
-//                       Container(
-//                         width: 330,
-//                         height: 1,
-//                         color: Colors.red,
-//                       ),
-//                       //3
-//                       Container(
-//                         color: Colors.blue,
-//                         width: 310,
-//                         // height: 50,
-//                         child: Row(
-//                           children: [
-//                             const Padding(
-//                               padding: EdgeInsets.only(top: 5),
-//                               child: Text(
-//                                 "Property ID",
-//                                 style: TextStyle(
-//                                   fontSize: 14,
-//                                   fontWeight: FontWeight.w600,
-//                                 ),
-//                               ),
-//                             ),
-//                             const SizedBox(
-//                               width: 180,
-//                             ),
-//                             Expanded(
-//                               child: Padding(
-//                                 padding: const EdgeInsets.only(top: 0),
-//                                 child: TextFormField(
-//                                   decoration: const InputDecoration(
-//                                     isDense: true,
-//                                     hintText: "Location",
-//                                     hintStyle: TextStyle(
-//                                       fontSize: 12,
-//                                       fontWeight: FontWeight.w400,
-//                                     ),
-//                                     border: InputBorder.none,
-//                                   ),
-//                                 ),
-//                               ),
-//                             ),
-//                           ],
-//                         ),
-//                       ),
-//                       Container(
-//                         width: 330,
-//                         height: 1,
-//                         color: Colors.red,
-//                       ),
-//                       //4
-//                       Container(
-//                         color: Colors.blue,
-//                         width: 310,
-//                         // height: 50,
-//                         child: Row(
-//                           children: [
-//                             const Padding(
-//                               padding: EdgeInsets.only(top: 5),
-//                               child: Text(
-//                                 "Property ID",
-//                                 style: TextStyle(
-//                                   fontSize: 14,
-//                                   fontWeight: FontWeight.w600,
-//                                 ),
-//                               ),
-//                             ),
-//                             const SizedBox(
-//                               width: 180,
-//                             ),
-//                             Expanded(
-//                               child: Padding(
-//                                 padding: const EdgeInsets.only(top: 0),
-//                                 child: TextFormField(
-//                                   decoration: const InputDecoration(
-//                                     isDense: true,
-//                                     hintText: "Location",
-//                                     hintStyle: TextStyle(
-//                                       fontSize: 12,
-//                                       fontWeight: FontWeight.w400,
-//                                     ),
-//                                     border: InputBorder.none,
-//                                   ),
-//                                 ),
-//                               ),
-//                             ),
-//                           ],
-//                         ),
-//                       ),
-//                       Container(
-//                         width: 330,
-//                         height: 1,
-//                         color: Colors.red,
-//                       ),
-//                       //5
-//                       Container(
-//                         color: Colors.blue,
-//                         width: 310,
-//                         // height: 50,
-//                         child: Row(
-//                           children: [
-//                             const Padding(
-//                               padding: EdgeInsets.only(top: 5),
-//                               child: Text(
-//                                 "Property ID",
-//                                 style: TextStyle(
-//                                   fontSize: 14,
-//                                   fontWeight: FontWeight.w600,
-//                                 ),
-//                               ),
-//                             ),
-//                             const SizedBox(
-//                               width: 180,
-//                             ),
-//                             Expanded(
-//                               child: Padding(
-//                                 padding: const EdgeInsets.only(top: 0),
-//                                 child: TextFormField(
-//                                   decoration: const InputDecoration(
-//                                     isDense: true,
-//                                     hintText: "Location",
-//                                     hintStyle: TextStyle(
-//                                       fontSize: 12,
-//                                       fontWeight: FontWeight.w400,
-//                                     ),
-//                                     border: InputBorder.none,
-//                                   ),
-//                                 ),
-//                               ),
-//                             ),
-//                           ],
-//                         ),
-//                       ),
-//                       Container(
-//                         width: 330,
-//                         height: 1,
-//                         color: Colors.red,
-//                       ),
-//                       //6
-//                       Container(
-//                         color: Colors.blue,
-//                         width: 310,
-//                         // height: 50,
-//                         child: Row(
-//                           children: [
-//                             const Padding(
-//                               padding: EdgeInsets.only(top: 5),
-//                               child: Text(
-//                                 "Property ID",
-//                                 style: TextStyle(
-//                                   fontSize: 14,
-//                                   fontWeight: FontWeight.w600,
-//                                 ),
-//                               ),
-//                             ),
-//                             const SizedBox(
-//                               width: 180,
-//                             ),
-//                             Expanded(
-//                               child: Padding(
-//                                 padding: const EdgeInsets.only(top: 0),
-//                                 child: TextFormField(
-//                                   decoration: const InputDecoration(
-//                                     isDense: true,
-//                                     hintText: "Location",
-//                                     hintStyle: TextStyle(
-//                                       fontSize: 12,
-//                                       fontWeight: FontWeight.w400,
-//                                     ),
-//                                     border: InputBorder.none,
-//                                   ),
-//                                 ),
-//                               ),
-//                             ),
-//                           ],
-//                         ),
-//                       ),
-//                       Container(
-//                         width: 330,
-//                         height: 1,
-//                         color: Colors.red,
-//                       ),
-//                       //7
-//                        Container(
-//                         color: Colors.blue,
-//                         width: 310,
-//                         // height: 50,
-//                         child: Row(
-//                           children: [
-//                             const Padding(
-//                               padding: EdgeInsets.only(top: 5),
-//                               child: Text(
-//                                 "Property ID",
-//                                 style: TextStyle(
-//                                   fontSize: 14,
-//                                   fontWeight: FontWeight.w600,
-//                                 ),
-//                               ),
-//                             ),
-//                             const SizedBox(
-//                               width: 180,
-//                             ),
-//                             Expanded(
-//                               child: Padding(
-//                                 padding: const EdgeInsets.only(top: 0),
-//                                 child: TextFormField(
-//                                   decoration: const InputDecoration(
-//                                     isDense: true,
-//                                     hintText: "Location",
-//                                     hintStyle: TextStyle(
-//                                       fontSize: 12,
-//                                       fontWeight: FontWeight.w400,
-//                                     ),
-//                                     border: InputBorder.none,
-//                                   ),
-//                                 ),
-//                               ),
-//                             ),
-//                           ],
-//                         ),
-//                       ),
-//                       Container(
-//                         width: 330,
-//                         height: 1,
-//                         color: Colors.red,
-//                       ),
-                      
-//                     ],
-//                   ),
-//                 ),
-//                 Container(
-//                   width: 20,
-//                   color: Colors.green,
-//                   height: double.infinity,
-//                 ),
-//                 Container(
-//                   width: 320,
-//                   color: Colors.red,
-//                   height: double.infinity,
-//                 ),
-//               ],
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-
-//      //second container
-//             // Container(
-//             //   width: 50,
-//             //   color: Colors.green,
-//             // ),
-//             /////3rd container
-//             // Column(
-//             //   children: [
-//             //     //Surveyor
-//             //     Container(
-//             //       width: 310,
-//             //       color: Colors.blue,
-//             //       child: Row(
-//             //         children: [
-//             //           const Padding(
-//             //             padding: EdgeInsets.only(top: 25),
-//             //             child: Text(
-//             //               "Surveyor",
-//             //               style: TextStyle(
-//             //                 fontSize: 14,
-//             //                 fontWeight: FontWeight.w600,
-//             //               ),
-//             //             ),
-//             //           ),
-//             //           const SizedBox(
-//             //             width: 185,
-//             //           ),
-//             //           Expanded(
-//             //             child: Padding(
-//             //               padding: const EdgeInsets.only(top: 20),
-//             //               child: TextFormField(
-//             //                 decoration: const InputDecoration(
-//             //                   isDense: true,
-//             //                   hintText: "Sao Paulo",
-//             //                   hintStyle: TextStyle(
-//             //                     fontSize: 12,
-//             //                     fontWeight: FontWeight.w400,
-//             //                   ),
-//             //                   border: InputBorder.none,
-//             //                 ),
-//             //               ),
-//             //             ),
-//             //           ),
-//             //           const Divider(
-//             //             height: 0,
-//             //           )
-//             //         ],
-//             //       ),
-//             //     ),
-//             //     //Purpose
-//             //     Container(
-//             //       width: 310,
-//             //       color: const Color.fromRGBO(33, 150, 243, 1),
-//             //       child: Row(
-//             //         children: [
-//             //           const Padding(
-//             //             padding: EdgeInsets.only(top: 25),
-//             //             child: Text(
-//             //               "Purpose",
-//             //               style: TextStyle(
-//             //                 fontSize: 14,
-//             //                 fontWeight: FontWeight.w600,
-//             //               ),
-//             //             ),
-//             //           ),
-//             //           const SizedBox(
-//             //             width: 190,
-//             //           ),
-//             //           Expanded(
-//             //             child: Padding(
-//             //               padding: const EdgeInsets.only(top: 20),
-//             //               child: TextFormField(
-//             //                 decoration: const InputDecoration(
-//             //                   isDense: true,
-//             //                   hintText: "Residental",
-//             //                   hintStyle: TextStyle(
-//             //                     fontSize: 12,
-//             //                     fontWeight: FontWeight.w400,
-//             //                   ),
-//             //                   border: InputBorder.none,
-//             //                 ),
-//             //               ),
-//             //             ),
-//             //           ),
-//             //           const Divider(
-//             //             height: 0,
-//             //           )
-//             //         ],
-//             //       ),
-//             //     ),
-//             //     //Furnished
-//             //     Container(
-//             //       width: 310,
-//             //       color: Colors.blue,
-//             //       child: Row(
-//             //         children: [
-//             //           const Padding(
-//             //             padding: EdgeInsets.only(top: 25),
-//             //             child: Text(
-//             //               "Furnished",
-//             //               style: TextStyle(
-//             //                 fontSize: 14,
-//             //                 fontWeight: FontWeight.w600,
-//             //               ),
-//             //             ),
-//             //           ),
-//             //           const SizedBox(
-//             //             width: 180,
-//             //           ),
-//             //           Expanded(
-//             //             child: Padding(
-//             //               padding: const EdgeInsets.only(top: 20),
-//             //               child: TextFormField(
-//             //                 decoration: const InputDecoration(
-//             //                   isDense: true,
-//             //                   hintText: "Sao Paulo",
-//             //                   hintStyle: TextStyle(
-//             //                     fontSize: 12,
-//             //                     fontWeight: FontWeight.w400,
-//             //                   ),
-//             //                   border: InputBorder.none,
-//             //                 ),
-//             //               ),
-//             //             ),
-//             //           ),
-//             //           const Divider(
-//             //             height: 0,
-//             //           )
-//             //         ],
-//             //       ),
-//             //     ),
-//             //     //real date
-//             //     Container(
-//             //       width: 310,
-//             //       color: Colors.blue,
-//             //       child: Row(
-//             //         children: [
-//             //           const Padding(
-//             //             padding: EdgeInsets.only(top: 25),
-//             //             child: Text(
-//             //               "Real Date",
-//             //               style: TextStyle(
-//             //                 fontSize: 14,
-//             //                 fontWeight: FontWeight.w600,
-//             //               ),
-//             //             ),
-//             //           ),
-//             //           const SizedBox(
-//             //             width: 155,
-//             //           ),
-//             //           Expanded(
-//             //             child: Padding(
-//             //               padding: const EdgeInsets.only(top: 20),
-//             //               child: TextFormField(
-//             //                 decoration: const InputDecoration(
-//             //                   isDense: true,
-//             //                   hintText: "08:30 MP",
-//             //                   hintStyle: TextStyle(
-//             //                     fontSize: 12,
-//             //                     fontWeight: FontWeight.w400,
-//             //                   ),
-//             //                   border: InputBorder.none,
-//             //                 ),
-//             //               ),
-//             //             ),
-//             //           ),
-//             //           Padding(
-//             //             padding: const EdgeInsets.only(top: 25),
-//             //             child: Image.asset(
-//             //               "assets/forwardbutton.png",
-//             //             ),
-//             //           ),
-//             //           const Divider(
-//             //             height: 0,
-//             //           )
-//             //         ],
-//             //       ),
-//             //     ),
-//             //     //city
-//             //     Container(
-//             //       width: 310,
-//             //       color: Colors.blue,
-//             //       child: Row(
-//             //         children: [
-//             //           const Padding(
-//             //             padding: EdgeInsets.only(top: 25),
-//             //             child: Text(
-//             //               "City",
-//             //               style: TextStyle(
-//             //                 fontSize: 14,
-//             //                 fontWeight: FontWeight.w600,
-//             //               ),
-//             //             ),
-//             //           ),
-//             //           const SizedBox(
-//             //             width: 220,
-//             //           ),
-//             //           Expanded(
-//             //             child: Padding(
-//             //               padding: const EdgeInsets.only(top: 20),
-//             //               child: TextFormField(
-//             //                 decoration: const InputDecoration(
-//             //                   isDense: true,
-//             //                   hintText: "Sao Paulo",
-//             //                   hintStyle: TextStyle(
-//             //                     fontSize: 12,
-//             //                     fontWeight: FontWeight.w400,
-//             //                   ),
-//             //                   border: InputBorder.none,
-//             //                 ),
-//             //               ),
-//             //             ),
-//             //           ),
-//             //           const Divider(
-//             //             height: 0,
-//             //           )
-//             //         ],
-//             //       ),
-//             //     ),
-//             //     //State
-//             //     Container(
-//             //       width: 310,
-//             //       color: Colors.blue,
-//             //       child: Row(
-//             //         children: [
-//             //           const Padding(
-//             //             padding: EdgeInsets.only(top: 25),
-//             //             child: Text(
-//             //               "State",
-//             //               style: TextStyle(
-//             //                 fontSize: 14,
-//             //                 fontWeight: FontWeight.w600,
-//             //               ),
-//             //             ),
-//             //           ),
-//             //           const SizedBox(
-//             //             width: 185,
-//             //           ),
-//             //           Expanded(
-//             //             child: Padding(
-//             //               padding: const EdgeInsets.only(top: 20),
-//             //               child: TextFormField(
-//             //                 decoration: const InputDecoration(
-//             //                   isDense: true,
-//             //                   hintText: "Residental",
-//             //                   hintStyle: TextStyle(
-//             //                     fontSize: 12,
-//             //                     fontWeight: FontWeight.w400,
-//             //                   ),
-//             //                   border: InputBorder.none,
-//             //                 ),
-//             //               ),
-//             //             ),
-//             //           ),
-//             //           const Divider(
-//             //             height: 0,
-//             //           )
-//             //         ],
-//             //       ),
-//             //     ),
-//             //     //Country
-//             //     Container(
-//             //       width: 310,
-//             //       color: Colors.blue,
-//             //       child: Row(
-//             //         children: [
-//             //           const Padding(
-//             //             padding: EdgeInsets.only(top: 25),
-//             //             child: Text(
-//             //               "Country",
-//             //               style: TextStyle(
-//             //                 fontSize: 14,
-//             //                 fontWeight: FontWeight.w600,
-//             //               ),
-//             //             ),
-//             //           ),
-//             //           const SizedBox(
-//             //             width: 172,
-//             //           ),
-//             //           Expanded(
-//             //             child: Padding(
-//             //               padding: const EdgeInsets.only(top: 20),
-//             //               child: TextFormField(
-//             //                 decoration: const InputDecoration(
-//             //                   isDense: true,
-//             //                   hintText: "Sao Paulo",
-//             //                   hintStyle: TextStyle(
-//             //                     fontSize: 12,
-//             //                     fontWeight: FontWeight.w400,
-//             //                   ),
-//             //                   border: InputBorder.none,
-//             //                 ),
-//             //               ),
-//             //             ),
-//             //           ),
-//             //           const Divider(
-//             //             height: 0,
-//             //           )
-//             //         ],
-//             //       ),
-//             //     ),
-//             //   ],
-//             // ),
-// // Container(
-// //             width: 50, // Fixed width for the second section
-// //             color: Colors.green,
-// //             // Content for the second section (2:1:2 ratio)
-// //           ),
-// //           Container(
-// //             width: 310,
-// //             color: Colors.blue,
-// //           ),
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.only(left: 79),
+          child: Row(
+            children: [
+              Column(
+                children: [
+                  ///property id
+                  Container(
+                    width: 320,
+                    height: 60,
+                    //color: Colors.green,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5, left: 10),
+                          child: Row(
+                            children: [
+                              const Text(
+                                "Property ID ",
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600, fontSize: 14),
+                              ),
+                              const SizedBox(
+                                width: 170,
+                              ),
+                              Expanded(
+                                child: TextFormField(
+                                  decoration: const InputDecoration(
+                                    hintText: "Location",
+                                    hintStyle: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                    border: InputBorder.none,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Divider(
+                          color: Colors.black,
+                          thickness: 1.0,
+                          height: 1,
+                        ),
+                      ],
+                    ),
+                  ),
+                  //type
+                  Container(
+                    width: 320,
+                    height: 60,
+                    //color: Colors.green,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5, left: 10),
+                          child: Row(
+                            children: [
+                              const Text(
+                                "Type",
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600, fontSize: 14),
+                              ),
+                              const SizedBox(
+                                width: 235,
+                              ),
+                              Expanded(
+                                child: TextFormField(
+                                  decoration: const InputDecoration(
+                                    hintText: "Type",
+                                    hintStyle: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                    border: InputBorder.none,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Divider(
+                          color: Colors.black,
+                          thickness: 1.0,
+                          height: 1,
+                        ),
+                      ],
+                    ),
+                  ),
+                  //type
+                  Container(
+                    width: 320,
+                    height: 60,
+                    //color: Colors.green,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5, left: 10),
+                          child: Row(
+                            children: [
+                              const Text(
+                                "Area",
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600, fontSize: 14),
+                              ),
+                              const SizedBox(
+                                width: 235,
+                              ),
+                              Expanded(
+                                child: TextFormField(
+                                  decoration: const InputDecoration(
+                                    hintText: "Area",
+                                    hintStyle: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                    border: InputBorder.none,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Divider(
+                          color: Colors.black,
+                          thickness: 1.0,
+                          height: 1,
+                        ),
+                      ],
+                    ),
+                  ),
+                  //date
+                  Container(
+                    width: 320,
+                    height: 60,
+                    //color: Colors.green,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5, left: 10),
+                          child: Row(
+                            children: [
+                              const Text(
+                                "Date",
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600, fontSize: 14),
+                              ),
+                              const SizedBox(
+                                width: 235,
+                              ),
+                              Expanded(
+                                child: TextFormField(
+                                  decoration: const InputDecoration(
+                                    hintText: "Date",
+                                    hintStyle: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                    border: InputBorder.none,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Divider(
+                          color: Colors.black,
+                          thickness: 1.0,
+                          height: 1,
+                        ),
+                      ],
+                    ),
+                  ),
+                  //cep
+                  Container(
+                    width: 320,
+                    height: 60,
+                    //color: Colors.green,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5, left: 10),
+                          child: Row(
+                            children: [
+                              const Text(
+                                "Cep",
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600, fontSize: 14),
+                              ),
+                              const SizedBox(
+                                width: 220,
+                              ),
+                              Expanded(
+                                child: TextFormField(
+                                  decoration: const InputDecoration(
+                                    hintText: "Location",
+                                    hintStyle: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                    border: InputBorder.none,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Divider(
+                          color: Colors.black,
+                          thickness: 1.0,
+                          height: 1,
+                        ),
+                      ],
+                    ),
+                  ),
+                  //street no
+                  Container(
+                    width: 320,
+                    height: 60,
+                    //color: Colors.green,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5, left: 10),
+                          child: Row(
+                            children: [
+                              const Text(
+                                "Street Number",
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600, fontSize: 14),
+                              ),
+                              const SizedBox(
+                                width: 170,
+                              ),
+                              Expanded(
+                                child: TextFormField(
+                                  decoration: const InputDecoration(
+                                    hintText: "Type ",
+                                    hintStyle: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                    border: InputBorder.none,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Divider(
+                          color: Colors.black,
+                          thickness: 1.0,
+                          height: 1,
+                        ),
+                      ],
+                    ),
+                  ),
+                  //neighbhood
+                  Container(
+                    width: 320,
+                    height: 80,
+                    //color: Colors.green,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5, left: 10),
+                          child: Row(
+                            children: [
+                              const Text(
+                                "Neighborhood",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                ),
+                              ),
+                              const SizedBox(
+                                width: 173,
+                              ),
+                              Expanded(
+                                child: TextFormField(
+                                  decoration: const InputDecoration(
+                                    hintText: "Area",
+                                    hintStyle: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                    border: InputBorder.none,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Divider(
+                          color: Colors.black,
+                          thickness: 1.0,
+                          height: 1,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              ///////////////////container 3
+              Row(
+                children: [
+                  Container(
+                    width: 17,
+                    height: 445,
+                    // color: Colors.blue,
+                    child: Column(
+                      //mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        const Divider(
+                          color: Colors.transparent,
+                          height: 6,
+                        ),
+                        Container(
+                          width: 1,
+                          height: 35,
+                          color: AppColors.divider,
+                        ),
+                        const Divider(color: Colors.transparent, height: 2),
+                        Container(
+                          width: 13,
+                          height: 20,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.text.withOpacity(0.1),
+                          ),
+                        ),
+                        const Divider(
+                          color: Colors.transparent,
+                          height: 3,
+                        ),
+                        Container(
+                          width: 1,
+                          height: 35,
+                          color: AppColors.divider,
+                        ),
+                        const Divider(color: Colors.transparent, height: 2),
+                        Container(
+                          width: 13,
+                          height: 20,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.text.withOpacity(0.1),
+                          ),
+                        ),
+                        const Divider(
+                          color: Colors.transparent,
+                          height: 3,
+                        ),
+                        Container(
+                          width: 1,
+                          height: 35,
+                          color: AppColors.divider,
+                        ),
+                        const Divider(color: Colors.transparent, height: 2),
+                        Container(
+                          width: 13,
+                          height: 20,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.text.withOpacity(0.1),
+                          ),
+                        ),
+                        const Divider(
+                          color: Colors.transparent,
+                          height: 3,
+                        ),
+                        Container(
+                          width: 1,
+                          height: 35,
+                          color: AppColors.divider,
+                        ),
+                        const Divider(color: Colors.transparent, height: 2),
+                        Container(
+                          width: 13,
+                          height: 20,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.text.withOpacity(0.1),
+                          ),
+                        ),
+                        const Divider(
+                          color: Colors.transparent,
+                          height: 3,
+                        ),
+                        Container(
+                          width: 1,
+                          height: 35,
+                          color: AppColors.divider,
+                        ),
+                        const Divider(color: Colors.transparent, height: 2),
+                        Container(
+                          width: 13,
+                          height: 20,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.text.withOpacity(0.1),
+                          ),
+                        ),
+                        const Divider(
+                          color: Colors.transparent,
+                          height: 3,
+                        ),
+                        Container(
+                          width: 1,
+                          height: 35,
+                          color: AppColors.divider,
+                        ),
+                        const Divider(color: Colors.transparent, height: 2),
+                        Container(
+                          width: 13,
+                          height: 20,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.text.withOpacity(0.1),
+                          ),
+                        ),
+                        const Divider(
+                          color: Colors.transparent,
+                          height: 3,
+                        ),
+                        Container(
+                          width: 1,
+                          height: 35,
+                          color: AppColors.divider,
+                        ),
+                        const Divider(color: Colors.transparent, height: 2),
+                        Container(
+                          width: 13,
+                          height: 20,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.text.withOpacity(0.1),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              //Container 3
+              Row(
+                children: [
+                  Column(
+                    children: [
+                      ///property id
+                      Container(
+                        width: 320,
+                        height: 60,
+                        //color: Colors.green,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 5, left: 10),
+                              child: Row(
+                                children: [
+                                  const Text(
+                                    "Surveyor                          ",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
+                                  ),
+                                  const SizedBox(
+                                    width: 90,
+                                  ),
+                                  Expanded(
+                                    child: TextFormField(
+                                      decoration: const InputDecoration(
+                                        hintText: "Sao Paulo",
+                                        hintStyle: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        border: InputBorder.none,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Divider(
+                              color: Colors.black,
+                              thickness: 1.0,
+                              height: 1,
+                            ),
+                          ],
+                        ),
+                      ),
+                      //Purpose
+                      Container(
+                        width: 320,
+                        height: 60,
+                        //color: Colors.green,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 5, left: 10),
+                              child: Row(
+                                children: [
+                                  const Text(
+                                    "Purpose",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
+                                  ),
+                                  const SizedBox(
+                                    width: 190,
+                                  ),
+                                  Expanded(
+                                    child: TextFormField(
+                                      decoration: const InputDecoration(
+                                        hintText: "Residental",
+                                        hintStyle: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        border: InputBorder.none,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Divider(
+                              color: Colors.black,
+                              thickness: 1.0,
+                              height: 1,
+                            ),
+                          ],
+                        ),
+                      ),
+                      //Furnsihed
+                      Container(
+                        width: 320,
+                        height: 60,
+                        //color: Colors.green,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 5, left: 10),
+                              child: Row(
+                                children: [
+                                  const Text(
+                                    "Furnsihed",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
+                                  ),
+                                  const SizedBox(
+                                    width: 180,
+                                  ),
+                                  Expanded(
+                                    child: TextFormField(
+                                      decoration: const InputDecoration(
+                                        hintText: "Sao Paulo",
+                                        hintStyle: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        border: InputBorder.none,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Divider(
+                              color: Colors.black,
+                              thickness: 1.0,
+                              height: 1,
+                            ),
+                          ],
+                        ),
+                      ),
+                      //date
+                      Container(
+                        width: 320,
+                        height: 60,
+                        //color: Colors.green,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 5, left: 10),
+                              child: Row(
+                                children: [
+                                  const Text(
+                                    "Real Time",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
+                                  ),
+                                  const SizedBox(
+                                    width: 170,
+                                  ),
+                                  Expanded(
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                          child: TextFormField(
+                                            decoration: const InputDecoration(
+                                              hintText: "08:30MP",
+                                              hintStyle: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                              border: InputBorder.none,
+                                            ),
+                                          ),
+                                        ),
+                                        Padding(
+                                          padding:
+                                              const EdgeInsets.only(top: 5),
+                                          child: Image.asset(
+                                            "assets/forwardbutton.png",
+                                            width: 16,
+                                            height: 16,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Divider(
+                              color: Colors.black,
+                              thickness: 1.0,
+                              height: 1,
+                            ),
+                          ],
+                        ),
+                      ),
+                      //City
+                      Container(
+                        width: 320,
+                        height: 60,
+                        //color: Colors.green,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 5, left: 10),
+                              child: Row(
+                                children: [
+                                  const Text(
+                                    "City",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
+                                  ),
+                                  const SizedBox(
+                                    width: 220,
+                                  ),
+                                  Expanded(
+                                    child: TextFormField(
+                                      decoration: const InputDecoration(
+                                        hintText: "Sao Paulo",
+                                        hintStyle: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        border: InputBorder.none,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Divider(
+                              color: Colors.black,
+                              thickness: 1.0,
+                              height: 1,
+                            ),
+                          ],
+                        ),
+                      ),
+                      //street no
+                      Container(
+                        width: 320,
+                        height: 60,
+                        //color: Colors.green,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 5, left: 10),
+                              child: Row(
+                                children: [
+                                  const Text(
+                                    "State",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
+                                  ),
+                                  const SizedBox(
+                                    width: 210,
+                                  ),
+                                  Expanded(
+                                    child: TextFormField(
+                                      decoration: const InputDecoration(
+                                        hintText: "Residental ",
+                                        hintStyle: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        border: InputBorder.none,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Divider(
+                              color: Colors.black,
+                              thickness: 1.0,
+                              height: 1,
+                            ),
+                          ],
+                        ),
+                      ),
+                      //Country
+                      Container(
+                        width: 320,
+                        height: 80,
+                        //color: Colors.green,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 5, left: 10),
+                              child: Row(
+                                children: [
+                                  const Text(
+                                    "Country",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    width: 195,
+                                  ),
+                                  Expanded(
+                                    child: TextFormField(
+                                      decoration: const InputDecoration(
+                                        hintText: "Sao Paulo",
+                                        hintStyle: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        border: InputBorder.none,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Divider(
+                              color: Colors.black,
+                              thickness: 1.0,
+                              height: 1,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

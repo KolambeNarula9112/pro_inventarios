@@ -1,7 +1,6 @@
+import 'package:fabioo/pages/tabpages/general.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
-
-import '../pages/tabpages/general.dart';
 
 class TabContent extends StatefulWidget {
   const TabContent({Key? key}) : super(key: key);
@@ -17,7 +16,8 @@ class _TabContentState extends State<TabContent>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 5, vsync: this);
+    _tabController = TabController(length: 5, vsync: this,initialIndex: 0);
+
   }
 
   @override
@@ -58,8 +58,8 @@ class _TabContentState extends State<TabContent>
                   horizontal: 5,
                 ),
                 labelPadding: const EdgeInsets.symmetric(horizontal: 10),
-                labelStyle:  TextStyle(
-                 fontSize: MediaQuery.of(context).size.shortestSide < 600
+                labelStyle: TextStyle(
+                  fontSize: MediaQuery.of(context).size.shortestSide < 600
                       ? 0.015 * screenWidth
                       : 0.05 * screenWidth,
                   fontWeight: FontWeight.w700,
@@ -96,11 +96,8 @@ class _TabContentState extends State<TabContent>
             child: TabBarView(
               controller: _tabController,
               children: [
-                // const GeneralInformation(),
-                // Container(
-                //   alignment: Alignment.center,
-                //   child: const Text("General Information Content"),
-                // ),
+                const GeneralInformation(),
+               
                 Container(
                   alignment: Alignment.center,
                   child: const Text("Basics Content"),

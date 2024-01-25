@@ -4,6 +4,7 @@ import 'package:fabioo/pages/inspectorpage/inspector_page.dart';
 import 'package:fabioo/pages/login/login_page.dart';
 import 'package:fabioo/pages/notification/notifications.dart';
 import 'package:fabioo/pages/support/contacts.dart';
+import 'package:fabioo/pages/tabpages/general.dart';
 import 'package:get/get.dart';
 
 import 'pages/forget/forgot_page.dart';
@@ -21,6 +22,7 @@ class RoutesClass {
   static String notification="/notifications";
   static String support="/support";
   static String contact="/contact";
+  static String generalinformation="/generalinformation";
   
 
   static String getHomeRoute() => home;
@@ -35,5 +37,6 @@ class RoutesClass {
     GetPage(name: notification, page: ()=>const Notifications()),
     GetPage(name: support, page: ()=>const Support()),
     GetPage(name: contact, page: ()=>const Contact()),
+    GetPage(name: generalinformation, page: ()=>const GeneralInformation()),
   ];
 }
