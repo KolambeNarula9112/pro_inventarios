@@ -44,13 +44,13 @@ class MyDrawer extends StatelessWidget {
                     ? 0.2 * screenWidth
                     : 0.05 * screenWidth,
                 height: MediaQuery.of(context).size.shortestSide < 600
-                    ? 0.173 * screenHeight
+                    ? 0.21 * screenHeight
                     : 0.05 * screenHeight,
                 child: Column(
                   children: [
                     Padding(
                       padding: EdgeInsets.only(
-                        top: 0.01 * screenWidth,
+                        top: 0.035 * screenWidth,
                       ),
                       child: CircleAvatar(
                         radius: 0.02 * screenWidth,
@@ -74,7 +74,7 @@ class MyDrawer extends StatelessWidget {
               ),
               Divider(
                 color: AppColors.line.withOpacity(0.3),
-                height: 10,
+                height: 2,
               ),
               for (var item in items)
                 Column(
