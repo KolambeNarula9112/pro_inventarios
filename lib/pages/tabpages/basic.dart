@@ -1,6 +1,9 @@
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
+import 'fascade.dart';
+import 'keys.dart';
+
 class Basic extends StatefulWidget {
   const Basic({Key? key}) : super(key: key);
 
@@ -68,20 +71,8 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
             Expanded(
               child: Container(
                 height: 500,
-                width: 20,
                 color: Colors.blue,
-                child: TabBarView(
-                  controller: tabController,
-                  children: [
-                    _buildTabViewContent(0),
-                    _buildTabViewContent(1),
-                    _buildTabViewContent(2),
-                    _buildTabViewContent(3),
-                    _buildTabViewContent(4),
-                    _buildTabViewContent(5),
-                    _buildTabViewContent(6),
-                  ],
-                ),
+                child: _buildTabViewContent(selectedTabIndex),
               ),
             ),
           ],
@@ -102,13 +93,15 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
           width: 200,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(5),
+            border: Border.all(
+              color: selectedTabIndex == index
+                  ? AppColors.primary
+                  : AppColors.container,
+            ),
             color: selectedTabIndex == index
-                        ? AppColors.primary
-                        : AppColors.container
+                ? AppColors.primary
+                : AppColors.container,
           ),
-          // color: selectedTabIndex == index
-          //     ? AppColors.primary
-          //     : AppColors.container,
           child: Row(
             children: [
               Padding(
@@ -143,17 +136,23 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
   }
 
   Widget _buildTabViewContent(int index) {
-    return Container(
-      alignment: Alignment.center,
-      color: Colors.blue,
-      child: Text(
-        tabNames[index],
-        style: const TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
-          color: Colors.white,
-        ),
-      ),
-    );
+    switch (index) {
+      case 0:
+        return Fascade();
+      case 1:
+        return Keys();
+      case 2:
+        return Fascade();
+      case 3:
+        return Keys();
+      case 4:
+        return Fascade();
+      case 5:
+        return Keys();
+      case 6:
+        return Fascade();
+      default:
+        return Container(); // Return an empty container for unknown index
+    }
   }
 }
