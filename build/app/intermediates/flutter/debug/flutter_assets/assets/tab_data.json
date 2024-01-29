@@ -1,0 +1,9 @@
+[
+  {"name": "Fascade"},
+  {"name": "Keys", "route": "/keys"},
+  {"name": "Electricity"},
+  {"name": "Water"},
+  {"name": "Gas"},
+  {"name": "Letter Box"},
+  {"name": "Garage"}
+]
