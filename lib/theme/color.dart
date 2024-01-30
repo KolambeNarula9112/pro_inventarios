@@ -18,5 +18,6 @@ class AppColors {
 
 ////constatnt
   static const Color lineargradient=Color(0xffD9D9D9);
+  static const Color imagebox=Color(0xff020202);
 
 }
