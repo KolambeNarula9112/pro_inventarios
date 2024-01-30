@@ -22,6 +22,7 @@ class _FascadeState extends State<Fascade> {
   late CameraController _cameraController;
   late List<CameraDescription> cameras;
   bool isCameraReady = false;
+  bool isRecording = false;
 
   @override
   void initState() {
@@ -64,6 +65,7 @@ class _FascadeState extends State<Fascade> {
       print('Error taking picture: $e');
     }
   }
+  
 
   @override
   void dispose() {
