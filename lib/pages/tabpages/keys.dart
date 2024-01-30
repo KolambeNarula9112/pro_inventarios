@@ -14,19 +14,36 @@ class Keys extends StatefulWidget {
 
 
 class _KeysState extends State<Keys> {
-  String? selectedValue;
+  String? selectedValue1;
+  String? selectedValue2;
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body:  Dropdown(
-              onItemSelected: (String? value) {
-                setState(() {
-                  selectedValue = value;
-                });
-              },
-            ),
-      
-    );
-  }
-}
+ @override
+Widget build(BuildContext context) {
+  return Scaffold(
+    body: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Expanded(
+          child: Dropdown(
+            onItemSelected: (String? value) {
+              setState(() {
+                selectedValue1 = value;
+              });
+            },
+          ),
+        ),
+        Expanded(
+          child: Dropdown(
+            onItemSelected: (String? value) {
+              setState(() {
+                selectedValue1 = value;
+              });
+            },
+          ),
+        ),
+        
+      ],
+    ),
+  );
+}}
