@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:image_picker/image_picker.dart';
@@ -15,24 +16,59 @@ class Fascade extends StatefulWidget {
 class _FascadeState extends State<Fascade> {
   TextEditingController textController = TextEditingController();
   String dynamicText = '';
-  List<File?> selectedImages =
-      List.filled(5, null); // Maintain a list of selected images
-  int selectedImageIndex = 0; // Index of the next available container
+  List<File?> selectedImages = List.filled(7, null);
+  int selectedImageIndex = 0;
+
+  late CameraController _cameraController;
+  late List<CameraDescription> cameras;
+  bool isCameraReady = false;
+
+  @override
+  void initState() {
+    super.initState();
+    initializeCamera();
+  }
+
+  Future<void> initializeCamera() async {
+    cameras = await availableCameras();
+    _cameraController = CameraController(cameras[0], ResolutionPreset.medium);
+
+    await _cameraController.initialize();
+
+    if (!mounted) {
+      return;
+    }
+
+    setState(() {
+      isCameraReady = true;
+    });
+  }
 
   Future<void> _getImage() async {
     try {
-      final pickedFile =
-          await ImagePicker().pickImage(source: ImageSource.camera);
+      XFile? pickedFile;
+
+      if (isCameraReady) {
+        pickedFile = await _cameraController.takePicture();
+      } else {
+        pickedFile = await ImagePicker().pickImage(source: ImageSource.camera);
+      }
 
       setState(() {
-        if (pickedFile != null && selectedImageIndex < 5) {
+        if (pickedFile != null && selectedImageIndex < 7) {
           selectedImages[selectedImageIndex] = File(pickedFile.path);
-          selectedImageIndex++; // Move to the next container
+          selectedImageIndex++;
         }
       });
     } catch (e) {
-      print('Error  image: $e');
+      print('Error taking picture: $e');
     }
+  }
+
+  @override
+  void dispose() {
+    _cameraController.dispose();
+    super.dispose();
   }
 
   @override
@@ -121,15 +157,13 @@ class _FascadeState extends State<Fascade> {
                   children: [
                     for (int i = 0; i < 3; i++)
                       Container(
-                         height: 101,
+                        height: 101,
                         width: 105,
-                        //color: Colors.red,
                         margin: const EdgeInsets.only(right: 15),
                         child: selectedImages[i] != null
                             ? Image.file(selectedImages[i]!)
                             : null,
                       ),
-                    const SizedBox(width: 15),
                   ],
                 ),
               ],
@@ -139,17 +173,15 @@ class _FascadeState extends State<Fascade> {
             ),
             Row(
               children: [
-                for (int i = 0; i < 4; i++)
+                for (int i = 3; i < 7; i++)
                   Container(
                     height: 85,
                     width: 102,
-                  
                     margin: const EdgeInsets.only(right: 15),
                     child: selectedImages[i] != null
                         ? Image.file(selectedImages[i]!)
                         : null,
                   ),
-                const SizedBox(width: 15),
               ],
             ),
           ],
