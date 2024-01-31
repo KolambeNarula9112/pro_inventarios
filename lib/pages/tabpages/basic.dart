@@ -1,6 +1,7 @@
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
+import 'electricity.dart';
 import 'fascade.dart';
 import 'keys.dart';
 
@@ -140,9 +141,9 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
       case 0:
         return const Fascade();
       case 1:
-        return Keys();
+        return const Keys();
       case 2:
-        return Fascade();
+        return const Electricity();
       case 3:
         return Keys();
       case 4:

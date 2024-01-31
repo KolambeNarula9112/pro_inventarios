@@ -237,6 +237,34 @@ class _KeysState extends State<Keys> {
                     ),
                 ],
               ),
+               CameraModule(
+                selectedImages: selectedImages,
+                selectedImageIndex: selectedImageIndex,
+                onImageCaptured: (File? imageFile) {
+                  setState(() {
+                    if (imageFile != null && selectedImageIndex < 7) {
+                      selectedImages[selectedImageIndex] = imageFile;
+                      selectedImageIndex++;
+                    }
+                  });
+                },
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Row(
+                children: [
+                  for (int i = 3; i < 7; i++)
+                    Container(
+                      height: 85,
+                      width: 102,
+                      margin: const EdgeInsets.only(right: 15),
+                      child: selectedImages[i] != null
+                          ? Image.file(selectedImages[i]!)
+                          : null,
+                    ),
+                ],
+              ),
         
           ],
         ),
