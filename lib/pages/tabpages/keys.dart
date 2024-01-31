@@ -15,7 +15,7 @@ class Keys extends StatefulWidget {
 class _KeysState extends State<Keys> {
   String? selectedValue1;
   String? selectedValue2;
-   List<File?> selectedImages = List.filled(7, null);
+  List<File?> selectedImages = List.filled(7, null);
   int selectedImageIndex = 0;
 
   @override
@@ -30,15 +30,18 @@ class _KeysState extends State<Keys> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Container(
-                      width: 250,
-                      height: 50,
-                      child: Dropdown(
-                        onItemSelected: (String? value) {
-                          setState(() {
-                            selectedValue1 = value;
-                          });
-                        },
+                    Padding(
+                     padding: const EdgeInsets.only(left: 15),
+                      child: Container(
+                        width: 250,
+                        height: 50,
+                        child: Dropdown(
+                          onItemSelected: (String? value) {
+                            setState(() {
+                              selectedValue1 = value;
+                            });
+                          },
+                        ),
                       ),
                     ),
                   ],
@@ -89,7 +92,8 @@ class _KeysState extends State<Keys> {
                       Container(
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.delete, width: 1.5),
+                          border:
+                              Border.all(color: AppColors.delete, width: 1.5),
                         ),
                         child: const CircleAvatar(
                           backgroundColor: AppColors.container,
@@ -105,7 +109,7 @@ class _KeysState extends State<Keys> {
                   ),
                 ),
                 const SizedBox(
-                  width: 80,
+                  width: 70,
                 ),
                 const Padding(
                   padding: EdgeInsets.only(bottom: 17),
@@ -133,15 +137,18 @@ class _KeysState extends State<Keys> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Container(
-                      width: 250,
-                      height: 50,
-                      child: Dropdown(
-                        onItemSelected: (String? value) {
-                          setState(() {
-                            selectedValue1 = value;
-                          });
-                        },
+                    Padding(
+                     padding: const EdgeInsets.only(left: 15),
+                      child: Container(
+                        width: 250,
+                        height: 50,
+                        child: Dropdown(
+                          onItemSelected: (String? value) {
+                            setState(() {
+                              selectedValue1 = value;
+                            });
+                          },
+                        ),
                       ),
                     ),
                   ],
@@ -192,7 +199,8 @@ class _KeysState extends State<Keys> {
                       Container(
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.delete, width: 1.5),
+                          border:
+                              Border.all(color: AppColors.delete, width: 1.5),
                         ),
                         child: const CircleAvatar(
                           backgroundColor: AppColors.container,
@@ -209,7 +217,9 @@ class _KeysState extends State<Keys> {
                 )
               ],
             ),
-         CameraModule(
+            Padding(
+             padding: const EdgeInsets.only(left: 15),
+              child: CameraModule(
                 selectedImages: selectedImages,
                 selectedImageIndex: selectedImageIndex,
                 onImageCaptured: (File? imageFile) {
@@ -221,51 +231,51 @@ class _KeysState extends State<Keys> {
                   });
                 },
               ),
-              const SizedBox(
-                height: 10,
-              ),
-              Row(
-                children: [
-                  for (int i = 3; i < 7; i++)
-                    Container(
-                      height: 85,
-                      width: 102,
-                      margin: const EdgeInsets.only(right: 15),
-                      child: selectedImages[i] != null
-                          ? Image.file(selectedImages[i]!)
-                          : null,
-                    ),
-                ],
-              ),
-               CameraModule(
-                selectedImages: selectedImages,
-                selectedImageIndex: selectedImageIndex,
-                onImageCaptured: (File? imageFile) {
-                  setState(() {
-                    if (imageFile != null && selectedImageIndex < 7) {
-                      selectedImages[selectedImageIndex] = imageFile;
-                      selectedImageIndex++;
-                    }
-                  });
-                },
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              Row(
-                children: [
-                  for (int i = 3; i < 7; i++)
-                    Container(
-                      height: 85,
-                      width: 102,
-                      margin: const EdgeInsets.only(right: 15),
-                      child: selectedImages[i] != null
-                          ? Image.file(selectedImages[i]!)
-                          : null,
-                    ),
-                ],
-              ),
-        
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            Row(
+              children: [
+                for (int i = 3; i < 7; i++)
+                  Container(
+                    height: 85,
+                    width: 102,
+                    margin: const EdgeInsets.only(right: 15),
+                    child: selectedImages[i] != null
+                        ? Image.file(selectedImages[i]!)
+                        : null,
+                  ),
+              ],
+            ),
+            CameraModule(
+              selectedImages: selectedImages,
+              selectedImageIndex: selectedImageIndex,
+              onImageCaptured: (File? imageFile) {
+                setState(() {
+                  if (imageFile != null && selectedImageIndex < 7) {
+                    selectedImages[selectedImageIndex] = imageFile;
+                    selectedImageIndex++;
+                  }
+                });
+              },
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            Row(
+              children: [
+                for (int i = 3; i < 7; i++)
+                  Container(
+                    height: 85,
+                    width: 102,
+                    margin: const EdgeInsets.only(right: 15),
+                    child: selectedImages[i] != null
+                        ? Image.file(selectedImages[i]!)
+                        : null,
+                  ),
+              ],
+            ),
           ],
         ),
       ),

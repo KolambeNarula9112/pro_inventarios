@@ -24,70 +24,79 @@ class _FascadeState extends State<Fascade> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Row(
-              children: [
-                Container(
-                  width: 477,
-                  height: 25,
-                  child: const Text(
-                    "Description",
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.text,
+            Padding(
+              padding: const EdgeInsets.only(left: 15),
+              child: Row(
+                children: [
+                  Container(
+                    width: 477,
+                    height: 25,
+                    child: const Text(
+                      "Description",
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.text,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-            Row(
-              children: [
-                Container(
-                  width: 477,
-                  height: 73,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(
-                      5,
+            Padding(
+              padding: const EdgeInsets.only(left: 15),
+              child: Row(
+                children: [
+                  Container(
+                    width: 477,
+                    height: 73,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                        3,
+                      ),
+                      border: Border.all(
+                        color: AppColors.divider,
+                      ),
                     ),
-                    border: Border.all(
-                      color: AppColors.divider,
-                    ),
-                  ),
-                  child: TextField(
-                    maxLines: 4,
-                    minLines: 3,
-                    decoration: InputDecoration(
-                      hintText: 'Write Your Text',
-                      hintStyle: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.text.withOpacity(
-                          0.3,
+                    child: TextField(
+                      maxLines: 4,
+                      minLines: 3,
+                      decoration: InputDecoration(
+                        hintText: 'Write Your Text',
+                        hintStyle: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.text.withOpacity(
+                            0.3,
+                          ),
+                        ),
+                        border: InputBorder.none,
+                        contentPadding: const EdgeInsets.only(
+                          left: 10,
                         ),
                       ),
-                      border: InputBorder.none,
-                      contentPadding: const EdgeInsets.only(
-                        left: 10,
-                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(
-              height: 5,
+              height: 15,
             ),
-            CameraModule(
-              selectedImages: selectedImages,
-              selectedImageIndex: selectedImageIndex,
-              onImageCaptured: (File? imageFile) {
-                setState(() {
-                  if (imageFile != null && selectedImageIndex < 7) {
-                    selectedImages[selectedImageIndex] = imageFile;
-                    selectedImageIndex++;
-                  }
-                });
-              },
+            Padding(
+              padding: const EdgeInsets.only(left: 15),
+              child: CameraModule(
+                selectedImages: selectedImages,
+                selectedImageIndex: selectedImageIndex,
+                onImageCaptured: (File? imageFile) {
+                  setState(() {
+                    if (imageFile != null && selectedImageIndex < 7) {
+                      selectedImages[selectedImageIndex] = imageFile;
+                      selectedImageIndex++;
+                    }
+                  });
+                },
+              ),
             ),
             const SizedBox(
               height: 10,

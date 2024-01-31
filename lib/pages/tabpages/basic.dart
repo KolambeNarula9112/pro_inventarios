@@ -1,4 +1,5 @@
 import 'package:fabioo/pages/tabpages/gas.dart';
+import 'package:fabioo/pages/tabpages/letter_box.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
@@ -151,7 +152,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
       case 4:
         return const Gas();
       case 5:
-        return const Keys();
+        return const LetterBox();
       case 6:
         return const Fascade();
       default:
