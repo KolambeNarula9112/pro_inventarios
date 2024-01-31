@@ -82,7 +82,10 @@ class _CameraModuleState extends State<CameraModule> {
               child: Container(
                 height: 101,
                 width: 105,
-                color: AppColors.imagebox,
+                decoration:  BoxDecoration(
+                  color: AppColors.imagebox,
+                  borderRadius: BorderRadius.circular(3)
+                ),
                 child: Image.asset(
                   "assets/camera.png",
                 ),

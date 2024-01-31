@@ -64,7 +64,7 @@ class _KeysState extends State<Keys> {
                           border: Border.all(
                             color: AppColors.divider,
                           ),
-                          borderRadius: BorderRadius.circular(5),
+                          borderRadius: BorderRadius.circular(3),
                           color: AppColors.container,
                         ),
                         child: const Center(

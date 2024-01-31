@@ -71,7 +71,7 @@ class _GasState extends State<Gas> {
                         height: 30,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(
-                            5,
+                            3,
                           ),
                           border: Border.all(
                             color: AppColors.divider,
@@ -111,7 +111,7 @@ class _GasState extends State<Gas> {
                         height: 30,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(
-                            5,
+                            3,
                           ),
                           border: Border.all(
                             color: AppColors.divider,
@@ -201,7 +201,7 @@ class _GasState extends State<Gas> {
                         height: 36,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(
-                            5,
+                            3,
                           ),
                           border: Border.all(
                             color: AppColors.divider,

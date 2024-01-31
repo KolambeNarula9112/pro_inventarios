@@ -60,7 +60,7 @@ class _DropdownState extends State<Dropdown> {
             width: 250,
             padding: const EdgeInsets.only(left: 14, right: 14),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(5),
+              borderRadius: BorderRadius.circular(3),
               border: Border.all(
                 color: AppColors.divider,
               ),

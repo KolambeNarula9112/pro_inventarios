@@ -1,3 +1,4 @@
+import 'package:fabioo/pages/tabpages/garage.dart';
 import 'package:fabioo/pages/tabpages/gas.dart';
 import 'package:fabioo/pages/tabpages/letter_box.dart';
 import 'package:fabioo/theme/color.dart';
@@ -154,7 +155,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
       case 5:
         return const LetterBox();
       case 6:
-        return const Fascade();
+        return const Garage();
       default:
         return Container(); // Return an empty container for unknown index
     }
