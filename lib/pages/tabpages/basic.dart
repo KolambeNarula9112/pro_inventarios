@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'electricity.dart';
 import 'fascade.dart';
 import 'keys.dart';
+import 'water.dart';
 
 class Basic extends StatefulWidget {
   const Basic({Key? key}) : super(key: key);
@@ -145,13 +146,13 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
       case 2:
         return const Electricity();
       case 3:
-        return Keys();
+        return const Water();
       case 4:
-        return Fascade();
+        return const Water();
       case 5:
-        return Keys();
+        return const Keys();
       case 6:
-        return Fascade();
+        return const Fascade();
       default:
         return Container(); // Return an empty container for unknown index
     }

@@ -186,7 +186,7 @@ class _ElectricityState extends State<Electricity> {
               ],
             ),
             const SizedBox(
-              height: 5,
+              height: 15,
             ),
             Row(
               children: [
