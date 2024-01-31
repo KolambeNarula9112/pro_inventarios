@@ -1,3 +1,4 @@
+import 'package:fabioo/pages/tabpages/gas.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
@@ -148,7 +149,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
       case 3:
         return const Water();
       case 4:
-        return const Water();
+        return const Gas();
       case 5:
         return const Keys();
       case 6:

@@ -188,7 +188,7 @@ class _WaterState extends State<Water> {
             const SizedBox(
               height: 15  ,
             ),
-            Row(
+            Row( 
               children: [
                 Column(
                   children: [
