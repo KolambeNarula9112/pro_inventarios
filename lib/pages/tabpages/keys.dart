@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:fabioo/component/dropdown/drop_key1.dart';
-import 'package:fabioo/model/camera_modeule.dart';
+import 'package:fabioo/component/camera/camera_modeule.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
@@ -219,18 +219,19 @@ class _KeysState extends State<Keys> {
             ),
             Padding(
              padding: const EdgeInsets.only(left: 15),
-              child: CameraModule(
-                selectedImages: selectedImages,
-                selectedImageIndex: selectedImageIndex,
-                onImageCaptured: (File? imageFile) {
-                  setState(() {
-                    if (imageFile != null && selectedImageIndex < 7) {
-                      selectedImages[selectedImageIndex] = imageFile;
-                      selectedImageIndex++;
-                    }
-                  });
-                },
-              ),
+             child: CameraModule(),
+              // child: CameraModule(
+              //   selectedImages: selectedImages,
+              //   selectedImageIndex: selectedImageIndex,
+              //   onImageCaptured: (File? imageFile) {
+              //     setState(() {
+              //       if (imageFile != null && selectedImageIndex < 7) {
+              //         selectedImages[selectedImageIndex] = imageFile;
+              //         selectedImageIndex++;
+              //       }
+              //     });
+              //   },
+              // ),
             ),
             const SizedBox(
               height: 10,
@@ -248,18 +249,19 @@ class _KeysState extends State<Keys> {
                   ),
               ],
             ),
-            CameraModule(
-              selectedImages: selectedImages,
-              selectedImageIndex: selectedImageIndex,
-              onImageCaptured: (File? imageFile) {
-                setState(() {
-                  if (imageFile != null && selectedImageIndex < 7) {
-                    selectedImages[selectedImageIndex] = imageFile;
-                    selectedImageIndex++;
-                  }
-                });
-              },
-            ),
+            
+            // CameraModule(
+            //   selectedImages: selectedImages,
+            //   selectedImageIndex: selectedImageIndex,
+            //   onImageCaptured: (File? imageFile) {
+            //     setState(() {
+            //       if (imageFile != null && selectedImageIndex < 7) {
+            //         selectedImages[selectedImageIndex] = imageFile;
+            //         selectedImageIndex++;
+            //       }
+            //     });
+            //   },
+            // ),
             const SizedBox(
               height: 10,
             ),

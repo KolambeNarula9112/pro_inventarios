@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
-import '../../model/camera_modeule.dart';
+import '../../component/camera/camera_modeule.dart';
 import '../../theme/color.dart';
 
 class Fascade extends StatefulWidget {
@@ -85,18 +85,19 @@ class _FascadeState extends State<Fascade> {
             ),
             Padding(
               padding: const EdgeInsets.only(left: 15),
-              child: CameraModule(
-                selectedImages: selectedImages,
-                selectedImageIndex: selectedImageIndex,
-                onImageCaptured: (File? imageFile) {
-                  setState(() {
-                    if (imageFile != null && selectedImageIndex < 7) {
-                      selectedImages[selectedImageIndex] = imageFile;
-                      selectedImageIndex++;
-                    }
-                  });
-                },
-              ),
+              child: CameraModule(),
+              // child: CameraModule(
+              //   selectedImages: selectedImages,
+              //   selectedImageIndex: selectedImageIndex,
+              //   onImageCaptured: (File? imageFile) {
+              //     setState(() {
+              //       if (imageFile != null && selectedImageIndex < 7) {
+              //         selectedImages[selectedImageIndex] = imageFile;
+              //         selectedImageIndex++;
+              //       }
+              //     });
+              //   },
+              // ),
             ),
             const SizedBox(
               height: 10,

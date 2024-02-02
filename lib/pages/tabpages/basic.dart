@@ -42,10 +42,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        body: Row(
+    return   Row(
           children: [
             Container(
               width: 250,
@@ -81,9 +78,9 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
               ),
             ),
           ],
-        ),
-      ),
-    );
+        
+      );
+    
   }
 
   Widget _buildTab(int index) {
