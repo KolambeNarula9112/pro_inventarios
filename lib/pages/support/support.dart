@@ -120,6 +120,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                   borderRadius: BorderRadius.circular(
                     5,
                   ),
+                  color: AppColors.container,
                   border: Border.all(
                     color: AppColors.line,
                   ),
@@ -142,9 +143,9 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                 ),
               ),
             ),
-            const SizedBox(
-              height: 10,
-            ),
+            // const SizedBox(
+            //   height: 5,
+            // ),
             Padding(
               padding: const EdgeInsets.only(top: 10, left: 70),
               child: Row(
@@ -154,6 +155,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                     height: 85,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(5),
+                      color: AppColors.container,
                       border: Border.all(
                         color: AppColors.line,
                       ),
@@ -192,6 +194,39 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                 width: 675,
                 height: 50,
                 decoration: BoxDecoration(
+                  color: AppColors.container,
+                  borderRadius: BorderRadius.circular(
+                    5,
+                  ),
+                  border: Border.all(
+                    color: AppColors.line,
+                  ),
+                ),
+                child: const Row(
+                  children: [
+                    Column(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.only(top: 15, left: 15),
+                          child: Text(
+                            "Lorem Ipsum is simply dummy text of the printing and typesetting?",
+                            style: TextStyle(
+                                fontSize: 14, fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Container(
+                width: 675,
+                height: 50,
+                decoration: BoxDecoration(
+                  color: AppColors.container,
                   borderRadius: BorderRadius.circular(
                     5,
                   ),
@@ -226,37 +261,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                   borderRadius: BorderRadius.circular(
                     5,
                   ),
-                  border: Border.all(
-                    color: AppColors.line,
-                  ),
-                ),
-                child: const Row(
-                  children: [
-                    Column(
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(top: 15, left: 15),
-                          child: Text(
-                            "Lorem Ipsum is simply dummy text of the printing and typesetting?",
-                            style: TextStyle(
-                                fontSize: 14, fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Container(
-                width: 675,
-                height: 50,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(
-                    5,
-                  ),
+                  color: AppColors.container,
                   border: Border.all(
                     color: AppColors.line,
                   ),
