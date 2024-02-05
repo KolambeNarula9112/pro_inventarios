@@ -16,7 +16,7 @@ class Dependencies extends StatefulWidget {
 }
 
 class _DependenciesState extends State<Dependencies> {
-    @override
+  @override
   void initState() {
     super.initState();
     WidgetsBinding.instance!.addPostFrameCallback((_) {
@@ -24,6 +24,7 @@ class _DependenciesState extends State<Dependencies> {
       Get.toNamed(RoutesClass.dependency);
     });
   }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -98,11 +99,10 @@ class _DependenciesState extends State<Dependencies> {
                     ),
                   ),
                 ),
-                
                 Padding(
                   padding: EdgeInsets.only(
                     left: 0.09 * screenWidth,
-                    top: 0.005*screenHeight,
+                    top: 0.005 * screenHeight,
                   ),
                   child: Container(
                     width: 510,
@@ -121,6 +121,127 @@ class _DependenciesState extends State<Dependencies> {
                   color: AppColors.dependency,
                   width: 180,
                   height: 320,
+                  child: ListView(
+                    children: [
+                      ListTile(
+                        contentPadding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: 12,
+                          vertical: -10,
+                        ),
+                        visualDensity: const VisualDensity(
+                          horizontal: 0,
+                          vertical: -4,
+                        ),
+                        title: const Text(
+                          'Dependencies',
+                          style: TextStyle(
+                            color: AppColors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        trailing: Image.asset(
+                          "assets/navigation.png",
+                          height: 32,
+                          width: 32,
+                        ),
+                      ),
+                      const Divider(
+                        color: AppColors.white,
+                        height: 0,
+                      ),
+                      const ListTile(
+                        visualDensity: VisualDensity(
+                          horizontal: 0,
+                          vertical: -4,
+                        ),
+                        title: Text(
+                          'Sale TV',
+                          style: TextStyle(
+                            color: AppColors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                        trailing: Icon(
+                          Icons.arrow_forward_ios,
+                          size: 12,
+                          color: AppColors.white,
+                        ),
+                      ),
+                     const Divider(
+                        color: AppColors.white,
+                        height: 0,
+                      ),
+                      const ListTile(
+                        visualDensity: VisualDensity(
+                          horizontal: 0,
+                          vertical: -4,
+                        ),
+                        title: Text(
+                          'Bedroom 2',
+                          style: TextStyle(
+                            color: AppColors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                        trailing: Icon(
+                          Icons.arrow_forward_ios,
+                          size: 12,
+                          color: AppColors.white,
+                        ),
+                      ), const Divider(
+                        color: AppColors.white,
+                        height: 0,
+                      ),
+                      const ListTile(
+                        visualDensity: VisualDensity(
+                          horizontal: 0,
+                          vertical: -4,
+                        ),
+                        title: Text(
+                          'Kitchen',
+                          style: TextStyle(
+                            color: AppColors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                        trailing: Icon(
+                          Icons.arrow_forward_ios,
+                          size: 12,
+                          color: AppColors.white,
+                        ),
+                      ), const Divider(
+                        color: AppColors.white,
+                        height: 0,
+                      ),
+                      const ListTile(
+                        visualDensity: VisualDensity(
+                          horizontal: 0,
+                          vertical: -4,
+                        ),
+                        title: Text(
+                          'Bathroom 1',
+                          style: TextStyle(
+                            color: AppColors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                        trailing: Icon(
+                          Icons.arrow_forward_ios,
+                          size: 12,
+                          color: AppColors.white,
+                        ),
+                      ),
+                       const Divider(
+                        color: AppColors.white,
+                        height: 0,
+                      ),
+                    ],
+                  ),
                 )
               ],
             ),

@@ -21,5 +21,6 @@ class AppColors {
   static const Color imagebox=Color(0xff020202);
   static const Color delete=Color(0xffDC362E);
   static const Color dependency=Color(0xff001943);
+  static const Color white=Color(0xffFFFFFF);
 
 }
