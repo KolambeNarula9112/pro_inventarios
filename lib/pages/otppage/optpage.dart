@@ -6,7 +6,6 @@ import '../../component/quarter.dart';
 import '../../routes.dart';
 import 'otp_controller.dart';
 
-
 class OtpPagState extends StatelessWidget {
   final OtpPageController controller = Get.put(OtpPageController());
 
@@ -94,7 +93,7 @@ class OtpPagState extends StatelessWidget {
               children: [
                 Container(
                   height: 0.05 * screenWidth,
-                  width: 0.42 * screenWidth,
+                  width: 0.45 * screenWidth,
                   child: TextFormField(
                     controller: controller.otpController,
                     decoration: InputDecoration(
@@ -105,8 +104,10 @@ class OtpPagState extends StatelessWidget {
                           color: AppColors.text,
                         ),
                       ),
-                      contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 120, vertical: 10),
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 0.159 * screenWidth,
+                        vertical:  0.005 * screenWidth
+                      ),
                       alignLabelWithHint: true,
                     ),
                   ),
@@ -121,14 +122,14 @@ class OtpPagState extends StatelessWidget {
             padding: EdgeInsets.only(top: 0, left: 0.32 * screenWidth),
             child: Container(
               height: 0.05 * screenWidth,
-              width: 0.42 * screenWidth,
+              width: 0.45 * screenWidth,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
                 color: AppColors.primary,
               ),
               child: GestureDetector(
                 onTap: () {
-                    Get.toNamed(RoutesClass.resetPage);
+                  Get.toNamed(RoutesClass.resetPage);
                 },
                 child: Center(
                   child: Text(
