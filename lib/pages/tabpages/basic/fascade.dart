@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
-import '../../component/camera/camera_modeule.dart';
-import '../../theme/color.dart';
+import '../../../component/camera/camera_modeule.dart';
+import '../../../theme/color.dart';
 
 class Fascade extends StatefulWidget {
   const Fascade({super.key});

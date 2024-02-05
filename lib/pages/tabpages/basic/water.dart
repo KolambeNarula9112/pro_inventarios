@@ -2,26 +2,26 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
-import '../../component/camera/camera_modeule.dart';
-import '../../theme/color.dart';
+import '../../../component/camera/camera_modeule.dart';
+import '../../../theme/color.dart';
 
-class Electricity extends StatefulWidget {
-  const Electricity({super.key});
+class Water extends StatefulWidget {
+  const Water({super.key});
 
   @override
-  State<Electricity> createState() => _ElectricityState();
+  State<Water> createState() => _WaterState();
 }
 
-class _ElectricityState extends State<Electricity> {
-  List<File?> selectedImages = List.filled(7, null);
+class _WaterState extends State<Water> {
+    List<File?> selectedImages = List.filled(7, null);
   int selectedImageIndex = 0;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
+    return  Scaffold(
+        body: SingleChildScrollView(
         child: Column(
           children: [
-            const Row(
+             const Row(
               children: [
                 Column(
                   children: [
@@ -45,7 +45,7 @@ class _ElectricityState extends State<Electricity> {
                 Column(
                   children: [
                     Text(
-                      "Reading 2",
+                      "ID of Equipment",
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -55,7 +55,7 @@ class _ElectricityState extends State<Electricity> {
                 )
               ],
             ),
-            const SizedBox(
+             const SizedBox(
               height: 5,
             ),
             Row(
@@ -63,7 +63,7 @@ class _ElectricityState extends State<Electricity> {
                 Column(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.only(
+                      padding:  const EdgeInsets.only(
                         left: 15,
                       ),
                       child: Container(
@@ -111,7 +111,7 @@ class _ElectricityState extends State<Electricity> {
                         height: 30,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(
-                          3,
+                            3,
                           ),
                           border: Border.all(
                             color: AppColors.divider,
@@ -121,7 +121,7 @@ class _ElectricityState extends State<Electricity> {
                           padding: const EdgeInsets.only(left: 5),
                           child: TextField(
                             decoration: InputDecoration(
-                              hintText: 'Write Reading',
+                              hintText: 'ID of Equipment ',
                               hintStyle: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w400,
@@ -186,9 +186,9 @@ class _ElectricityState extends State<Electricity> {
               ],
             ),
             const SizedBox(
-              height: 15,
+              height: 15  ,
             ),
-            Row(
+            Row( 
               children: [
                 Column(
                   children: [

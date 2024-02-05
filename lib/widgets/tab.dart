@@ -1,5 +1,8 @@
-import 'package:fabioo/pages/tabpages/basic.dart';
-import 'package:fabioo/pages/tabpages/general.dart';
+import 'package:fabioo/pages/tabpages/Dependencies/dependencies.dart';
+
+import 'package:fabioo/pages/tabpages/basic/basic.dart';
+import 'package:fabioo/pages/tabpages/general/general.dart';
+import 'package:fabioo/pages/tabpages/summary/summary.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
@@ -17,8 +20,7 @@ class _TabContentState extends State<TabContent>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 5, vsync: this,initialIndex: 0);
-
+    _tabController = TabController(length: 5, vsync: this, initialIndex: 0);
   }
 
   @override
@@ -90,6 +92,7 @@ class _TabContentState extends State<TabContent>
                     text: "Non-Conformities",
                   ),
                 ],
+                
               ),
             ),
           ),
@@ -98,16 +101,9 @@ class _TabContentState extends State<TabContent>
               controller: _tabController,
               children: [
                 const GeneralInformation(),
-               
-                 const Basic(),
-                Container(
-                  alignment: Alignment.center,
-                  child: const Text("Dependencies Content"),
-                ),
-                Container(
-                  alignment: Alignment.center,
-                  child: const Text("Summary Content"),
-                ),
+                const Basic(),
+             Dependencies(),
+               Summary(),
                 Container(
                   alignment: Alignment.center,
                   child: const Text("Non-Conformities Content"),
@@ -120,3 +116,5 @@ class _TabContentState extends State<TabContent>
     );
   }
 }
+
+

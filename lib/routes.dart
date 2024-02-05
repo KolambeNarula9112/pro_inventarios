@@ -4,9 +4,9 @@ import 'package:fabioo/pages/inspectorpage/inspector_page.dart';
 import 'package:fabioo/pages/login/login_page.dart';
 import 'package:fabioo/pages/notification/notifications.dart';
 import 'package:fabioo/pages/support/contacts.dart';
-import 'package:fabioo/pages/tabpages/fascade.dart';
-import 'package:fabioo/pages/tabpages/general.dart';
-import 'package:fabioo/pages/tabpages/keys.dart';
+import 'package:fabioo/pages/tabpages/basic/fascade.dart';
+import 'package:fabioo/pages/tabpages/basic/keys.dart';
+import 'package:fabioo/pages/tabpages/general/general.dart';
 import 'package:get/get.dart';
 
 import 'pages/forget/forgot_page.dart';

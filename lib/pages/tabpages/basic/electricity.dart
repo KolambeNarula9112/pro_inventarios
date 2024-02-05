@@ -2,26 +2,26 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
-import '../../component/camera/camera_modeule.dart';
-import '../../theme/color.dart';
+import '../../../component/camera/camera_modeule.dart';
+import '../../../theme/color.dart';
 
-class Water extends StatefulWidget {
-  const Water({super.key});
+class Electricity extends StatefulWidget {
+  const Electricity({super.key});
 
   @override
-  State<Water> createState() => _WaterState();
+  State<Electricity> createState() => _ElectricityState();
 }
 
-class _WaterState extends State<Water> {
-    List<File?> selectedImages = List.filled(7, null);
+class _ElectricityState extends State<Electricity> {
+  List<File?> selectedImages = List.filled(7, null);
   int selectedImageIndex = 0;
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-        body: SingleChildScrollView(
+    return Scaffold(
+      body: SingleChildScrollView(
         child: Column(
           children: [
-             const Row(
+            const Row(
               children: [
                 Column(
                   children: [
@@ -45,7 +45,7 @@ class _WaterState extends State<Water> {
                 Column(
                   children: [
                     Text(
-                      "ID of Equipment",
+                      "Reading 2",
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -55,7 +55,7 @@ class _WaterState extends State<Water> {
                 )
               ],
             ),
-             const SizedBox(
+            const SizedBox(
               height: 5,
             ),
             Row(
@@ -63,7 +63,7 @@ class _WaterState extends State<Water> {
                 Column(
                   children: [
                     Padding(
-                      padding:  const EdgeInsets.only(
+                      padding: const EdgeInsets.only(
                         left: 15,
                       ),
                       child: Container(
@@ -111,7 +111,7 @@ class _WaterState extends State<Water> {
                         height: 30,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(
-                            3,
+                          3,
                           ),
                           border: Border.all(
                             color: AppColors.divider,
@@ -121,7 +121,7 @@ class _WaterState extends State<Water> {
                           padding: const EdgeInsets.only(left: 5),
                           child: TextField(
                             decoration: InputDecoration(
-                              hintText: 'ID of Equipment ',
+                              hintText: 'Write Reading',
                               hintStyle: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w400,
@@ -186,9 +186,9 @@ class _WaterState extends State<Water> {
               ],
             ),
             const SizedBox(
-              height: 15  ,
+              height: 15,
             ),
-            Row( 
+            Row(
               children: [
                 Column(
                   children: [

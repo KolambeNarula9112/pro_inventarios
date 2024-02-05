@@ -1,6 +1,6 @@
-import 'package:fabioo/pages/tabpages/garage.dart';
-import 'package:fabioo/pages/tabpages/gas.dart';
-import 'package:fabioo/pages/tabpages/letter_box.dart';
+import 'package:fabioo/pages/tabpages/basic/garage.dart';
+import 'package:fabioo/pages/tabpages/basic/gas.dart';
+import 'package:fabioo/pages/tabpages/basic/letter_box.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 

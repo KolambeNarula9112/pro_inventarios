@@ -1,19 +1,19 @@
 import 'dart:io';
 
-import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
-import '../../component/camera/camera_modeule.dart';
+import '../../../component/camera/camera_modeule.dart';
+import '../../../theme/color.dart';
 
-class LetterBox extends StatefulWidget {
-  const LetterBox({super.key});
+class Garage extends StatefulWidget {
+  const Garage({super.key});
 
   @override
-  State<LetterBox> createState() => _LetterBoxState();
+  State<Garage> createState() => _GarageState();
 }
 
-class _LetterBoxState extends State<LetterBox> {
- TextEditingController textController = TextEditingController();
+class _GarageState extends State<Garage> {
+  TextEditingController textController = TextEditingController();
   String dynamicText = '';
   List<File?> selectedImages = List.filled(7, null);
   int selectedImageIndex = 0;
@@ -25,7 +25,7 @@ class _LetterBoxState extends State<LetterBox> {
         child: Column(
           children: [
             Padding(
-            padding: const EdgeInsets.only(left: 15),
+              padding: const EdgeInsets.only(left: 15),
               child: Row(
                 children: [
                   Container(
@@ -44,7 +44,7 @@ class _LetterBoxState extends State<LetterBox> {
               ),
             ),
             Padding(
-            padding: const EdgeInsets.only(left: 15),
+              padding: const EdgeInsets.only(left: 15),
               child: Row(
                 children: [
                   Container(
@@ -52,7 +52,7 @@ class _LetterBoxState extends State<LetterBox> {
                     height: 73,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(
-                        3 ,
+                        3,
                       ),
                       border: Border.all(
                         color: AppColors.divider,
@@ -84,8 +84,8 @@ class _LetterBoxState extends State<LetterBox> {
               height: 15,
             ),
             Padding(
-             padding: const EdgeInsets.only(left: 15),
-             child: CameraModule(),
+              padding: const EdgeInsets.only(left: 15),
+              child: CameraModule(),
               // child: CameraModule(
               //   selectedImages: selectedImages,
               //   selectedImageIndex: selectedImageIndex,
