@@ -1,3 +1,4 @@
+import 'package:fabioo/component/popupmenu/popupmenu.dart';
 import 'package:fabioo/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -16,8 +17,8 @@ class _InprogressState extends State<Inprogress> {
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
-    return Expanded(
-      child: ListView.builder(
+    return Scaffold(
+      body: ListView.builder(
         shrinkWrap: true,
         itemCount: 5,
         itemBuilder: (context, index) {
@@ -91,72 +92,18 @@ class _InprogressState extends State<Inprogress> {
                                   left: 0.419 * screenWidth,
                                   top: 0.005 * screenWidth,
                                 ),
-                                child: Builder(
-                                  builder: (context) => GestureDetector(
-                                    onTap: () {
-                                      showMenu(
-                                        context: context,
-                                        position: const RelativeRect.fromLTRB(
-                                            1, 0, 0, 1),
-                                        items: [
-                                          const PopupMenuItem<String>(
-                                            value: 'copy',
-                                            child: ListTile(
-                                              leading: Icon(Icons.copy),
-                                              title: Text('Copy'),
-                                            ),
-                                          ),
-                                          const PopupMenuItem<String>(
-                                            value: 'copyAll',
-                                            child: ListTile(
-                                              leading: Icon(Icons.copy),
-                                              title: Text('Copy All'),
-                                            ),
-                                          ),
-                                          const PopupMenuItem<String>(
-                                            value: 'createTemplate',
-                                            child: ListTile(
-                                              leading: Icon(Icons.copy),
-                                              title: Text('Create Template'),
-                                            ),
-                                          ),
-                                          const PopupMenuItem<String>(
-                                            value: 'assignTemplate',
-                                            child: ListTile(
-                                              leading: Icon(Icons.copy),
-                                              title: Text('Assign Template'),
-                                            ),
-                                          ),
-                                          const PopupMenuItem<String>(
-                                            value: 'seeReport',
-                                            child: ListTile(
-                                              leading: Icon(Icons.copy),
-                                              title: Text('See Report in PDF'),
-                                            ),
-                                          ),
-                                          const PopupMenuItem<String>(
-                                            value: 'send',
-                                            child: ListTile(
-                                              leading: Icon(Icons.copy),
-                                              title: Text('Send'),
-                                            ),
-                                          ),
-                                          const PopupMenuItem<String>(
-                                            value: 'delete',
-                                            child: ListTile(
-                                              leading: Icon(Icons.delete),
-                                              title: Text('Delete'),
-                                            ),
-                                          ),
-                                        ],
-                                      );
-                                    },
-                                    child: const Icon(
-                                      Icons.more_vert,
-                                      size: 20,
-                                    ),
+                                child: GestureDetector(
+                                  onTap: () {
+                                    showPopupMenu(context);
+                                  },
+                                  child: const Icon(
+                                    Icons.more_vert,
+                                    size: 20,
                                   ),
                                 ),
+
+                                //   ),
+                                // ),
                               ),
                             ],
                           ),
@@ -512,7 +459,7 @@ class _InprogressState extends State<Inprogress> {
                                                                 .size
                                                                 .shortestSide <
                                                             600
-                                                        ? 0.012 * screenWidth
+                                                        ? 0.01 * screenWidth
                                                         : 0.05 * screenWidth,
                                                     fontWeight: FontWeight.w700,
                                                     color: AppColors.text,
@@ -541,3 +488,4 @@ class _InprogressState extends State<Inprogress> {
     );
   }
 }
+
