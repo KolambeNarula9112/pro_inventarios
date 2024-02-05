@@ -1,3 +1,4 @@
+import 'package:fabioo/pages/inspectorpage/inprogress/inprogress.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/widgets/drawer.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +29,7 @@ class Inspector extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(width: 16),
+              SizedBox(width: 0.02 * screenWidth),
               //Searchfield
               Container(
                 width: MediaQuery.of(context).size.shortestSide < 600
@@ -45,7 +46,7 @@ class Inspector extends StatelessWidget {
                 ),
                 child: Padding(
                   padding: EdgeInsets.only(
-                    top: 5,
+                    top: 0.007 * screenWidth,
                     left: 0.02 * screenWidth,
                   ),
                   child: TextFormField(
@@ -82,7 +83,7 @@ class Inspector extends StatelessWidget {
                 ),
               ),
               //button
-              const SizedBox(width: 20),
+              SizedBox(width: 0.025 * screenWidth),
               GestureDetector(
                 onTap: () {},
                 child: Container(
@@ -110,7 +111,7 @@ class Inspector extends StatelessWidget {
                 ),
               ),
               //Notifications
-              const SizedBox(width: 20),
+              SizedBox(width: 0.025 * screenWidth),
               GestureDetector(
                 onTap: () {},
                 child: Container(
@@ -128,7 +129,7 @@ class Inspector extends StatelessWidget {
                   ),
                   child: GestureDetector(
                     onTap: () {
-                         Get.toNamed(RoutesClass.notification);
+                      Get.toNamed(RoutesClass.notification);
                     },
                     child: Image.asset(
                       'assets/notifications.png',
@@ -140,118 +141,18 @@ class Inspector extends StatelessWidget {
             ],
           ),
         ),
-        body: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(
+        body: DefaultTabController(
+          length: 3, // Number of tabs
+          child: Column(
+            children: [
+              // ... (existing code for search field, create new button, and notifications)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(
                       left: 0.02 * screenWidth,
                       top: 0.02 * screenWidth,
-                      bottom: 0.01 * screenWidth),
-                  child: Container(
-                    width: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.83 * screenWidth
-                        : 0.05 * screenWidth,
-                    height: (MediaQuery.of(context).size.shortestSide < 600)
-                        ? 0.05 * screenWidth
-                        : 0.2 * screenWidth,
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        color: AppColors.primary.withOpacity(0.2),
-                        border: Border.all(color: AppColors.primary)),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(
-                            left: 0.01 * screenWidth,
-                          ),
-                          //in progress container
-                          child: Container(
-                            width:
-                                MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.11 * screenWidth
-                                    : 0.05 * screenWidth,
-                            height:
-                                (MediaQuery.of(context).size.shortestSide < 600)
-                                    ? 0.035 * screenWidth
-                                    : 0.2 * screenWidth,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(5),
-                              color: AppColors.primary,
-                            ),
-                            child: const Center(
-                              child: Text(
-                                "In Progress",
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        Container(
-                          width: MediaQuery.of(context).size.shortestSide < 600
-                              ? 0.11 * screenWidth
-                              : 0.05 * screenWidth,
-                          height:
-                              (MediaQuery.of(context).size.shortestSide < 600)
-                                  ? 0.035 * screenWidth
-                                  : 0.2 * screenWidth,
-                          child: const Center(
-                            child: Text(
-                              "Finalized",
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.only(
-                            right: 0.04 * screenWidth,
-                          ),
-                          child: Container(
-                            width:
-                                MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.11 * screenWidth
-                                    : 0.05 * screenWidth,
-                            height:
-                                (MediaQuery.of(context).size.shortestSide < 600)
-                                    ? 0.035 * screenWidth
-                                    : 0.2 * screenWidth,
-                            child: const Center(
-                              child: Text(
-                                "Templates",
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            Expanded(
-              child: ListView.builder(
-                shrinkWrap: true,
-                itemCount: 5,
-                itemBuilder: (context, index) {
-                  bool isEvenIndex = index % 2 == 0;
-                  return Padding(
-                    padding: EdgeInsets.only(
-                      left: 0.095 * screenWidth,
-                      top: 0.01 * screenWidth,
-                      right: 0.075 * screenWidth,
                       bottom: 0.01 * screenWidth,
                     ),
                     child: Container(
@@ -259,547 +160,628 @@ class Inspector extends StatelessWidget {
                           ? 0.83 * screenWidth
                           : 0.05 * screenWidth,
                       height: (MediaQuery.of(context).size.shortestSide < 600)
-                          ? 0.12 * screenWidth
+                          ? 0.05 * screenWidth
                           : 0.2 * screenWidth,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(5),
-                        border: Border.all(
-                          color: AppColors.searchfield,
-                        ),
-                        color: AppColors.container,
+                        color: AppColors.primary.withOpacity(0.2),
+                        border: Border.all(color: AppColors.primary),
                       ),
-                      child: Column(
-                        children: [
-                          Row(
-                            children: [
-                              Column(
-                                children: [
-                                  Padding(
-                                    padding: EdgeInsets.only(
-                                      left: 0.025 * screenWidth,
-                                      top: 0.01 * screenWidth,
-                                    ),
-                                    child: Image.asset(
-                                      'assets/blueindex.png',
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Row(
-                                    children: [
-                                      Column(
-                                        children: [
-                                          Padding(
-                                            padding: EdgeInsets.only(
-                                              left: 0.01 * screenWidth,
-                                              top: 0.01 * screenWidth,
-                                            ),
-                                            child: Text(
-                                              "INV 001 - POP001 - Mahipal Khandari Haridwar",
-                                              style: TextStyle(
-                                                fontSize: MediaQuery.of(context)
-                                                            .size
-                                                            .shortestSide <
-                                                        600
-                                                    ? 0.015 * screenWidth
-                                                    : 0.05 * screenWidth,
-                                                fontWeight: FontWeight.w700,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      Padding(
-                                        padding: EdgeInsets.only(
-                                          left: 0.419 * screenWidth,
-                                          top: 0.005 * screenWidth,
-                                        ),
-                                        child: Builder(
-                                          builder: (context) => GestureDetector(
-                                            onTap: () {
-                                              showMenu(
-                                                context: context,
-                                                position:
-                                                    const RelativeRect.fromLTRB(
-                                                        1, 0, 0, 1),
-                                                items: [
-                                                  const PopupMenuItem<String>(
-                                                    value: 'copy',
-                                                    child: ListTile(
-                                                      leading: Icon(Icons.copy),
-                                                      title: Text('Copy'),
-                                                    ),
-                                                  ),
-                                                  const PopupMenuItem<String>(
-                                                    value: 'copyAll',
-                                                    child: ListTile(
-                                                      leading: Icon(Icons.copy),
-                                                      title: Text('Copy All'),
-                                                    ),
-                                                  ),
-                                                  const PopupMenuItem<String>(
-                                                    value: 'createTemplate',
-                                                    child: ListTile(
-                                                      leading: Icon(Icons.copy),
-                                                      title: Text(
-                                                          'Create Template'),
-                                                    ),
-                                                  ),
-                                                  const PopupMenuItem<String>(
-                                                    value: 'assignTemplate',
-                                                    child: ListTile(
-                                                      leading: Icon(Icons.copy),
-                                                      title: Text(
-                                                          'Assign Template'),
-                                                    ),
-                                                  ),
-                                                  const PopupMenuItem<String>(
-                                                    value: 'seeReport',
-                                                    child: ListTile(
-                                                      leading: Icon(Icons.copy),
-                                                      title: Text(
-                                                          'See Report in PDF'),
-                                                    ),
-                                                  ),
-                                                  const PopupMenuItem<String>(
-                                                    value: 'send',
-                                                    child: ListTile(
-                                                      leading: Icon(Icons.copy),
-                                                      title: Text('Send'),
-                                                    ),
-                                                  ),
-                                                  const PopupMenuItem<String>(
-                                                    value: 'delete',
-                                                    child: ListTile(
-                                                      leading:
-                                                          Icon(Icons.delete),
-                                                      title: Text('Delete'),
-                                                    ),
-                                                  ),
-                                                ],
-                                              );
-                                            },
-                                            child: const Icon(
-                                              Icons.more_vert,
-                                              size: 20,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ],
+                      child: const TabBar(
+                        indicatorSize: TabBarIndicatorSize.tab,
+                        tabs: [
+                          Tab(
+                            text: "In Progress",
                           ),
-                          Row(
-                            children: [
-                              Column(
-                                children: [
-                                  Padding(
-                                    padding: EdgeInsets.only(
-                                      left: 0.025 * screenWidth,
-                                      top: 0.01 * screenWidth,
-                                    ),
-                                    child: Image.asset(
-                                      'assets/calendartick.png',
-                                      width: 17,
-                                      height: 17,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Padding(
-                                    padding: EdgeInsets.only(
-                                      left: 0.01 * screenWidth,
-                                      top: 0.01 * screenWidth,
-                                    ),
-                                    child: Text(
-                                      "10, Oct, 2023",
-                                      style: TextStyle(
-                                        fontSize: MediaQuery.of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                600
-                                            ? 0.015 * screenWidth
-                                            : 0.05 * screenWidth,
-                                        fontWeight: FontWeight.w400,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
+                          Tab(
+                            text: "Finalized",
                           ),
-                          Row(
-                            children: [
-                              Column(
-                                children: [
-                                  Padding(
-                                    padding: EdgeInsets.only(
-                                      left: 0.025 * screenWidth,
-                                      top: 0.001 * screenWidth,
-                                    ),
-                                    child: Image.asset(
-                                      'assets/location.png',
-                                      width: 17,
-                                      height: 17,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Padding(
-                                    padding: EdgeInsets.only(
-                                      left: 0.01 * screenWidth,
-                                      top: 0.01 * screenWidth,
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        RichText(
-                                          text: TextSpan(
-                                            children: [
-                                              TextSpan(
-                                                text:
-                                                    "Mahipal Khandari, near Haridwar, India\n",
-                                                style: TextStyle(
-                                                  fontSize: MediaQuery.of(
-                                                                  context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600
-                                                      ? 0.015 * screenWidth
-                                                      : 0.05 * screenWidth,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: AppColors.text,
-                                                ),
-                                              ),
-                                              TextSpan(
-                                                text: "Uttar Pradesh, India",
-                                                style: TextStyle(
-                                                  fontSize: MediaQuery.of(
-                                                                  context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600
-                                                      ? 0.015 * screenWidth
-                                                      : 0.05 * screenWidth,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: AppColors.text,
-                                                ),
-                                              ),
-                                              WidgetSpan(
-                                                child: Container(width: 10),
-                                              ),
-                                              TextSpan(
-                                                text: "View to Map",
-                                                style: TextStyle(
-                                                  fontSize: MediaQuery.of(
-                                                                  context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600
-                                                      ? 0.01 * screenWidth
-                                                      : 0.05 * screenWidth,
-                                                  fontWeight: FontWeight.w600,
-                                                  color: AppColors.primary,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        // Adjustments for item counts 2 and 4
-                                        if (isEvenIndex)
-                                          Padding(
-                                            padding: EdgeInsets.only(
-                                              left: 0.19 * screenWidth,
-                                              right: 0.02 * screenWidth,
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                const SizedBox(width: 10),
-                                                Container(
-                                                  width: MediaQuery.of(context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600
-                                                      ? 0.1 * screenWidth
-                                                      : 0.05 * screenWidth,
-                                                  height: (MediaQuery.of(
-                                                                  context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600)
-                                                      ? 0.03 * screenWidth
-                                                      : 0.2 * screenWidth,
-                                                  // width: 91,
-                                                  // height: 24,
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            5),
-                                                    color: AppColors.primary
-                                                        .withOpacity(0.1),
-                                                  ),
-                                                  child: Center(
-                                                    child: Text(
-                                                      "View Summary",
-                                                      style: TextStyle(
-                                                        // fontSize: 10,
-                                                        fontSize: MediaQuery.of(
-                                                                        context)
-                                                                    .size
-                                                                    .shortestSide <
-                                                                600
-                                                            ? 0.012 *
-                                                                screenWidth
-                                                            : 0.05 *
-                                                                screenWidth,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 10),
-                                                Container(
-                                                  width: MediaQuery.of(context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600
-                                                      ? 0.08 * screenWidth
-                                                      : 0.05 * screenWidth,
-                                                  height: (MediaQuery.of(
-                                                                  context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600)
-                                                      ? 0.03 * screenWidth
-                                                      : 0.2 * screenWidth,
-                                                  // width: 70,
-                                                  // height: 24,
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            5),
-                                                    color: AppColors.reject
-                                                        .withOpacity(0.1),
-                                                  ),
-                                                  child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      Center(
-                                                        child: Image.asset(
-                                                          'assets/reject.png',
-                                                        ),
-                                                      ),
-                                                      const SizedBox(width: 5),
-                                                      Text(
-                                                        "Reject",
-                                                        style: TextStyle(
-                                                          fontSize: MediaQuery.of(
-                                                                          context)
-                                                                      .size
-                                                                      .shortestSide <
-                                                                  600
-                                                              ? 0.012 *
-                                                                  screenWidth
-                                                              : 0.05 *
-                                                                  screenWidth,
-                                                          fontWeight:
-                                                              FontWeight.w400,
-                                                          color:
-                                                              AppColors.reject,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 10),
-                                                Container(
-                                                  width: MediaQuery.of(context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600
-                                                      ? 0.08 * screenWidth
-                                                      : 0.05 * screenWidth,
-                                                  height: (MediaQuery.of(
-                                                                  context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600)
-                                                      ? 0.03 * screenWidth
-                                                      : 0.2 * screenWidth,
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            5),
-                                                    color: AppColors.accept
-                                                        .withOpacity(0.1),
-                                                  ),
-                                                  child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      Center(
-                                                        child: Image.asset(
-                                                          'assets/accept.png',
-                                                        ),
-                                                      ),
-                                                      const SizedBox(width: 5),
-                                                      Text(
-                                                        "Accept",
-                                                        style: TextStyle(
-                                                          fontSize: MediaQuery.of(
-                                                                          context)
-                                                                      .size
-                                                                      .shortestSide <
-                                                                  600
-                                                              ? 0.012 *
-                                                                  screenWidth
-                                                              : 0.05 *
-                                                                  screenWidth,
-                                                          fontWeight:
-                                                              FontWeight.w400,
-                                                          color:
-                                                              AppColors.accept,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-
-                                        if (!isEvenIndex) // Widgets for odd indices
-                                          Padding(
-                                            padding: EdgeInsets.only(
-                                              left: 0.29 * screenWidth,
-                                              right: 0.02 * screenWidth,
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                const SizedBox(width: 10),
-                                                Container(
-                                                  width: MediaQuery.of(context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600
-                                                      ? 0.1 * screenWidth
-                                                      : 0.05 * screenWidth,
-                                                  height: (MediaQuery.of(
-                                                                  context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600)
-                                                      ? 0.03 * screenWidth
-                                                      : 0.2 * screenWidth,
-                                                  // width: 91,
-                                                  // height: 24,
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            5),
-                                                    color: AppColors.primary
-                                                        .withOpacity(0.1),
-                                                  ),
-                                                  child: Center(
-                                                    child: Text(
-                                                      "Finalize",
-                                                      style: TextStyle(
-                                                        // fontSize: 10,
-                                                        fontSize: MediaQuery.of(
-                                                                        context)
-                                                                    .size
-                                                                    .shortestSide <
-                                                                600
-                                                            ? 0.012 *
-                                                                screenWidth
-                                                            : 0.05 *
-                                                                screenWidth,
-                                                        fontWeight:
-                                                            FontWeight.w700,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 10),
-                                                Container(
-                                                  // Widgets for odd indices
-                                                  width: MediaQuery.of(context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600
-                                                      ? 0.07 * screenWidth
-                                                      : 0.05 * screenWidth,
-                                                  height: (MediaQuery.of(
-                                                                  context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600)
-                                                      ? 0.03 * screenWidth
-                                                      : 0.2 * screenWidth,
-                                                  // width: 50,
-                                                  // height: 24,
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            5),
-                                                    color: AppColors.edit
-                                                        .withOpacity(0.2),
-                                                  ),
-                                                  child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: [
-                                                      GestureDetector(
-                                                        onTap: () {
-                                                          Get.toNamed(
-                                                              RoutesClass
-                                                                  .editscreen);
-                                                        },
-                                                        child: const Text(
-                                                          "Edit",
-                                                          style: TextStyle(
-                                                            fontSize: 10,
-                                                            fontWeight:
-                                                                FontWeight.w700,
-                                                            color:
-                                                                AppColors.text,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
+                          Tab(
+                            text: "Templates",
                           ),
                         ],
                       ),
                     ),
-                  );
-                },
+                  ),
+                ],
               ),
-            ),
-          ],
+             Expanded(
+               child: TabBarView(
+                           children: [
+                // In Progress Tab
+              Inprogress(),
+                // Finalized Tab
+                Container(
+                  color: Colors.blue, // Replace with your content
+                  child: Center(
+                    child: Text("Finalized Content"),
+                  ),
+                ),
+                // Templates Tab
+                Container(
+                  color: Colors.green, // Replace with your content
+                  child: Center(
+                    child: Text("Templates Content"),
+                  ),
+                ),
+                           ],
+                         ),
+             ),
+              // Expanded(
+              //   child: ListView.builder(
+              //     shrinkWrap: true,
+              //     itemCount: 5,
+              //     itemBuilder: (context, index) {
+              //       bool isEvenIndex = index % 2 == 0;
+              //       return Padding(
+              //         padding: EdgeInsets.only(
+              //           left: 0.095 * screenWidth,
+              //           top: 0.01 * screenWidth,
+              //           right: 0.075 * screenWidth,
+              //           bottom: 0.01 * screenWidth,
+              //         ),
+              //         child: Container(
+              //           width: MediaQuery.of(context).size.shortestSide < 600
+              //               ? 0.83 * screenWidth
+              //               : 0.05 * screenWidth,
+              //           height: (MediaQuery.of(context).size.shortestSide < 600)
+              //               ? 0.12 * screenWidth
+              //               : 0.2 * screenWidth,
+              //           decoration: BoxDecoration(
+              //             borderRadius: BorderRadius.circular(5),
+              //             border: Border.all(
+              //               color: AppColors.searchfield,
+              //             ),
+              //             color: AppColors.container,
+              //           ),
+              //           child: Column(
+              //             children: [
+              //               Row(
+              //                 children: [
+              //                   Column(
+              //                     children: [
+              //                       Padding(
+              //                         padding: EdgeInsets.only(
+              //                           left: 0.025 * screenWidth,
+              //                           top: 0.01 * screenWidth,
+              //                         ),
+              //                         child: Image.asset(
+              //                           'assets/blueindex.png',
+              //                         ),
+              //                       ),
+              //                     ],
+              //                   ),
+              //                   Column(
+              //                     children: [
+              //                       Row(
+              //                         children: [
+              //                           Column(
+              //                             children: [
+              //                               Padding(
+              //                                 padding: EdgeInsets.only(
+              //                                   left: 0.01 * screenWidth,
+              //                                   top: 0.01 * screenWidth,
+              //                                 ),
+              //                                 child: Text(
+              //                                   "INV 001 - POP001 - Mahipal Khandari Haridwar",
+              //                                   style: TextStyle(
+              //                                     fontSize: MediaQuery.of(
+              //                                                     context)
+              //                                                 .size
+              //                                                 .shortestSide <
+              //                                             600
+              //                                         ? 0.015 * screenWidth
+              //                                         : 0.05 * screenWidth,
+              //                                     fontWeight: FontWeight.w700,
+              //                                   ),
+              //                                 ),
+              //                               ),
+              //                             ],
+              //                           ),
+              //                           Padding(
+              //                             padding: EdgeInsets.only(
+              //                               left: 0.419 * screenWidth,
+              //                               top: 0.005 * screenWidth,
+              //                             ),
+              //                             child: Builder(
+              //                               builder: (context) =>
+              //                                   GestureDetector(
+              //                                 onTap: () {
+              //                                   showMenu(
+              //                                     context: context,
+              //                                     position: const RelativeRect
+              //                                         .fromLTRB(1, 0, 0, 1),
+              //                                     items: [
+              //                                       const PopupMenuItem<String>(
+              //                                         value: 'copy',
+              //                                         child: ListTile(
+              //                                           leading:
+              //                                               Icon(Icons.copy),
+              //                                           title: Text('Copy'),
+              //                                         ),
+              //                                       ),
+              //                                       const PopupMenuItem<String>(
+              //                                         value: 'copyAll',
+              //                                         child: ListTile(
+              //                                           leading:
+              //                                               Icon(Icons.copy),
+              //                                           title: Text('Copy All'),
+              //                                         ),
+              //                                       ),
+              //                                       const PopupMenuItem<String>(
+              //                                         value: 'createTemplate',
+              //                                         child: ListTile(
+              //                                           leading:
+              //                                               Icon(Icons.copy),
+              //                                           title: Text(
+              //                                               'Create Template'),
+              //                                         ),
+              //                                       ),
+              //                                       const PopupMenuItem<String>(
+              //                                         value: 'assignTemplate',
+              //                                         child: ListTile(
+              //                                           leading:
+              //                                               Icon(Icons.copy),
+              //                                           title: Text(
+              //                                               'Assign Template'),
+              //                                         ),
+              //                                       ),
+              //                                       const PopupMenuItem<String>(
+              //                                         value: 'seeReport',
+              //                                         child: ListTile(
+              //                                           leading:
+              //                                               Icon(Icons.copy),
+              //                                           title: Text(
+              //                                               'See Report in PDF'),
+              //                                         ),
+              //                                       ),
+              //                                       const PopupMenuItem<String>(
+              //                                         value: 'send',
+              //                                         child: ListTile(
+              //                                           leading:
+              //                                               Icon(Icons.copy),
+              //                                           title: Text('Send'),
+              //                                         ),
+              //                                       ),
+              //                                       const PopupMenuItem<String>(
+              //                                         value: 'delete',
+              //                                         child: ListTile(
+              //                                           leading:
+              //                                               Icon(Icons.delete),
+              //                                           title: Text('Delete'),
+              //                                         ),
+              //                                       ),
+              //                                     ],
+              //                                   );
+              //                                 },
+              //                                 child: const Icon(
+              //                                   Icons.more_vert,
+              //                                   size: 20,
+              //                                 ),
+              //                               ),
+              //                             ),
+              //                           ),
+              //                         ],
+              //                       ),
+              //                     ],
+              //                   ),
+              //                 ],
+              //               ),
+              //               Row(
+              //                 children: [
+              //                   Column(
+              //                     children: [
+              //                       Padding(
+              //                         padding: EdgeInsets.only(
+              //                           left: 0.025 * screenWidth,
+              //                           top: 0.01 * screenWidth,
+              //                         ),
+              //                         child: Image.asset(
+              //                           'assets/calendartick.png',
+              //                           width: 17,
+              //                           height: 17,
+              //                         ),
+              //                       ),
+              //                     ],
+              //                   ),
+              //                   Column(
+              //                     children: [
+              //                       Padding(
+              //                         padding: EdgeInsets.only(
+              //                           left: 0.01 * screenWidth,
+              //                           top: 0.01 * screenWidth,
+              //                         ),
+              //                         child: Text(
+              //                           "10, Oct, 2023",
+              //                           style: TextStyle(
+              //                             fontSize: MediaQuery.of(context)
+              //                                         .size
+              //                                         .shortestSide <
+              //                                     600
+              //                                 ? 0.015 * screenWidth
+              //                                 : 0.05 * screenWidth,
+              //                             fontWeight: FontWeight.w400,
+              //                           ),
+              //                         ),
+              //                       ),
+              //                     ],
+              //                   ),
+              //                 ],
+              //               ),
+              //               Row(
+              //                 children: [
+              //                   Column(
+              //                     children: [
+              //                       Padding(
+              //                         padding: EdgeInsets.only(
+              //                           left: 0.025 * screenWidth,
+              //                           top: 0.001 * screenWidth,
+              //                         ),
+              //                         child: Image.asset(
+              //                           'assets/location.png',
+              //                           width: 17,
+              //                           height: 17,
+              //                         ),
+              //                       ),
+              //                     ],
+              //                   ),
+              //                   Column(
+              //                     children: [
+              //                       Padding(
+              //                         padding: EdgeInsets.only(
+              //                           left: 0.01 * screenWidth,
+              //                           top: 0.01 * screenWidth,
+              //                         ),
+              //                         child: Row(
+              //                           children: [
+              //                             RichText(
+              //                               text: TextSpan(
+              //                                 children: [
+              //                                   TextSpan(
+              //                                     text:
+              //                                         "Mahipal Khandari, near Haridwar, India\n",
+              //                                     style: TextStyle(
+              //                                       fontSize: MediaQuery.of(
+              //                                                       context)
+              //                                                   .size
+              //                                                   .shortestSide <
+              //                                               600
+              //                                           ? 0.015 * screenWidth
+              //                                           : 0.05 * screenWidth,
+              //                                       fontWeight: FontWeight.w400,
+              //                                       color: AppColors.text,
+              //                                     ),
+              //                                   ),
+              //                                   TextSpan(
+              //                                     text: "Uttar Pradesh, India",
+              //                                     style: TextStyle(
+              //                                       fontSize: MediaQuery.of(
+              //                                                       context)
+              //                                                   .size
+              //                                                   .shortestSide <
+              //                                               600
+              //                                           ? 0.015 * screenWidth
+              //                                           : 0.05 * screenWidth,
+              //                                       fontWeight: FontWeight.w400,
+              //                                       color: AppColors.text,
+              //                                     ),
+              //                                   ),
+              //                                   WidgetSpan(
+              //                                     child: Container(width: 10),
+              //                                   ),
+              //                                   TextSpan(
+              //                                     text: "View to Map",
+              //                                     style: TextStyle(
+              //                                       fontSize: MediaQuery.of(
+              //                                                       context)
+              //                                                   .size
+              //                                                   .shortestSide <
+              //                                               600
+              //                                           ? 0.01 * screenWidth
+              //                                           : 0.05 * screenWidth,
+              //                                       fontWeight: FontWeight.w600,
+              //                                       color: AppColors.primary,
+              //                                     ),
+              //                                   ),
+              //                                 ],
+              //                               ),
+              //                             ),
+              //                             // Adjustments for item counts 2 and 4
+              //                             if (isEvenIndex)
+              //                               Padding(
+              //                                 padding: EdgeInsets.only(
+              //                                   left: 0.19 * screenWidth,
+              //                                   right: 0.02 * screenWidth,
+              //                                 ),
+              //                                 child: Row(
+              //                                   children: [
+              //                                     const SizedBox(width: 10),
+              //                                     Container(
+              //                                       width: MediaQuery.of(
+              //                                                       context)
+              //                                                   .size
+              //                                                   .shortestSide <
+              //                                               600
+              //                                           ? 0.1 * screenWidth
+              //                                           : 0.05 * screenWidth,
+              //                                       height: (MediaQuery.of(
+              //                                                       context)
+              //                                                   .size
+              //                                                   .shortestSide <
+              //                                               600)
+              //                                           ? 0.03 * screenWidth
+              //                                           : 0.2 * screenWidth,
+              //                                       // width: 91,
+              //                                       // height: 24,
+              //                                       decoration: BoxDecoration(
+              //                                         borderRadius:
+              //                                             BorderRadius.circular(
+              //                                                 5),
+              //                                         color: AppColors.primary
+              //                                             .withOpacity(0.1),
+              //                                       ),
+              //                                       child: Center(
+              //                                         child: Text(
+              //                                           "View Summary",
+              //                                           style: TextStyle(
+              //                                             // fontSize: 10,
+              //                                             fontSize: MediaQuery.of(
+              //                                                             context)
+              //                                                         .size
+              //                                                         .shortestSide <
+              //                                                     600
+              //                                                 ? 0.012 *
+              //                                                     screenWidth
+              //                                                 : 0.05 *
+              //                                                     screenWidth,
+              //                                             fontWeight:
+              //                                                 FontWeight.w400,
+              //                                           ),
+              //                                         ),
+              //                                       ),
+              //                                     ),
+              //                                     const SizedBox(width: 10),
+              //                                     Container(
+              //                                       width: MediaQuery.of(
+              //                                                       context)
+              //                                                   .size
+              //                                                   .shortestSide <
+              //                                               600
+              //                                           ? 0.08 * screenWidth
+              //                                           : 0.05 * screenWidth,
+              //                                       height: (MediaQuery.of(
+              //                                                       context)
+              //                                                   .size
+              //                                                   .shortestSide <
+              //                                               600)
+              //                                           ? 0.03 * screenWidth
+              //                                           : 0.2 * screenWidth,
+              //                                       // width: 70,
+              //                                       // height: 24,
+              //                                       decoration: BoxDecoration(
+              //                                         borderRadius:
+              //                                             BorderRadius.circular(
+              //                                                 5),
+              //                                         color: AppColors.reject
+              //                                             .withOpacity(0.1),
+              //                                       ),
+              //                                       child: Row(
+              //                                         mainAxisAlignment:
+              //                                             MainAxisAlignment
+              //                                                 .center,
+              //                                         children: [
+              //                                           Center(
+              //                                             child: Image.asset(
+              //                                               'assets/reject.png',
+              //                                             ),
+              //                                           ),
+              //                                           const SizedBox(
+              //                                               width: 5),
+              //                                           Text(
+              //                                             "Reject",
+              //                                             style: TextStyle(
+              //                                               fontSize: MediaQuery.of(
+              //                                                               context)
+              //                                                           .size
+              //                                                           .shortestSide <
+              //                                                       600
+              //                                                   ? 0.012 *
+              //                                                       screenWidth
+              //                                                   : 0.05 *
+              //                                                       screenWidth,
+              //                                               fontWeight:
+              //                                                   FontWeight.w400,
+              //                                               color: AppColors
+              //                                                   .reject,
+              //                                             ),
+              //                                           ),
+              //                                         ],
+              //                                       ),
+              //                                     ),
+              //                                     const SizedBox(width: 10),
+              //                                     Container(
+              //                                       width: MediaQuery.of(
+              //                                                       context)
+              //                                                   .size
+              //                                                   .shortestSide <
+              //                                               600
+              //                                           ? 0.08 * screenWidth
+              //                                           : 0.05 * screenWidth,
+              //                                       height: (MediaQuery.of(
+              //                                                       context)
+              //                                                   .size
+              //                                                   .shortestSide <
+              //                                               600)
+              //                                           ? 0.03 * screenWidth
+              //                                           : 0.2 * screenWidth,
+              //                                       decoration: BoxDecoration(
+              //                                         borderRadius:
+              //                                             BorderRadius.circular(
+              //                                                 5),
+              //                                         color: AppColors.accept
+              //                                             .withOpacity(0.1),
+              //                                       ),
+              //                                       child: Row(
+              //                                         mainAxisAlignment:
+              //                                             MainAxisAlignment
+              //                                                 .center,
+              //                                         children: [
+              //                                           Center(
+              //                                             child: Image.asset(
+              //                                               'assets/accept.png',
+              //                                             ),
+              //                                           ),
+              //                                           const SizedBox(
+              //                                               width: 5),
+              //                                           Text(
+              //                                             "Accept",
+              //                                             style: TextStyle(
+              //                                               fontSize: MediaQuery.of(
+              //                                                               context)
+              //                                                           .size
+              //                                                           .shortestSide <
+              //                                                       600
+              //                                                   ? 0.012 *
+              //                                                       screenWidth
+              //                                                   : 0.05 *
+              //                                                       screenWidth,
+              //                                               fontWeight:
+              //                                                   FontWeight.w400,
+              //                                               color: AppColors
+              //                                                   .accept,
+              //                                             ),
+              //                                           ),
+              //                                         ],
+              //                                       ),
+              //                                     ),
+              //                                   ],
+              //                                 ),
+              //                               ),
+
+              //                             if (!isEvenIndex) // Widgets for odd indices
+              //                               Padding(
+              //                                 padding: EdgeInsets.only(
+              //                                   left: 0.29 * screenWidth,
+              //                                   right: 0.02 * screenWidth,
+              //                                 ),
+              //                                 child: Row(
+              //                                   children: [
+              //                                     const SizedBox(width: 10),
+              //                                     Container(
+              //                                       width: MediaQuery.of(
+              //                                                       context)
+              //                                                   .size
+              //                                                   .shortestSide <
+              //                                               600
+              //                                           ? 0.1 * screenWidth
+              //                                           : 0.05 * screenWidth,
+              //                                       height: (MediaQuery.of(
+              //                                                       context)
+              //                                                   .size
+              //                                                   .shortestSide <
+              //                                               600)
+              //                                           ? 0.03 * screenWidth
+              //                                           : 0.2 * screenWidth,
+              //                                       // width: 91,
+              //                                       // height: 24,
+              //                                       decoration: BoxDecoration(
+              //                                         borderRadius:
+              //                                             BorderRadius.circular(
+              //                                                 5),
+              //                                         color: AppColors.primary
+              //                                             .withOpacity(0.1),
+              //                                       ),
+              //                                       child: Center(
+              //                                         child: Text(
+              //                                           "Finalize",
+              //                                           style: TextStyle(
+              //                                             // fontSize: 10,
+              //                                             fontSize: MediaQuery.of(
+              //                                                             context)
+              //                                                         .size
+              //                                                         .shortestSide <
+              //                                                     600
+              //                                                 ? 0.012 *
+              //                                                     screenWidth
+              //                                                 : 0.05 *
+              //                                                     screenWidth,
+              //                                             fontWeight:
+              //                                                 FontWeight.w700,
+              //                                           ),
+              //                                         ),
+              //                                       ),
+              //                                     ),
+              //                                     const SizedBox(width: 10),
+              //                                     Container(
+              //                                       // Widgets for odd indices
+              //                                       width: MediaQuery.of(
+              //                                                       context)
+              //                                                   .size
+              //                                                   .shortestSide <
+              //                                               600
+              //                                           ? 0.07 * screenWidth
+              //                                           : 0.05 * screenWidth,
+              //                                       height: (MediaQuery.of(
+              //                                                       context)
+              //                                                   .size
+              //                                                   .shortestSide <
+              //                                               600)
+              //                                           ? 0.03 * screenWidth
+              //                                           : 0.2 * screenWidth,
+              //                                       // width: 50,
+              //                                       // height: 24,
+              //                                       decoration: BoxDecoration(
+              //                                         borderRadius:
+              //                                             BorderRadius.circular(
+              //                                                 5),
+              //                                         color: AppColors.edit
+              //                                             .withOpacity(0.2),
+              //                                       ),
+              //                                       child: Row(
+              //                                         mainAxisAlignment:
+              //                                             MainAxisAlignment
+              //                                                 .center,
+              //                                         children: [
+              //                                           GestureDetector(
+              //                                             onTap: () {
+              //                                               Get.toNamed(
+              //                                                   RoutesClass
+              //                                                       .editscreen);
+              //                                             },
+              //                                             child: const Text(
+              //                                               "Edit",
+              //                                               style: TextStyle(
+              //                                                 fontSize: 10,
+              //                                                 fontWeight:
+              //                                                     FontWeight
+              //                                                         .w700,
+              //                                                 color: AppColors
+              //                                                     .text,
+              //                                               ),
+              //                                             ),
+              //                                           ),
+              //                                         ],
+              //                                       ),
+              //                                     ),
+              //                                   ],
+              //                                 ),
+              //                               ),
+              //                           ],
+              //                         ),
+              //                       ),
+              //                     ],
+              //                   ),
+              //                 ],
+              //               ),
+              //             ],
+              //           ),
+              //         ),
+              //       );
+              //     },
+              //   ),
+              // ),
+            ],
+          ),
         ),
       ),
     );
