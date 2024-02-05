@@ -113,7 +113,7 @@ class _DependenciesState extends State<Dependencies> {
               ],
             ),
             const SizedBox(
-              width: 83,
+              width: 82,
             ),
             Column(
               children: [
@@ -169,7 +169,7 @@ class _DependenciesState extends State<Dependencies> {
                           color: AppColors.white,
                         ),
                       ),
-                     const Divider(
+                      const Divider(
                         color: AppColors.white,
                         height: 0,
                       ),
@@ -191,7 +191,8 @@ class _DependenciesState extends State<Dependencies> {
                           size: 12,
                           color: AppColors.white,
                         ),
-                      ), const Divider(
+                      ),
+                      const Divider(
                         color: AppColors.white,
                         height: 0,
                       ),
@@ -213,7 +214,8 @@ class _DependenciesState extends State<Dependencies> {
                           size: 12,
                           color: AppColors.white,
                         ),
-                      ), const Divider(
+                      ),
+                      const Divider(
                         color: AppColors.white,
                         height: 0,
                       ),
@@ -236,7 +238,7 @@ class _DependenciesState extends State<Dependencies> {
                           color: AppColors.white,
                         ),
                       ),
-                       const Divider(
+                      const Divider(
                         color: AppColors.white,
                         height: 0,
                       ),
@@ -251,96 +253,3 @@ class _DependenciesState extends State<Dependencies> {
     );
   }
 }
-//         child: Column(
-//           children: [
-//             Row(
-//               children: [
-//                 Padding(
-//                   padding: EdgeInsets.only(
-//                     left: 0.09 * screenWidth,
-//                     top: 0.01 * screenWidth,
-//                   ),
-//                   child: Container(
-//                     // width: 477,
-//                     // height: 25,
-//                     width: MediaQuery.of(context).size.shortestSide < 600
-//                         ? 0.6 * screenWidth
-//                         : 0.05 * screenWidth,
-//                     height: MediaQuery.of(context).size.shortestSide < 600
-//                         ? 0.075 * screenHeight
-//                         : 0.05 * screenHeight,
-
-//                     child: Text(
-//                       "Description",
-//                       style: TextStyle(
-//                         fontSize: 0.015 * screenWidth,
-//                         //fontSize: 12,
-//                         fontWeight: FontWeight.w600,
-//                         color: AppColors.text,
-//                       ),
-//                     ),
-//                   ),
-//                 ),
-//               ],
-//             ),
-//             // Padding(
-//             //   padding: EdgeInsets.only(
-//             //     left: 0.09 * screenWidth,
-//             //   ),
-//             //   child: Row(
-//             //     children: [
-//             //       Container(
-//             //         width: MediaQuery.of(context).size.shortestSide < 600
-//             //             ? 0.6 * screenWidth
-//             //             : 0.05 * screenWidth,
-//             //         height: MediaQuery.of(context).size.shortestSide < 600
-//             //             ? 0.18 * screenHeight
-//             //             : 0.05 * screenHeight,
-//             //         // height: 73,
-//             //         decoration: BoxDecoration(
-//             //           borderRadius: BorderRadius.circular(
-//             //             3,
-//             //           ),
-//             //           border: Border.all(
-//             //             color: AppColors.divider.withOpacity(0.5),
-//             //           ),
-//             //         ),
-//             //         child: TextField(
-//             //           maxLines: 4,
-//             //           minLines: 3,
-//             //           decoration: InputDecoration(
-//             //             hintText: 'Write Decsription',
-//             //             hintStyle: TextStyle(
-//             //               fontSize: 10,
-//             //               fontWeight: FontWeight.w400,
-//             //               color: AppColors.text.withOpacity(
-//             //                 0.3,
-//             //               ),
-//             //             ),
-//             //             border: InputBorder.none,
-//             //             contentPadding: const EdgeInsets.only(
-//             //               left: 10,
-//             //             ),
-//             //           ),
-//             //         ),
-//             //       ),
-//             //     ],
-//             //   ),
-//             // ),
-//             // Padding(
-//             //   padding: EdgeInsets.only(
-//             //     left: 0.09 * screenWidth,
-//             //     top: 0.05 * screenHeight,
-//             //   ),
-//             //   child: Row(
-//             //     children: [
-//             //       CameraModule(),
-//             //     ],
-//             //   ),
-//             // )
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
