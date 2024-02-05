@@ -62,18 +62,32 @@ class _CameraModuleState extends State<CameraModule> {
                   ),
                 );
               },
-              child: Container(
-                height: 101,
-                width: 105,
-                decoration: BoxDecoration(
-                  color: AppColors.imagebox,
-                  borderRadius: BorderRadius.circular(3),
+             child: Column(
+                    //mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text(
+                        "Photos",
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
+                        ),
+                      ),
+                      Container(
+                        height: 101,
+                        width: 105,
+                        decoration: BoxDecoration(
+                          color: AppColors.imagebox,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                        child: Image.asset(
+                          "assets/camera.png",
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                child: Image.asset(
-                  "assets/camera.png",
-                ),
-              ),
-            ),
+              
             const SizedBox(width: 20),
             for (int i = 0; i < 3; i++)
               Container(

@@ -142,10 +142,9 @@ class Inspector extends StatelessWidget {
           ),
         ),
         body: DefaultTabController(
-          length: 3, // Number of tabs
+          length: 3,
           child: Column(
             children: [
-              // ... (existing code for search field, create new button, and notifications)
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -185,28 +184,28 @@ class Inspector extends StatelessWidget {
                   ),
                 ],
               ),
-             Expanded(
-               child: TabBarView(
-                           children: [
-                // In Progress Tab
-              Inprogress(),
-                // Finalized Tab
-                Container(
-                  color: Colors.blue, // Replace with your content
-                  child: Center(
-                    child: Text("Finalized Content"),
-                  ),
+              Expanded(
+                child: TabBarView(
+                  children: [
+                    // In Progress Tab
+                    const Inprogress(),
+                    // Finalized Tab
+                    Container(
+                      color: Colors.blue, // Replace with your content
+                      child: const Center(
+                        child: Text("Finalized Content"),
+                      ),
+                    ),
+                    // Templates Tab
+                    Container(
+                      color: Colors.green, // Replace with your content
+                      child: const Center(
+                        child: Text("Templates Content"),
+                      ),
+                    ),
+                  ],
                 ),
-                // Templates Tab
-                Container(
-                  color: Colors.green, // Replace with your content
-                  child: Center(
-                    child: Text("Templates Content"),
-                  ),
-                ),
-                           ],
-                         ),
-             ),
+              ),
               // Expanded(
               //   child: ListView.builder(
               //     shrinkWrap: true,
