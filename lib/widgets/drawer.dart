@@ -53,19 +53,19 @@ class MyDrawer extends StatelessWidget {
                         top: 0.035 * screenWidth,
                       ),
                       child: CircleAvatar(
-                        radius: 0.02 * screenWidth,
+                        radius: 0.018 * screenWidth,
                         backgroundImage:
                             const AssetImage("assets/profile_pic.png"),
                       ),
                     ),
-                    const SizedBox(
-                      height: 5,
+                     SizedBox(
+                      height: 0.003 * screenWidth,
                     ),
                     Text(
                       'Daniel Christiania',
                       style: TextStyle(
                         color: AppColors.text,
-                        fontSize: 0.015 * screenWidth,
+                        fontSize: 0.0135 * screenWidth,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -74,7 +74,7 @@ class MyDrawer extends StatelessWidget {
               ),
               Divider(
                 color: AppColors.line.withOpacity(0.3),
-                height: 2,
+                height: 0,
               ),
               for (var item in items)
                 Column(
@@ -122,7 +122,7 @@ class MyDrawer extends StatelessWidget {
                 ),
               SizedBox(
                 height: MediaQuery.of(context).size.shortestSide < 600
-                    ? 0.06 * screenHeight
+                    ? 0.03 * screenHeight
                     : 0.05 * screenHeight,
               ),
               Container(
@@ -154,17 +154,17 @@ class MyDrawer extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(
-                      height: MediaQuery.of(context).size.shortestSide < 600
-                          ? 0.01 * screenHeight
-                          : 0.05 * screenHeight,
-                    ),
+                    // SizedBox(
+                    //   height: MediaQuery.of(context).size.shortestSide < 600
+                    //       ? 0.01 * screenHeight
+                    //       : 0.05 * screenHeight,
+                    // ),
                     Container(
                       width: MediaQuery.of(context).size.shortestSide < 600
                           ? 0.125 * screenWidth
                           : 0.05 * screenWidth,
                       height: MediaQuery.of(context).size.shortestSide < 600
-                          ? 0.013 * screenHeight
+                          ? 0.014 * screenHeight
                           : 0.05 * screenHeight,
                       child: LinearProgressIndicator(
                         borderRadius: BorderRadius.circular(5),
@@ -184,17 +184,18 @@ class MyDrawer extends StatelessWidget {
                       'Utilization',
                       style: TextStyle(
                         fontWeight: FontWeight.w400,
+                        //fontSize: 7
                         fontSize: 0.009 * screenWidth,
                       ),
                     ),
                   ],
                 ),
               ),
-              SizedBox(
-                height: MediaQuery.of(context).size.shortestSide < 600
-                    ? 0.0 * screenHeight
-                    : 0.05 * screenHeight,
-              ),
+              // SizedBox(
+              //   height: MediaQuery.of(context).size.shortestSide < 600
+              //       ? 0.0 * screenHeight
+              //       : 0.05 * screenHeight,
+              // ),
               Padding(
                 padding: EdgeInsets.only(
                   left: 0.035 * screenWidth,

@@ -4,6 +4,7 @@ import 'package:fabioo/pages/inspectorpage/inspector_page.dart';
 import 'package:fabioo/pages/login/login_page.dart';
 import 'package:fabioo/pages/notification/notifications.dart';
 import 'package:fabioo/pages/support/contacts.dart';
+import 'package:fabioo/pages/tabpages/Dependencies/dependencies.dart';
 import 'package:fabioo/pages/tabpages/basic/fascade.dart';
 import 'package:fabioo/pages/tabpages/basic/keys.dart';
 import 'package:fabioo/pages/tabpages/general/general.dart';
@@ -27,6 +28,7 @@ class RoutesClass {
   static String generalinformation="/generalinformation";
   static String fascade="/fascade";
   static String keys="/keys";
+  static String dependency="/dependency";
   
 
   static String getHomeRoute() => home;
@@ -44,5 +46,6 @@ class RoutesClass {
     GetPage(name: generalinformation, page: ()=>const GeneralInformation()),
      GetPage(name: fascade, page: ()=>const Fascade()),
       GetPage(name: keys, page: ()=>const Keys()),
+      GetPage(name: dependency, page: ()=>const Dependencies()),
   ];
 }

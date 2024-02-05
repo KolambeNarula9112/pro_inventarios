@@ -3,8 +3,10 @@ import 'package:fabioo/pages/tabpages/Dependencies/dependencies.dart';
 import 'package:fabioo/pages/tabpages/basic/basic.dart';
 import 'package:fabioo/pages/tabpages/general/general.dart';
 import 'package:fabioo/pages/tabpages/summary/summary.dart';
+import 'package:fabioo/routes.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class TabContent extends StatefulWidget {
   const TabContent({Key? key}) : super(key: key);
@@ -92,7 +94,6 @@ class _TabContentState extends State<TabContent>
                     text: "Non-Conformities",
                   ),
                 ],
-                
               ),
             ),
           ),
@@ -102,8 +103,8 @@ class _TabContentState extends State<TabContent>
               children: [
                 const GeneralInformation(),
                 const Basic(),
-             Dependencies(),
-               Summary(),
+                Dependencies(),
+                Summary(),
                 Container(
                   alignment: Alignment.center,
                   child: const Text("Non-Conformities Content"),
@@ -116,5 +117,3 @@ class _TabContentState extends State<TabContent>
     );
   }
 }
-
-
