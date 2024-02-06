@@ -88,7 +88,7 @@ class _CameraModuleState extends State<CameraModule> {
                   ),
                 ),
               
-            const SizedBox(width: 20),
+            const SizedBox(width: 10),
             for (int i = 0; i < 3; i++)
               Container(
                 padding: EdgeInsets.only(
@@ -97,8 +97,8 @@ class _CameraModuleState extends State<CameraModule> {
                 child: Column(
                   children: [
                     Container(
-                      height: 101,
-                      width: 105,
+                      height: 100,
+                      width: 102,
                       child: capturedFiles[i] != null
                           ? (capturedFiles[i]!.path.endsWith('.mp4')
                               ? VideoPlayerWidget(
@@ -124,8 +124,8 @@ class _CameraModuleState extends State<CameraModule> {
                 child: Column(
                   children: [
                     Container(
-                      height: 101,
-                      width: 105,
+                      height: 100,
+                      width: 102,
                       child: capturedFiles[i] != null
                           ? (capturedFiles[i]!.path.endsWith('.mp4')
                               ? VideoPlayerWidget(

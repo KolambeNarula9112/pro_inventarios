@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../../../component/camera/camera_modeule.dart';
 import '../../../component/popupmenu/popup_dependency.dart';
 import '../../../theme/color.dart';
 import 'dart:math' as math;
@@ -18,6 +19,8 @@ class _SaleTVPageState extends State<SaleTVPage> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       body: Row(
         children: [
@@ -82,10 +85,11 @@ class _SaleTVPageState extends State<SaleTVPage> {
             ],
           ),
           Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
                 height: 70,
-                width: 450,
+                width: 460,
                 color: Colors.amber,
                 child: Row(
                   children: [
@@ -100,7 +104,9 @@ class _SaleTVPageState extends State<SaleTVPage> {
                         color: AppColors.text,
                       ),
                     ),
-                    const SizedBox(width: 150,),
+                    const SizedBox(
+                      width: 150,
+                    ),
                     const Padding(
                       padding: EdgeInsets.only(
                         // left: 20,
@@ -114,23 +120,157 @@ class _SaleTVPageState extends State<SaleTVPage> {
                         ),
                       ),
                     ),
-                      const SizedBox(width: 150,),
-                      Padding(
+                    const SizedBox(
+                      width: 150,
+                    ),
+                    Padding(
                       padding: const EdgeInsets.only(
                         // left: 20,
                         top: 20,
                       ),
-                     child: Image.asset(
-                          "assets/attachment.png",
-                          height: 20 ,
-                          
-                        ),
-                    )
+                      child: Image.asset(
+                        "assets/attachment.png",
+                        height: 20,
+                      ),
+                    ),
                   ],
                 ),
+              ),
+              Row(
+                children: [
+                  Container(
+                    width: 460,
+                    height: 340,
+                    //color: Colors.red,
+                    child: DefaultTabController(
+                      length: 2, // Number of tabs
+                      child: Column(
+                        children: [
+                          const TabBar(
+                            indicatorColor: AppColors.primary,
+                            tabs: [
+                              Tab(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(Icons.camera_alt),
+                                    SizedBox(width: 5),
+                                    Text('Camera'),
+                                  ],
+                                ),
+                              ),
+                              Tab(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(Icons.camera_alt),
+                                    SizedBox(width: 5),
+                                    Text('Non-Conformities'),
+                                  ],
+                                ),
+                              ),
+                            ],
+                            labelColor:
+                                AppColors.primary, // Color of selected tab text
+                          ),
+                          Expanded(
+                            child: TabBarView(
+                              children: [
+                                ListView(
+                                  children: [
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: EdgeInsets.only(
+                                            left: 0.02 * screenWidth,
+                                          ),
+                                          child: Text(
+                                            "Description",
+                                            style: TextStyle(
+                                              fontSize: 0.015 * screenWidth,
+                                              fontWeight: FontWeight.w400,
+                                              color: Colors.black,
+                                            ),
+                                          ),
+                                        ),
+                                        Padding(
+                                          padding: EdgeInsets.only(
+                                            left: 0.02 * screenWidth,
+                                            top: 10,
+                                          ),
+                                          child: Stack(
+                                            children: [
+                                              Container(
+                                                width: MediaQuery.of(context)
+                                                            .size
+                                                            .shortestSide <
+                                                        600
+                                                    ? 0.55 * screenWidth
+                                                    : 0.05 * screenWidth,
+                                                height: MediaQuery.of(context)
+                                                            .size
+                                                            .shortestSide <
+                                                        600
+                                                    ? 0.18 * screenHeight
+                                                    : 0.05 * screenHeight,
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
+                                                  border: Border.all(
+                                                    color: AppColors.divider
+                                                        .withOpacity(0.5),
+                                                  ),
+                                                ),
+                                                child: TextField(
+                                                  maxLines: 4,
+                                                  minLines: 3,
+                                                  decoration: InputDecoration(
+                                                    hintText:
+                                                        'Write Description',
+                                                    hintStyle: TextStyle(
+                                                      fontSize: 10,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: AppColors.text
+                                                          .withOpacity(0.3),
+                                                    ),
+                                                    border: InputBorder.none,
+                                                    contentPadding:
+                                                        const EdgeInsets.only(
+                                                      left: 10,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(left: 15),
+                                          child: CameraModule(),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                const Center(
+                                  child: Text(
+                                    'Content for Tab 2',
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               )
             ],
-          )
+          ),
         ],
       ),
     );
@@ -168,8 +308,3 @@ class _SaleTVPageState extends State<SaleTVPage> {
     );
   }
 }
-
-
-//  Transform(
-//                     alignment: Alignment.center,
-//                     transform: Matrix4.rotationY(math.pi),
