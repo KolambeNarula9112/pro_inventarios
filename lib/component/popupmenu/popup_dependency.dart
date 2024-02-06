@@ -26,15 +26,15 @@ class PopupMenuWidget {
         0,
       ),
       items: [
-              buildPopupMenuItem(
+        buildPopupMenuItem(
           'Editor',
           Icons.more_vert, // Leading icon for Editor
-          Icons.check,     // Trailing icon for Editor
+          Icons.check, // Trailing icon for Editor
           Options.copy.index,
           hasTrailingIcon: true,
           hasLeadingIcon: true,
         ),
-         buildPopupMenuItem(
+        buildPopupMenuItem(
           'Sale TV',
           null,
           Icons.arrow_forward_ios,
@@ -91,15 +91,15 @@ class PopupMenuWidget {
           Row(
             children: [
               if (hasCheckbox)
-               const Padding(
-                 padding:  EdgeInsets.only(left: 8),
-                 child: Icon(
-                   Icons.check_box_outline_blank,
-                   color: AppColors.white,
-                   size: 10,
-                 ),
-               ),
-                if (hasLeadingIcon)
+                const Padding(
+                  padding: EdgeInsets.only(left: 8),
+                  child: Icon(
+                    Icons.check_box_outline_blank,
+                    color: AppColors.white,
+                    size: 10,
+                  ),
+                ),
+              if (hasLeadingIcon)
                 Expanded(
                   flex: 1,
                   child: Row(
@@ -117,14 +117,15 @@ class PopupMenuWidget {
                 child: Text(
                   title,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.white,
-                    fontSize: 12,
+                    fontSize: title == 'Editor'
+                        ? 12
+                        : 10, // Different font sizes based on title
                     fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
-              
               if (hasTrailingIcon && trailingIcon != null)
                 Expanded(
                   flex: 1,
@@ -140,11 +141,17 @@ class PopupMenuWidget {
                 ),
             ],
           ),
-          if (title == 'Editor')
-            const Divider(
-              color: AppColors.white,
-              height: 10,
-            ),
+          // if (title == 'Editor')
+          //   const Divider(
+          //     color: AppColors.white,
+          //     height: 10,
+          //   ),
+          Divider(
+            color: title == "Editor" //AppColors.white,
+                ? AppColors.white
+                : AppColors.white.withOpacity(0.5),
+            height: title == "Editor" ? 1 : 0.5,
+          ),
         ],
       ),
     );
