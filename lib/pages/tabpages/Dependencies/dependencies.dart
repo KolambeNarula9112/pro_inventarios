@@ -1,3 +1,4 @@
+import 'package:fabioo/component/popupmenu/popup_dependency.dart';
 import 'package:fabioo/routes.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
@@ -44,7 +45,6 @@ class _DependenciesState extends State<Dependencies> {
                 Padding(
                   padding: EdgeInsets.only(
                     left: 0.09 * screenWidth,
-                    top: 0.01 * screenWidth,
                   ),
                   child: Container(
                     width: MediaQuery.of(context).size.shortestSide < 600
@@ -68,35 +68,39 @@ class _DependenciesState extends State<Dependencies> {
                   padding: EdgeInsets.only(
                     left: 0.09 * screenWidth,
                   ),
-                  child: Container(
-                    width: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.6 * screenWidth
-                        : 0.05 * screenWidth,
-                    height: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.18 * screenHeight
-                        : 0.05 * screenHeight,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(3),
-                      border: Border.all(
-                        color: AppColors.divider.withOpacity(0.5),
-                      ),
-                    ),
-                    child: TextField(
-                      maxLines: 4,
-                      minLines: 3,
-                      decoration: InputDecoration(
-                        hintText: 'Write Description',
-                        hintStyle: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.text.withOpacity(0.3),
+                  child: Stack(
+                    children: [
+                      Container(
+                        width: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.6 * screenWidth
+                            : 0.05 * screenWidth,
+                        height: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.18 * screenHeight
+                            : 0.05 * screenHeight,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(3),
+                          border: Border.all(
+                            color: AppColors.divider.withOpacity(0.5),
+                          ),
                         ),
-                        border: InputBorder.none,
-                        contentPadding: const EdgeInsets.only(
-                          left: 10,
+                        child: TextField(
+                          maxLines: 4,
+                          minLines: 3,
+                          decoration: InputDecoration(
+                            hintText: 'Write Description',
+                            hintStyle: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.text.withOpacity(0.3),
+                            ),
+                            border: InputBorder.none,
+                            contentPadding: const EdgeInsets.only(
+                              left: 10,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
                 ),
                 Padding(
@@ -113,14 +117,14 @@ class _DependenciesState extends State<Dependencies> {
               ],
             ),
             const SizedBox(
-              width: 82,
+              width: 51,
             ),
             Column(
               children: [
                 Container(
                   color: AppColors.dependency,
                   width: 180,
-                  height: 320,
+                  height: 350,
                   child: ListView(
                     children: [
                       ListTile(
@@ -132,12 +136,17 @@ class _DependenciesState extends State<Dependencies> {
                           horizontal: 0,
                           vertical: -4,
                         ),
-                        title: const Text(
-                          'Dependencies',
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
+                        title: GestureDetector(
+                          onTap: () {
+                            PopupMenuWidget.showPopupMenu(context);
+                          },
+                          child: const Text(
+                            'Dependencies',
+                            style: TextStyle(
+                              color: AppColors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                         trailing: Image.asset(
@@ -244,10 +253,23 @@ class _DependenciesState extends State<Dependencies> {
                       ),
                     ],
                   ),
-                )
+                ),
               ],
             ),
           ],
+        ),
+      ),
+      floatingActionButton: SizedBox(
+        height: 34,
+        width: 34,
+        child: FloatingActionButton(
+          onPressed: () {},
+          backgroundColor: AppColors.primary,
+
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(100.0),
+          ),
+          child: const Icon(Icons.add), // Set the desired color
         ),
       ),
     );

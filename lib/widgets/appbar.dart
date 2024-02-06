@@ -8,13 +8,17 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   const MyAppBar({required this.title});
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize =>
+      const Size.fromHeight(60.0); // Set your preferred height
 
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
+
     return AppBar(
+      toolbarHeight: 60,
+      // backgroundColor: Colors.green,
       title: Row(
         children: [
           GestureDetector(
