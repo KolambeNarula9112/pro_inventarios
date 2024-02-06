@@ -141,11 +141,6 @@ class PopupMenuWidget {
                 ),
             ],
           ),
-          // if (title == 'Editor')
-          //   const Divider(
-          //     color: AppColors.white,
-          //     height: 10,
-          //   ),
           Divider(
             color: title == "Editor" //AppColors.white,
                 ? AppColors.white

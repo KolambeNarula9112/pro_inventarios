@@ -1,4 +1,5 @@
 import 'package:fabioo/component/popupmenu/popup_dependency.dart';
+import 'package:fabioo/pages/tabpages/Dependencies/saletv.dart';
 import 'package:fabioo/routes.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
@@ -159,20 +160,28 @@ class _DependenciesState extends State<Dependencies> {
                         color: AppColors.white,
                         height: 0,
                       ),
-                      const ListTile(
-                        visualDensity: VisualDensity(
+                      ListTile(
+                        visualDensity: const VisualDensity(
                           horizontal: 0,
                           vertical: -4,
                         ),
-                        title: Text(
-                          'Sale TV',
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
+                        title: GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => const SaleTVPage()));
+                          },
+                          child: const Text(
+                            'Sale TV',
+                            style: TextStyle(
+                              color: AppColors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                            ),
                           ),
                         ),
-                        trailing: Icon(
+                        trailing: const Icon(
                           Icons.arrow_forward_ios,
                           size: 12,
                           color: AppColors.white,
