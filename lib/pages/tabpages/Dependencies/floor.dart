@@ -1,7 +1,9 @@
+import 'package:fabioo/component/popupmenu/pop_character.dart';
 import 'package:flutter/material.dart';
 
 import '../../../component/camera/camera_modeule.dart';
 import '../../../theme/color.dart';
+
 
 class Floor extends StatefulWidget {
   const Floor({super.key});
@@ -152,10 +154,9 @@ class _FloorState extends State<Floor> {
                             //labelPadding: const EdgeInsets.symmetric(horizontal: 0),
                             labelPadding:
                                 EdgeInsets.zero, // Remove label padding
-                            indicatorColor: AppColors.text,
+                            indicatorColor: AppColors.primary,
                             indicatorPadding: const EdgeInsets.only(
                               right: 10,
-                              
                             ),
                             padding: const EdgeInsets.only(left: 25, right: 25),
 
@@ -221,6 +222,7 @@ class _FloorState extends State<Floor> {
                               ),
                             ],
                             labelColor: AppColors.primary,
+                            
                             //indicatorSize: TabBarIndicatorSize.label, // Set the indicator size to match the tab's label
                           ),
                           Expanded(
@@ -314,9 +316,52 @@ class _FloorState extends State<Floor> {
                                     ),
                                   ],
                                 ),
-                                const Center(
-                                  child: Text(
-                                    'Content for Tab 2',
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 90),
+                                  child: Column(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: [
+                                      Text(
+                                        'No Data Available',
+                                        style: TextStyle(
+                                          fontSize: 30,
+                                          fontWeight: FontWeight.w400,
+                                          color:
+                                              AppColors.text.withOpacity(0.2),
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        height: 40,
+                                      ),
+                                      GestureDetector(
+                                        onTap: () {
+                                          PopupDialog.show(context);
+                                        },
+                                        child: Container(
+                                          // Add the container below the text
+                                          width: 160,
+                                          height: 40,
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              5,
+                                            ),
+                                            color: AppColors.primary,
+                                          ),
+
+                                          child: const Center(
+                                            child: Text(
+                                              "Add",
+                                              style: TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w700,
+                                                color: AppColors.text,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                                 const Center(
