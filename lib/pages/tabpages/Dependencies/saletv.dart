@@ -1,11 +1,7 @@
-import 'dart:math';
-
+import 'package:fabioo/component/camera/camera_modeule.dart';
+import 'package:fabioo/pages/tabpages/Dependencies/floor.dart';
+import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
-
-import '../../../component/camera/camera_modeule.dart';
-import '../../../component/popupmenu/popup_dependency.dart';
-import '../../../theme/color.dart';
-import 'dart:math' as math;
 
 class SaleTVPage extends StatefulWidget {
   const SaleTVPage({Key? key}) : super(key: key);
@@ -15,7 +11,8 @@ class SaleTVPage extends StatefulWidget {
 }
 
 class _SaleTVPageState extends State<SaleTVPage> {
-  String selectedItem = '';
+  List<String> selectedItems = [];
+  String? selectedItem;
 
   @override
   Widget build(BuildContext context) {
@@ -59,24 +56,24 @@ class _SaleTVPageState extends State<SaleTVPage> {
                       color: Colors.white,
                       height: 0,
                     ),
-                    buildListItem('Sale TV'),
+                    buildDependency('Sale TV'),
                     Divider(
-                      color: AppColors.white.withOpacity(0.5),
+                      color: Colors.white.withOpacity(0.5),
                       height: 0,
                     ),
-                    buildListItem('Bedroom 2'),
+                    buildDependency('Bedroom 2'),
                     Divider(
-                      color: AppColors.white.withOpacity(0.5),
+                      color: Colors.white.withOpacity(0.5),
                       height: 0,
                     ),
-                    buildListItem('Kitchen'),
+                    buildDependency('Kitchen'),
                     Divider(
-                      color: AppColors.white.withOpacity(0.5),
+                      color: Colors.white.withOpacity(0.5),
                       height: 0,
                     ),
-                    buildListItem('Bathroom 1'),
+                    buildDependency('Bathroom 1'),
                     Divider(
-                      color: AppColors.white.withOpacity(0.5),
+                      color: Colors.white.withOpacity(0.5),
                       height: 0,
                     ),
                   ],
@@ -90,7 +87,6 @@ class _SaleTVPageState extends State<SaleTVPage> {
               Container(
                 height: 70,
                 width: 460,
-                color: Colors.amber,
                 child: Row(
                   children: [
                     Padding(
@@ -101,7 +97,7 @@ class _SaleTVPageState extends State<SaleTVPage> {
                       child: Image.asset(
                         "assets/backarrow.png",
                         height: 18,
-                        color: AppColors.text,
+                        color: Colors.black,
                       ),
                     ),
                     const SizedBox(
@@ -141,9 +137,8 @@ class _SaleTVPageState extends State<SaleTVPage> {
                   Container(
                     width: 460,
                     height: 340,
-                    //color: Colors.red,
                     child: DefaultTabController(
-                      length: 2, // Number of tabs
+                      length: 2,
                       child: Column(
                         children: [
                           const TabBar(
@@ -170,8 +165,7 @@ class _SaleTVPageState extends State<SaleTVPage> {
                                 ),
                               ),
                             ],
-                            labelColor:
-                                AppColors.primary, // Color of selected tab text
+                            labelColor: AppColors.primary,
                           ),
                           Expanded(
                             child: TabBarView(
@@ -207,7 +201,7 @@ class _SaleTVPageState extends State<SaleTVPage> {
                                                             .size
                                                             .shortestSide <
                                                         600
-                                                    ? 0.55 * screenWidth
+                                                    ? 0.49 * screenWidth
                                                     : 0.05 * screenWidth,
                                                 height: MediaQuery.of(context)
                                                             .size
@@ -219,7 +213,7 @@ class _SaleTVPageState extends State<SaleTVPage> {
                                                   borderRadius:
                                                       BorderRadius.circular(5),
                                                   border: Border.all(
-                                                    color: AppColors.divider
+                                                    color: Colors.black
                                                         .withOpacity(0.5),
                                                   ),
                                                 ),
@@ -233,7 +227,7 @@ class _SaleTVPageState extends State<SaleTVPage> {
                                                       fontSize: 10,
                                                       fontWeight:
                                                           FontWeight.w400,
-                                                      color: AppColors.text
+                                                      color: Colors.black
                                                           .withOpacity(0.3),
                                                     ),
                                                     border: InputBorder.none,
@@ -250,7 +244,10 @@ class _SaleTVPageState extends State<SaleTVPage> {
                                         Padding(
                                           padding:
                                               const EdgeInsets.only(left: 15),
-                                          child: CameraModule(),
+                                          child: Container(
+                                            // your CameraModule widget here
+                                            child: CameraModule(),
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -312,24 +309,32 @@ class _SaleTVPageState extends State<SaleTVPage> {
                       color: Colors.white,
                       height: 0,
                     ),
-                    buildListItem('Floor'),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => const Floor()));
+                      },
+                      child: buildItems('Floor'),
+                    ),
                     Divider(
-                      color: AppColors.white.withOpacity(0.5),
+                      color: Colors.white.withOpacity(0.5),
                       height: 0,
                     ),
-                    buildListItem('Wall'),
+                    buildItems('Wall'),
                     Divider(
-                      color: AppColors.white.withOpacity(0.5),
+                      color: Colors.white.withOpacity(0.5),
                       height: 0,
                     ),
-                    buildListItem('Ceiling'),
+                    buildItems('Ceiling'),
                     Divider(
-                      color: AppColors.white.withOpacity(0.5),
+                      color: Colors.white.withOpacity(0.5),
                       height: 0,
                     ),
-                    buildListItem("Condition"),
+                    buildItems("Condition"),
                     Divider(
-                      color: AppColors.white.withOpacity(0.5),
+                      color: Colors.white.withOpacity(0.5),
                       height: 0,
                     ),
                   ],
@@ -339,7 +344,7 @@ class _SaleTVPageState extends State<SaleTVPage> {
           ),
         ],
       ),
-       floatingActionButton: SizedBox(
+      floatingActionButton: SizedBox(
         height: 34,
         width: 34,
         child: FloatingActionButton(
@@ -349,13 +354,13 @@ class _SaleTVPageState extends State<SaleTVPage> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(100.0),
           ),
-          child: const Icon(Icons.add), // Set the desired color
+          child: const Icon(Icons.add,), // Set the desired color
         ),
       ),
     );
   }
 
-  Widget buildListItem(String item) {
+  Widget buildDependency(String item) {
     bool isSelected = selectedItem == item;
     return ListTile(
       visualDensity: const VisualDensity(
@@ -371,12 +376,40 @@ class _SaleTVPageState extends State<SaleTVPage> {
         child: Text(
           item,
           style: TextStyle(
-              color: isSelected ? AppColors.primary : AppColors.white,
-              fontSize: 14, // Change font size to 20 if selected
-              fontWeight: isSelected
-                  ? FontWeight.w700
-                  : FontWeight.w400 //FontWeight.w700,
-              ),
+            color: isSelected ? AppColors.primary : AppColors.white,
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+      trailing: Icon(
+        Icons.arrow_forward_ios,
+        size: 12,
+        color: isSelected ? AppColors.primary : AppColors.white,
+      ),
+    );
+  }
+
+  Widget buildItems(String item) {
+    bool isSelected = selectedItem == item;
+    return ListTile(
+      visualDensity: const VisualDensity(
+        horizontal: 0,
+        vertical: -4,
+      ),
+      title: GestureDetector(
+        onTap: () {
+          setState(() {
+            selectedItem = item;
+          });
+        },
+        child: Text(
+          item,
+          style: TextStyle(
+            color: isSelected ? AppColors.primary : AppColors.white,
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
       trailing: Icon(
