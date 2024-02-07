@@ -87,7 +87,7 @@ class _FloorState extends State<Floor> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                height: 70,
+                height: 67,
                 width: 430,
                 child: Row(
                   children: [
@@ -134,40 +134,94 @@ class _FloorState extends State<Floor> {
                   ],
                 ),
               ),
+              Container(
+                width: 430,
+                color: AppColors.line.withOpacity(0.3),
+                height: 2,
+              ),
               Row(
                 children: [
                   Container(
                     width: 430,
                     height: 340,
                     child: DefaultTabController(
-                      length: 2,
+                      length: 3,
                       child: Column(
                         children: [
-                          const TabBar(
-                            indicatorColor: AppColors.primary,
+                          TabBar(
+                            //labelPadding: const EdgeInsets.symmetric(horizontal: 0),
+                            labelPadding:
+                                EdgeInsets.zero, // Remove label padding
+                            indicatorColor: AppColors.text,
+                            indicatorPadding: const EdgeInsets.only(
+                              right: 10,
+                              
+                            ),
+                            padding: const EdgeInsets.only(left: 25, right: 25),
+
                             tabs: [
-                              Tab(
+                              const Tab(
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  //mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(Icons.camera_alt),
+                                    Icon(
+                                      Icons.camera_alt,
+                                      size: 16,
+                                    ),
                                     SizedBox(width: 5),
-                                    Text('Camera'),
+                                    Text(
+                                      'Photos',
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
                               Tab(
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  //mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(Icons.camera_alt),
-                                    SizedBox(width: 5),
-                                    Text('Non-Conformities'),
+                                    Image.asset(
+                                      "assets/character.png",
+                                      width: 15,
+                                      height: 15,
+                                    ),
+                                    const SizedBox(
+                                      width: 5,
+                                    ),
+                                    const Text(
+                                      'Characteristics',
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Tab(
+                                child: Row(
+                                  //mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Image.asset(
+                                      "assets/nonconformities.png",
+                                      width: 15,
+                                      height: 15,
+                                    ),
+                                    //nonconformities
+                                    const SizedBox(width: 6),
+                                    const Text(
+                                      'Non-Conformities',
+                                      style: TextStyle(fontSize: 12),
+                                    ),
                                   ],
                                 ),
                               ),
                             ],
                             labelColor: AppColors.primary,
+                            //indicatorSize: TabBarIndicatorSize.label, // Set the indicator size to match the tab's label
                           ),
                           Expanded(
                             child: TabBarView(
@@ -263,6 +317,11 @@ class _FloorState extends State<Floor> {
                                 const Center(
                                   child: Text(
                                     'Content for Tab 2',
+                                  ),
+                                ),
+                                const Center(
+                                  child: Text(
+                                    'Content for Tab 3',
                                   ),
                                 ),
                               ],
@@ -410,61 +469,59 @@ class _FloorState extends State<Floor> {
         radioButtonColor = AppColors.primary;
     }
 
-   return Theme(
-    data: ThemeData(
-      unselectedWidgetColor: radioButtonColor, // Outline color matches the radio button color when not selected
-      radioTheme: RadioThemeData(
-        fillColor: MaterialStateColor.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
-            return radioButtonColor; // Color when selected
-          } else if (item == 'New') {
-            return Colors.green; // Pink color for unselected "New" option
-          }
-          else if (item == 'Good') {
-            return Colors.blue; // Pink color for unselected "New" option
-          }
-          else if (item == 'Regular') {
-            return Colors.orange; // Pink color for unselected "New" option
-          }
-          else if (item == 'Bad Connection') {
-            return Colors.red; // Pink color for unselected "New" option
-          }
-          return Colors.white; // White color for other unselected options
-        }),
+    return Theme(
+      data: ThemeData(
+        unselectedWidgetColor:
+            radioButtonColor, // Outline color matches the radio button color when not selected
+        radioTheme: RadioThemeData(
+          fillColor: MaterialStateColor.resolveWith((states) {
+            if (states.contains(MaterialState.selected)) {
+              return radioButtonColor; // Color when selected
+            } else if (item == 'New') {
+              return Colors.green; // Pink color for unselected "New" option
+            } else if (item == 'Good') {
+              return Colors.blue; // Pink color for unselected "New" option
+            } else if (item == 'Regular') {
+              return Colors.orange; // Pink color for unselected "New" option
+            } else if (item == 'Bad Connection') {
+              return Colors.red; // Pink color for unselected "New" option
+            }
+            return Colors.white; // White color for other unselected options
+          }),
+        ),
       ),
-    ),
-    child: Row(
-      children: [
-        Radio<String>(
-          value: item,
-          groupValue: selectedRadioValue, // Assign the selected radio value
-          onChanged: (value) {
-            setState(() {
-              selectedRadioValue = value; // Update the selected radio value
-              selectedItem = value; // Update the selected item
-            });
-          },
-          activeColor: radioButtonColor, // Active color when selected
-        ),
-        Text(
-          item,
-          style: const TextStyle(
-            color: AppColors.white,
-            fontSize: 14,
-            fontWeight: FontWeight.w400,
+      child: Row(
+        children: [
+          Radio<String>(
+            value: item,
+            groupValue: selectedRadioValue, // Assign the selected radio value
+            onChanged: (value) {
+              setState(() {
+                selectedRadioValue = value; // Update the selected radio value
+                selectedItem = value; // Update the selected item
+              });
+            },
+            activeColor: radioButtonColor, // Active color when selected
           ),
-        ),
-        const Spacer(),
-        const Padding(
-          padding: EdgeInsets.only(right: 20),
-          child: Icon(
-            Icons.arrow_forward_ios,
-            size: 12,
-            color: AppColors.white,
+          Text(
+            item,
+            style: const TextStyle(
+              color: AppColors.white,
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+            ),
           ),
-        ),
-      ],
-    ),
-  );
-}
+          const Spacer(),
+          const Padding(
+            padding: EdgeInsets.only(right: 20),
+            child: Icon(
+              Icons.arrow_forward_ios,
+              size: 12,
+              color: AppColors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

@@ -244,11 +244,16 @@ class _SaleTVPageState extends State<SaleTVPage> {
                                         Padding(
                                           padding:
                                               const EdgeInsets.only(left: 15),
-                                          child: Container(
-                                            // your CameraModule widget here
-                                            child: CameraModule(),
+                                          child: SingleChildScrollView(
+                                            scrollDirection: Axis.horizontal,
+                                            child: Row(
+                                              children: <Widget>[
+                                                CameraModule(), // Your CameraModule widget here
+                                                // Add more widgets if needed
+                                              ],
+                                            ),
                                           ),
-                                        ),
+                                        )
                                       ],
                                     ),
                                   ],
