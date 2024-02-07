@@ -22,7 +22,7 @@ class _CameraModuleState extends State<CameraModule> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          children: [
+          children: [ 
             GestureDetector(
               onTap: () async {
                 XFile? imageFile;
@@ -62,43 +62,43 @@ class _CameraModuleState extends State<CameraModule> {
                   ),
                 );
               },
-             child: Column(
-                    //mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Text(
-                        "Photos",
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black,
-                        ),
-                      ),
-                      Container(
-                        height: 101,
-                        width: 105,
-                        decoration: BoxDecoration(
-                          color: AppColors.imagebox,
-                          borderRadius: BorderRadius.circular(3),
-                        ),
-                        child: Image.asset(
-                          "assets/camera.png",
-                        ),
-                      ),
-                    ],
+              child: Column(
+                //mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    "Photos",
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black,
+                    ),
                   ),
-                ),
-              
-            const SizedBox(width: 10),
+                  Container(
+                     height: 85,
+                      width: 112,
+                    decoration: BoxDecoration(
+                      color: AppColors.imagebox,
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                    child: Image.asset(
+                      "assets/camera.png",
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 15),
             for (int i = 0; i < 3; i++)
               Container(
                 padding: EdgeInsets.only(
-                  left: i > 0 ? 10 : 0,
+                  left: i > 0 ? 20 : 0,
+                  top: 14
                 ), // Add left padding for spacing between containers
                 child: Column(
                   children: [
                     Container(
-                      height: 100,
-                      width: 102,
+                      height: 80,
+                      width: 112,
                       child: capturedFiles[i] != null
                           ? (capturedFiles[i]!.path.endsWith('.mp4')
                               ? VideoPlayerWidget(
@@ -119,13 +119,14 @@ class _CameraModuleState extends State<CameraModule> {
             for (int i = 3; i < capturedFiles.length; i++)
               Container(
                 padding: EdgeInsets.only(
-                  left: i > 3 ? 10 : 0,
+                  left: i > 3 ? 20 : 0,
+                  top: 14
                 ), // Add left padding for spacing between containers
                 child: Column(
                   children: [
                     Container(
-                      height: 100,
-                      width: 102,
+                     height: 85,
+                      width: 112,
                       child: capturedFiles[i] != null
                           ? (capturedFiles[i]!.path.endsWith('.mp4')
                               ? VideoPlayerWidget(
