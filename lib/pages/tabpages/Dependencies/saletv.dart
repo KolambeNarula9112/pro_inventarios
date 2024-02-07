@@ -248,7 +248,8 @@ class _SaleTVPageState extends State<SaleTVPage> {
                                           ),
                                         ),
                                         Padding(
-                                          padding: const EdgeInsets.only(left: 15),
+                                          padding:
+                                              const EdgeInsets.only(left: 15),
                                           child: CameraModule(),
                                         ),
                                       ],
@@ -268,10 +269,88 @@ class _SaleTVPageState extends State<SaleTVPage> {
                     ),
                   ),
                 ],
-              )
+              ),
+            ],
+          ),
+          Column(
+            children: [
+              Container(
+                color: AppColors.dependency,
+                width: 163,
+                height: 410,
+                child: ListView(
+                  children: [
+                    ListTile(
+                      contentPadding: const EdgeInsetsDirectional.symmetric(
+                        horizontal: 12,
+                        vertical: -10,
+                      ),
+                      visualDensity: const VisualDensity(
+                        horizontal: 0,
+                        vertical: -4,
+                      ),
+                      title: const Padding(
+                        padding: EdgeInsets.only(left: 30),
+                        child: Center(
+                          child: Text(
+                            'Items',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                      trailing: Image.asset(
+                        "assets/navigation.png",
+                        height: 32,
+                        width: 32,
+                      ),
+                    ),
+                    const Divider(
+                      color: Colors.white,
+                      height: 0,
+                    ),
+                    buildListItem('Floor'),
+                    Divider(
+                      color: AppColors.white.withOpacity(0.5),
+                      height: 0,
+                    ),
+                    buildListItem('Wall'),
+                    Divider(
+                      color: AppColors.white.withOpacity(0.5),
+                      height: 0,
+                    ),
+                    buildListItem('Ceiling'),
+                    Divider(
+                      color: AppColors.white.withOpacity(0.5),
+                      height: 0,
+                    ),
+                    buildListItem("Condition"),
+                    Divider(
+                      color: AppColors.white.withOpacity(0.5),
+                      height: 0,
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ],
+      ),
+       floatingActionButton: SizedBox(
+        height: 34,
+        width: 34,
+        child: FloatingActionButton(
+          onPressed: () {},
+          backgroundColor: AppColors.primary,
+
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(100.0),
+          ),
+          child: const Icon(Icons.add), // Set the desired color
+        ),
       ),
     );
   }
