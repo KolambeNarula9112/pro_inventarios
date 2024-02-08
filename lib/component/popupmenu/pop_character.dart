@@ -32,24 +32,32 @@ class PopupDialog {
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         GestureDetector(
-                          onTap: () {},
-                          child: const Text(
-                            'Cancel',
-                            style: TextStyle(
+                          onTap: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: Container(
+                            width: 50,
+                            height: 100,
+                            //color: Colors.blue,
+                            child: const Text(
+                              'Cancel',
+                              style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w400,
-                                color: AppColors.text),
+                                color: AppColors.text,
+                              ),
+                            ),
                           ),
                         ),
                         const SizedBox(
                           width: 20,
                         ),
                         GestureDetector(
-                          onTap: () {
-                         
-                          },
-                          child: Container(width: 100,
-                          height: 100,
+                          onTap: () {},
+                          child: Container(
+                            width: 80,
+                            height: 100,
+                            //color: Colors.red,
                             child: const Text(
                               'Create New',
                               style: TextStyle(
