@@ -24,6 +24,29 @@ class _TabContentState extends State<TabContent>
     super.initState();
     _tabController = TabController(length: 5, vsync: this, initialIndex: 0);
   }
+ @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  void _onTabTapped(int index) {
+    setState(() {
+      if (index == 2) {
+        // Navigating to the third tab/page
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => Dependencies()),
+        ).then((_) {
+          // When returning from the third page, set the tab index back to 1
+          _tabController.animateTo(1);
+        });
+      } else {
+        // For other tabs, just set the tab index
+        _tabController.index = index;
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +100,7 @@ class _TabContentState extends State<TabContent>
                 ),
                 labelColor: AppColors.searchfield,
                 unselectedLabelColor: AppColors.text,
+                 onTap: _onTabTapped,
                 tabs: const [
                   Tab(
                     text: "General Information",

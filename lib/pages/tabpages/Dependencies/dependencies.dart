@@ -18,14 +18,14 @@ class Dependencies extends StatefulWidget {
 }
 
 class _DependenciesState extends State<Dependencies> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
-      // Replace Get.toNamed() with your navigation logic
-      Get.toNamed(RoutesClass.dependency);
-    });
-  }
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   WidgetsBinding.instance!.addPostFrameCallback((_) {
+  //     // Replace Get.toNamed() with your navigation logic
+  //     Get.toNamed(RoutesClass.dependency);
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
