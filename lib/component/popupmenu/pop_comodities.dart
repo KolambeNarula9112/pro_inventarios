@@ -136,9 +136,7 @@ class _PopupDialoggState extends State<PopupDialogg> {
           ),
         ),
         TextButton(
-          onPressed: () {
-           
-          },
+          onPressed: () {},
           child: const Text(
             'Submit',
             style: TextStyle(
@@ -152,78 +150,3 @@ class _PopupDialoggState extends State<PopupDialogg> {
     );
   }
 }
-
-
-
-// class PopupDialogg extends StatefulWidget {
-//   const PopupDialogg({Key? key}) : super(key: key);
-
-//   @override
-//   _PopupDialoggState createState() => _PopupDialoggState();
-// }
-
-// class _PopupDialoggState extends State<PopupDialogg> {
-//   int _selectedValue = 1; // Initially selected radio button value
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return AlertDialog(
-//       backgroundColor: Colors.white,
-//       title: const Text(
-//         'Non-Conformities',
-//         style: TextStyle(
-//           fontSize: 16,
-//           fontWeight: FontWeight.w700,
-//           color: Colors.black, // Change color if needed
-//         ),
-//       ),
-//       content: Container(
-//         width: 360, // Adjust width according to your needs
-//         height: 200, // Adjust height according to your needs
-//         child: Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             RadioListTile(
-//               title: Text('Option 1'),
-//               value: 1,
-//               groupValue: _selectedValue,
-//               onChanged: (value) {
-//                 setState(() {
-//                   _selectedValue = value as int;
-//                 });
-//               },
-//             ),
-//             RadioListTile(
-//               title: Text('Option 2'),
-//               value: 2,
-//               groupValue: _selectedValue,
-//               onChanged: (value) {
-//                 setState(() {
-//                   _selectedValue = value as int;
-//                 });
-//               },
-//             ),
-//             RadioListTile(
-//               title: Text('Option 3'),
-//               value: 3,
-//               groupValue: _selectedValue,
-//               onChanged: (value) {
-//                 setState(() {
-//                   _selectedValue = value as int;
-//                 });
-//               },
-//             ),
-//           ],
-//         ),
-//       ),
-//       actions: [
-//         TextButton(
-//           onPressed: () {
-//             // Handle action button
-//           },
-//           child: Text('OK'),
-//         ),
-//       ],
-//     );
-//   }
-// }

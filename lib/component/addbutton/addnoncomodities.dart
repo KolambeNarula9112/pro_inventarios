@@ -35,6 +35,7 @@ class _AddConformitiesState extends State<AddConformities> {
               GestureDetector(
                 onTap: () {
                   showDialog(
+                    barrierDismissible: false,
                     context: context,
                     builder: (BuildContext context) {
                       return const PopupDialogg();
@@ -42,7 +43,6 @@ class _AddConformitiesState extends State<AddConformities> {
                   );
                 },
                 child: Container(
-                  // Add the container below the text
                   width: 160,
                   height: 40,
                   decoration: BoxDecoration(
@@ -51,7 +51,6 @@ class _AddConformitiesState extends State<AddConformities> {
                     ),
                     color: AppColors.primary,
                   ),
-
                   child: const Center(
                     child: Text(
                       "Add",

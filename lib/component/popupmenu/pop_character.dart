@@ -1,145 +1,257 @@
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
-class PopupDialog {
-  static void show(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        backgroundColor: Colors.white,
-        title: const Text(
-          "Characteristics Details",
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(
-            Radius.circular(10.0),
-          ),
-        ),
-        content: Builder(
-          builder: (context) {
-            return SingleChildScrollView(
-              child: SizedBox(
-                width: 504,
-                height: 350,
-                child: Column(
-                  children: [
-                    ..._buildListTilesWithDividers(),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.of(context).pop();
-                          },
-                          child: Container(
-                            width: 50,
-                            height: 100,
-                            //color: Colors.blue,
-                            child: const Text(
-                              'Cancel',
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.text,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 20,
-                        ),
-                        GestureDetector(
-                          onTap: () {},
-                          child: Container(
-                            width: 80,
-                            height: 100,
-                            //color: Colors.red,
-                            child: const Text(
-                              'Create New',
-                              style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.primary),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
+class PopupDialog extends StatefulWidget {
+  const PopupDialog({Key? key}) : super(key: key);
+
+  @override
+  _PopupDialoggState createState() => _PopupDialoggState();
+}
+
+class _PopupDialoggState extends State<PopupDialog> {
+  int _selectedValue = 1; // Initially selected radio button value
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: Colors.white,
+      title: const Text(
+        'Non-Conformities',
+        style: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
+          color: Colors.black, // Change color if needed
         ),
       ),
-    );
-  }
-
-  static List<Widget> _buildListTilesWithDividers() {
-    final List<Widget> listTiles = [];
-    for (int i = 0; i < 6; i++) {
-      listTiles.add(
-        ListTile(
-          leading: Radio(
-            value: i + 1,
-            groupValue: 1,
-            onChanged: (value) {},
-          ),
-          title: Text(
-            _getOptionText(i),
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              fontFamily: 'OpenSans',
+      content: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min, // Add this line
+          children: [
+            Container(
+              width: 504,
+              child: RadioListTile(
+                contentPadding: EdgeInsets.zero,
+                visualDensity: const VisualDensity(
+                  horizontal: -4,
+                  vertical: -4,
+                ),
+                title: const Text(
+                  'Yellow',
+                  style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.text),
+                ),
+                value: 1,
+                groupValue: _selectedValue,
+                onChanged: (value) {
+                  setState(() {
+                    _selectedValue = value as int;
+                  });
+                },
+                secondary: const Icon(
+                  Icons.arrow_forward_ios,
+                  size: 12,
+                  weight: 1,
+                  color: AppColors.text,
+                ),
+              ),
             ),
-          ),
-          trailing: const Icon(
-            Icons.arrow_forward_ios,
-            size: 12,
-          ),
-          contentPadding: const EdgeInsets.only(right: 10),
-          dense: true,
-          visualDensity: const VisualDensity(vertical: -3),
-        ),
-      );
-      // Add divider except for the last item
-      if (i < 5) {
-        listTiles.add(
-          Container(
-            margin: const EdgeInsets.only(right: 10),
-            // Add horizontal margin
-            child: const Divider(
+            const Divider(
+              color: AppColors.divider,
               height: 0,
-              thickness: 1,
-              color: Colors.grey,
+            ),
+            RadioListTile(
+              contentPadding: EdgeInsets.zero,
+              visualDensity: const VisualDensity(
+                horizontal: -4,
+                vertical: -4,
+              ),
+              title: const Text(
+                'Blue',
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.text),
+              ),
+              value: 2,
+              groupValue: _selectedValue,
+              onChanged: (value) {
+                setState(() {
+                  _selectedValue = value as int;
+                });
+              },
+              secondary: const Icon(
+                Icons.arrow_forward_ios,
+                size: 12,
+                weight: 1,
+                color: AppColors.text,
+              ),
+            ),
+            const Divider(
+              color: AppColors.divider,
+              height: 0,
+            ),
+            RadioListTile(
+              contentPadding: EdgeInsets.zero,
+              visualDensity: const VisualDensity(
+                horizontal: -4,
+                vertical: -4,
+              ),
+              title: const Text(
+                'Blue & Grey',
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.text),
+              ),
+              value: 3,
+              groupValue: _selectedValue,
+              onChanged: (value) {
+                setState(() {
+                  _selectedValue = value as int;
+                });
+              },
+              secondary: const Icon(
+                Icons.arrow_forward_ios,
+                size: 12,
+                weight: 1,
+                color: AppColors.text,
+              ),
+            ),
+            const Divider(
+              color: AppColors.divider,
+              height: 0,
+            ),
+            RadioListTile(
+              contentPadding: EdgeInsets.zero,
+              visualDensity: const VisualDensity(
+                horizontal: -4,
+                vertical: -4,
+              ),
+              title: const Text(
+                'Orange',
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.text),
+              ),
+              value: 4,
+              groupValue: _selectedValue,
+              onChanged: (value) {
+                setState(() {
+                  _selectedValue = value as int;
+                });
+              },
+              secondary: const Icon(
+                Icons.arrow_forward_ios,
+                size: 12,
+                weight: 1,
+                color: AppColors.text,
+              ),
+            ),
+            const Divider(
+              color: AppColors.divider,
+              height: 0,
+            ),
+            RadioListTile(
+              contentPadding: EdgeInsets.zero,
+              visualDensity: const VisualDensity(
+                horizontal: -4,
+                vertical: -4,
+              ),
+              title: const Text(
+                'Sky Blue',
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.text),
+              ),
+              value: 5,
+              groupValue: _selectedValue,
+              onChanged: (value) {
+                setState(() {
+                  _selectedValue = value as int;
+                });
+              },
+              secondary: const Icon(
+                Icons.arrow_forward_ios,
+                size: 12,
+                weight: 1,
+                color: AppColors.text,
+              ),
+            ),
+            const Divider(
+              color: AppColors.divider,
+              height: 0,
+            ),
+            RadioListTile(
+              contentPadding: EdgeInsets.zero,
+              visualDensity: const VisualDensity(
+                horizontal: -4,
+                vertical: -4,
+              ),
+              title: const Text(
+                'Green',
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.text),
+              ),
+              value: 6,
+              groupValue: _selectedValue,
+              onChanged: (value) {
+                setState(() {
+                  _selectedValue = value as int;
+                });
+              },
+              secondary: const Icon(
+                Icons.arrow_forward_ios,
+                size: 12,
+                weight: 1,
+                color: AppColors.text,
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        GestureDetector(
+           onTap: () {
+            Navigator.pop(context, 'Cancel');
+          },
+          child: Container(
+            width: 85,
+            height: 20,
+            child: const Text(
+              'Cancel',
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                color: AppColors.text,
+              ),
             ),
           ),
-        );
-      }
-    }
-    return listTiles;
-  }
-
-  static String _getOptionText(int index) {
-    switch (index) {
-      case 0:
-        return 'Yellow';
-      case 1:
-        return 'Blue';
-      case 2:
-        return 'Blue & Grey';
-      case 3:
-        return 'Orange';
-      case 4:
-        return 'Sky Blue';
-      case 5:
-        return 'Green';
-      default:
-        return '';
-    }
+        ),
+         GestureDetector(
+           onTap: () {
+           
+          },
+          child: Container(
+            width: 85,
+            height: 20,
+            child: const Text(
+              'Create New',
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primary,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }

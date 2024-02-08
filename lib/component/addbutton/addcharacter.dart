@@ -33,7 +33,13 @@ class _AddCharacterState extends State<AddCharacter> {
               ),
               GestureDetector(
                 onTap: () {
-                  PopupDialog.show(context);
+                  showDialog(
+                    barrierDismissible: false,
+                    context: context,
+                    builder: (BuildContext context) {
+                      return const PopupDialog();
+                    },
+                  );
                 },
                 child: Container(
                   // Add the container below the text
