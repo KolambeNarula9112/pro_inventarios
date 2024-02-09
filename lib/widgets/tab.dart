@@ -5,6 +5,7 @@ import 'package:fabioo/pages/tabpages/general/general.dart';
 import 'package:fabioo/pages/tabpages/summary/summary.dart';
 import 'package:fabioo/routes.dart';
 import 'package:fabioo/theme/color.dart';
+import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -64,7 +65,6 @@ class _TabContentState extends State<TabContent>
       }
     });
   }
-  
 
 //  @override
 //   void dispose() {
@@ -118,18 +118,28 @@ class _TabContentState extends State<TabContent>
                     horizontal: 5,
                   ),
                   labelPadding: const EdgeInsets.symmetric(horizontal: 10),
-                  labelStyle: TextStyle(
+                  labelStyle: TextConstants.headingTextStyle5.copyWith(
                     fontSize: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.015 * screenWidth
+                        ? 0.014 * screenWidth
                         : 0.05 * screenWidth,
-                    fontWeight: FontWeight.w700,
                   ),
-                  unselectedLabelStyle: TextStyle(
+                  unselectedLabelStyle: TextConstants.headingTextStyle2.copyWith(
                     fontSize: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.015 * screenWidth
+                        ? 0.014 * screenWidth
                         : 0.05 * screenWidth,
-                    fontWeight: FontWeight.w400,
                   ),
+                  // labelStyle: TextStyle(
+                  // fontSize: MediaQuery.of(context).size.shortestSide < 600
+                  //     ? 0.015 * screenWidth
+                  //     : 0.05 * screenWidth,
+                  //   fontWeight: FontWeight.w700,
+                  // ),
+                  // unselectedLabelStyle: TextStyle(
+                  //   fontSize: MediaQuery.of(context).size.shortestSide < 600
+                  //       ? 0.015 * screenWidth
+                  //       : 0.05 * screenWidth,
+                  //   fontWeight: FontWeight.w400,
+                  // ),
                   labelColor: AppColors.searchfield,
                   unselectedLabelColor: AppColors.text,
                   onTap: _onTabTapped,
