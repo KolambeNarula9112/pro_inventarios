@@ -4,6 +4,7 @@ import 'package:fabioo/pages/login/login_page.dart';
 
 import 'package:fabioo/pages/otppage/optpage.dart';
 import 'package:fabioo/routes.dart';
+import 'package:fabioo/theme/theme.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -38,25 +39,32 @@ class ForgetPage extends StatelessWidget {
                 child: Center(
                   child: Text(
                     "   Please Enter the Email Address\nWe will Send Your Reset Information",
-                    style: TextStyle(
+                    style: TextConstants.bodyTextStyle3.copyWith(
                       fontSize: 0.025 * screenWidth,
-                      color: AppColors.text,
-                      fontWeight: FontWeight.w600,
                     ),
+                    // style: TextStyle(
+                    // fontSize: 0.025 * screenWidth,
+                    //   color: AppColors.text,
+                    //   fontWeight: FontWeight.w600,
+                    // ),
                   ),
                 ),
               ),
             ],
           ),
           Padding(
-            padding: EdgeInsets.only(top: 0.02 * screenWidth, left: 0.32 * screenWidth),
+            padding: EdgeInsets.only(
+                top: 0.02 * screenWidth, left: 0.32 * screenWidth),
             child: Text(
               "Your Email",
-              style: TextStyle(
+              style: TextConstants.headingTextStyle3.copyWith(
                 fontSize: 0.02 * screenWidth,
-                color: AppColors.text,
-                fontWeight: FontWeight.w600,
               ),
+              // style: TextStyle(
+              // fontSize: 0.02 * screenWidth,
+              //   color: AppColors.text,
+              //   fontWeight: FontWeight.w600,
+              // ),
             ),
           ),
           const SizedBox(
@@ -74,6 +82,10 @@ class ForgetPage extends StatelessWidget {
                     textAlignVertical: TextAlignVertical.bottom,
                     decoration: InputDecoration(
                       hintText: 'Enter Your Email Address',
+                      hintStyle: TextConstants.subheadingTextStyle1.copyWith(
+                          //
+                          fontSize: 0.02 * screenWidth,
+                          color: AppColors.text.withOpacity(0.5)),
                       prefixIcon: Image.asset(
                         'assets/mail.png',
                       ),
@@ -104,15 +116,18 @@ class ForgetPage extends StatelessWidget {
               child: Center(
                 child: GestureDetector(
                   onTap: () {
-                      Get.toNamed(RoutesClass.otpPage);
+                    Get.toNamed(RoutesClass.otpPage);
                   },
                   child: Text(
                     "Reset Password",
-                    style: TextStyle(
+                    style: TextConstants.headingTextStyle5.copyWith(
                       fontSize: 0.02 * screenWidth,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.text,
                     ),
+                    // style: TextStyle(
+                    //   fontSize: 0.02 * screenWidth,
+                    //   fontWeight: FontWeight.w800,
+                    //   color: AppColors.text,
+                    // ),
                   ),
                 ),
               ),
@@ -123,7 +138,10 @@ class ForgetPage extends StatelessWidget {
               Row(
                 children: [
                   Padding(
-                    padding: EdgeInsets.only(top: 0.02 * screenWidth, left: 0.32 * screenWidth),
+                    padding: EdgeInsets.only(
+                      top: 0.02 * screenWidth,
+                      left: 0.32 * screenWidth,
+                    ),
                     child: GestureDetector(
                       onTap: () {
                         Get.back(); // Use Get.back() to navigate back
@@ -134,13 +152,17 @@ class ForgetPage extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.only(top: 0.02 * screenWidth, left: 0.01 * screenWidth),
+                    padding: EdgeInsets.only(
+                        top: 0.02 * screenWidth, left: 0.01 * screenWidth),
                     child: Text(
                       "Back to Login",
-                      style: TextStyle(
+                      style: TextConstants.subheadingTextStyle3.copyWith(
                         fontSize: 0.02 * screenWidth,
-                        fontWeight: FontWeight.w600,
                       ),
+                      // style: TextStyle(
+                      // fontSize: 0.02 * screenWidth,
+                      //   fontWeight: FontWeight.w600,
+                      // ),
                     ),
                   )
                 ],
@@ -148,14 +170,21 @@ class ForgetPage extends StatelessWidget {
             ],
           ),
           Padding(
-            padding: EdgeInsets.only(top: 0.01 * screenWidth, right: 0.05 * screenWidth),
+            padding: EdgeInsets.only(
+                top: 0.01 * screenWidth, right: 0.05 * screenWidth),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Image.asset(
-                  "assets/dot-rectangle.png",
-                  width: 0.1 * screenWidth,
-                  height: 0.052 * screenWidth,
+                Transform.translate(
+                  offset: Offset(
+                    0.0,
+                    MediaQuery.of(context).size.shortestSide < 600 ? 40.0 : 0.0,
+                  ),
+                  child: Image.asset(
+                    "assets/dot-rectangle.png",
+                    width: 0.1 * screenWidth,
+                    height: 0.052 * screenWidth,
+                  ),
                 )
               ],
             ),

@@ -102,7 +102,7 @@ class LoginPage extends StatelessWidget {
                                           child: Text(
                                             "Your Email",
                                             style: TextConstants
-                                                .headingTextStyle1
+                                                .headingTextStyle5
                                                 .copyWith(
                                               fontSize: MediaQuery.of(context)
                                                           .size
@@ -151,16 +151,18 @@ class LoginPage extends StatelessWidget {
                                             hintText:
                                                 'Enter Your Email Address',
                                             hintStyle: TextConstants
-                                                .headingTextStyle2
+                                                .headingTextStyle1
                                                 .copyWith(
-                                              // fontSize: 12,
-                                              fontSize: MediaQuery.of(context)
-                                                          .size
-                                                          .shortestSide <
-                                                      600
-                                                  ? 0.015 * screenWidth
-                                                  : 0.03 * screenWidth,
-                                            ),
+                                                    // fontSize: 12,
+                                                    fontSize: MediaQuery.of(
+                                                                    context)
+                                                                .size
+                                                                .shortestSide <
+                                                            600
+                                                        ? 0.015 * screenWidth
+                                                        : 0.03 * screenWidth,
+                                                    color: AppColors.text
+                                                        .withOpacity(0.5)),
                                             prefixIcon: Image.asset(
                                               'assets/mail.png',
 
@@ -245,7 +247,7 @@ class LoginPage extends StatelessWidget {
                                   ),
                                   Text(
                                     "Remember me",
-                                    style: TextConstants.subheadingTextStyle2
+                                    style: TextConstants.subheadingTextStyle1
                                         .copyWith(
                                       fontSize: MediaQuery.of(context)
                                                   .size
@@ -294,7 +296,7 @@ class LoginPage extends StatelessWidget {
                                           child: Text(
                                             "Password",
                                             style: TextConstants
-                                                .headingTextStyle1
+                                                .headingTextStyle5
                                                 .copyWith(
                                               fontSize: MediaQuery.of(context)
                                                           .size
@@ -405,7 +407,7 @@ class LoginPage extends StatelessWidget {
                                           child: Text(
                                             "Forgot Password?",
                                             style: TextConstants
-                                                .subheadingTextStyle2
+                                                .subheadingTextStyle1
                                                 .copyWith(
                                               fontSize: MediaQuery.of(context)
                                                           .size
@@ -458,7 +460,7 @@ class LoginPage extends StatelessWidget {
                       child: Center(
                         child: Text(
                           "Sign In",
-                          style: TextConstants.headingTextStyle3.copyWith(
+                          style: TextConstants.headingTextStyle5.copyWith(
                             fontSize:
                                 MediaQuery.of(context).size.shortestSide < 600
                                     ? 0.025 * screenWidth
@@ -490,10 +492,18 @@ class LoginPage extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Image.asset(
-                      "assets/dot-rectangle.png",
-                      width: 0.1 * screenWidth,
-                      height: 0.052 * screenWidth,
+                    Transform.translate(
+                        offset: Offset(
+                        0.0,
+                        MediaQuery.of(context).size.shortestSide < 600
+                            ? 28.0
+                            : 0.0,
+                      ),
+                      child: Image.asset(
+                        "assets/dot-rectangle.png",
+                        width: 0.1 * screenWidth,
+                        height: 0.052 * screenWidth,
+                      ),
                     )
                   ],
                 ),

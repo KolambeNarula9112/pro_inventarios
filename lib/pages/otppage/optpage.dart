@@ -1,3 +1,4 @@
+import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -51,19 +52,25 @@ class OtpPagState extends StatelessWidget {
                         TextSpan(
                           text:
                               "       Enter the Verification code we\n just to sent you on your ",
-                          style: TextStyle(
+                          style: TextConstants.bodyTextStyle1.copyWith(
                             fontSize: 0.025 * screenWidth,
-                            color: AppColors.text,
-                            fontWeight: FontWeight.w400,
                           ),
+                          // style: TextStyle(
+                          //   fontSize: 0.025 * screenWidth,
+                          //   color: AppColors.text,
+                          //   fontWeight: FontWeight.w400,
+                          // ),
                         ),
                         TextSpan(
                           text: "email address",
-                          style: TextStyle(
+                          style: TextConstants.bodyTextStyle4.copyWith(
                             fontSize: 0.025 * screenWidth,
-                            color: AppColors.text,
-                            fontWeight: FontWeight.w700,
                           ),
+                          // style: TextStyle(
+                          //   fontSize: 0.025 * screenWidth,
+                          //   color: AppColors.text,
+                          //   fontWeight: FontWeight.w700,
+                          // ),
                         ),
                       ],
                     ),
@@ -74,14 +81,19 @@ class OtpPagState extends StatelessWidget {
           ),
           Padding(
             padding: EdgeInsets.only(
-                top: 0.02 * screenWidth, left: 0.32 * screenWidth),
+              top: 0.02 * screenWidth,
+              left: 0.32 * screenWidth,
+            ),
             child: Text(
               "OTP",
-              style: TextStyle(
+              style: TextConstants.headingTextStyle3.copyWith(
                 fontSize: 0.02 * screenWidth,
-                color: AppColors.text,
-                fontWeight: FontWeight.w600,
               ),
+              // style: TextStyle(
+              //   fontSize: 0.02 * screenWidth,
+              //   color: AppColors.text,
+              //   fontWeight: FontWeight.w600,
+              // ),
             ),
           ),
           const SizedBox(
@@ -98,6 +110,10 @@ class OtpPagState extends StatelessWidget {
                     controller: controller.otpController,
                     decoration: InputDecoration(
                       hintText: 'Enter Your Otp',
+                      hintStyle: TextConstants.subheadingTextStyle1.copyWith(
+                          //fontSize: 14,
+                          fontSize: 0.018 * screenWidth,
+                          color: AppColors.text.withOpacity(0.5)),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: const BorderSide(
@@ -105,9 +121,8 @@ class OtpPagState extends StatelessWidget {
                         ),
                       ),
                       contentPadding: EdgeInsets.symmetric(
-                        horizontal: 0.159 * screenWidth,
-                        vertical:  0.005 * screenWidth
-                      ),
+                          horizontal: 0.159 * screenWidth,
+                          vertical: 0.005 * screenWidth),
                       alignLabelWithHint: true,
                     ),
                   ),
@@ -134,11 +149,14 @@ class OtpPagState extends StatelessWidget {
                 child: Center(
                   child: Text(
                     "Verify",
-                    style: TextStyle(
+                    style: TextConstants.bodyTextStyle5.copyWith(
                       fontSize: 0.02 * screenWidth,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.text,
                     ),
+                    // style: TextStyle(
+                    //   fontSize: 0.02 * screenWidth,
+                    //   fontWeight: FontWeight.w800,
+                    //   color: AppColors.text,
+                    // ),
                   ),
                 ),
               ),
@@ -150,7 +168,9 @@ class OtpPagState extends StatelessWidget {
                 children: [
                   Padding(
                     padding: EdgeInsets.only(
-                        top: 0.02 * screenWidth, left: 0.32 * screenWidth),
+                      top: 0.02 * screenWidth,
+                      left: 0.32 * screenWidth,
+                    ),
                     child: GestureDetector(
                       onTap: () {
                         Get.back();
@@ -165,10 +185,13 @@ class OtpPagState extends StatelessWidget {
                         top: 0.02 * screenWidth, left: 0.01 * screenWidth),
                     child: Text(
                       "Back to Login",
-                      style: TextStyle(
+                      style: TextConstants.subheadingTextStyle3.copyWith(
                         fontSize: 0.02 * screenWidth,
-                        fontWeight: FontWeight.w600,
                       ),
+                      // style: TextStyle(
+                      //   fontSize: 0.02 * screenWidth,
+                      //   fontWeight: FontWeight.w600,
+                      // ),
                     ),
                   )
                 ],
@@ -181,10 +204,16 @@ class OtpPagState extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Image.asset(
-                  "assets/dot-rectangle.png",
-                  width: 0.1 * screenWidth,
-                  height: 0.052 * screenWidth,
+                Transform.translate(
+                  offset: Offset(
+                    0.0,
+                    MediaQuery.of(context).size.shortestSide < 600 ? 40.0 : 0.0,
+                  ),
+                  child: Image.asset(
+                    "assets/dot-rectangle.png",
+                    width: 0.1 * screenWidth,
+                    height: 0.052 * screenWidth,
+                  ),
                 ),
               ],
             ),
