@@ -1,6 +1,8 @@
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
+import '../../../theme/theme.dart';
+
 class NonConformities extends StatefulWidget {
   const NonConformities({super.key});
 
@@ -47,15 +49,13 @@ class _NonConformitiesState extends State<NonConformities> {
                   width: 545,
                   height: 46,
                   // color: Colors.red,
-                  child: const Padding(
-                    padding: EdgeInsets.only(
+                  child: Padding(
+                    padding: const EdgeInsets.only(
                       top: 10,
                     ),
                     child: Text(
                       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut consectetur\nadipiscing elit, sed do eiusmod tempor incididunt ut",
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w400,
+                      style: TextConstants.subheadingTextStyle1.copyWith(
                         color: AppColors.text,
                       ),
                     ),
