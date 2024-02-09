@@ -8,6 +8,8 @@ import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../pages/tabpages/non-conformities/nonconformities.dart';
+
 class TabContent extends StatefulWidget {
   const TabContent({Key? key}) : super(key: key);
 
@@ -24,7 +26,7 @@ class _TabContentState extends State<TabContent>
   void initState() {
     super.initState();
     _tabController = TabController(length: 5, vsync: this, initialIndex: 0);
- _tabController.addListener(() {
+    _tabController.addListener(() {
       if (_tabController.index == 2) {
         // If scrolling towards the right and reaching index 2, skip to index 3
         _tabController.animateTo(3);
@@ -155,16 +157,17 @@ class _TabContentState extends State<TabContent>
           Expanded(
             child: TabBarView(
               controller: _tabController,
-               physics: const NeverScrollableScrollPhysics(),
-              children: [
-                const GeneralInformation(),
-                const Basic(),
-                const Dependencies(),
-                const Summary(),
-                Container(
-                  alignment: Alignment.center,
-                  child: const Text("Non-Conformities Content"),
-                ),
+              physics: const NeverScrollableScrollPhysics(),
+              children: const [
+                GeneralInformation(),
+                Basic(),
+                Dependencies(),
+                Summary(),
+                NonConformities(),
+                // Container(
+                //   alignment: Alignment.center,
+                //   child: const Text("Non-Conformities Content"),
+                // ),
               ],
             ),
           ),
