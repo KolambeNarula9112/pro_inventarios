@@ -18,13 +18,28 @@ class TabContent extends StatefulWidget {
 class _TabContentState extends State<TabContent>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  late ScrollController _scrollController;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 5, vsync: this, initialIndex: 0);
+ _tabController.addListener(() {
+      if (_tabController.index == 2) {
+        // If scrolling towards the right and reaching index 2, skip to index 3
+        _tabController.animateTo(3);
+      }
+    });
   }
- @override
+
+  // void _scrollListener() {
+  //   if (_scrollController.position.pixels == 0 && _tabController.index == 0) {
+  //     // If at the beginning and on index 0, prevent scrolling left
+  //     _scrollController.jumpTo(1);
+  //   }
+  // }
+
+  @override
   void dispose() {
     _tabController.dispose();
     super.dispose();
@@ -36,7 +51,7 @@ class _TabContentState extends State<TabContent>
         // Navigating to the third tab/page
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => Dependencies()),
+          MaterialPageRoute(builder: (context) => const Dependencies()),
         ).then((_) {
           // When returning from the third page, set the tab index back to 1
           _tabController.animateTo(1);
@@ -47,7 +62,15 @@ class _TabContentState extends State<TabContent>
       }
     });
   }
+  
 
+//  @override
+//   void dispose() {
+//     _tabController.dispose();
+//     _scrollController.dispose();
+//     super.dispose();
+//   }
+// }
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -74,61 +97,70 @@ class _TabContentState extends State<TabContent>
                 color: AppColors.primary.withOpacity(0.2),
                 border: Border.all(color: AppColors.primary),
               ),
-              child: TabBar(
-                indicatorSize: TabBarIndicatorSize.tab,
-                controller: _tabController,
-                indicator: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(5),
+              child: GestureDetector(
+                onHorizontalDragEnd: (details) {
+                  if (details.primaryVelocity! < 0) {
+                    // Swiped from right to left, go to index 2
+                    _tabController.animateTo(3);
+                  }
+                },
+                child: TabBar(
+                  indicatorSize: TabBarIndicatorSize.tab,
+                  controller: _tabController,
+                  indicator: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  indicatorPadding: const EdgeInsets.symmetric(
+                    vertical: 5,
+                    horizontal: 5,
+                  ),
+                  labelPadding: const EdgeInsets.symmetric(horizontal: 10),
+                  labelStyle: TextStyle(
+                    fontSize: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.015 * screenWidth
+                        : 0.05 * screenWidth,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  unselectedLabelStyle: TextStyle(
+                    fontSize: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.015 * screenWidth
+                        : 0.05 * screenWidth,
+                    fontWeight: FontWeight.w400,
+                  ),
+                  labelColor: AppColors.searchfield,
+                  unselectedLabelColor: AppColors.text,
+                  onTap: _onTabTapped,
+                  tabs: const [
+                    Tab(
+                      text: "General Information",
+                    ),
+                    Tab(
+                      text: "Basics",
+                    ),
+                    Tab(
+                      text: "Dependencies",
+                    ),
+                    Tab(
+                      text: "Summary",
+                    ),
+                    Tab(
+                      text: "Non-Conformities",
+                    ),
+                  ],
                 ),
-                indicatorPadding: const EdgeInsets.symmetric(
-                  vertical: 5,
-                  horizontal: 5,
-                ),
-                labelPadding: const EdgeInsets.symmetric(horizontal: 10),
-                labelStyle: TextStyle(
-                  fontSize: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.015 * screenWidth
-                      : 0.05 * screenWidth,
-                  fontWeight: FontWeight.w700,
-                ),
-                unselectedLabelStyle: TextStyle(
-                  fontSize: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.015 * screenWidth
-                      : 0.05 * screenWidth,
-                  fontWeight: FontWeight.w400,
-                ),
-                labelColor: AppColors.searchfield,
-                unselectedLabelColor: AppColors.text,
-                 onTap: _onTabTapped,
-                tabs: const [
-                  Tab(
-                    text: "General Information",
-                  ),
-                  Tab(
-                    text: "Basics",
-                  ),
-                  Tab(
-                    text: "Dependencies",
-                  ),
-                  Tab(
-                    text: "Summary",
-                  ),
-                  Tab(
-                    text: "Non-Conformities",
-                  ),
-                ],
               ),
             ),
           ),
           Expanded(
             child: TabBarView(
               controller: _tabController,
+               physics: const NeverScrollableScrollPhysics(),
               children: [
                 const GeneralInformation(),
                 const Basic(),
-                Dependencies(),
-                Summary(),
+                const Dependencies(),
+                const Summary(),
                 Container(
                   alignment: Alignment.center,
                   child: const Text("Non-Conformities Content"),
