@@ -1,5 +1,6 @@
 import 'package:fabioo/component/popupmenu/popupmenu.dart';
 import 'package:fabioo/routes.dart';
+import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -74,15 +75,24 @@ class _InprogressState extends State<Inprogress> {
                                     ),
                                     child: Text(
                                       "INV 001 - POP001 - Mahipal Khandari Haridwar",
-                                      style: TextStyle(
+                                      style: TextConstants.headingTextStyle4
+                                          .copyWith(
                                         fontSize: MediaQuery.of(context)
                                                     .size
                                                     .shortestSide <
                                                 600
-                                            ? 0.015 * screenWidth
+                                            ? 0.014 * screenWidth
                                             : 0.05 * screenWidth,
-                                        fontWeight: FontWeight.w700,
                                       ),
+                                      // style: TextStyle(
+                                      // fontSize: MediaQuery.of(context)
+                                      //             .size
+                                      //             .shortestSide <
+                                      //         600
+                                      //     ? 0.015 * screenWidth
+                                      //     : 0.05 * screenWidth,
+                                      //   fontWeight: FontWeight.w700,
+                                      // ),
                                     ),
                                   ),
                                 ],
@@ -137,13 +147,21 @@ class _InprogressState extends State<Inprogress> {
                             ),
                             child: Text(
                               "10, Oct, 2023",
-                              style: TextStyle(
+                              // style: TextStyle(
+                              // fontSize:
+                              //     MediaQuery.of(context).size.shortestSide <
+                              //             600
+                              //         ? 0.015 * screenWidth
+                              //         : 0.05 * screenWidth,
+                              //   fontWeight: FontWeight.w400,
+                              // ),
+                              style:
+                                  TextConstants.subheadingTextStyle1.copyWith(
                                 fontSize:
                                     MediaQuery.of(context).size.shortestSide <
                                             600
-                                        ? 0.015 * screenWidth
+                                        ? 0.014 * screenWidth
                                         : 0.05 * screenWidth,
-                                fontWeight: FontWeight.w400,
                               ),
                             ),
                           ),
@@ -181,48 +199,76 @@ class _InprogressState extends State<Inprogress> {
                                   text: TextSpan(
                                     children: [
                                       TextSpan(
-                                        text:
-                                            "Mahipal Khandari, near Haridwar, India\n",
-                                        style: TextStyle(
-                                          fontSize: MediaQuery.of(context)
-                                                      .size
-                                                      .shortestSide <
-                                                  600
-                                              ? 0.015 * screenWidth
-                                              : 0.05 * screenWidth,
-                                          fontWeight: FontWeight.w400,
-                                          color: AppColors.text,
-                                        ),
-                                      ),
+                                          text:
+                                              "Mahipal Khandari, near Haridwar, India\n",
+                                          style: TextConstants.headingTextStyle1
+                                              .copyWith(
+                                            fontSize: MediaQuery.of(context)
+                                                        .size
+                                                        .shortestSide <
+                                                    600
+                                                ? 0.014 * screenWidth
+                                                : 0.05 * screenWidth,
+                                          )
+                                          // style: TextStyle(
+                                          // fontSize: MediaQuery.of(context)
+                                          //             .size
+                                          //             .shortestSide <
+                                          //         600
+                                          //     ? 0.015 * screenWidth
+                                          //     : 0.05 * screenWidth,
+                                          //   fontWeight: FontWeight.w400,
+                                          //   color: AppColors.text,
+                                          // ),
+                                          ),
                                       TextSpan(
-                                        text: "Uttar Pradesh, India",
-                                        style: TextStyle(
-                                          fontSize: MediaQuery.of(context)
-                                                      .size
-                                                      .shortestSide <
-                                                  600
-                                              ? 0.015 * screenWidth
-                                              : 0.05 * screenWidth,
-                                          fontWeight: FontWeight.w400,
-                                          color: AppColors.text,
-                                        ),
-                                      ),
+                                          text: "Uttar Pradesh, India",
+                                          style: TextConstants.headingTextStyle1
+                                              .copyWith(
+                                            fontSize: MediaQuery.of(context)
+                                                        .size
+                                                        .shortestSide <
+                                                    600
+                                                ? 0.014 * screenWidth
+                                                : 0.05 * screenWidth,
+                                          )
+                                          // style: TextStyle(
+                                          //   fontSize: MediaQuery.of(context)
+                                          //               .size
+                                          //               .shortestSide <
+                                          //           600
+                                          //       ? 0.015 * screenWidth
+                                          //       : 0.05 * screenWidth,
+                                          //   fontWeight: FontWeight.w400,
+                                          //   color: AppColors.text,
+                                          // ),
+                                          ),
                                       WidgetSpan(
                                         child: Container(width: 10),
                                       ),
                                       TextSpan(
-                                        text: "View to Map",
-                                        style: TextStyle(
-                                          fontSize: MediaQuery.of(context)
-                                                      .size
-                                                      .shortestSide <
-                                                  600
-                                              ? 0.01 * screenWidth
-                                              : 0.05 * screenWidth,
-                                          fontWeight: FontWeight.w600,
-                                          color: AppColors.primary,
-                                        ),
-                                      ),
+                                          text: "View to Map",
+                                          // style: TextStyle(
+                                          // fontSize: MediaQuery.of(context)
+                                          //             .size
+                                          //             .shortestSide <
+                                          //         600
+                                          //     ? 0.01 * screenWidth
+                                          //     : 0.05 * screenWidth,
+                                          // fontWeight: FontWeight.w600,
+                                          // color: AppColors.primary,
+                                          // ),
+                                          style: TextConstants
+                                              .subheadingTextStyle3
+                                              .copyWith(
+                                            fontSize: MediaQuery.of(context)
+                                                        .size
+                                                        .shortestSide <
+                                                    600
+                                                ? 0.01 * screenWidth
+                                                : 0.05 * screenWidth,
+                                            color: AppColors.primary,
+                                          )),
                                     ],
                                   ),
                                 ),
@@ -260,16 +306,26 @@ class _InprogressState extends State<Inprogress> {
                                           child: Center(
                                             child: Text(
                                               "View Summary",
-                                              style: TextStyle(
-                                                // fontSize: 10,
+                                              style: TextConstants
+                                                  .subheadingTextStyle4
+                                                  .copyWith(
                                                 fontSize: MediaQuery.of(context)
                                                             .size
                                                             .shortestSide <
                                                         600
                                                     ? 0.012 * screenWidth
                                                     : 0.05 * screenWidth,
-                                                fontWeight: FontWeight.w400,
                                               ),
+                                              // style: TextStyle(
+                                              //   // fontSize: 10,
+                                              // fontSize: MediaQuery.of(context)
+                                              //             .size
+                                              //             .shortestSide <
+                                              //         600
+                                              //     ? 0.012 * screenWidth
+                                              //     : 0.05 * screenWidth,
+                                              //   fontWeight: FontWeight.w400,
+                                              // ),
                                             ),
                                           ),
                                         ),
@@ -307,17 +363,31 @@ class _InprogressState extends State<Inprogress> {
                                               const SizedBox(width: 5),
                                               Text(
                                                 "Reject",
-                                                style: TextStyle(
-                                                  fontSize: MediaQuery.of(
-                                                                  context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600
-                                                      ? 0.012 * screenWidth
-                                                      : 0.05 * screenWidth,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: AppColors.reject,
-                                                ),
+                                                style: TextConstants
+                                                    .subheadingTextStyle4
+                                                    .copyWith(
+                                                        fontSize: MediaQuery.of(
+                                                                        context)
+                                                                    .size
+                                                                    .shortestSide <
+                                                                600
+                                                            ? 0.012 *
+                                                                screenWidth
+                                                            : 0.05 *
+                                                                screenWidth,
+                                                        color:
+                                                            AppColors.reject),
+                                                // style: TextStyle(
+                                                //   fontSize: MediaQuery.of(
+                                                //                   context)
+                                                //               .size
+                                                //               .shortestSide <
+                                                //           600
+                                                //       ? 0.012 * screenWidth
+                                                //       : 0.05 * screenWidth,
+                                                //   fontWeight: FontWeight.w400,
+                                                //   color: AppColors.reject,
+                                                // ),
                                               ),
                                             ],
                                           ),
@@ -354,17 +424,28 @@ class _InprogressState extends State<Inprogress> {
                                               const SizedBox(width: 5),
                                               Text(
                                                 "Accept",
-                                                style: TextStyle(
-                                                  fontSize: MediaQuery.of(
-                                                                  context)
-                                                              .size
-                                                              .shortestSide <
-                                                          600
-                                                      ? 0.012 * screenWidth
-                                                      : 0.05 * screenWidth,
-                                                  fontWeight: FontWeight.w400,
-                                                  color: AppColors.accept,
-                                                ),
+                                                  style: TextConstants
+                                                  .subheadingTextStyle4
+                                                  .copyWith(
+                                                fontSize: MediaQuery.of(context)
+                                                            .size
+                                                            .shortestSide <
+                                                        600
+                                                    ? 0.012 * screenWidth
+                                                    : 0.05 * screenWidth,
+                                                    color: AppColors.accept,
+                                              ),
+                                                // style: TextStyle(
+                                                //   fontSize: MediaQuery.of(
+                                                //                   context)
+                                                //               .size
+                                                //               .shortestSide <
+                                                //           600
+                                                //       ? 0.012 * screenWidth
+                                                //       : 0.05 * screenWidth,
+                                                //   fontWeight: FontWeight.w400,
+                                                //   color: AppColors.accept,
+                                                // ),
                                               ),
                                             ],
                                           ),
@@ -406,16 +487,27 @@ class _InprogressState extends State<Inprogress> {
                                           child: Center(
                                             child: Text(
                                               "Finalize",
-                                              style: TextStyle(
-                                                // fontSize: 10,
+                                                style: TextConstants
+                                                  .headingTextStyle5
+                                                  .copyWith(
                                                 fontSize: MediaQuery.of(context)
                                                             .size
                                                             .shortestSide <
                                                         600
-                                                    ? 0.012 * screenWidth
+                                                    ? 0.011 * screenWidth
                                                     : 0.05 * screenWidth,
-                                                fontWeight: FontWeight.w700,
+                                               
                                               ),
+                                              // style: TextStyle(
+                                              //   // fontSize: 10,
+                                              //   fontSize: MediaQuery.of(context)
+                                              //               .size
+                                              //               .shortestSide <
+                                              //           600
+                                              //       ? 0.012 * screenWidth
+                                              //       : 0.05 * screenWidth,
+                                              //   fontWeight: FontWeight.w700,
+                                              // ),
                                             ),
                                           ),
                                         ),
@@ -453,17 +545,28 @@ class _InprogressState extends State<Inprogress> {
                                                 },
                                                 child: Text(
                                                   "Edit",
-                                                  style: TextStyle(
-                                                    fontSize: MediaQuery.of(
-                                                                    context)
-                                                                .size
-                                                                .shortestSide <
-                                                            600
-                                                        ? 0.01 * screenWidth
-                                                        : 0.05 * screenWidth,
-                                                    fontWeight: FontWeight.w700,
-                                                    color: AppColors.text,
-                                                  ),
+                                                   style: TextConstants
+                                                  .headingTextStyle5
+                                                  .copyWith(
+                                                fontSize: MediaQuery.of(context)
+                                                            .size
+                                                            .shortestSide <
+                                                        600
+                                                    ? 0.01 * screenWidth
+                                                    : 0.05 * screenWidth,
+                                               
+                                              ),
+                                                  // style: TextStyle(
+                                                  //   fontSize: MediaQuery.of(
+                                                  //                   context)
+                                                  //               .size
+                                                  //               .shortestSide <
+                                                  //           600
+                                                  //       ? 0.01 * screenWidth
+                                                  //       : 0.05 * screenWidth,
+                                                  //   fontWeight: FontWeight.w700,
+                                                  //   color: AppColors.text,
+                                                  // ),
                                                 ),
                                               ),
                                             ],
@@ -488,4 +591,3 @@ class _InprogressState extends State<Inprogress> {
     );
   }
 }
-

@@ -196,6 +196,7 @@ class Inspector extends StatelessWidget {
                             text: "Templates",
                           ),
                         ],
+                        
                       ),
                     ),
                   ),
