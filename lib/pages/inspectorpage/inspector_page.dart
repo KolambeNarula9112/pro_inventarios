@@ -1,5 +1,6 @@
 import 'package:fabioo/pages/inspectorpage/inprogress/inprogress.dart';
 import 'package:fabioo/theme/color.dart';
+import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/widgets/drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -22,12 +23,17 @@ class Inspector extends StatelessWidget {
             children: [
               Text(
                 "Inspections",
-                style: TextStyle(
+                style: TextConstants.bodyTextStyle4.copyWith(
                   fontSize: MediaQuery.of(context).size.shortestSide < 600
                       ? 0.022 * screenWidth
                       : 0.05 * screenWidth,
-                  fontWeight: FontWeight.w700,
                 ),
+                // style: TextStyle(
+                // fontSize: MediaQuery.of(context).size.shortestSide < 600
+                //     ? 0.022 * screenWidth
+                //     : 0.05 * screenWidth,
+                //   fontWeight: FontWeight.w700,
+                // ),
               ),
               SizedBox(width: 0.02 * screenWidth),
               //Searchfield
@@ -72,13 +78,19 @@ class Inspector extends StatelessWidget {
                             : 0.03 * screenWidth,
                       ),
                     ),
-                    style: TextStyle(
+                    style: TextConstants.headingTextStyle1.copyWith(
                       color: AppColors.searchfield.withOpacity(0.5),
-                      fontWeight: FontWeight.w400,
                       fontSize: MediaQuery.of(context).size.shortestSide < 600
                           ? 0.022 * screenWidth
                           : 0.05 * screenWidth,
                     ),
+                    // style: TextStyle(
+                    // color: AppColors.searchfield.withOpacity(0.5),
+                    // fontWeight: FontWeight.w400,
+                    // fontSize: MediaQuery.of(context).size.shortestSide < 600
+                    //     ? 0.022 * screenWidth
+                    //     : 0.05 * screenWidth,
+                    // ),
                   ),
                 ),
               ),
@@ -100,13 +112,18 @@ class Inspector extends StatelessWidget {
                   ),
                   child: Text(
                     "Create New",
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      // fontSize: 12
+                    style: TextConstants.headingTextStyle4.copyWith(
                       fontSize: MediaQuery.of(context).size.shortestSide < 600
                           ? 0.015 * screenWidth
                           : 0.05 * screenWidth,
                     ),
+                    // style: TextStyle(
+                    //   fontWeight: FontWeight.w700,
+                    //   // fontSize: 12
+                    // fontSize: MediaQuery.of(context).size.shortestSide < 600
+                    //     ? 0.015 * screenWidth
+                    //     : 0.05 * screenWidth,
+                    // ),
                   ),
                 ),
               ),
