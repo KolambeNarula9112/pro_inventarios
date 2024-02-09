@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:fabioo/theme/color.dart';
+import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -58,16 +59,19 @@ class MyDrawer extends StatelessWidget {
                             const AssetImage("assets/profile_pic.png"),
                       ),
                     ),
-                     SizedBox(
+                    SizedBox(
                       height: 0.003 * screenWidth,
                     ),
                     Text(
                       'Daniel Christiania',
-                      style: TextStyle(
-                        color: AppColors.text,
+                      style: TextConstants.headingTextStyle4.copyWith(
                         fontSize: 0.0135 * screenWidth,
-                        fontWeight: FontWeight.w700,
                       ),
+                      // style: TextStyle(
+                      //   color: AppColors.text,
+                      //   fontSize: 0.0135 * screenWidth,
+                      //   fontWeight: FontWeight.w700,
+                      // ),
                     ),
                   ],
                 ),
@@ -99,14 +103,17 @@ class MyDrawer extends StatelessWidget {
                           ),
                           child: GestureDetector(
                             onTap: () {
-                                 Get.toNamed(item['route']);
+                              Get.toNamed(item['route']);
                             },
                             child: Text(
                               item['name'],
-                              style: TextStyle(
-                                fontWeight: FontWeight.w500,
+                              style: TextConstants.headingTextStyle2.copyWith(
                                 fontSize: 0.015 * screenWidth,
                               ),
+                              // style: TextStyle(
+                              //   fontWeight: FontWeight.w500,
+                              //   fontSize: 0.015 * screenWidth,
+                              // ),
                             ),
                           ),
                         ),
@@ -140,16 +147,18 @@ class MyDrawer extends StatelessWidget {
                       children: [
                         Text(
                           '1.5 GB',
-                          style: TextStyle(
+                          style: TextConstants.headingTextStyle2.copyWith(
                             fontSize: 0.011 * screenWidth,
-                            fontWeight: FontWeight.w500,
                           ),
+                          // style: TextStyle(
+                          //   fontSize: 0.011 * screenWidth,
+                          //   fontWeight: FontWeight.w500,
+                          // ),
                         ),
                         Text(
                           '7 GB',
-                          style: TextStyle(
+                          style: TextConstants.headingTextStyle2.copyWith(
                             fontSize: 0.011 * screenWidth,
-                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ],
@@ -182,11 +191,14 @@ class MyDrawer extends StatelessWidget {
                     ),
                     Text(
                       'Utilization',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w400,
-                        //fontSize: 7
+                      style: TextConstants.subheadingTextStyle1.copyWith(
                         fontSize: 0.009 * screenWidth,
                       ),
+                      // style: TextStyle(
+                      //   fontWeight: FontWeight.w400,
+                      //   //fontSize: 7
+                      //   fontSize: 0.009 * screenWidth,
+                      // ),
                     ),
                   ],
                 ),
@@ -212,22 +224,26 @@ class MyDrawer extends StatelessWidget {
                         width: 0.03 * screenWidth,
                       ),
                     ),
-                     SizedBox(
+                    SizedBox(
                       width: MediaQuery.of(context).size.shortestSide < 600
-                    ? 0.005 * screenWidth
-                    : 0.05 * screenWidth,
+                          ? 0.005 * screenWidth
+                          : 0.05 * screenWidth,
                     ),
                     Column(
                       children: [
                         GestureDetector(
-                          onTap: () {}, 
-                          child:  Text(
+                          onTap: () {},
+                          child: Text(
                             "Log Out",
-                            style: TextStyle(
+                            style: TextConstants.headingTextStyle4.copyWith(
                               fontSize: 0.013 * screenWidth,
-                              fontWeight: FontWeight.w700,
                               color: AppColors.primary,
                             ),
+                            // style: TextStyle(
+                            //   fontSize: 0.013 * screenWidth,
+                            //   fontWeight: FontWeight.w700,
+                            //   color: AppColors.primary,
+                            // ),
                           ),
                         )
                       ],
