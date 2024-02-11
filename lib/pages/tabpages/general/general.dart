@@ -29,7 +29,10 @@ class GeneralInformation extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(top: 5, left: 10),
+                          padding: const EdgeInsets.only(
+                            top: 5,
+                            left: 10,
+                          ),
                           child: Row(
                             children: [
                               const Text(

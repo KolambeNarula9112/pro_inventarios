@@ -1,4 +1,5 @@
 import 'package:fabioo/component/popupmenu/popup_dependency.dart';
+import 'package:fabioo/pages/tabpages/Dependencies/addnew.dart';
 import 'package:fabioo/pages/tabpages/Dependencies/saletv.dart';
 import 'package:fabioo/routes.dart';
 import 'package:fabioo/theme/color.dart';
@@ -272,13 +273,22 @@ class _DependenciesState extends State<Dependencies> {
         height: 34,
         width: 34,
         child: FloatingActionButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const AddNew(),
+              ),
+            );
+          },
           backgroundColor: AppColors.primary,
 
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(100.0),
           ),
-          child: const Icon(Icons.add), // Set the desired color
+          child: const Icon(
+            Icons.add,
+          ), // Set the desired color
         ),
       ),
     );
