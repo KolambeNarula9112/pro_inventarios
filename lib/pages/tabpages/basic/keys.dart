@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:fabioo/component/dropdown/drop_key1.dart';
 import 'package:fabioo/component/camera/camera_modeule.dart';
 import 'package:fabioo/theme/color.dart';
+import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
 
 class Keys extends StatefulWidget {
@@ -20,6 +21,8 @@ class _KeysState extends State<Keys> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -31,10 +34,17 @@ class _KeysState extends State<Keys> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Padding(
-                     padding: const EdgeInsets.only(left: 15),
+                      padding: EdgeInsets.only(left: 0.01 * screenWidth),
                       child: Container(
-                        width: 250,
-                        height: 50,
+                        width: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.3 * screenWidth
+                            : 0.05 * screenWidth,
+                        // width: 250,
+                        // height: 50,
+                        height: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.1 * screenHeight
+                            : 0.05 * screenHeight,
+
                         child: Dropdown(
                           onItemSelected: (String? value) {
                             setState(() {
@@ -50,15 +60,21 @@ class _KeysState extends State<Keys> {
                   width: 30,
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 17),
+                  padding: EdgeInsets.only(bottom: 0.03 * screenHeight),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Container(
-                        width: 50,
-                        height: 30,
+                        width: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.06 * screenWidth
+                            : 0.05 * screenWidth,
+                        height: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.07 * screenHeight
+                            : 0.05 * screenHeight,
+                        // width: 50,
+                        // height: 30,
                         // color: Colors.red,
                         decoration: BoxDecoration(
                           border: Border.all(
@@ -67,13 +83,16 @@ class _KeysState extends State<Keys> {
                           borderRadius: BorderRadius.circular(3),
                           color: AppColors.container,
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Text(
                             "No",
-                            style: TextStyle(
+                            style: TextConstants.subheadingTextStyle1.copyWith(
                               fontSize: 12,
-                              fontWeight: FontWeight.w400,
                             ),
+                            // style: TextStyle(
+                            //   fontSize: 12,
+                            //   fontWeight: FontWeight.w400,
+                            // ),
                           ),
                         ),
                       ),
@@ -84,7 +103,7 @@ class _KeysState extends State<Keys> {
                   width: 25,
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 17),
+                  padding: EdgeInsets.only(bottom: 0.03 * screenHeight),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
@@ -95,12 +114,12 @@ class _KeysState extends State<Keys> {
                           border:
                               Border.all(color: AppColors.delete, width: 1.5),
                         ),
-                        child: const CircleAvatar(
+                        child: CircleAvatar(
                           backgroundColor: AppColors.container,
-                          radius: 10,
+                          radius: 0.012 * screenWidth,
                           child: Icon(
                             Icons.horizontal_rule_sharp,
-                            size: 10,
+                            size: 0.013 * screenWidth,
                             color: AppColors.delete,
                           ),
                         ),
@@ -111,18 +130,18 @@ class _KeysState extends State<Keys> {
                 const SizedBox(
                   width: 70,
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 17),
+                Padding(
+                  padding: EdgeInsets.only(bottom: 0.04 * screenHeight),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       CircleAvatar(
                         backgroundColor: AppColors.primary,
-                        radius: 15,
+                        radius: 0.02 * screenWidth,
                         child: Icon(
                           Icons.add,
-                          size: 22,
+                          size: 0.03 * screenWidth,
                           color: AppColors.searchfield,
                         ),
                       ),
@@ -138,10 +157,16 @@ class _KeysState extends State<Keys> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Padding(
-                     padding: const EdgeInsets.only(left: 15),
+                      padding: EdgeInsets.only(left: 0.01 * screenWidth),
                       child: Container(
-                        width: 250,
-                        height: 50,
+                        width: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.3 * screenWidth
+                            : 0.05 * screenWidth,
+                        // width: 250,
+                        // height: 50,
+                        height: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.1 * screenHeight
+                            : 0.05 * screenHeight,
                         child: Dropdown(
                           onItemSelected: (String? value) {
                             setState(() {
@@ -157,15 +182,19 @@ class _KeysState extends State<Keys> {
                   width: 30,
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 17),
+                  padding: EdgeInsets.only(bottom: 0.03 * screenHeight),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Container(
-                        width: 50,
-                        height: 30,
+                        width: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.06 * screenWidth
+                            : 0.05 * screenWidth,
+                        height: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.07 * screenHeight
+                            : 0.05 * screenHeight,
                         // color: Colors.red,
                         decoration: BoxDecoration(
                           border: Border.all(
@@ -174,13 +203,16 @@ class _KeysState extends State<Keys> {
                           borderRadius: BorderRadius.circular(5),
                           color: AppColors.container,
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Text(
                             "No",
-                            style: TextStyle(
+                            style: TextConstants.subheadingTextStyle1.copyWith(
                               fontSize: 12,
-                              fontWeight: FontWeight.w400,
                             ),
+                            // style: TextStyle(
+                            //   fontSize: 12,
+                            //   fontWeight: FontWeight.w400,
+                            // ),
                           ),
                         ),
                       ),
@@ -191,7 +223,7 @@ class _KeysState extends State<Keys> {
                   width: 25,
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 17),
+                  padding: EdgeInsets.only(bottom: 0.03 * screenHeight),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
@@ -202,12 +234,12 @@ class _KeysState extends State<Keys> {
                           border:
                               Border.all(color: AppColors.delete, width: 1.5),
                         ),
-                        child: const CircleAvatar(
+                        child:  CircleAvatar(
                           backgroundColor: AppColors.container,
-                          radius: 10,
-                          child: Icon(
+                          radius: 0.012 * screenWidth,
+                          child:  Icon(
                             Icons.horizontal_rule_sharp,
-                            size: 10,
+                                size: 0.013 * screenWidth,
                             color: AppColors.delete,
                           ),
                         ),
@@ -218,8 +250,8 @@ class _KeysState extends State<Keys> {
               ],
             ),
             Padding(
-             padding: const EdgeInsets.only(left: 15),
-             child: CameraModule(),
+              padding:  EdgeInsets.only(left: 0.01 * screenWidth),
+              child: CameraModule(),
               // child: CameraModule(
               //   selectedImages: selectedImages,
               //   selectedImageIndex: selectedImageIndex,
@@ -249,7 +281,7 @@ class _KeysState extends State<Keys> {
                   ),
               ],
             ),
-            
+
             // CameraModule(
             //   selectedImages: selectedImages,
             //   selectedImageIndex: selectedImageIndex,
