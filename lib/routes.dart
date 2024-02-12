@@ -19,8 +19,8 @@ class RoutesClass {
   static String home = "/";
   static String otpPage = "/otp";
   static String forgetPage = "/forget";
-  static String resetPage = "/reset";
-  static String inspectorpage="/inspector";
+  static String resetPage = "/resetPage";
+  static String inspectorpage="/inspectorpage";
   static String editscreen="/edit";
   static String notification="/notifications";
   static String support="/support";

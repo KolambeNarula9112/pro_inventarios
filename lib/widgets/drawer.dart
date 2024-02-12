@@ -67,11 +67,6 @@ class MyDrawer extends StatelessWidget {
                       style: TextConstants.headingTextStyle4.copyWith(
                         fontSize: 0.0135 * screenWidth,
                       ),
-                      // style: TextStyle(
-                      //   color: AppColors.text,
-                      //   fontSize: 0.0135 * screenWidth,
-                      //   fontWeight: FontWeight.w700,
-                      // ),
                     ),
                   ],
                 ),
@@ -110,10 +105,6 @@ class MyDrawer extends StatelessWidget {
                               style: TextConstants.headingTextStyle2.copyWith(
                                 fontSize: 0.015 * screenWidth,
                               ),
-                              // style: TextStyle(
-                              //   fontWeight: FontWeight.w500,
-                              //   fontSize: 0.015 * screenWidth,
-                              // ),
                             ),
                           ),
                         ),
@@ -150,10 +141,6 @@ class MyDrawer extends StatelessWidget {
                           style: TextConstants.headingTextStyle2.copyWith(
                             fontSize: 0.011 * screenWidth,
                           ),
-                          // style: TextStyle(
-                          //   fontSize: 0.011 * screenWidth,
-                          //   fontWeight: FontWeight.w500,
-                          // ),
                         ),
                         Text(
                           '7 GB',
@@ -163,11 +150,6 @@ class MyDrawer extends StatelessWidget {
                         ),
                       ],
                     ),
-                    // SizedBox(
-                    //   height: MediaQuery.of(context).size.shortestSide < 600
-                    //       ? 0.01 * screenHeight
-                    //       : 0.05 * screenHeight,
-                    // ),
                     Container(
                       width: MediaQuery.of(context).size.shortestSide < 600
                           ? 0.125 * screenWidth
@@ -194,20 +176,10 @@ class MyDrawer extends StatelessWidget {
                       style: TextConstants.subheadingTextStyle1.copyWith(
                         fontSize: 0.009 * screenWidth,
                       ),
-                      // style: TextStyle(
-                      //   fontWeight: FontWeight.w400,
-                      //   //fontSize: 7
-                      //   fontSize: 0.009 * screenWidth,
-                      // ),
                     ),
                   ],
                 ),
               ),
-              // SizedBox(
-              //   height: MediaQuery.of(context).size.shortestSide < 600
-              //       ? 0.0 * screenHeight
-              //       : 0.05 * screenHeight,
-              // ),
               Padding(
                 padding: EdgeInsets.only(
                   left: 0.035 * screenWidth,
@@ -239,11 +211,6 @@ class MyDrawer extends StatelessWidget {
                               fontSize: 0.013 * screenWidth,
                               color: AppColors.primary,
                             ),
-                            // style: TextStyle(
-                            //   fontSize: 0.013 * screenWidth,
-                            //   fontWeight: FontWeight.w700,
-                            //   color: AppColors.primary,
-                            // ),
                           ),
                         )
                       ],

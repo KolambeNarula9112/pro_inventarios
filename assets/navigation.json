@@ -3,7 +3,7 @@
     {
       "name": "Inspection",
       "icon": "assignment",
-      "route": "/inspection"
+      "route": "/inspectorpage"
     },
     {
       "name": "Calendar",
@@ -23,7 +23,7 @@
     {
       "name": "Reset Password",
       "icon": "lock_open",
-      "route": "/reset_password"
+      "route": "/resetPage"
     }
   ],
   "iconMapping": {
