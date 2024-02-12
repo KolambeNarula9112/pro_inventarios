@@ -1,4 +1,5 @@
 import 'package:fabioo/theme/color.dart';
+import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
 
 class Summary extends StatefulWidget {
@@ -12,62 +13,67 @@ class _SummaryState extends State<Summary> {
   @override
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.only(
-          left: 79,
+        padding: EdgeInsets.only(
+          left: 0.099 * screenWidth,
         ),
         child: Row(
           children: [
             Column(
               children: [
-                const SizedBox(
-                  height: 15,
+                SizedBox(
+                  height: 0.036 * screenHeight,
                 ),
 
                 ///property id
                 Container(
-                  width: 320,
-                  height: 60,
+                  // width: 320,
+                  width: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.4 * screenWidth
+                      : 0.05 * screenWidth,
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.14 * screenHeight
+                      : 0.05 * screenHeight,
+                  // height: 60,
                   //color: Colors.green,
-                  child: const Column(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                        padding: EdgeInsets.only(top: 5, left: 10),
+                        padding: EdgeInsets.only(
+                          top: 0.02 * screenHeight,
+                          left: 0.02 * screenWidth,
+                        ),
                         child: Row(
                           children: [
                             Text(
                               "Bedroom ",
-                              style: TextStyle(
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 16,
-                                  color: AppColors.text),
+                              style: TextConstants.bodyTextStyle3.copyWith(
+                                fontSize: 0.02 * screenWidth,
+                              ),
+                              // style: TextStyle(
+                              //     fontWeight: FontWeight.w500,
+                              //     fontSize: 16,
+                              //     color: AppColors.text),
                             ),
-                            Spacer(),
+                            const Spacer(),
                             Text(
                               "1 ",
-                              style: TextStyle(
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 14,
-                                  color: AppColors.text),
+                              style: TextConstants.bodyTextStyle2.copyWith(
+                                fontSize: 0.018 * screenWidth,
+                              ),
+                              // style: TextStyle(
+                              //     fontWeight: FontWeight.w500,
+                              //     fontSize: 14,
+                              //     color: AppColors.text),
                             ),
-                            // Expanded(
-                            //   child: TextFormField(
-                            //     decoration: const InputDecoration(
-                            //       hintText: "Location",
-                            //       hintStyle: TextStyle(
-                            //         fontSize: 12,
-                            //         fontWeight: FontWeight.w400,
-                            //       ),
-                            //       border: InputBorder.none,
-                            //     ),
-                            //   ),
-                            // ),
                           ],
                         ),
                       ),
-                      Divider(
+                      const Divider(
                         color: Colors.black,
                         thickness: 1.0,
                         height: 1,
@@ -77,47 +83,49 @@ class _SummaryState extends State<Summary> {
                 ),
                 //type
                 Container(
-                  width: 320,
-                  height: 60,
+                  width: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.4 * screenWidth
+                      : 0.05 * screenWidth,
+
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.14 * screenHeight
+                      : 0.05 * screenHeight,
                   //color: Colors.green,
-                  child: const Column(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                        padding: EdgeInsets.only(top: 5, left: 10),
+                        padding: EdgeInsets.only(
+                          top: 0.02 * screenHeight,
+                          left: 0.02 * screenWidth,
+                        ),
                         child: Row(
                           children: [
                             Text(
                               "Bathroom ",
-                              style: TextStyle(
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 16,
-                                  color: AppColors.text),
+                              style: TextConstants.bodyTextStyle3.copyWith(
+                                fontSize: 0.02 * screenWidth,
+                              ),
+                              // style: TextStyle(
+                              //     fontWeight: FontWeight.w500,
+                              //     fontSize: 16,
+                              //     color: AppColors.text),
                             ),
-                            Spacer(),
+                            const Spacer(),
                             Text(
                               "2 ",
-                              style: TextStyle(
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 14,
-                                  color: AppColors.text),
+                              // style: TextStyle(
+                              //     fontWeight: FontWeight.w500,
+                              //     fontSize: 14,
+                              //     color: AppColors.text),
+                              style: TextConstants.bodyTextStyle2.copyWith(
+                                fontSize: 0.018 * screenWidth,
+                              ),
                             ),
-                            // Expanded(
-                            //   child: TextFormField(
-                            //     decoration: const InputDecoration(
-                            //       hintText: "Location",
-                            //       hintStyle: TextStyle(
-                            //         fontSize: 12,
-                            //         fontWeight: FontWeight.w400,
-                            //       ),
-                            //       border: InputBorder.none,
-                            //     ),
-                            //   ),
-                            // ),
                           ],
                         ),
                       ),
-                      Divider(
+                      const Divider(
                         color: Colors.black,
                         thickness: 1.0,
                         height: 1,
@@ -127,47 +135,49 @@ class _SummaryState extends State<Summary> {
                 ),
                 //type
                 Container(
-                  width: 320,
-                  height: 60,
+                  width: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.4 * screenWidth
+                      : 0.05 * screenWidth,
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.14 * screenHeight
+                      : 0.05 * screenHeight,
+                  // height: 60,
                   //color: Colors.green,
-                  child: const Column(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                        padding: EdgeInsets.only(top: 5, left: 10),
+                        padding: EdgeInsets.only(
+                          top: 0.02 * screenHeight,
+                          left: 0.02 * screenWidth,
+                        ),
                         child: Row(
                           children: [
                             Text(
                               "Terrace ",
-                              style: TextStyle(
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 16,
-                                  color: AppColors.text),
+                              style: TextConstants.bodyTextStyle3.copyWith(
+                                fontSize: 0.02 * screenWidth,
+                              ),
+                              // style: TextStyle(
+                              //     fontWeight: FontWeight.w500,
+                              //     fontSize: 16,
+                              //     color: AppColors.text),
                             ),
-                            Spacer(),
+                            const Spacer(),
                             Text(
                               "3  ",
-                              style: TextStyle(
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 14,
-                                  color: AppColors.text),
+                              // style: TextStyle(
+                              //     fontWeight: FontWeight.w500,
+                              //     fontSize: 14,
+                              //     color: AppColors.text),
+                              style: TextConstants.bodyTextStyle2.copyWith(
+                                fontSize: 0.018 * screenWidth,
+                              ),
                             ),
-                            // Expanded(
-                            //   child: TextFormField(
-                            //     decoration: const InputDecoration(
-                            //       hintText: "Location",
-                            //       hintStyle: TextStyle(
-                            //         fontSize: 12,
-                            //         fontWeight: FontWeight.w400,
-                            //       ),
-                            //       border: InputBorder.none,
-                            //     ),
-                            //   ),
-                            // ),
                           ],
                         ),
                       ),
-                      Divider(
+                      const Divider(
                         color: Colors.black,
                         thickness: 1.0,
                         height: 1,
@@ -181,8 +191,13 @@ class _SummaryState extends State<Summary> {
             Row(
               children: [
                 Container(
-                  width: 17,
-                  height: 445,
+                  width: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.019 * screenWidth
+                      : 0.05 * screenWidth,
+
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.7 * screenHeight
+                      : 0.05 * screenHeight,
                   // color: Colors.blue,
                   child: Column(
                     children: [
@@ -236,30 +251,45 @@ class _SummaryState extends State<Summary> {
                       height: 15,
                     ),
                     Container(
-                      width: 320,
-                      height: 60,
+                      width: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.4 * screenWidth
+                          : 0.05 * screenWidth,
+                      // width: 320,
+                      height: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.14 * screenHeight
+                          : 0.05 * screenHeight,
+                      // height: 60,
                       //color: Colors.green,
-                      child: const Column(
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Padding(
-                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            padding: EdgeInsets.only(
+                              top: 0.02 * screenHeight,
+                              left: 0.02 * screenWidth,
+                            ),
                             child: Row(
                               children: [
                                 Text(
                                   "Living Room ",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 16,
-                                      color: AppColors.text),
+                                  style: TextConstants.bodyTextStyle3.copyWith(
+                                    fontSize: 0.02 * screenWidth,
+                                  ),
+                                  // style: TextStyle(
+                                  //     fontWeight: FontWeight.w500,
+                                  //     fontSize: 16,
+                                  //     color: AppColors.text),
                                 ),
-                                Spacer(),
+                                const Spacer(),
                                 Text(
                                   "2 ",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 14,
-                                      color: AppColors.text),
+                                  style: TextConstants.bodyTextStyle2.copyWith(
+                                    fontSize: 0.018 * screenWidth,
+                                  ),
+                                  // style: TextStyle(
+                                  //     fontWeight: FontWeight.w500,
+                                  //     fontSize: 14,
+                                  //     color: AppColors.text),
                                 ),
                                 // Expanded(
                                 //   child: TextFormField(
@@ -276,7 +306,7 @@ class _SummaryState extends State<Summary> {
                               ],
                             ),
                           ),
-                          Divider(
+                          const Divider(
                             color: Colors.black,
                             thickness: 1.0,
                             height: 1,
@@ -286,30 +316,45 @@ class _SummaryState extends State<Summary> {
                     ),
                     //Purpose
                     Container(
-                      width: 320,
-                      height: 60,
+                      // width: 320,
+                      width: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.4 * screenWidth
+                          : 0.05 * screenWidth,
+                      // height: 60,
+                      height: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.14 * screenHeight
+                          : 0.05 * screenHeight,
                       //color: Colors.green,
-                      child: const Column(
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Padding(
-                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            padding: EdgeInsets.only(
+                              top: 0.02 * screenHeight,
+                              left: 0.02 * screenWidth,
+                            ),
                             child: Row(
                               children: [
                                 Text(
                                   "Suite ",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 16,
-                                      color: AppColors.text),
+                                  style: TextConstants.bodyTextStyle3.copyWith(
+                                    fontSize: 0.02 * screenWidth,
+                                  ),
+                                  // style: TextStyle(
+                                  //     fontWeight: FontWeight.w500,
+                                  //     fontSize: 16,
+                                  //     color: AppColors.text),
                                 ),
-                                Spacer(),
+                                const Spacer(),
                                 Text(
                                   "2 ",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 14,
-                                      color: AppColors.text),
+                                  // style: TextStyle(
+                                  //     fontWeight: FontWeight.w500,
+                                  //     fontSize: 14,
+                                  //     color: AppColors.text),
+                                  style: TextConstants.bodyTextStyle2.copyWith(
+                                    fontSize: 0.018 * screenWidth,
+                                  ),
                                 ),
                                 // Expanded(
                                 //   child: TextFormField(
@@ -326,7 +371,7 @@ class _SummaryState extends State<Summary> {
                               ],
                             ),
                           ),
-                          Divider(
+                          const Divider(
                             color: Colors.black,
                             thickness: 1.0,
                             height: 1,
@@ -336,30 +381,42 @@ class _SummaryState extends State<Summary> {
                     ),
                     //Furnsihed
                     Container(
-                      width: 320,
+                      // width: 320,
+                      width: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.4 * screenWidth
+                          : 0.05 * screenWidth,
                       height: 60,
                       //color: Colors.green,
-                      child: const Column(
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Padding(
-                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            padding: EdgeInsets.only(
+                              top: 0.02 * screenHeight,
+                              left: 0.02 * screenWidth,
+                            ),
                             child: Row(
                               children: [
                                 Text(
                                   "Veranda ",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 16,
-                                      color: AppColors.text),
+                                  style: TextConstants.bodyTextStyle3.copyWith(
+                                    fontSize: 0.02 * screenWidth,
+                                  ),
+                                  // style: TextStyle(
+                                  //     fontWeight: FontWeight.w500,
+                                  //     fontSize: 16,
+                                  //     color: AppColors.text),
                                 ),
-                                Spacer(),
+                                const Spacer(),
                                 Text(
                                   "2 ",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 14,
-                                      color: AppColors.text),
+                                  style: TextConstants.bodyTextStyle2.copyWith(
+                                    fontSize: 0.018 * screenWidth,
+                                  ),
+                                  // style: TextStyle(
+                                  //     fontWeight: FontWeight.w500,
+                                  //     fontSize: 14,
+                                  //     color: AppColors.text),
                                 ),
                                 // Expanded(
                                 //   child: TextFormField(
@@ -376,7 +433,7 @@ class _SummaryState extends State<Summary> {
                               ],
                             ),
                           ),
-                          Divider(
+                          const Divider(
                             color: Colors.black,
                             thickness: 1.0,
                             height: 1,
