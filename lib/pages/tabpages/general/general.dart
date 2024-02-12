@@ -14,8 +14,9 @@ class GeneralInformation extends StatelessWidget {
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.only(
-              left: screenWidth < 600 ? 40 : 90,
-              right: screenWidth < 600 ? 40 : 50),
+            left: screenWidth < 600 ? 40 : 85,
+            right: screenWidth < 600 ? 40 : 50,
+          ),
           child: Row(
             children: [
               Column(

@@ -117,13 +117,6 @@ class Inspector extends StatelessWidget {
                           ? 0.015 * screenWidth
                           : 0.05 * screenWidth,
                     ),
-                    // style: TextStyle(
-                    //   fontWeight: FontWeight.w700,
-                    //   // fontSize: 12
-                    // fontSize: MediaQuery.of(context).size.shortestSide < 600
-                    //     ? 0.015 * screenWidth
-                    //     : 0.05 * screenWidth,
-                    // ),
                   ),
                 ),
               ),
