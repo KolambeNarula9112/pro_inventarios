@@ -53,11 +53,9 @@ class _AddNewState extends State<AddNew> {
                               context: context,
                               builder: (BuildContext context) {
                                 return MyPopupContent(
-                                  // Pass a callback to handle adding the text
                                   onAdd: (text) {
                                     setState(() {
-                                      enteredText =
-                                          text; // Update the entered text
+                                      enteredText = text;
                                     });
                                   },
                                 );
@@ -94,7 +92,7 @@ class _AddNewState extends State<AddNew> {
                         ),
                         child: Center(child: Text(enteredText)),
                       )
-                    : Container(), // Show container only if enteredText is not empty
+                    : Container(),
               ],
             ),
           ),

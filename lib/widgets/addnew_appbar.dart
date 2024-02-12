@@ -59,7 +59,7 @@ class AddnewAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             ),
             const SizedBox(
-              width: 290,
+              width: 250,
             ),
             //Spacer(),
             Container(

@@ -15,14 +15,14 @@ class GeneralInformation extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.only(
               left: screenWidth < 600 ? 40 : 90,
-              right: screenWidth < 600 ? 40 : 30),
+              right: screenWidth < 600 ? 40 : 50),
           child: Row(
             children: [
               Column(
                 children: [
                   ///property id
                   Container(
-                    width: containerWidth,
+                    width: 320,
                     height: 60,
                     //color: Colors.green,
                     child: Column(
@@ -68,7 +68,7 @@ class GeneralInformation extends StatelessWidget {
                   ),
                   //type
                   Container(
-                    width: containerWidth,
+                    width: 320,
                     height: 60,
                     //color: Colors.green,
                     child: Column(
@@ -111,7 +111,7 @@ class GeneralInformation extends StatelessWidget {
                   ),
                   //type
                   Container(
-                    width: containerWidth,
+                    width: 320,
                     height: 60,
                     //color: Colors.green,
                     child: Column(
@@ -154,7 +154,7 @@ class GeneralInformation extends StatelessWidget {
                   ),
                   //date
                   Container(
-                    width: containerWidth,
+                    width: 320,
                     height: 60,
                     //color: Colors.green,
                     child: Column(
@@ -197,7 +197,7 @@ class GeneralInformation extends StatelessWidget {
                   ),
                   //cep
                   Container(
-                    width: containerWidth,
+                    width: 320,
                     height: 60,
                     //color: Colors.green,
                     child: Column(
@@ -240,7 +240,7 @@ class GeneralInformation extends StatelessWidget {
                   ),
                   //street no
                   Container(
-                    width: containerWidth,
+                    width: 320,
                     height: 60,
                     //color: Colors.green,
                     child: Column(
@@ -283,7 +283,7 @@ class GeneralInformation extends StatelessWidget {
                   ),
                   //neighbhood
                   Container(
-                    width: containerWidth,
+                    width: 320,
                     height: 80,
                     //color: Colors.green,
                     child: Column(
@@ -476,7 +476,7 @@ class GeneralInformation extends StatelessWidget {
                     children: [
                       ///property id
                       Container(
-                        width: containerWidth,
+                        width: 320,
                         height: 60,
                         //color: Colors.green,
                         child: Column(
@@ -520,7 +520,7 @@ class GeneralInformation extends StatelessWidget {
                       ),
                       //Purpose
                       Container(
-                        width: containerWidth,
+                        width: 320,
                         height: 60,
                         //color: Colors.green,
                         child: Column(
@@ -564,7 +564,7 @@ class GeneralInformation extends StatelessWidget {
                       ),
                       //Furnsihed
                       Container(
-                        width: containerWidth,
+                        width: 320,
                         height: 60,
                         //color: Colors.green,
                         child: Column(
@@ -608,7 +608,7 @@ class GeneralInformation extends StatelessWidget {
                       ),
                       //date
                       Container(
-                        width: containerWidth,
+                        width: 320,
                         height: 60,
                         //color: Colors.green,
                         child: Column(
@@ -667,7 +667,7 @@ class GeneralInformation extends StatelessWidget {
                       ),
                       //City
                       Container(
-                        width: containerWidth,
+                        width: 320,
                         height: 60,
                         //color: Colors.green,
                         child: Column(
@@ -711,7 +711,7 @@ class GeneralInformation extends StatelessWidget {
                       ),
                       //street no
                       Container(
-                        width: containerWidth,
+                        width: 320,
                         height: 60,
                         //color: Colors.green,
                         child: Column(
@@ -755,7 +755,7 @@ class GeneralInformation extends StatelessWidget {
                       ),
                       //Country
                       Container(
-                        width: containerWidth,
+                        width: 320,
                         height: 80,
                         //color: Colors.green,
                         child: Column(
