@@ -1,9 +1,6 @@
-
 import 'package:fabioo/pages/inspectorpage/inspector_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../model/login.dart';
-import '../../save_data.dart';
 
 class LoginController extends GetxController {
   final TextEditingController emailController = TextEditingController();
@@ -16,10 +13,10 @@ class LoginController extends GetxController {
 
     if (email.isNotEmpty && password.isNotEmpty && password.length == 6) {
       // Save user data to Hive
-      User user = User()
-        ..email = email
-        ..password = password;
-      await UserRepository.saveUser(user);
+      // User user = User()
+      //   ..email = email
+      //   ..password = password;
+      // await UserRepository.saveUser(user);
 
       // Navigate to the next page or perform other actions
       Get.to(() => Inspector());
@@ -30,12 +27,12 @@ class LoginController extends GetxController {
   }
 
   void checkStoredUser() async {
-    User? storedUser = await UserRepository.getUser();
-    if (storedUser != null) {
-      Get.off(
-        () =>  Inspector(),
-      );
-    }
+    // User? storedUser = await UserRepository.getUser();
+    // if (storedUser != null) {
+    //   Get.off(
+    //     () =>  Inspector(),
+    //   );
+    // }
   }
 
   @override

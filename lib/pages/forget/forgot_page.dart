@@ -5,7 +5,6 @@ import 'package:fabioo/pages/login/login_page.dart';
 import 'package:fabioo/pages/otppage/optpage.dart';
 import 'package:fabioo/routes.dart';
 import 'package:fabioo/theme/theme.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
