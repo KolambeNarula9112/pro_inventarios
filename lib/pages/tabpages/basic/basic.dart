@@ -42,48 +42,85 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return   Row(
-          children: [
-            Container(
-              width: 250,
-              height: 500,
-              //color: Colors.black45,
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    _buildTab(0),
-                    const SizedBox(height: 6),
-                    _buildTab(1),
-                    const SizedBox(height: 6),
-                    _buildTab(2),
-                    const SizedBox(height: 6),
-                    _buildTab(3),
-                    const SizedBox(height: 6),
-                    _buildTab(4),
-                    const SizedBox(height: 6),
-                    _buildTab(5),
-                    const SizedBox(height: 6),
-                    _buildTab(6),
-                    const SizedBox(height: 6),
-                  ],
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
+    return Row(
+      children: [
+        Container(
+          // width: 250,
+          width: MediaQuery.of(context).size.shortestSide < 600
+              ? 0.3 * screenWidth
+              : 0.05 * screenWidth,
+          height: 500,
+          //color: Colors.black45,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                _buildTab(0),
+                SizedBox(
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.01 * screenHeight
+                      : 0.05 * screenHeight,
                 ),
-              ),
+                _buildTab(1),
+                SizedBox(
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.01 * screenHeight
+                      : 0.05 * screenHeight,
+                ),
+                _buildTab(2),
+                SizedBox(
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.01 * screenHeight
+                      : 0.05 * screenHeight,
+                ),
+                _buildTab(3),
+                SizedBox(
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.01 * screenHeight
+                      : 0.05 * screenHeight,
+                ),
+                _buildTab(4),
+                SizedBox(
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.01 * screenHeight
+                      : 0.05 * screenHeight,
+                ),
+                _buildTab(5),
+                SizedBox(
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.01 * screenHeight
+                      : 0.05 * screenHeight,
+                ),
+                _buildTab(6),
+                SizedBox(
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.01 * screenHeight
+                      : 0.05 * screenHeight,
+                ),
+              ],
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Container(
-                height: 500,
-                color: Colors.blue,
-                child: _buildTabViewContent(selectedTabIndex),
-              ),
-            ),
-          ],
-        
-      );
-    
+          ),
+        ),
+        SizedBox(
+          width: 0.02 * screenWidth,
+        ),
+        Expanded(
+          child: Container(
+             height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.9 * screenHeight
+                      : 0.05 * screenHeight,
+            // /color: Colors.blue,
+            child: _buildTabViewContent(selectedTabIndex),
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _buildTab(int index) {
+      double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return InkWell(
       onTap: () {
         tabController.animateTo(index);
@@ -91,7 +128,9 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
       child: Padding(
         padding: const EdgeInsets.only(left: 78),
         child: Container(
-          height: 40,
+          height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.095 * screenHeight
+                      : 0.05 * screenHeight,
           width: 200,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(5),
@@ -107,13 +146,13 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
           child: Row(
             children: [
               Padding(
-                padding: const EdgeInsets.only(left: 20),
+                padding:  EdgeInsets.only(left: 0.02*screenWidth),
                 child: Text(
                   tabNames.isNotEmpty && index < tabNames.length
                       ? tabNames[index]
                       : 'Tab $index',
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 0.02*screenWidth,
                     fontWeight: selectedTabIndex == index
                         ? FontWeight.w700
                         : FontWeight.w400,
@@ -123,10 +162,10 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
               ),
               const Spacer(),
               Padding(
-                padding: const EdgeInsets.only(top: 3, right: 20),
+                padding:  EdgeInsets.only(top: 0.01*screenHeight, right: 0.01*screenWidth),
                 child: Icon(
                   Icons.arrow_forward_ios,
-                  size: 16,
+                  size: 0.02*screenWidth,
                   color: Colors.black.withOpacity(0.7),
                 ),
               ),
