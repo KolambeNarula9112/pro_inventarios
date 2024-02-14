@@ -49,10 +49,12 @@ final MyDrawerController _controller = MyDrawerController();
                       padding: EdgeInsets.only(
                         top: 0.035 * screenWidth,
                       ),
-                      child: CircleAvatar(
-                        radius: 0.018 * screenWidth,
-                        backgroundImage:
-                            const AssetImage("assets/profile_pic.png"),
+                      child: GestureDetector(
+                        child: CircleAvatar(
+                          radius: 0.018 * screenWidth,
+                          backgroundImage:
+                              const AssetImage("assets/profile_pic.png"),
+                        ),
                       ),
                     ),
                     SizedBox(
