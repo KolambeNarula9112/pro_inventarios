@@ -38,9 +38,9 @@ class User {
       contacts: json['contacts'],
       emails: json['emails'],
       entityId: json['entityId'],
-      createdAt: json['createdAt'],
-      updatedAt: json['updatedAt'],
-      v: json['__v'],
+      createdAt: json['createdAt'] ?? '',
+      updatedAt: json['updatedAt'] ?? '',
+      v: json['__v'] ?? 0,
     );
   }
 
