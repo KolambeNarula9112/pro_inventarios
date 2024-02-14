@@ -10,7 +10,7 @@ import 'package:get/get_state_manager/src/simple/get_widget_cache.dart';
 
 import '../../../component/camera/camera_modeule.dart';
 import '../../../widgets/appbar.dart';
-import '../../../widgets/drawer.dart';
+import '../../../widgets/drawer/drawer.dart';
 
 class Dependencies extends StatefulWidget {
   const Dependencies({super.key});
@@ -38,7 +38,7 @@ class _DependenciesState extends State<Dependencies> {
       appBar: const MyAppBar(
         title: "",
       ),
-      drawer: const MyDrawer(),
+      drawer:  MyDrawer(),
       body: Column(
         children: [
           Container(

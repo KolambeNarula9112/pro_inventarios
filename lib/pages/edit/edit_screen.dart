@@ -1,6 +1,6 @@
 import 'package:fabioo/widgets/appbar.dart';
 import 'package:fabioo/theme/color.dart';
-import 'package:fabioo/widgets/drawer.dart';
+import 'package:fabioo/widgets/drawer/drawer.dart';
 import 'package:fabioo/widgets/tab.dart';
 import 'package:flutter/material.dart';
 
@@ -26,7 +26,7 @@ class _EditScreenState extends State<EditScreen>
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
-      drawer: const MyDrawer(),
+      drawer:  MyDrawer(),
       appBar: const MyAppBar(
         title: "",
       ),

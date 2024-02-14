@@ -11,6 +11,9 @@ class User {
   final String createdAt;
   final String updatedAt;
   final int v;
+  final String profilepic;
+  final String fname;
+
 
   User({
     required this.id,
@@ -25,6 +28,8 @@ class User {
     required this.createdAt,
     required this.updatedAt,
     required this.v,
+    required  this.fname,
+    required this.profilepic
   });
 
   factory User.fromJson(Map<String, dynamic> json) {
@@ -41,6 +46,8 @@ class User {
       createdAt: json['createdAt'] ?? '',
       updatedAt: json['updatedAt'] ?? '',
       v: json['__v'] ?? 0,
+      fname: json['fname']?? '',
+      profilepic: json['profile_pic']?? '',
     );
   }
 

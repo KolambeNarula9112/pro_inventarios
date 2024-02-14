@@ -72,6 +72,8 @@ Future<User> requestresetpassword(Map<String, dynamic> data) async {
         createdAt: '',
         updatedAt: '',
        v: 0,
+       fname: '',
+       profilepic: '',
       );
     } else {
       // Handle invalid response body

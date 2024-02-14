@@ -2,21 +2,17 @@ import 'dart:convert';
 
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
+import 'package:fabioo/widgets/drawer/drawer_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
-import '../routes.dart';
+import '../../routes.dart';
 
 class MyDrawer extends StatelessWidget {
-  const MyDrawer({Key? key});
+final MyDrawerController _controller = MyDrawerController();
 
-  Future<List<Map<String, dynamic>>> _loadItems() async {
-    String jsonString = await rootBundle.loadString('assets/navigation.json');
-    List<Map<String, dynamic>> items =
-        List<Map<String, dynamic>>.from(json.decode(jsonString)['items']);
-    return items;
-  }
+ 
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +21,7 @@ class MyDrawer extends StatelessWidget {
     return Drawer(
       width: 0.2 * screenWidth,
       child: FutureBuilder(
-        future: _loadItems(),
+        future: _controller.loadItems(),
         builder: (context, AsyncSnapshot<List<Map<String, dynamic>>> snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return Container();

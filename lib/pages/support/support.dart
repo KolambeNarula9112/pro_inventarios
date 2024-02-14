@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 import '../../theme/color.dart';
-import '../../widgets/drawer.dart';
+import '../../widgets/drawer/drawer.dart';
 
 class Support extends StatefulWidget {
   const Support({Key? key});
@@ -28,7 +28,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
     double screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
-      drawer: const MyDrawer(),
+      drawer:  MyDrawer(),
       appBar: AppBar(
         title: Row(
           children: [
