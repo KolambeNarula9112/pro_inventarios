@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:video_player/video_player.dart';
 
 class VideoPlayerWidget extends StatefulWidget {
@@ -34,7 +35,26 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
           // If the VideoPlayerController has finished initialization, use it to display the video
           return AspectRatio(
             aspectRatio: _controller.value.aspectRatio,
-            child: VideoPlayer(_controller),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                VideoPlayer(_controller),
+                IconButton(
+                  icon: _controller.value.isPlaying
+                      ? Icon(Icons.pause)
+                      : Icon(Icons.play_arrow),
+                  onPressed: () {
+                    setState(() {
+                      if (_controller.value.isPlaying) {
+                        _controller.pause();
+                      } else {
+                        _controller.play();
+                      }
+                    });
+                  },
+                ),
+              ],
+            ),
           );
         } else {
           // If the VideoPlayerController is still initializing, display a loading spinner
