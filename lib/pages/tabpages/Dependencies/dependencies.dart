@@ -1,13 +1,9 @@
 import 'package:fabioo/component/popupmenu/popup_dependency.dart';
 import 'package:fabioo/pages/tabpages/Dependencies/addnew.dart';
 import 'package:fabioo/pages/tabpages/Dependencies/saletv.dart';
-import 'package:fabioo/routes.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_widget_cache.dart';
-
 import '../../../component/camera/camera_modeule.dart';
 import '../../../widgets/appbar.dart';
 import '../../../widgets/drawer/drawer.dart';
@@ -38,7 +34,7 @@ class _DependenciesState extends State<Dependencies> {
       appBar: const MyAppBar(
         title: "",
       ),
-      drawer:  MyDrawer(),
+      drawer: MyDrawer(),
       body: Column(
         children: [
           Container(
@@ -51,6 +47,8 @@ class _DependenciesState extends State<Dependencies> {
           Expanded(
             child: SingleChildScrollView(
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,11 +70,6 @@ class _DependenciesState extends State<Dependencies> {
                             style: TextConstants.headingTextStyle3.copyWith(
                                 fontSize: 0.015 * screenWidth,
                                 color: AppColors.text),
-                            // style: TextStyle(
-                            //   fontSize: 0.015 * screenWidth,
-                            //   fontWeight: FontWeight.w600,
-                            //   color: Colors.black,
-                            // ),
                           ),
                         ),
                       ),
@@ -111,11 +104,6 @@ class _DependenciesState extends State<Dependencies> {
                                     fontSize: 0.012 * screenWidth,
                                     color: AppColors.text.withOpacity(0.3),
                                   ),
-                                  // hintStyle: TextStyle(
-                                  //   fontSize: 10,
-                                  //   fontWeight: FontWeight.w400,
-                                  //   color: AppColors.text.withOpacity(0.3),
-                                  // ),
                                   border: InputBorder.none,
                                   contentPadding: EdgeInsets.only(
                                     left: 0.01 * screenWidth,
@@ -135,8 +123,6 @@ class _DependenciesState extends State<Dependencies> {
                           width: MediaQuery.of(context).size.shortestSide < 600
                               ? 0.625 * screenWidth
                               : 0.05 * screenWidth,
-                          // width: 510,
-                          //color: Colors.amber,
                           child: CameraModule(),
                         ),
                       ),
@@ -179,11 +165,6 @@ class _DependenciesState extends State<Dependencies> {
                                     fontSize: 0.018 * screenWidth,
                                     color: AppColors.white,
                                   ),
-                                  // style: TextStyle(
-                                  //   color: AppColors.white,
-                                  //   fontSize: 16,
-                                  //   fontWeight: FontWeight.w700,
-                                  // ),
                                 ),
                               ),
                               trailing: Image.asset(
@@ -196,118 +177,128 @@ class _DependenciesState extends State<Dependencies> {
                               color: AppColors.white,
                               height: 0,
                             ),
-                            ListTile(
-                              visualDensity: const VisualDensity(
-                                horizontal: 0,
-                                vertical: -4,
-                              ),
-                              title: GestureDetector(
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => const SaleTVPage(),
-                                    ),
-                                  );
-                                },
-                                child: Text(
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => const SaleTVPage(),
+                                  ),
+                                );
+                              },
+                              child: ListTile(
+                                visualDensity: const VisualDensity(
+                                  horizontal: 0,
+                                  vertical: -4,
+                                ),
+                                title: Text(
                                   'Sale TV',
                                   style: TextConstants.subheadingTextStyle1
                                       .copyWith(
                                           color: AppColors.white,
                                           fontSize: 0.015 * screenWidth),
-                                  // style: TextStyle(
-                                  //   color: AppColors.white,
-                                  //   fontSize: 12,
-                                  //   fontWeight: FontWeight.w400,
-                                  // ),
+                                ),
+                                trailing: Icon(
+                                  Icons.arrow_forward_ios,
+                                  size: 0.015 * screenWidth,
+                                  color: AppColors.white,
                                 ),
                               ),
-                              trailing: Icon(
-                                Icons.arrow_forward_ios,
-                                size: 0.015 * screenWidth,
-                                color: AppColors.white,
+                            ),
+                            const Divider(
+                              color: AppColors.white,
+                              height: 0,
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => const SaleTVPage(),
+                                  ),
+                                );
+                              },
+                              child: ListTile(
+                                visualDensity: const VisualDensity(
+                                  horizontal: 0,
+                                  vertical: -4,
+                                ),
+                                title: Text(
+                                  'Bedroom 2',
+                                  style: TextConstants.subheadingTextStyle1
+                                      .copyWith(
+                                          color: AppColors.white,
+                                          fontSize: 0.015 * screenWidth),
+                                ),
+                                trailing: Icon(
+                                  Icons.arrow_forward_ios,
+                                  size: 0.015 * screenWidth,
+                                  color: AppColors.white,
+                                ),
                               ),
                             ),
                             const Divider(
                               color: AppColors.white,
                               height: 0,
                             ),
-                            ListTile(
-                              visualDensity: const VisualDensity(
-                                horizontal: 0,
-                                vertical: -4,
-                              ),
-                              title: Text(
-                                'Bedroom 2',
-                                style: TextConstants.subheadingTextStyle1
-                                    .copyWith(
-                                        color: AppColors.white,
-                                        fontSize: 0.015 * screenWidth),
-                                // style: TextStyle(
-                                //   color: AppColors.white,
-                                //   fontSize: 12,
-                                //   fontWeight: FontWeight.w400,
-                                // ),
-                              ),
-                              trailing: Icon(
-                                Icons.arrow_forward_ios,
-                                size: 0.015 * screenWidth,
-                                color: AppColors.white,
-                              ),
-                            ),
-                            const Divider(
-                              color: AppColors.white,
-                              height: 0,
-                            ),
-                            ListTile(
-                              visualDensity: const VisualDensity(
-                                horizontal: 0,
-                                vertical: -4,
-                              ),
-                              title: Text(
-                                'Kitchen',
-                                style: TextConstants.subheadingTextStyle1
-                                    .copyWith(
-                                        color: AppColors.white,
-                                        fontSize: 0.015 * screenWidth),
-                                // style: TextStyle(
-                                //   color: AppColors.white,
-                                //   fontSize: 12,
-                                //   fontWeight: FontWeight.w400,
-                                // ),
-                              ),
-                              trailing: Icon(
-                                Icons.arrow_forward_ios,
-                                size: 0.015 * screenWidth,
-                                color: AppColors.white,
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => const SaleTVPage(),
+                                  ),
+                                );
+                              },
+                              child: ListTile(
+                                visualDensity: const VisualDensity(
+                                  horizontal: 0,
+                                  vertical: -4,
+                                ),
+                                title: Text(
+                                  'Kitchen',
+                                  style: TextConstants.subheadingTextStyle1
+                                      .copyWith(
+                                          color: AppColors.white,
+                                          fontSize: 0.015 * screenWidth),
+                                ),
+                                trailing: Icon(
+                                  Icons.arrow_forward_ios,
+                                  size: 0.015 * screenWidth,
+                                  color: AppColors.white,
+                                ),
                               ),
                             ),
                             const Divider(
                               color: AppColors.white,
                               height: 0,
                             ),
-                            ListTile(
-                              visualDensity: const VisualDensity(
-                                horizontal: 0,
-                                vertical: -4,
-                              ),
-                              title: Text(
-                                'Bathroom 1',
-                                style: TextConstants.subheadingTextStyle1
-                                    .copyWith(
-                                        color: AppColors.white,
-                                        fontSize: 0.015 * screenWidth),
-                                // style: TextStyle(
-                                //   color: AppColors.white,
-                                //   fontSize: 12,
-                                //   fontWeight: FontWeight.w400,
-                                // ),
-                              ),
-                              trailing: Icon(
-                                Icons.arrow_forward_ios,
-                                size: 0.015 * screenWidth,
-                                color: AppColors.white,
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => const SaleTVPage(),
+                                  ),
+                                );
+                              },
+                              child: ListTile(
+                                visualDensity: const VisualDensity(
+                                  horizontal: 0,
+                                  vertical: -4,
+                                ),
+                                title: Text(
+                                  'Bathroom 1',
+                                  style: TextConstants.subheadingTextStyle1
+                                      .copyWith(
+                                          color: AppColors.white,
+                                          fontSize: 0.015 * screenWidth),
+                                ),
+                                trailing: Icon(
+                                  Icons.arrow_forward_ios,
+                                  size: 0.015 * screenWidth,
+                                  color: AppColors.white,
+                                ),
                               ),
                             ),
                             const Divider(
@@ -338,13 +329,12 @@ class _DependenciesState extends State<Dependencies> {
             );
           },
           backgroundColor: AppColors.primary,
-
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(100.0),
           ),
           child: const Icon(
             Icons.add,
-          ), // Set the desired color
+          ),
         ),
       ),
     );

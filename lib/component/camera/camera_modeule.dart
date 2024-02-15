@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:camera/camera.dart';
 import 'package:fabioo/component/camera/camera.dart';
@@ -15,7 +16,7 @@ class CameraModule extends StatefulWidget {
 }
 
 class _CameraModuleState extends State<CameraModule> {
-  List<XFile?> capturedFiles = List.filled(7, null);
+  List<XFile?> capturedFiles = [];
 
   @override
   Widget build(BuildContext context) {
@@ -28,43 +29,27 @@ class _CameraModuleState extends State<CameraModule> {
               onTap: () async {
                 XFile? imageFile;
                 XFile? videoFile;
-                XFile? file = await Navigator.push(
+                await Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (context) => CameraPage(
                       onCapture: (XFile? capturedImage, XFile? capturedVideo) {
                         setState(() {
-                          imageFile = capturedImage;
-                          videoFile = capturedVideo;
+                          // Add the captured image file
+                          if (capturedImage != null) {
+                            capturedFiles.add(capturedImage);
+                          }
+                          // Add the captured video file
+                          if (capturedVideo != null) {
+                            capturedFiles.add(capturedVideo);
+                          }
                         });
-
-                        // Check if a file was captured and update the UI accordingly
-                        if (imageFile != null || videoFile != null) {
-                          setState(
-                            () {
-                              // Use the first available slot for image
-                              int imageIndex = capturedFiles
-                                  .indexWhere((element) => element == null);
-                              if (imageIndex != -1) {
-                                capturedFiles[imageIndex] = imageFile;
-                              }
-
-                              // Use the next slot for video
-                              int videoIndex = capturedFiles
-                                  .indexWhere((element) => element == null);
-                              if (videoIndex != -1) {
-                                capturedFiles[videoIndex] = videoFile;
-                              }
-                            },
-                          );
-                        }
                       },
                     ),
                   ),
                 );
               },
               child: Column(
-                //mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Text(
                     "Photos",
@@ -88,27 +73,52 @@ class _CameraModuleState extends State<CameraModule> {
                 ],
               ),
             ),
-            const SizedBox(width: 15),
-           for (int i = 0; i < 3; i++)
-  Container(
+            //const SizedBox(width: 15),
+            // Display up to 3 items in the first row
+            for (int i = 0; i < min(3, capturedFiles.length); i++)
+              _buildMediaWidget(i),
+          ],
+        ),
+        // Display subsequent rows with up to 4 items each
+        for (int i = 3; i < capturedFiles.length; i += 4)
+          Row(
+            children: [
+              for (int j = i; j < min(i + 4, capturedFiles.length); j++)
+                _buildMediaWidget(j),
+            ],
+          ),
+      ],
+    );
+  }
+Widget _buildMediaWidget(int index) {
+  // Calculate the column index within the row
+  int colIndex = index % 4;
+
+  // Determine if it's the first column within the row
+  bool isFirstColumn = colIndex == 0;
+
+  // Determine top padding for the first row
+  double topPadding = index < 3 ? 14.0 : 0.0;
+
+  return Container(
     padding: EdgeInsets.only(
-      left: i > 0 ? 20 : 0,
-      top: 14,
+      left: isFirstColumn ? 0 : 0, 
+      top: topPadding,
     ),
     child: Column(
       children: [
         Container(
-          height: 80,
+          height: 85,
           width: 112,
-          child: capturedFiles[i] != null
-              ? capturedFiles[i]!.path.endsWith('.mp4')
+          child: capturedFiles[index] != null
+              ? capturedFiles[index]!.path.endsWith('.mp4')
                   ? GestureDetector(
                       onTap: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
                             builder: (context) => VideoPlayerWidget(
-                              videoPath: capturedFiles[i]!.path,
+                              videoPath: capturedFiles[index]!.path,
                             ),
                           ),
                         );
@@ -116,7 +126,7 @@ class _CameraModuleState extends State<CameraModule> {
                       child: Stack(
                         children: [
                           VideoPlayerWidget(
-                            videoPath: capturedFiles[i]!.path,
+                            videoPath: capturedFiles[index]!.path,
                           ),
                           const Center(
                             child: Icon(
@@ -134,24 +144,18 @@ class _CameraModuleState extends State<CameraModule> {
                           context,
                           MaterialPageRoute(
                             builder: (context) => ImagePreview(
-                              imagePath: capturedFiles[i]!.path,
+                              imagePath: capturedFiles[index]!.path,
                             ),
                           ),
                         );
                       },
                       child: Image.file(
-                        File(capturedFiles[i]!.path),
+                        File(capturedFiles[index]!.path),
                       ),
                     )
               : Container(),
         ),
       ],
     ),
-  ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
+  );
+}}
