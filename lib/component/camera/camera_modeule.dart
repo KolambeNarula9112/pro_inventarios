@@ -22,7 +22,7 @@ class _CameraModuleState extends State<CameraModule> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          children: [ 
+          children: [
             GestureDetector(
               onTap: () async {
                 XFile? imageFile;
@@ -74,8 +74,8 @@ class _CameraModuleState extends State<CameraModule> {
                     ),
                   ),
                   Container(
-                     height: 85,
-                      width: 112,
+                    height: 85,
+                    width: 112,
                     decoration: BoxDecoration(
                       color: AppColors.imagebox,
                       borderRadius: BorderRadius.circular(3),
@@ -88,55 +88,65 @@ class _CameraModuleState extends State<CameraModule> {
               ),
             ),
             const SizedBox(width: 15),
-            for (int i = 0; i < 3; i++)
-              Container(
-                padding: EdgeInsets.only(
-                  left: i > 0 ? 20 : 0,
-                  top: 14
-                ), // Add left padding for spacing between containers
-                child: Column(
-                  children: [
-                    Container(
-                      height: 80,
-                      width: 112,
-                      child: capturedFiles[i] != null
-                          ? (capturedFiles[i]!.path.endsWith('.mp4')
-                              ? VideoPlayerWidget(
-                                  videoPath: capturedFiles[i]!.path)
-                              : Image.file(File(capturedFiles[i]!.path)))
-                          : Container(),
-                    ),
-                  ],
-                ),
-              ),
-          ],
+           for (int i = 0; i < 3; i++)
+  Container(
+    padding: EdgeInsets.only(
+      left: i > 0 ? 20 : 0,
+      top: 14,
+    ),
+    child: Column(
+      children: [
+        Container(
+          height: 80,
+          width: 112,
+          child: capturedFiles[i] != null
+              ? capturedFiles[i]!.path.endsWith('.mp4')
+                  ? GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => VideoPlayerWidget(
+                              videoPath: capturedFiles[i]!.path,
+                            ),
+                          ),
+                        );
+                      },
+                      child: Stack(
+                        children: [
+                          VideoPlayerWidget(
+                            videoPath: capturedFiles[i]!.path,
+                          ),
+                          Center(
+                            child: Icon(
+                              Icons.play_arrow,
+                              size: 50,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ImagePreview(
+                              imagePath: capturedFiles[i]!.path,
+                            ),
+                          ),
+                        );
+                      },
+                      child: Image.file(
+                        File(capturedFiles[i]!.path),
+                      ),
+                    )
+              : Container(),
         ),
-        const SizedBox(
-          height: 10,
-        ),
-        Row(
-          children: [
-            for (int i = 3; i < capturedFiles.length; i++)
-              Container(
-                padding: EdgeInsets.only(
-                  left: i > 3 ? 20 : 0,
-                  top: 14
-                ), // Add left padding for spacing between containers
-                child: Column(
-                  children: [
-                    Container(
-                     height: 85,
-                      width: 112,
-                      child: capturedFiles[i] != null
-                          ? (capturedFiles[i]!.path.endsWith('.mp4')
-                              ? VideoPlayerWidget(
-                                  videoPath: capturedFiles[i]!.path)
-                              : Image.file(File(capturedFiles[i]!.path)))
-                          : Container(),
-                    ),
-                  ],
-                ),
-              ),
+      ],
+    ),
+  ),
           ],
         ),
       ],
@@ -144,124 +154,26 @@ class _CameraModuleState extends State<CameraModule> {
   }
 }
 
+class ImagePreview extends StatelessWidget {
+  final String imagePath;
 
+  const ImagePreview({required this.imagePath});
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-// class CameraModule extends StatefulWidget {
-//   final List<File?> selectedImages;
-//   final int selectedImageIndex;
-//   final Function(File?) onImageCaptured;
-
-//   const CameraModule({
-//     required this.selectedImages,
-//     required this.selectedImageIndex,
-//     required this.onImageCaptured,
-//   });
-
-//   @override
-//   _CameraModuleState createState() => _CameraModuleState();
-// }
-
-// class _CameraModuleState extends State<CameraModule> {
-//   late CameraController _cameraController;
-//   late List<CameraDescription> cameras;
-//   bool isCameraReady = false;
-
-//   @override
-//   void initState() {
-//     super.initState();
-//     initializeCamera();
-//   }
-
-//   Future<void> initializeCamera() async {
-//     cameras = await availableCameras();
-//     _cameraController = CameraController(cameras[0], ResolutionPreset.medium);
-
-//     await _cameraController.initialize();
-
-//     if (!mounted) {
-//       return;
-//     }
-
-//     setState(() {
-//       isCameraReady = true;
-//     });
-//   }
-
-//   Future<void> _getImage() async {
-//     try {
-//       XFile? pickedFile;
-
-//       if (isCameraReady) {
-//         pickedFile = await _cameraController.takePicture();
-//       } else {
-//         pickedFile = await ImagePicker().pickImage(source: ImageSource.camera);
-//       }
-
-//       widget.onImageCaptured(File(pickedFile!.path));
-//     } catch (e) {
-//       print('Error taking picture: $e');
-//     }
-//   }
-
-//   @override
-//   void dispose() {
-//     _cameraController.dispose();
-//     super.dispose();
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Row(
-//       children: [
-//         Column(
-//           children: [
-//             GestureDetector(
-//               onTap: () {
-//                 _getImage();
-//               },
-//               child: Container(
-//                 height: 101,
-//                 width: 105,
-//                 decoration: BoxDecoration(
-//                     color: AppColors.imagebox,
-//                     borderRadius: BorderRadius.circular(3)),
-//                 child: Image.asset(
-//                   "assets/camera.png",
-//                 ),
-//               ),
-//             ),
-//           ],
-//         ),
-//         const SizedBox(
-//           width: 5,
-//         ),
-//         Row(
-//           children: [
-//             for (int i = 0; i < 3; i++)
-//               Container(
-//                 height: 101,
-//                 width: 105,
-//                 margin: const EdgeInsets.only(right: 15),
-//                 child: widget.selectedImages[i] != null
-//                     ? Image.file(widget.selectedImages[i]!)
-//                     : null,
-//               ),
-//           ],
-//         ),
-//       ],
-//     );
-//   }
-// }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'Image Preview',
+        ),
+      ),
+      body: Center(
+        child: Image.file(
+          File(
+            imagePath,
+          ),
+        ),
+      ),
+    );
+  }
+}

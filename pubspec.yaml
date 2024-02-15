@@ -29,8 +29,7 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   flutter:
-    sdk: flutter
-  
+    sdk: flutter  
   camera: ^0.10.5+9
 
 
