@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:video_player/video_player.dart';
 
 class VideoPlayerWidget extends StatefulWidget {
@@ -41,8 +40,8 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
                 VideoPlayer(_controller),
                 IconButton(
                   icon: _controller.value.isPlaying
-                      ? Icon(Icons.pause)
-                      : Icon(Icons.play_arrow),
+                      ? const Icon(Icons.pause)
+                      : const Icon(Icons.play_arrow),
                   onPressed: () {
                     setState(() {
                       if (_controller.value.isPlaying) {
@@ -58,7 +57,9 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
           );
         } else {
           // If the VideoPlayerController is still initializing, display a loading spinner
-          return Center(child: CircularProgressIndicator());
+          return const Center(
+            child: CircularProgressIndicator(),
+          );
         }
       },
     );
@@ -67,6 +68,7 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
   @override
   void dispose() {
     super.dispose();
-    _controller.dispose(); // Dispose the VideoPlayerController when the widget is removed from the widget tree
+    _controller
+        .dispose(); // Dispose the VideoPlayerController when the widget is removed from the widget tree
   }
 }

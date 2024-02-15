@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:camera/camera.dart';
 import 'package:fabioo/component/camera/camera.dart';
+import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -117,7 +118,7 @@ class _CameraModuleState extends State<CameraModule> {
                           VideoPlayerWidget(
                             videoPath: capturedFiles[i]!.path,
                           ),
-                          Center(
+                          const Center(
                             child: Icon(
                               Icons.play_arrow,
                               size: 50,
@@ -154,26 +155,3 @@ class _CameraModuleState extends State<CameraModule> {
   }
 }
 
-class ImagePreview extends StatelessWidget {
-  final String imagePath;
-
-  const ImagePreview({required this.imagePath});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'Image Preview',
-        ),
-      ),
-      body: Center(
-        child: Image.file(
-          File(
-            imagePath,
-          ),
-        ),
-      ),
-    );
-  }
-}
