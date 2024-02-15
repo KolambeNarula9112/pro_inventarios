@@ -97,7 +97,9 @@ class Inspector extends StatelessWidget {
               //button
               SizedBox(width: 0.025 * screenWidth),
               GestureDetector(
-                onTap: () {},
+                onTap: () {
+                  // Get.toNamed(RoutesClass.createnew);
+                },
                 child: Container(
                   width: MediaQuery.of(context).size.shortestSide < 600
                       ? 0.13 * screenWidth

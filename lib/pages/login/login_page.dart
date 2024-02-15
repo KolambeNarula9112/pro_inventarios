@@ -40,10 +40,10 @@ class LoginPage extends StatelessWidget {
                       child: Container(
                         width: (MediaQuery.of(context).size.shortestSide < 600)
                             ? 0.15 * screenWidth
-                            : 0.2 * screenWidth,
+                            : 0.15 * screenWidth,
                         height: (MediaQuery.of(context).size.shortestSide < 600)
                             ? 0.15 * screenWidth
-                            : 0.2 * screenWidth,
+                            : 0.18 * screenWidth,
                         color: AppColors.primary,
                       ),
                     ),
@@ -61,20 +61,20 @@ class LoginPage extends StatelessWidget {
                             : 0.2 * screenWidth,
                         height: MediaQuery.of(context).size.shortestSide < 600
                             ? 0.2 * screenHeight
-                            : 0.3 * screenHeight,
+                            : 0.2 * screenHeight,
                         fit: BoxFit.contain,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(
-                  height: 5,
+                SizedBox(
+                  height: 0.05 * screenHeight,
                 ),
                 Padding(
                   padding: EdgeInsets.only(
                     left: MediaQuery.of(context).size.shortestSide < 600
                         ? 0.21 * screenWidth
-                        : 0.2 * screenWidth,
+                        : 0.15 * screenWidth,
                   ),
                   child: Row(
                     children: [
@@ -98,7 +98,7 @@ class LoginPage extends StatelessWidget {
                                                           .shortestSide <
                                                       600
                                                   ? 0.025 * screenWidth
-                                                  : 20,
+                                                  : 15,
                                             ),
                                             child: Text(
                                               "Your Email",
@@ -110,18 +110,8 @@ class LoginPage extends StatelessWidget {
                                                             .shortestSide <
                                                         600
                                                     ? 0.02 * screenWidth
-                                                    : 0.03 * screenWidth,
+                                                    : 0.025 * screenWidth,
                                               ),
-                                              // style: TextStyle(
-                                              // fontSize: MediaQuery.of(context)
-                                              //             .size
-                                              //             .shortestSide <
-                                              //         600
-                                              //     ? 0.02 * screenWidth
-                                              //     : 0.03 * screenWidth,
-                                              //   color: AppColors.text,
-                                              //   fontWeight: FontWeight.w700,
-                                              // ),
                                             ),
                                           ),
                                         ),
@@ -139,10 +129,16 @@ class LoginPage extends StatelessWidget {
                                                       .shortestSide <
                                                   600
                                               ? 0.02 * screenWidth
-                                              : 20,
+                                              : 15,
                                         ),
                                         child: Container(
                                           width: emailfieldContainerWidth,
+                                          height: MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600
+                                              ? 0.15 * screenHeight
+                                              : 0.13 * screenHeight,
                                           child: TextFormField(
                                             controller:
                                                 controller.emailController,
@@ -161,7 +157,7 @@ class LoginPage extends StatelessWidget {
                                                                   .shortestSide <
                                                               600
                                                           ? 0.015 * screenWidth
-                                                          : 0.03 * screenWidth,
+                                                          : 0.02 * screenWidth,
                                                       color: AppColors.text
                                                           .withOpacity(0.5)),
                                               prefixIcon: Image.asset(
@@ -190,7 +186,7 @@ class LoginPage extends StatelessWidget {
                                                                 .shortestSide <
                                                             600
                                                         ? 0.01 * screenWidth
-                                                        : 0.03 * screenWidth,
+                                                        : 0.02 * screenWidth,
                                                 vertical: MediaQuery.of(context)
                                                             .size
                                                             .shortestSide <
@@ -449,19 +445,22 @@ class LoginPage extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(
-                      width: MediaQuery.of(context).size.shortestSide < 600
-                          ? 0.35 * screenWidth
-                          : 0.35 * screenWidth,
-                      height: MediaQuery.of(context).size.shortestSide < 600
-                          ? 0.06 * screenWidth
-                          : 0.06 * screenWidth,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        color: AppColors.primary,
-                      ),
-                      child: GestureDetector(
-                        onTap: controller.signIn,
+                    GestureDetector(
+                      onTap: () {
+                        controller.signIn();
+                      },
+                      //onTap: controller.signIn,
+                      child: Container(
+                        width: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.35 * screenWidth
+                            : 0.35 * screenWidth,
+                        height: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.06 * screenWidth
+                            : 0.06 * screenWidth,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          color: AppColors.primary,
+                        ),
                         child: Center(
                           child: Text(
                             "Sign In",
