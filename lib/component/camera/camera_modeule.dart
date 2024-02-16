@@ -97,12 +97,26 @@ Widget _buildMediaWidget(int index) {
   // Determine if it's the first column within the row
   bool isFirstColumn = colIndex == 0;
 
+  // Determine if it's the second column within the row
+  bool isSecondColumn = colIndex == 1;
+
+  // Determine if it's the third column within the row
+  bool isThirdColumn = colIndex == 2;
+
+  // Determine if it's the fourth column within the row
+  bool isFourthColumn = colIndex == 3;
+
   // Determine top padding for the first row
-  double topPadding = index < 3 ? 14.0 : 0.0;
+  double topPadding = index < 3 ? 14.0 : 10.0;
+
+  // Determine the left and right padding based on the column index
+  double leftPadding = isFirstColumn ? 15.0 : (isSecondColumn ? 15.0 : (isThirdColumn ? 15.0 : 0.0));
+  double rightPadding = isFourthColumn ? 1.0 : 0.0;
 
   return Container(
     padding: EdgeInsets.only(
-      left: isFirstColumn ? 0 : 0, 
+      left: leftPadding,
+      right: rightPadding,
       top: topPadding,
     ),
     child: Column(
@@ -158,4 +172,5 @@ Widget _buildMediaWidget(int index) {
       ],
     ),
   );
-}}
+}
+}
