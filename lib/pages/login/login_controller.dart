@@ -15,7 +15,7 @@ class LoginController extends GetxController {
     String email = emailController.text;
     String password = passwordController.text;
     Auth authObj = Auth();
-    if (email.isNotEmpty && password.isNotEmpty && password.length == 3) {
+    if (email.isNotEmpty && password.isNotEmpty && password.length == 6) {
    
      final data = {
           "email": email,
