@@ -25,7 +25,7 @@ class Auth {
 //--------------------------------------------------------------------
 
   Future<User> login(Map<String, dynamic> data) async {
-    const endpoint = "http://192.168.29.87:8180/api/auth/login";
+    const endpoint = "http://13.49.18.184:8000/api/auth/login";
     final uri = Uri.parse(endpoint);
     final response = await http.post(uri,
         headers: <String, String>{"Content-Type": "application/json"},
