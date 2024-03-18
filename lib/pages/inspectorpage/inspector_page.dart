@@ -4,10 +4,8 @@ import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../model/inspections_model.dart';
 import '../../routes.dart';
 import 'inspection_controller.dart';
-import 'package:fabioo/services/auth.dart';
 
 class Inspector extends StatefulWidget {
   const Inspector({super.key});
@@ -17,172 +15,159 @@ class Inspector extends StatefulWidget {
 }
 
 class _InspectorState extends State<Inspector> {
-  InspectorController controller = Get.put(InspectorController(0));
-  InspectorController controller1 = Get.put(InspectorController(1));
-  InspectorController controller2 = Get.put(InspectorController(2));
+  InspectorController controller = Get.put(InspectorController());
 
- InspectionModels? inspectionData;
-  List<Inspection>? filteredInspection;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    Future.delayed(Duration.zero, ()async{
-      inspectionData = await controller.getInspections();
-   //   print(inspectionData!.inspection?[0].propertyId?.uniqueId);
-    });
-  }
+    controller.fetchInspections();
 
-  // filter() {
-  //   filteredInspection =  (inspectionData?.inspection ?? []).where((inspection) {
-  //
-  //   }).toList();
-  // }
+  }
 
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
-    return MaterialApp(
-      home: Scaffold(
-        drawer:  MyDrawer(),
-        appBar: AppBar(
-          title: Row(
-            children: [
-              Text(
-                "Inspections",
-                style: TextConstants.bodyTextStyle4.copyWith(
-                  fontSize: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.022 * screenWidth
-                      : 0.05 * screenWidth,
-                ),
-                // style: TextStyle(
-                // fontSize: MediaQuery.of(context).size.shortestSide < 600
-                //     ? 0.022 * screenWidth
-                //     : 0.05 * screenWidth,
-                //   fontWeight: FontWeight.w700,
-                // ),
+    return  Scaffold(
+      drawer:  MyDrawer(),
+      appBar: AppBar(
+        title: Row(
+          children: [
+            Text(
+              "Inspections",
+              style: TextConstants.bodyTextStyle4.copyWith(
+                fontSize: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.022 * screenWidth
+                    : 0.05 * screenWidth,
               ),
-              SizedBox(width: 0.02 * screenWidth),
-              //Searchfield
-              Container(
+              // style: TextStyle(
+              // fontSize: MediaQuery.of(context).size.shortestSide < 600
+              //     ? 0.022 * screenWidth
+              //     : 0.05 * screenWidth,
+              //   fontWeight: FontWeight.w700,
+              // ),
+            ),
+            SizedBox(width: 0.02 * screenWidth),
+            //Searchfield
+            Container(
+              width: MediaQuery.of(context).size.shortestSide < 600
+                  ? 0.48 * screenWidth
+                  : 0.05 * screenWidth,
+              height: MediaQuery.of(context).size.shortestSide < 600
+                  ? 0.075 * screenHeight
+                  : 0.05 * screenHeight,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(5),
+                border: Border.all(
+                  color: AppColors.searchfield.withOpacity(0.2),
+                ),
+              ),
+              child: Padding(
+                padding: EdgeInsets.only(
+                  top: 0.007 * screenWidth,
+                  left: 0.02 * screenWidth,
+                ),
+                child: TextFormField(
+                  decoration: InputDecoration(
+                    hintText: "Search.....",
+                    suffixIcon: Image.asset(
+                      'assets/search.png',
+                      width: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.01 * screenWidth
+                          : 0.05 * screenWidth,
+                      height: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.5 * screenHeight
+                          : 0.05 * screenHeight,
+                    ),
+                    border: InputBorder.none,
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal:
+                          MediaQuery.of(context).size.shortestSide < 600
+                              ? 0.001 * screenWidth
+                              : 0.03 * screenWidth,
+                      vertical: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.011 * screenWidth
+                          : 0.03 * screenWidth,
+                    ),
+                  ),
+                  style: TextConstants.headingTextStyle1.copyWith(
+                    color: AppColors.searchfield.withOpacity(0.5),
+                    fontSize: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.022 * screenWidth
+                        : 0.05 * screenWidth,
+                  ),
+                  // style: TextStyle(
+                  // color: AppColors.searchfield.withOpacity(0.5),
+                  // fontWeight: FontWeight.w400,
+                  // fontSize: MediaQuery.of(context).size.shortestSide < 600
+                  //     ? 0.022 * screenWidth
+                  //     : 0.05 * screenWidth,
+                  // ),
+                ),
+              ),
+            ),
+            //button
+            SizedBox(width: 0.025 * screenWidth),
+            GestureDetector(
+              onTap: () {
+                controller.fetchInspections();
+              },
+              child: Container(
                 width: MediaQuery.of(context).size.shortestSide < 600
-                    ? 0.48 * screenWidth
+                    ? 0.13 * screenWidth
                     : 0.05 * screenWidth,
                 height: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.075 * screenHeight
                     : 0.05 * screenHeight,
+                alignment: Alignment.center,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(5),
-                  border: Border.all(
-                    color: AppColors.searchfield.withOpacity(0.2),
-                  ),
+                  color: AppColors.primary,
                 ),
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    top: 0.007 * screenWidth,
-                    left: 0.02 * screenWidth,
-                  ),
-                  child: TextFormField(
-                    decoration: InputDecoration(
-                      hintText: "Search.....",
-                      suffixIcon: Image.asset(
-                        'assets/search.png',
-                        width: MediaQuery.of(context).size.shortestSide < 600
-                            ? 0.01 * screenWidth
-                            : 0.05 * screenWidth,
-                        height: MediaQuery.of(context).size.shortestSide < 600
-                            ? 0.5 * screenHeight
-                            : 0.05 * screenHeight,
-                      ),
-                      border: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(
-                        horizontal:
-                            MediaQuery.of(context).size.shortestSide < 600
-                                ? 0.001 * screenWidth
-                                : 0.03 * screenWidth,
-                        vertical: MediaQuery.of(context).size.shortestSide < 600
-                            ? 0.011 * screenWidth
-                            : 0.03 * screenWidth,
-                      ),
-                    ),
-                    style: TextConstants.headingTextStyle1.copyWith(
-                      color: AppColors.searchfield.withOpacity(0.5),
-                      fontSize: MediaQuery.of(context).size.shortestSide < 600
-                          ? 0.022 * screenWidth
-                          : 0.05 * screenWidth,
-                    ),
-                    // style: TextStyle(
-                    // color: AppColors.searchfield.withOpacity(0.5),
-                    // fontWeight: FontWeight.w400,
-                    // fontSize: MediaQuery.of(context).size.shortestSide < 600
-                    //     ? 0.022 * screenWidth
-                    //     : 0.05 * screenWidth,
-                    // ),
+                child: Text(
+                  "Create New",
+                  style: TextConstants.headingTextStyle4.copyWith(
+                    fontSize: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.015 * screenWidth
+                        : 0.05 * screenWidth,
                   ),
                 ),
               ),
-              //button
-              SizedBox(width: 0.025 * screenWidth),
-              GestureDetector(
-                onTap: () {
-                  // Get.toNamed(RoutesClass.createnew);
-                },
-                child: Container(
-                  width: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.13 * screenWidth
-                      : 0.05 * screenWidth,
-                  height: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.075 * screenHeight
-                      : 0.05 * screenHeight,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(5),
+            ),
+            //Notifications
+            SizedBox(width: 0.025 * screenWidth),
+            GestureDetector(
+              onTap: () {},
+              child: Container(
+                width: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.04 * screenWidth
+                    : 0.05 * screenWidth,
+                height: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.08 * screenHeight
+                    : 0.05 * screenHeight,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(5),
+                  color: AppColors.primary.withOpacity(
+                    0.2,
+                  ),
+                ),
+                child: GestureDetector(
+                  onTap: () {
+                    Get.toNamed(RoutesClass.notification);
+                  },
+                  child: Image.asset(
+                    'assets/notifications.png',
                     color: AppColors.primary,
                   ),
-                  child: Text(
-                    "Create New",
-                    style: TextConstants.headingTextStyle4.copyWith(
-                      fontSize: MediaQuery.of(context).size.shortestSide < 600
-                          ? 0.015 * screenWidth
-                          : 0.05 * screenWidth,
-                    ),
-                  ),
                 ),
               ),
-              //Notifications
-              SizedBox(width: 0.025 * screenWidth),
-              GestureDetector(
-                onTap: () {},
-                child: Container(
-                  width: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.04 * screenWidth
-                      : 0.05 * screenWidth,
-                  height: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.08 * screenHeight
-                      : 0.05 * screenHeight,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(5),
-                    color: AppColors.primary.withOpacity(
-                      0.2,
-                    ),
-                  ),
-                  child: GestureDetector(
-                    onTap: () {
-                      Get.toNamed(RoutesClass.notification);
-                    },
-                    child: Image.asset(
-                      'assets/notifications.png',
-                      color: AppColors.primary,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
-        body: DefaultTabController(
+      ),
+      body: DefaultTabController(
           length: 3,
           child: Column(
             children: [
@@ -212,6 +197,11 @@ class _InspectorState extends State<Inspector> {
                           color: AppColors.primary,
                           borderRadius: BorderRadius.circular(5),
                         ),
+
+                        onTap: (i){
+                          controller.setTabIndex(i);
+                        },
+                        labelStyle: const TextStyle(color: Colors.white),
                         indicatorSize: TabBarIndicatorSize.tab,
                         tabs: const [
                           Tab(
@@ -229,58 +219,10 @@ class _InspectorState extends State<Inspector> {
                   ),
                 ],
               ),
-              Expanded(
-                child: TabBarView(
-                  children: [
-                    // In Progress Tab
-
-                    GetBuilder<InspectorController>(
-                      builder: (controller){
-                        if (controller.inspectionModels != null){
-                          return Inprogress(inspectionModels: controller.inspectionModels);
-                        } else {
-                          return const Center(child: CircularProgressIndicator());
-                        }
-                      }
-                    ),
-                    GetBuilder<InspectorController>(
-                        builder: (controller1){
-                          if (controller.inspectionModels != null){
-                            return Inprogress(inspectionModels: controller.inspectionModels);
-                          } else {
-                            return const Center(child: CircularProgressIndicator());
-                          }
-                        }
-                    ),
-                    GetBuilder<InspectorController>(
-                        builder: (controller2){
-                          if (controller.inspectionModels != null){
-                            return Inprogress(inspectionModels: controller.inspectionModels);
-                          } else {
-                            return const Center(child: CircularProgressIndicator());
-                          }
-                        }
-                    ),
-                    // Container(
-                    //   color: Colors.blue, // Replace with your content
-                    //   child: const Center(
-                    //     child: Text("Finalized Content"),
-                    //   ),
-                    // ),
-                    // // Templates Tab
-                    // Container(
-                    //   color: Colors.green, // Replace with your content
-                    //   child: const Center(
-                    //     child: Text("Templates Content"),
-                    //   ),
-                    // ),
-                  ],
-                ),
-              ),
+              Expanded( child: Inprogress()),
             ],
           ),
         ),
-      ),
     );
   }
 }

@@ -2,32 +2,80 @@ import 'package:fabioo/model/inspections_model.dart';
 import 'package:fabioo/services/apiCalls.dart';
 import 'package:fabioo/services/api_path.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
-
+const constantPath = 'staff/updateByUserId';
 class InspectorController extends GetxController {
 
-  InspectionModels? inspectionModels;
-  final int index;
+  InspectionModels? _inspectionModels;
+  String? inspectionModelError;
+  bool inspectionModelLoading = true;
 
-  InspectorController(this.index);
+  int _tabIndex = 0;
+  int get tabIndex => _tabIndex;
+  void setTabIndex(int i){
+    _tabIndex = i;
+    update();
+  }
 
-  getInspections() async{
+  List<Inspection>? get inProgressInspections {
+    return _inspectionModels?.inspection?.where((element) => element.status == 'Assigned' || element.status == 'Accepted').toList();
+  }
+
+  List<Inspection>? get finalizedInspections {
+    return _inspectionModels?.inspection?.where((element) => element.status == 'Finalized').toList();
+  }
+
+  List<Inspection>? get allInspections {
+    return _inspectionModels?.inspection;
+  }
+
+  List<Inspection>? getInspections(){
+    if (_tabIndex == 0){
+      return inProgressInspections;
+    } else if (_tabIndex == 1){
+      return finalizedInspections;
+    } else {
+      return allInspections;
+    }
+  }
+
+  Future<void> fetchInspections() async{
     APICalls apiCalls =APICalls(path: APIPath.getInspections, body: {});
+    inspectionModelLoading = true;
+    update();
     dynamic response = await apiCalls.getData(withHeader: true);
     if (response != null){
-      inspectionModels = InspectionModels.fromJson(response);
-      inspectionModels?.inspection = (inspectionModels?.inspection ?? []).where((inspection) {
-        if(index ==0 ) {
-          return true;
-        } else if(index==1) {
-          return inspection.status == 'Finalized';
-        } else if(index == 2) {
-          return true;
-        }
-        return false;
-      }).toList();
+      _inspectionModels = InspectionModels.fromJson(response);
+      inspectionModelError = null;
+      inspectionModelLoading = false;
       update();
     } else {
+      inspectionModelError = 'Error';
+      inspectionModelLoading = false;
+      update();
       print('=====Error while fetching Inspections');
     }
   }
+
+  updateInspectionsDetails(context,id,jsonUpdateData, {path = constantPath}) async {
+    APICalls apiCalls = APICalls(path: '${APIPath.updateInspections}/$id', body:jsonUpdateData );
+    inspectionModelLoading = true;
+    update();
+    dynamic response = await apiCalls.putData(withHeader: true);
+    print(('updateME@@ ${response}'));
+    if(response["status"] == "success") {
+      // showSnackbar(context, response['message']);
+      print('INSPECTION UPDATED: CALLING GETINSPECTIONS()');
+      await fetchInspections().then((value) {
+        inspectionModelError = null;
+        inspectionModelLoading = false;
+        update();
+      });
+    } else {
+      print('ERROR:');
+      inspectionModelError = 'ERROR';
+      inspectionModelLoading = false;
+      update();
+    }
+  }
+
 }

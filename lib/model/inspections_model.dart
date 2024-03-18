@@ -141,23 +141,48 @@ class Inspection {
 }
 
 class Surveyor {
-  String? userId;
+  UserId? userId;
   String? surveyordate;
   String? surveyorcomments;
 
   Surveyor({this.userId, this.surveyordate, this.surveyorcomments});
 
   Surveyor.fromJson(Map<String, dynamic> json) {
-    userId = json['userId'];
+    userId = json['userId'] != null
+        ? UserId.fromJson(json['userId'])
+        : null;
     surveyordate = json['surveyordate'];
     surveyorcomments = json['surveyorcomments'];
   }
 
   Map<String, dynamic> toJson() {
     final  data = <String, dynamic>{};
-    data['userId'] = userId;
+    if (userId != null) {
+      data['userId'] = userId!.toJson();
+    }
     data['surveyordate'] = surveyordate;
     data['surveyorcomments'] = surveyorcomments;
+    return data;
+  }
+}
+class UserId {
+  String? id;
+  String? name;
+  String? email;
+
+  UserId({this.id, this.name, this.email});
+
+  UserId.fromJson(Map<String, dynamic> json) {
+    id = json['_id'];
+    name = json['name'];
+    email = json['email'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    data['_id'] = id;
+    data['name'] = name;
+    data['email'] = email;
     return data;
   }
 }
@@ -305,7 +330,7 @@ class Accompanyinspection {
 }
 
 class People {
-  String? clientId;
+  ClientId? clientId;
   String? role;
   bool? addToReport;
   String? sId;
@@ -313,7 +338,9 @@ class People {
   People({this.clientId, this.role, this.addToReport, this.sId});
 
   People.fromJson(Map<String, dynamic> json) {
-    clientId = json['clientId'];
+    clientId = json['clientId'] != null
+        ? ClientId.fromJson(json['clientId'])
+        : null;
     role = json['role'];
     addToReport = json['addToReport'];
     sId = json['_id'];
@@ -321,10 +348,33 @@ class People {
 
   Map<String, dynamic> toJson() {
     final  data = <String, dynamic>{};
-    data['clientId'] = clientId;
+    if (clientId != null) {
+      data['clientId'] = clientId!.toJson();
+    }
     data['role'] = role;
     data['addToReport'] = addToReport;
     data['_id'] = sId;
+    return data;
+  }
+}
+class ClientId {
+  String? id;
+  String? name;
+  String? cpf;
+
+  ClientId({this.id, this.name, this.cpf});
+
+  ClientId.fromJson(Map<String, dynamic> json) {
+    id = json['_id'];
+    name = json['name'];
+    cpf = json['cpf'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    data['_id'] = id;
+    data['name'] = name;
+    data['cpf'] = cpf;
     return data;
   }
 }
@@ -357,8 +407,8 @@ class Basicinformation {
 class PropertyId {
   String? sId;
   String? uniqueId;
-  String? type;
-  String? purpose;
+  Type? type;
+  Purpose? purpose;
   String? area;
   String? furnished;
   int? rooms;
@@ -396,8 +446,12 @@ class PropertyId {
   PropertyId.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
     uniqueId = json['uniqueId'];
-    type = json['type'];
-    purpose = json['purpose'];
+    type = json['type'] != null
+        ? Type.fromJson(json['type'])
+        : null;
+    purpose = json['purpose'] != null
+        ? Purpose.fromJson(json['purpose'])
+        : null;
     area = json['area'];
     furnished = json['furnished'];
     rooms = json['rooms'];
@@ -416,8 +470,12 @@ class PropertyId {
     final  data = <String, dynamic>{};
     data['_id'] = sId;
     data['uniqueId'] = uniqueId;
-    data['type'] = type;
-    data['purpose'] = purpose;
+    if (type != null) {
+      data['type'] = type!.toJson();
+    }
+    if (purpose != null) {
+      data['purpose'] = purpose!.toJson();
+    }
     data['area'] = area;
     data['furnished'] = furnished;
     data['rooms'] = rooms;
@@ -430,6 +488,49 @@ class PropertyId {
     data['roadno'] = roadno;
     data['entityId'] = entityId;
     data['createdAt'] = createdAt;
+    return data;
+  }
+}
+class Type {
+  String? id;
+  String? name;
+  String? status;
+
+  Type({this.id, this.name, this.status});
+
+  Type.fromJson(Map<String, dynamic> json) {
+    id = json['_id'];
+    name = json['name'];
+    status = json['status'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    data['_id'] = id;
+    data['name'] = name;
+    data['status'] = status;
+    return data;
+  }
+}
+
+class Purpose {
+  String? id;
+  String? name;
+  String? status;
+
+  Purpose({this.id, this.name, this.status});
+
+  Purpose.fromJson(Map<String, dynamic> json) {
+    id = json['_id'];
+    name = json['name'];
+    status = json['status'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    data['_id'] = id;
+    data['name'] = name;
+    data['status'] = status;
     return data;
   }
 }

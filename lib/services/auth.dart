@@ -140,7 +140,7 @@ class Auth {
   //-----------------------------------------------------------
 
   Future<InspectionModels> getInspections() async{
-    APICalls apiCalls =APICalls(path: APIPath.getInspections, body: {});
+    APICalls apiCalls =APICalls(path: APIPath.  getInspections, body: {});
     dynamic response = await apiCalls.getData(withHeader: true);
     InspectionModels inspectionModels = InspectionModels.fromJson(response);
     return inspectionModels;

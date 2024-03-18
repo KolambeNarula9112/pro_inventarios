@@ -51,7 +51,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
             child: Row(
               children: [
                 Image.asset(
-                  "assets/blueindex.png",
+                  "assets/check_in.png",
                 ),
                 SizedBox(
                   width: MediaQuery.of(context).size.shortestSide < 600
