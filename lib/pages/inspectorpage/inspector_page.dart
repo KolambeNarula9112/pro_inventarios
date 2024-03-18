@@ -4,12 +4,41 @@ import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import '../../model/inspections_model.dart';
 import '../../routes.dart';
 import 'inspection_controller.dart';
+import 'package:fabioo/services/auth.dart';
 
-class Inspector extends StatelessWidget {
-  final InspectorController controller = Get.put(InspectorController());
+class Inspector extends StatefulWidget {
+  const Inspector({super.key});
+
+  @override
+  State<Inspector> createState() => _InspectorState();
+}
+
+class _InspectorState extends State<Inspector> {
+  InspectorController controller = Get.put(InspectorController(0));
+  InspectorController controller1 = Get.put(InspectorController(1));
+  InspectorController controller2 = Get.put(InspectorController(2));
+
+ InspectionModels? inspectionData;
+  List<Inspection>? filteredInspection;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    Future.delayed(Duration.zero, ()async{
+      inspectionData = await controller.getInspections();
+   //   print(inspectionData!.inspection?[0].propertyId?.uniqueId);
+    });
+  }
+
+  // filter() {
+  //   filteredInspection =  (inspectionData?.inspection ?? []).where((inspection) {
+  //
+  //   }).toList();
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -204,21 +233,47 @@ class Inspector extends StatelessWidget {
                 child: TabBarView(
                   children: [
                     // In Progress Tab
-                    const Inprogress(),
-                    // Finalized Tab
-                    Container(
-                      color: Colors.blue, // Replace with your content
-                      child: const Center(
-                        child: Text("Finalized Content"),
-                      ),
+
+                    GetBuilder<InspectorController>(
+                      builder: (controller){
+                        if (controller.inspectionModels != null){
+                          return Inprogress(inspectionModels: controller.inspectionModels);
+                        } else {
+                          return const Center(child: CircularProgressIndicator());
+                        }
+                      }
                     ),
-                    // Templates Tab
-                    Container(
-                      color: Colors.green, // Replace with your content
-                      child: const Center(
-                        child: Text("Templates Content"),
-                      ),
+                    GetBuilder<InspectorController>(
+                        builder: (controller1){
+                          if (controller.inspectionModels != null){
+                            return Inprogress(inspectionModels: controller.inspectionModels);
+                          } else {
+                            return const Center(child: CircularProgressIndicator());
+                          }
+                        }
                     ),
+                    GetBuilder<InspectorController>(
+                        builder: (controller2){
+                          if (controller.inspectionModels != null){
+                            return Inprogress(inspectionModels: controller.inspectionModels);
+                          } else {
+                            return const Center(child: CircularProgressIndicator());
+                          }
+                        }
+                    ),
+                    // Container(
+                    //   color: Colors.blue, // Replace with your content
+                    //   child: const Center(
+                    //     child: Text("Finalized Content"),
+                    //   ),
+                    // ),
+                    // // Templates Tab
+                    // Container(
+                    //   color: Colors.green, // Replace with your content
+                    //   child: const Center(
+                    //     child: Text("Templates Content"),
+                    //   ),
+                    // ),
                   ],
                 ),
               ),

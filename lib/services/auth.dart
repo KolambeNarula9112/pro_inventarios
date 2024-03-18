@@ -1,6 +1,9 @@
 import 'dart:convert';
+import 'package:fabioo/model/inspections_model.dart';
 import 'package:fabioo/model/user.dart';
 import 'package:fabioo/pages/support/contacts.dart';
+import 'package:fabioo/services/apiCalls.dart';
+import 'package:fabioo/services/api_path.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
@@ -131,5 +134,15 @@ class Auth {
     final Map<String, dynamic> responseData = jsonDecode(response.body);
     final User user = User.fromJson(responseData["user"]);
     return user;
+  }
+
+
+  //-----------------------------------------------------------
+
+  Future<InspectionModels> getInspections() async{
+    APICalls apiCalls =APICalls(path: APIPath.getInspections, body: {});
+    dynamic response = await apiCalls.getData(withHeader: true);
+    InspectionModels inspectionModels = InspectionModels.fromJson(response);
+    return inspectionModels;
   }
 }

@@ -1,0 +1,435 @@
+class InspectionModels {
+
+  List<Inspection>? inspection;
+  InspectionModels({this.inspection});
+
+  InspectionModels.fromJson(Map<String, dynamic> json) {
+    if (json['inspection'] != null) {
+      inspection = <Inspection>[];
+      json['inspection'].forEach((v) {
+        inspection!.add(Inspection.fromJson(v));
+      });
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final data = <String, dynamic>{};
+    if (inspection != null) {
+      data['inspection'] = inspection!.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
+}
+
+class Inspection {
+  Surveyor? surveyor;
+  Accessinformation? accessinformation;
+  Accompanyinspection? accompanyinspection;
+  String? sId;
+  String? type;
+  String? approvalstatus;
+  String? uniqueId;
+  bool? isdelete;
+  String? status;
+  List<People>? people;
+  String? entityId;
+  List<Basicinformation>? basicinformation;
+  String? createdAt;
+  String? updatedAt;
+  int? iV;
+  String? attachment;
+  String? comment;
+  PropertyId? propertyId;
+
+  Inspection(
+      {
+        this.surveyor,
+        this.accessinformation,
+        this.accompanyinspection,
+        this.sId,
+        this.type,
+        this.approvalstatus,
+        this.uniqueId,
+        this.isdelete,
+        this.status,
+        this.people,
+        this.entityId,
+        this.basicinformation,
+        this.createdAt,
+        this.updatedAt,
+        this.iV,
+        this.attachment,
+        this.comment,
+        this.propertyId});
+
+  Inspection.fromJson(Map<String, dynamic> json) {
+    surveyor = json['surveyor'] != null
+        ? Surveyor.fromJson(json['surveyor'])
+        : null;
+    accessinformation = json['accessinformation'] != null
+        ? Accessinformation.fromJson(json['accessinformation'])
+        : null;
+    accompanyinspection = json['accompanyinspection'] != null
+        ? Accompanyinspection.fromJson(json['accompanyinspection'])
+        : null;
+    sId = json['_id'];
+    type = json['type'];
+    approvalstatus = json['approvalstatus'];
+    uniqueId = json['uniqueId'];
+    isdelete = json['isdelete'];
+    status = json['status'];
+    if (json['people'] != null) {
+      people = <People>[];
+      json['people'].forEach((v) {
+        people!.add(People.fromJson(v));
+      });
+    }
+
+    entityId = json['entityId'];
+    if (json['basicinformation'] != null) {
+      basicinformation = <Basicinformation>[];
+      json['basicinformation'].forEach((v) {
+        basicinformation!.add(Basicinformation.fromJson(v));
+      });
+    }
+
+    createdAt = json['createdAt'];
+    updatedAt = json['updatedAt'];
+    iV = json['__v'];
+    attachment = json['attachment'];
+    comment = json['comment'];
+    propertyId = json['propertyId'] != null
+        ? PropertyId.fromJson(json['propertyId'])
+        : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    if (surveyor != null) {
+      data['surveyor'] = surveyor!.toJson();
+    }
+    if (accessinformation != null) {
+      data['accessinformation'] = accessinformation!.toJson();
+    }
+    if (accompanyinspection != null) {
+      data['accompanyinspection'] = accompanyinspection!.toJson();
+    }
+    data['_id'] = sId;
+    data['type'] = type;
+    data['approvalstatus'] = approvalstatus;
+    data['uniqueId'] = uniqueId;
+    data['isdelete'] = isdelete;
+    data['status'] = status;
+    if (people != null) {
+      data['people'] = people!.map((v) => v.toJson()).toList();
+    }
+    data['entityId'] = entityId;
+    if (basicinformation != null) {
+      data['basicinformation'] =
+          basicinformation!.map((v) => v.toJson()).toList();
+    }
+    data['createdAt'] = createdAt;
+    data['updatedAt'] = updatedAt;
+    data['__v'] = iV;
+    data['attachment'] = attachment;
+    data['comment'] = comment;
+    if (propertyId != null) {
+      data['propertyId'] = propertyId!.toJson();
+    }
+    return data;
+  }
+}
+
+class Surveyor {
+  String? userId;
+  String? surveyordate;
+  String? surveyorcomments;
+
+  Surveyor({this.userId, this.surveyordate, this.surveyorcomments});
+
+  Surveyor.fromJson(Map<String, dynamic> json) {
+    userId = json['userId'];
+    surveyordate = json['surveyordate'];
+    surveyorcomments = json['surveyorcomments'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    data['userId'] = userId;
+    data['surveyordate'] = surveyordate;
+    data['surveyorcomments'] = surveyorcomments;
+    return data;
+  }
+}
+
+class Accessinformation {
+  Removalkeysother? removalkeysother;
+  Returnkeysother? returnkeysother;
+  String? removalkeys;
+  String? returnkeys;
+  String? comment1;
+
+  Accessinformation(
+      {
+        this.removalkeysother,
+        this.returnkeysother,
+        this.removalkeys,
+        this.returnkeys,
+        this.comment1
+      });
+
+  Accessinformation.fromJson(Map<String, dynamic> json) {
+    removalkeysother = json['removalkeysother'] != null
+        ? Removalkeysother.fromJson(json['removalkeysother'])
+        : null;
+    returnkeysother = json['returnkeysother'] != null
+        ? Returnkeysother.fromJson(json['returnkeysother'])
+        : null;
+    removalkeys = json['removalkeys'];
+    returnkeys = json['returnkeys'];
+    comment1 = json['comment1'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    if (removalkeysother != null) {
+      data['removalkeysother'] = removalkeysother!.toJson();
+    }
+    if (returnkeysother != null) {
+      data['returnkeysother'] = returnkeysother!.toJson();
+    }
+    data['removalkeys'] = removalkeys;
+    data['returnkeys'] = returnkeys;
+    data['comment1'] = comment1;
+    return data;
+  }
+}
+
+class Removalkeysother {
+  String? houseno1;
+  String? street1;
+  String? pincode1;
+  String? city1;
+  String? state1;
+
+  Removalkeysother(
+      {this.houseno1, this.street1, this.pincode1, this.city1, this.state1});
+
+  Removalkeysother.fromJson(Map<String, dynamic> json) {
+    houseno1 = json['houseno1'];
+    street1 = json['street1'];
+    pincode1 = json['pincode1'];
+    city1 = json['city1'];
+    state1 = json['state1'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    data['houseno1'] = houseno1;
+    data['street1'] = street1;
+    data['pincode1'] = pincode1;
+    data['city1'] = city1;
+    data['state1'] = state1;
+    return data;
+  }
+}
+
+class Returnkeysother {
+  String? houseno2;
+  String? street2;
+  String? pincode2;
+  String? city2;
+  String? state2;
+
+  Returnkeysother(
+      {this.houseno2, this.street2, this.pincode2, this.city2, this.state2});
+
+  Returnkeysother.fromJson(Map<String, dynamic> json) {
+    houseno2 = json['houseno2'];
+    street2 = json['street2'];
+    pincode2 = json['pincode2'];
+    city2 = json['city2'];
+    state2 = json['state2'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    data['houseno2'] = houseno2;
+    data['street2'] = street2;
+    data['pincode2'] = pincode2;
+    data['city2'] = city2;
+    data['state2'] = state2;
+    return data;
+  }
+}
+
+class Accompanyinspection {
+  String? going;
+  String? name;
+  String? date;
+  int? contact;
+  String? time;
+  String? email1;
+  String? comment2;
+
+  Accompanyinspection(
+      {this.going,
+        this.name,
+        this.date,
+        this.contact,
+        this.time,
+        this.email1,
+        this.comment2});
+
+  Accompanyinspection.fromJson(Map<String, dynamic> json) {
+    going = json['going'];
+    name = json['name'];
+    date = json['date'];
+    contact = json['contact'];
+    time = json['time'];
+    email1 = json['email1'];
+    comment2 = json['comment2'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    data['going'] = going;
+    data['name'] = name;
+    data['date'] = date;
+    data['contact'] = contact;
+    data['time'] = time;
+    data['email1'] = email1;
+    data['comment2'] = comment2;
+    return data;
+  }
+}
+
+class People {
+  String? clientId;
+  String? role;
+  bool? addToReport;
+  String? sId;
+
+  People({this.clientId, this.role, this.addToReport, this.sId});
+
+  People.fromJson(Map<String, dynamic> json) {
+    clientId = json['clientId'];
+    role = json['role'];
+    addToReport = json['addToReport'];
+    sId = json['_id'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    data['clientId'] = clientId;
+    data['role'] = role;
+    data['addToReport'] = addToReport;
+    data['_id'] = sId;
+    return data;
+  }
+}
+
+class Basicinformation {
+  String? metertype;
+  String? reading1;
+  List<String>? basicPhotos;
+  String? sId;
+
+  Basicinformation({this.metertype, this.reading1, this.basicPhotos, this.sId});
+
+  Basicinformation.fromJson(Map<String, dynamic> json) {
+    metertype = json['metertype'];
+    reading1 = json['reading1'];
+    basicPhotos = json['basic_photos'].cast<String>();
+    sId = json['_id'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    data['metertype'] = metertype;
+    data['reading1'] = reading1;
+    data['basic_photos'] = basicPhotos;
+    data['_id'] = sId;
+    return data;
+  }
+}
+
+class PropertyId {
+  String? sId;
+  String? uniqueId;
+  String? type;
+  String? purpose;
+  String? area;
+  String? furnished;
+  int? rooms;
+  int? pincode;
+  String? city;
+  String? street;
+  String? state;
+  String? neighborhood;
+  String? complement;
+  String? roadno;
+  String? entityId;
+  String? createdAt;
+
+
+  PropertyId(
+      {
+        this.sId,
+        this.uniqueId,
+        this.type,
+        this.purpose,
+        this.area,
+        this.furnished,
+        this.rooms,
+        this.pincode,
+        this.city,
+        this.street,
+        this.state,
+        this.neighborhood,
+        this.complement,
+        this.roadno,
+        this.entityId,
+        this.createdAt,
+      });
+
+  PropertyId.fromJson(Map<String, dynamic> json) {
+    sId = json['_id'];
+    uniqueId = json['uniqueId'];
+    type = json['type'];
+    purpose = json['purpose'];
+    area = json['area'];
+    furnished = json['furnished'];
+    rooms = json['rooms'];
+    pincode = json['pincode'];
+    city = json['city'];
+    street = json['street'];
+    state = json['state'];
+    neighborhood = json['neighborhood'];
+    complement = json['complement'];
+    roadno = json['roadno'];
+    entityId = json['entityId'];
+    createdAt = json['createdAt'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['uniqueId'] = uniqueId;
+    data['type'] = type;
+    data['purpose'] = purpose;
+    data['area'] = area;
+    data['furnished'] = furnished;
+    data['rooms'] = rooms;
+    data['pincode'] = pincode;
+    data['city'] = city;
+    data['street'] = street;
+    data['state'] = state;
+    data['neighborhood'] = neighborhood;
+    data['complement'] = complement;
+    data['roadno'] = roadno;
+    data['entityId'] = entityId;
+    data['createdAt'] = createdAt;
+    return data;
+  }
+}
