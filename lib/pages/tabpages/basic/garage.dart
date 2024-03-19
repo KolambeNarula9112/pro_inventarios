@@ -1,12 +1,14 @@
 import 'dart:io';
 
+import 'package:fabioo/model/inspections_model.dart';
 import 'package:flutter/material.dart';
 
 import '../../../component/camera/camera_modeule.dart';
 import '../../../theme/color.dart';
 
 class Garage extends StatefulWidget {
-  const Garage({super.key});
+  final Basicinformation garageList;
+  const Garage({super.key, required this.garageList});
 
   @override
   State<Garage> createState() => _GarageState();

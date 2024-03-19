@@ -1,12 +1,14 @@
 import 'dart:io';
 
+import 'package:fabioo/model/inspections_model.dart';
 import 'package:flutter/material.dart';
 
 import '../../../component/camera/camera_modeule.dart';
 import '../../../theme/color.dart';
 
 class Water extends StatefulWidget {
-  const Water({super.key});
+  final Basicinformation waterList;
+  const Water({super.key, required this.waterList});
 
   @override
   State<Water> createState() => _WaterState();

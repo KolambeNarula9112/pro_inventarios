@@ -90,7 +90,8 @@ class _CameraModuleState extends State<CameraModule> {
       ],
     );
   }
-Widget _buildMediaWidget(int index) {
+
+  Widget _buildMediaWidget(int index) {
   // Calculate the column index within the row
   int colIndex = index % 4;
 

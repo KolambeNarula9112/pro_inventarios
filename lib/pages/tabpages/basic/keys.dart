@@ -2,12 +2,14 @@ import 'dart:io';
 
 import 'package:fabioo/component/dropdown/drop_key1.dart';
 import 'package:fabioo/component/camera/camera_modeule.dart';
+import 'package:fabioo/model/inspections_model.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
 
 class Keys extends StatefulWidget {
-  const Keys({super.key});
+  final Basicinformation keysList;
+  const Keys({super.key, required this.keysList});
 
   @override
   State<Keys> createState() => _KeysState();

@@ -1,11 +1,13 @@
+import 'package:fabioo/model/inspections_model.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
+  final Inspection inspection;
 
-  const MyAppBar({required this.title});
+  const MyAppBar({super.key, required this.title,required this.inspection});
 
   @override
   Size get preferredSize =>
@@ -50,16 +52,38 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
             // color: Colors.green,
             child: Row(
               children: [
-                Image.asset(
-                  "assets/check_in.png",
-                ),
+                if (inspection.type == 'check-in')
+                  Image.asset(
+                    'assets/check_in.png',
+                    height: 25,
+                    // color: Colors.red,
+                  ),
+                if (inspection.type == 'check-out')
+                  Image.asset(
+                    'assets/check_out.png',
+                    height: 25,
+                    // color: Colors.red,
+                  ),
+                if (inspection.type == 'conference')
+                  Image.asset(
+                    'assets/conference.png',
+                    height: 25,
+                    // color: Colors.red,
+                  ),
+                if (inspection.type == 'additional')
+                  Image.asset(
+                    'assets/additional.png',
+                    height: 25,
+                    // color: Colors.red,
+                  ),
                 SizedBox(
                   width: MediaQuery.of(context).size.shortestSide < 600
                       ? 0.015 * screenWidth
                       : 0.05 * screenWidth,
                 ),
                 Text(
-                  "INV 001  -  POP001 - Mahipal Khandari Haridwar",
+                  '${inspection.uniqueId} '
+                  '${inspection.propertyId?.uniqueId} ',
                   style: TextStyle(
                     fontSize: MediaQuery.of(context).size.shortestSide < 600
                         ? 0.0155 * screenWidth

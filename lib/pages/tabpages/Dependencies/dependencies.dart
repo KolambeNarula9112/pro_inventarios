@@ -1,4 +1,5 @@
 import 'package:fabioo/component/popupmenu/popup_dependency.dart';
+import 'package:fabioo/model/inspections_model.dart';
 import 'package:fabioo/pages/tabpages/Dependencies/addnew.dart';
 import 'package:fabioo/pages/tabpages/Dependencies/saletv.dart';
 import 'package:fabioo/theme/color.dart';
@@ -9,7 +10,8 @@ import '../../../widgets/appbar.dart';
 import '../../../widgets/drawer/drawer.dart';
 
 class Dependencies extends StatefulWidget {
-  const Dependencies({super.key});
+  final Inspection inspection;
+  const Dependencies({super.key, required this.inspection});
 
   @override
   State<Dependencies> createState() => _DependenciesState();
@@ -31,8 +33,8 @@ class _DependenciesState extends State<Dependencies> {
     double screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
-      appBar: const MyAppBar(
-        title: "",
+      appBar: MyAppBar(
+        title: "", inspection: widget.inspection,
       ),
       drawer: MyDrawer(),
       body: Column(

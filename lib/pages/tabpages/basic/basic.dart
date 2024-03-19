@@ -1,3 +1,4 @@
+import 'package:fabioo/model/inspections_model.dart';
 import 'package:fabioo/pages/tabpages/basic/garage.dart';
 import 'package:fabioo/pages/tabpages/basic/gas.dart';
 import 'package:fabioo/pages/tabpages/basic/letter_box.dart';
@@ -10,7 +11,8 @@ import 'keys.dart';
 import 'water.dart';
 
 class Basic extends StatefulWidget {
-  const Basic({Key? key}) : super(key: key);
+  final List <Basicinformation> basicinformation;
+  const Basic({Key? key,required this.basicinformation} ) : super(key: key);
 
   @override
   State<Basic> createState() => _BasicState();
@@ -179,19 +181,27 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
   Widget _buildTabViewContent(int index) {
     switch (index) {
       case 0:
-        return const Fascade();
+        Basicinformation facadeList = widget.basicinformation.firstWhere((element) => element.metertype == 'facades');
+        return Fascade(facadelist : facadeList);
       case 1:
-        return const Keys();
+        //Basicinformation keysList = widget.basicinformation.where((element) => element.metertype == 'keys').toList();
+        Basicinformation keysList = widget.basicinformation.firstWhere((element) => element.metertype == 'keys');
+        return Keys(keysList: keysList,);
       case 2:
-        return const Electricity();
+        Basicinformation electricityList = widget.basicinformation.firstWhere((element) => element.metertype == 'electricity');
+        return Electricity(electricityList: electricityList);
       case 3:
-        return const Water();
+        Basicinformation waterList = widget.basicinformation.firstWhere((element) => element.metertype == 'water');
+        return Water(waterList: waterList);
       case 4:
-        return const Gas();
+        Basicinformation gasList = widget.basicinformation.firstWhere((element) => element.metertype == 'gas');
+        return Gas(gasList: gasList);
       case 5:
-        return const LetterBox();
+        Basicinformation letterBoxList = widget.basicinformation.firstWhere((element) => element.metertype == 'letterBox');
+        return LetterBox(letterBoxList: letterBoxList);
       case 6:
-        return const Garage();
+        Basicinformation garageList = widget.basicinformation.firstWhere((element) => element.metertype == 'garage');
+        return Garage(garageList: garageList);
       default:
         return Container(); // Return an empty container for unknown index
     }

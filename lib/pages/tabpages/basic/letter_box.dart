@@ -1,12 +1,14 @@
 import 'dart:io';
 
+import 'package:fabioo/model/inspections_model.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
 import '../../../component/camera/camera_modeule.dart';
 
 class LetterBox extends StatefulWidget {
-  const LetterBox({super.key});
+  final Basicinformation letterBoxList;
+  const LetterBox({super.key, required this.letterBoxList});
 
   @override
   State<LetterBox> createState() => _LetterBoxState();

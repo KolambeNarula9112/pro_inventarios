@@ -1,12 +1,14 @@
 import 'dart:io';
 
+import 'package:fabioo/model/inspections_model.dart';
 import 'package:flutter/material.dart';
 
 import '../../../component/camera/camera_modeule.dart';
 import '../../../theme/color.dart';
 
 class Gas extends StatefulWidget {
-  const Gas({super.key});
+  final Basicinformation gasList;
+  const Gas({super.key, required this.gasList});
 
   @override
   State<Gas> createState() => _GasState();

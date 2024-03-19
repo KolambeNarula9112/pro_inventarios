@@ -9,10 +9,12 @@ import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../model/inspections_model.dart';
 import '../pages/tabpages/non-conformities/nonconformities.dart';
 
 class TabContent extends StatefulWidget {
-  const TabContent({Key? key}) : super(key: key);
+  const TabContent({Key? key, required this.inspection}) : super(key: key);
+  final Inspection inspection;
 
   @override
   _TabContentState createState() => _TabContentState();
@@ -22,6 +24,8 @@ class _TabContentState extends State<TabContent>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   late ScrollController _scrollController;
+
+  List<Basicinformation> basicInfo = <Basicinformation>[];
 
   @override
   void initState() {
@@ -54,7 +58,7 @@ class _TabContentState extends State<TabContent>
         // Navigating to the third tab/page
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => const Dependencies()),
+          MaterialPageRoute(builder: (context) => Dependencies(inspection: widget.inspection,)),
         ).then((_) {
           // When returning from the third page, set the tab index back to 1
           _tabController.animateTo(1);
@@ -73,10 +77,14 @@ class _TabContentState extends State<TabContent>
 //     super.dispose();
 //   }
 // }
+
+
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
+    basicInfo = widget.inspection.basicinformation!;
     return DefaultTabController(
       length: 5,
       child: Column(
@@ -168,10 +176,10 @@ class _TabContentState extends State<TabContent>
             child: TabBarView(
               controller: _tabController,
               physics: const NeverScrollableScrollPhysics(),
-              children: const [
-                GeneralInformation(),
-                Basic(),
-                Dependencies(),
+              children:  [
+                GeneralInformation(inspection: widget.inspection,),
+                Basic(basicinformation: basicInfo,),
+                Dependencies(inspection: widget.inspection,),
                 Summary(),
                 NonConformities(),
                 // Container(

@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:fabioo/component/popupmenu/popupmenu.dart';
 import 'package:fabioo/model/inspections_model.dart';
+import 'package:fabioo/pages/edit/edit_screen.dart';
 import 'package:fabioo/routes.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
@@ -92,7 +93,6 @@ class _InprogressState extends State<Inprogress> {
                                       // color: Colors.red,
                                     ),
                                   ),
-
                                 if (progressItem.type == 'conference')
                                   Padding(
                                     padding: EdgeInsets.only(
@@ -123,7 +123,7 @@ class _InprogressState extends State<Inprogress> {
                                   padding: EdgeInsets.only(left: 0.01 * screenWidth, top: 0.01 * screenWidth,),
                                   child: Text(
                                     // "${progressItem?.propertyId?.sId}",
-                                    "${progressItem.status}",
+                                    "${progressItem.uniqueId} ${progressItem.propertyId?.uniqueId}",
                                     style: TextConstants.headingTextStyle4
                                         .copyWith(
                                       fontSize: MediaQuery.of(context)
@@ -177,7 +177,7 @@ class _InprogressState extends State<Inprogress> {
                                 top: 0.01 * screenWidth,
                               ),
                               child: Text(
-                                (progressItem.propertyId?.createdAt != null)  ? DateFormat('dd-MMM-yyyy').format(DateTime.parse('${progressItem?.propertyId?.createdAt}')) : 'null',
+                                (progressItem.surveyor!.surveyordate != null)  ? DateFormat('dd-MMM-yyyy').format(DateTime.parse('${progressItem.surveyor!.surveyordate}')) : 'null',
                                 style:
                                 TextConstants.subheadingTextStyle1.copyWith(
                                   fontSize:
@@ -275,39 +275,46 @@ class _InprogressState extends State<Inprogress> {
                                       Row(
                                         children: [
                                           const SizedBox(width: 10),
-                                          Container(
-                                            width: MediaQuery.of(context)
-                                                .size
-                                                .shortestSide <
-                                                600
-                                                ? 0.1 * screenWidth
-                                                : 0.05 * screenWidth,
-                                            height: (MediaQuery.of(context)
-                                                .size
-                                                .shortestSide <
-                                                600)
-                                                ? 0.03 * screenWidth
-                                                : 0.2 * screenWidth,
-                                            // width: 91,
-                                            // height: 24,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                              BorderRadius.circular(5),
-                                              color: AppColors.primary
-                                                  .withOpacity(0.1),
-                                            ),
-                                            child: Center(
-                                              child: Text(
-                                                "View Summary",
-                                                style: TextConstants
-                                                    .subheadingTextStyle4
-                                                    .copyWith(
-                                                  fontSize: MediaQuery.of(context)
-                                                      .size
-                                                      .shortestSide <
-                                                      600
-                                                      ? 0.012 * screenWidth
-                                                      : 0.05 * screenWidth,
+                                          GestureDetector(
+                                            onTap: (){
+                                              Get.to(EditScreen(id: '${progressItem.sId}',));
+                                              // Get.toNamed(
+                                              //     RoutesClass.editscreen);
+                                            },
+                                            child: Container(
+                                              width: MediaQuery.of(context)
+                                                  .size
+                                                  .shortestSide <
+                                                  600
+                                                  ? 0.1 * screenWidth
+                                                  : 0.05 * screenWidth,
+                                              height: (MediaQuery.of(context)
+                                                  .size
+                                                  .shortestSide <
+                                                  600)
+                                                  ? 0.03 * screenWidth
+                                                  : 0.2 * screenWidth,
+                                              // width: 91,
+                                              // height: 24,
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                BorderRadius.circular(5),
+                                                color: AppColors.primary
+                                                    .withOpacity(0.1),
+                                              ),
+                                              child: Center(
+                                                child: Text(
+                                                  "View Summary",
+                                                  style: TextConstants
+                                                      .subheadingTextStyle4
+                                                      .copyWith(
+                                                    fontSize: MediaQuery.of(context)
+                                                        .size
+                                                        .shortestSide <
+                                                        600
+                                                        ? 0.012 * screenWidth
+                                                        : 0.05 * screenWidth,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -478,37 +485,36 @@ class _InprogressState extends State<Inprogress> {
                                             ),
                                           ),
                                           const SizedBox(width: 10),
-                                          Container(
-                                            width: MediaQuery.of(context)
-                                                .size
-                                                .shortestSide <
-                                                600
-                                                ? 0.07 * screenWidth
-                                                : 0.05 * screenWidth,
-                                            height: (MediaQuery.of(context)
-                                                .size
-                                                .shortestSide <
-                                                600)
-                                                ? 0.03 * screenWidth
-                                                : 0.2 * screenWidth,
-                                            // width: 50,
-                                            // height: 24,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                              BorderRadius.circular(5),
-                                              color:
-                                              AppColors.edit.withOpacity(0.2),
-                                            ),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                              children: [
-                                                GestureDetector(
-                                                  onTap: () {
-                                                    Get.toNamed(
-                                                        RoutesClass.editscreen);
-                                                  },
-                                                  child: Text(
+                                          GestureDetector(
+                                            onTap: (){
+                                              Get.to(EditScreen(id: '${progressItem.sId}',));
+                                            },
+                                            child: Container(
+                                              width: MediaQuery.of(context)
+                                                  .size
+                                                  .shortestSide <
+                                                  600
+                                                  ? 0.07 * screenWidth
+                                                  : 0.05 * screenWidth,
+                                              height: (MediaQuery.of(context)
+                                                  .size
+                                                  .shortestSide <
+                                                  600)
+                                                  ? 0.03 * screenWidth
+                                                  : 0.2 * screenWidth,
+                                              // width: 50,
+                                              // height: 24,
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                BorderRadius.circular(5),
+                                                color:
+                                                AppColors.edit.withOpacity(0.2),
+                                              ),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                                children: [
+                                                  Text(
                                                     "Edit",
                                                     style: TextConstants
                                                         .headingTextStyle5
@@ -523,8 +529,8 @@ class _InprogressState extends State<Inprogress> {
                                                     ),
 
                                                   ),
-                                                ),
-                                              ],
+                                                ],
+                                              ),
                                             ),
                                           ),
                                         ],

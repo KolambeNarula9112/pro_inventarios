@@ -1,12 +1,15 @@
 import 'dart:io';
 
+import 'package:fabioo/model/inspections_model.dart';
 import 'package:flutter/material.dart';
 
 import '../../../component/camera/camera_modeule.dart';
 import '../../../theme/color.dart';
 
 class Electricity extends StatefulWidget {
-  const Electricity({super.key});
+  final Basicinformation electricityList;
+  const Electricity({super.key, required this.electricityList});
+
 
   @override
   State<Electricity> createState() => _ElectricityState();

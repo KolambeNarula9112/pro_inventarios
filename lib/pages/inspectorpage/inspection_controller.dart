@@ -1,9 +1,28 @@
 import 'package:fabioo/model/inspections_model.dart';
 import 'package:fabioo/services/apiCalls.dart';
 import 'package:fabioo/services/api_path.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 const constantPath = 'staff/updateByUserId';
 class InspectorController extends GetxController {
+
+  // TextEditController
+  TextEditingController propertyIdController = TextEditingController();
+  TextEditingController surveyorNameController = TextEditingController();
+  TextEditingController typeController = TextEditingController();
+  TextEditingController purposeController = TextEditingController();
+  TextEditingController areaController = TextEditingController();
+  TextEditingController furnishedController = TextEditingController();
+  TextEditingController dateController = TextEditingController();
+  TextEditingController realTimeController = TextEditingController();
+  TextEditingController cepController = TextEditingController();
+  TextEditingController cityController = TextEditingController();
+  TextEditingController streetNumberController = TextEditingController();
+  TextEditingController stateController = TextEditingController();
+  TextEditingController neighborhoodController = TextEditingController();
+  TextEditingController countryController = TextEditingController();
+  // basicController
+  TextEditingController fadeDescriptionsController = TextEditingController();
 
   InspectionModels? _inspectionModels;
   String? inspectionModelError;

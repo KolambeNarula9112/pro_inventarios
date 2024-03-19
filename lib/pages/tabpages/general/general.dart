@@ -1,8 +1,16 @@
+import 'package:fabioo/model/inspections_model.dart';
+import 'package:fabioo/pages/inspectorpage/inspection_controller.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'dart:ui' as ui;
 
 class GeneralInformation extends StatelessWidget {
-  const GeneralInformation({Key? key}) : super(key: key);
+  final Inspection inspection;
+  GeneralInformation({Key? key, required this.inspection}) : super(key: key);
+
+  final InspectorController inspectionController = InspectorController();
+
 
   @override
   Widget build(BuildContext context) {
@@ -10,6 +18,24 @@ class GeneralInformation extends StatelessWidget {
     double screenHeight = MediaQuery.of(context).size.height;
     double containerWidth =
         screenWidth < 600 ? 500 : 360; // Adjust the width as needed
+
+    // textField controller
+    inspectionController.propertyIdController.text = inspection.propertyId!.uniqueId.toString();
+    inspectionController.surveyorNameController.text = inspection.surveyor!.userId!.name.toString();
+    inspectionController.typeController.text = (inspection.propertyId!.type !=null) ? inspection.propertyId!.type!.name.toString()  : 'null';
+    inspectionController.purposeController.text = (inspection.propertyId!.purpose !=null) ? inspection.propertyId!.purpose!.name.toString()  : 'null';
+    inspectionController.areaController.text = inspection.propertyId!.area.toString();
+    inspectionController.furnishedController.text = inspection.propertyId!.furnished.toString();
+    inspectionController.dateController.text =  (inspection.surveyor!.surveyordate != null)  ? DateFormat('yyyy-MMM-dd').format(DateTime.parse('${inspection.surveyor!.surveyordate}')) : 'null';
+    inspectionController.realTimeController = TextEditingController();
+    inspectionController.cepController = TextEditingController();
+    inspectionController.cityController.text = inspection.propertyId!.city.toString();
+    inspectionController.streetNumberController.text = inspection.propertyId!.roadno.toString();
+    inspectionController.stateController.text = inspection.propertyId!.state.toString();
+    inspectionController.neighborhoodController.text = inspection.propertyId!.neighborhood.toString();
+   inspectionController.countryController.text = inspection.surveyor!.userId!.email!;
+
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
@@ -35,19 +61,26 @@ class GeneralInformation extends StatelessWidget {
                             left: 10,
                           ),
                           child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Text(
-                                "Property ID ",
-                                style: TextStyle(
-                                    fontWeight: FontWeight.w600, fontSize: 14),
+                              const Expanded(
+                                flex: 1,
+                                child: Text(
+                                  "Property ID ",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w600, fontSize: 14),
+                                ),
                               ),
                               const SizedBox(
-                                width: 170,
+                                width: 50,
                               ),
                               Expanded(
+                                flex: 2,
                                 child: TextFormField(
+                                  textDirection: ui.TextDirection.rtl,
+                                  controller: inspectionController.propertyIdController,
                                   decoration: const InputDecoration(
-                                    hintText: "Location",
+                                  hintText: "Property Id",
                                     hintStyle: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w400,
@@ -68,7 +101,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                   ),
                   //type
-                  Container(
+                  SizedBox(
                     width: 320,
                     height: 60,
                     //color: Colors.green,
@@ -79,16 +112,22 @@ class GeneralInformation extends StatelessWidget {
                           padding: const EdgeInsets.only(top: 5, left: 10),
                           child: Row(
                             children: [
-                              const Text(
-                                "Type",
-                                style: TextStyle(
-                                    fontWeight: FontWeight.w600, fontSize: 14),
+                              const Expanded(
+                                flex: 1,
+                                child: Text(
+                                  "Type",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w600, fontSize: 14),
+                                ),
                               ),
                               const SizedBox(
-                                width: 235,
+                                width: 50,
                               ),
                               Expanded(
+                                flex: 2,
                                 child: TextFormField(
+                                  textDirection: ui.TextDirection.rtl,
+                                  controller: inspectionController.typeController,
                                   decoration: const InputDecoration(
                                     hintText: "Type",
                                     hintStyle: TextStyle(
@@ -122,16 +161,22 @@ class GeneralInformation extends StatelessWidget {
                           padding: const EdgeInsets.only(top: 5, left: 10),
                           child: Row(
                             children: [
-                              const Text(
-                                "Area",
-                                style: TextStyle(
-                                    fontWeight: FontWeight.w600, fontSize: 14),
+                              const Expanded(
+                                flex: 1,
+                                child: Text(
+                                  "Area",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w600, fontSize: 14),
+                                ),
                               ),
                               const SizedBox(
-                                width: 235,
+                                width: 50,
                               ),
                               Expanded(
+                                flex: 2,
                                 child: TextFormField(
+                                  textDirection: ui.TextDirection.rtl,
+                                  controller: inspectionController.areaController,
                                   decoration: const InputDecoration(
                                     hintText: "Area",
                                     hintStyle: TextStyle(
@@ -154,7 +199,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                   ),
                   //date
-                  Container(
+                  SizedBox(
                     width: 320,
                     height: 60,
                     //color: Colors.green,
@@ -165,16 +210,22 @@ class GeneralInformation extends StatelessWidget {
                           padding: const EdgeInsets.only(top: 5, left: 10),
                           child: Row(
                             children: [
-                              const Text(
-                                "Date",
-                                style: TextStyle(
-                                    fontWeight: FontWeight.w600, fontSize: 14),
+                              const Expanded(
+                                flex: 1,
+                                child: Text(
+                                  "Date",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w600, fontSize: 14),
+                                ),
                               ),
                               const SizedBox(
-                                width: 235,
+                                width: 50,
                               ),
                               Expanded(
+                                flex: 2,
                                 child: TextFormField(
+                                  textDirection: ui.TextDirection.rtl,
+                                  controller: inspectionController.dateController,
                                   decoration: const InputDecoration(
                                     hintText: "Date",
                                     hintStyle: TextStyle(
@@ -197,7 +248,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                   ),
                   //cep
-                  Container(
+                  SizedBox(
                     width: 320,
                     height: 60,
                     //color: Colors.green,
@@ -208,18 +259,23 @@ class GeneralInformation extends StatelessWidget {
                           padding: const EdgeInsets.only(top: 5, left: 10),
                           child: Row(
                             children: [
-                              const Text(
-                                "Cep",
-                                style: TextStyle(
-                                    fontWeight: FontWeight.w600, fontSize: 14),
+                              const Expanded(
+                                flex: 1,
+                                child: Text(
+                                  "Cep",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w600, fontSize: 14),
+                                ),
                               ),
                               const SizedBox(
-                                width: 220,
+                                width: 50,
                               ),
                               Expanded(
+                                flex: 2,
                                 child: TextFormField(
+                                  textDirection: ui.TextDirection.rtl,
                                   decoration: const InputDecoration(
-                                    hintText: "Location",
+                                    hintText: "",
                                     hintStyle: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w400,
@@ -240,7 +296,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                   ),
                   //street no
-                  Container(
+                  SizedBox(
                     width: 320,
                     height: 60,
                     //color: Colors.green,
@@ -251,16 +307,22 @@ class GeneralInformation extends StatelessWidget {
                           padding: const EdgeInsets.only(top: 5, left: 10),
                           child: Row(
                             children: [
-                              const Text(
-                                "Street Number",
-                                style: TextStyle(
-                                    fontWeight: FontWeight.w600, fontSize: 14),
+                              const Expanded(
+                                flex: 2,
+                                child: Text(
+                                  "Street Number",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w600, fontSize: 14),
+                                ),
                               ),
                               const SizedBox(
-                                width: 170,
+                                width: 50,
                               ),
                               Expanded(
+                                flex: 2,
                                 child: TextFormField(
+                                  textDirection: ui.TextDirection.rtl,
+                                  controller: inspectionController.streetNumberController,
                                   decoration: const InputDecoration(
                                     hintText: "Type ",
                                     hintStyle: TextStyle(
@@ -283,7 +345,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                   ),
                   //neighbhood
-                  Container(
+                  SizedBox(
                     width: 320,
                     height: 80,
                     //color: Colors.green,
@@ -294,18 +356,24 @@ class GeneralInformation extends StatelessWidget {
                           padding: const EdgeInsets.only(top: 5, left: 10),
                           child: Row(
                             children: [
-                              const Text(
-                                "Neighborhood",
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
+                              const Expanded(
+                                flex: 2,
+                                child: Text(
+                                  "Neighborhood",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                  ),
                                 ),
                               ),
                               const SizedBox(
-                                width: 173,
+                                width: 50,
                               ),
                               Expanded(
+                                flex: 2,
                                 child: TextFormField(
+                                  textDirection: ui.TextDirection.rtl,
+                                  controller: inspectionController.neighborhoodController,
                                   decoration: const InputDecoration(
                                     hintText: "Area",
                                     hintStyle: TextStyle(
@@ -332,7 +400,7 @@ class GeneralInformation extends StatelessWidget {
               ///////////////////container 3
               Row(
                 children: [
-                  Container(
+                  SizedBox(
                     width: 17,
                     height: 445,
                     // color: Colors.blue,
@@ -487,17 +555,23 @@ class GeneralInformation extends StatelessWidget {
                               padding: const EdgeInsets.only(top: 5, left: 10),
                               child: Row(
                                 children: [
-                                  const Text(
-                                    "Surveyor                          ",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 14),
+                                  const Expanded(
+                                    flex: 1,
+                                    child: Text(
+                                      "Surveyor",
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 14),
+                                    ),
                                   ),
                                   const SizedBox(
-                                    width: 90,
+                                    width: 50,
                                   ),
                                   Expanded(
+                                    flex: 2,
                                     child: TextFormField(
+                                      textDirection: ui.TextDirection.rtl,
+                                      controller: inspectionController.surveyorNameController,
                                       decoration: const InputDecoration(
                                         hintText: "Sao Paulo",
                                         hintStyle: TextStyle(
@@ -520,7 +594,7 @@ class GeneralInformation extends StatelessWidget {
                         ),
                       ),
                       //Purpose
-                      Container(
+                      SizedBox(
                         width: 320,
                         height: 60,
                         //color: Colors.green,
@@ -531,17 +605,23 @@ class GeneralInformation extends StatelessWidget {
                               padding: const EdgeInsets.only(top: 5, left: 10),
                               child: Row(
                                 children: [
-                                  const Text(
-                                    "Purpose",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 14),
+                                  const Expanded(
+                                    flex: 1,
+                                    child: Text(
+                                      "Purpose",
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 14),
+                                    ),
                                   ),
                                   const SizedBox(
-                                    width: 190,
+                                    width: 50,
                                   ),
                                   Expanded(
+                                    flex: 2,
                                     child: TextFormField(
+                                      textDirection: ui.TextDirection.rtl,
+                                      controller: inspectionController.purposeController,
                                       decoration: const InputDecoration(
                                         hintText: "Residental",
                                         hintStyle: TextStyle(
@@ -564,7 +644,7 @@ class GeneralInformation extends StatelessWidget {
                         ),
                       ),
                       //Furnsihed
-                      Container(
+                      SizedBox(
                         width: 320,
                         height: 60,
                         //color: Colors.green,
@@ -575,17 +655,23 @@ class GeneralInformation extends StatelessWidget {
                               padding: const EdgeInsets.only(top: 5, left: 10),
                               child: Row(
                                 children: [
-                                  const Text(
-                                    "Furnsihed",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 14),
+                                  const Expanded(
+                                    flex: 1,
+                                    child: Text(
+                                      "Furnished",
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 14),
+                                    ),
                                   ),
                                   const SizedBox(
-                                    width: 180,
+                                    width: 50,
                                   ),
                                   Expanded(
+                                    flex: 2,
                                     child: TextFormField(
+                                      textDirection: ui.TextDirection.rtl,
+                                      controller: inspectionController.furnishedController,
                                       decoration: const InputDecoration(
                                         hintText: "Sao Paulo",
                                         hintStyle: TextStyle(
@@ -608,7 +694,7 @@ class GeneralInformation extends StatelessWidget {
                         ),
                       ),
                       //date
-                      Container(
+                      SizedBox(
                         width: 320,
                         height: 60,
                         //color: Colors.green,
@@ -619,42 +705,53 @@ class GeneralInformation extends StatelessWidget {
                               padding: const EdgeInsets.only(top: 5, left: 10),
                               child: Row(
                                 children: [
-                                  const Text(
-                                    "Real Time",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 14),
-                                  ),
-                                  const SizedBox(
-                                    width: 170,
-                                  ),
-                                  Expanded(
-                                    child: Row(
-                                      children: [
-                                        Expanded(
-                                          child: TextFormField(
-                                            decoration: const InputDecoration(
-                                              hintText: "08:30MP",
-                                              hintStyle: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                              border: InputBorder.none,
-                                            ),
-                                          ),
-                                        ),
-                                        Padding(
-                                          padding:
-                                              const EdgeInsets.only(top: 5),
-                                          child: Image.asset(
-                                            "assets/forwardbutton.png",
-                                            width: 16,
-                                            height: 16,
-                                          ),
-                                        ),
-                                      ],
+                                  const Expanded(
+                                    flex: 2,
+                                    child: Text(
+                                      "Real Time",
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 14),
                                     ),
                                   ),
+                                  const SizedBox(
+                                    width: 50,
+                                  ),
+                                  Expanded(
+                                    flex: 3,
+                                    child: TextFormField(
+                                      textDirection: ui.TextDirection.rtl,
+                                      decoration: const InputDecoration(
+                                        hintText: "08:30MP",
+                                        hintTextDirection: ui.TextDirection.rtl,
+                                        hintStyle: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        border: InputBorder.none,
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    flex: 1,
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(top: 5),
+                                      child: Image.asset(
+                                        "assets/forwardbutton.png",
+                                        width: 16,
+                                        height: 16,
+                                      ),
+                                    ),
+                                  ),
+                                  // Expanded(
+                                  //   flex: 2,
+                                  //   child: Row(
+                                  //  //   mainAxisAlignment: MainAxisAlignment.end,
+                                  //     children: [
+                                  //
+                                  //     ],
+                                  //   ),
+                                  // ),
                                 ],
                               ),
                             ),
@@ -667,7 +764,7 @@ class GeneralInformation extends StatelessWidget {
                         ),
                       ),
                       //City
-                      Container(
+                      SizedBox(
                         width: 320,
                         height: 60,
                         //color: Colors.green,
@@ -678,17 +775,23 @@ class GeneralInformation extends StatelessWidget {
                               padding: const EdgeInsets.only(top: 5, left: 10),
                               child: Row(
                                 children: [
-                                  const Text(
-                                    "City",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 14),
+                                  const Expanded(
+                                    flex: 1,
+                                    child: Text(
+                                      "City",
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 14),
+                                    ),
                                   ),
                                   const SizedBox(
-                                    width: 220,
+                                    width: 50,
                                   ),
                                   Expanded(
+                                    flex: 2,
                                     child: TextFormField(
+                                      textDirection: ui.TextDirection.rtl,
+                                      controller: inspectionController.cityController,
                                       decoration: const InputDecoration(
                                         hintText: "Sao Paulo",
                                         hintStyle: TextStyle(
@@ -711,7 +814,7 @@ class GeneralInformation extends StatelessWidget {
                         ),
                       ),
                       //street no
-                      Container(
+                      SizedBox(
                         width: 320,
                         height: 60,
                         //color: Colors.green,
@@ -722,17 +825,23 @@ class GeneralInformation extends StatelessWidget {
                               padding: const EdgeInsets.only(top: 5, left: 10),
                               child: Row(
                                 children: [
-                                  const Text(
-                                    "State",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 14),
+                                  const Expanded(
+                                    flex: 1,
+                                    child: Text(
+                                      "State",
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 14),
+                                    ),
                                   ),
                                   const SizedBox(
-                                    width: 210,
+                                    width: 50,
                                   ),
                                   Expanded(
+                                    flex: 2,
                                     child: TextFormField(
+                                      textDirection: ui.TextDirection.rtl,
+                                      controller: inspectionController.stateController,
                                       decoration: const InputDecoration(
                                         hintText: "Residental ",
                                         hintStyle: TextStyle(
@@ -755,7 +864,7 @@ class GeneralInformation extends StatelessWidget {
                         ),
                       ),
                       //Country
-                      Container(
+                      SizedBox(
                         width: 320,
                         height: 80,
                         //color: Colors.green,
@@ -766,20 +875,26 @@ class GeneralInformation extends StatelessWidget {
                               padding: const EdgeInsets.only(top: 5, left: 10),
                               child: Row(
                                 children: [
-                                  const Text(
-                                    "Country",
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 14,
+                                  const Expanded(
+                                    flex: 1,
+                                    child: Text(
+                                      "Country",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14,
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(
-                                    width: 195,
+                                    width: 50,
                                   ),
                                   Expanded(
+                                    flex: 2,
                                     child: TextFormField(
+                                      textDirection: ui.TextDirection.rtl,
                                       decoration: const InputDecoration(
-                                        hintText: "Sao Paulo",
+                                        hintText: "",
+                                        hintTextDirection: ui.TextDirection.rtl,
                                         hintStyle: TextStyle(
                                           fontSize: 12,
                                           fontWeight: FontWeight.w400,
