@@ -7,8 +7,8 @@ import '../../../component/camera/camera_modeule.dart';
 import '../../../theme/color.dart';
 
 class Garage extends StatefulWidget {
-  final Basicinformation garageList;
-  const Garage({super.key, required this.garageList});
+  Basicinformation? garageList;
+  Garage({super.key, this.garageList});
 
   @override
   State<Garage> createState() => _GarageState();

@@ -7,8 +7,8 @@ import '../../../component/camera/camera_modeule.dart';
 import '../../../theme/color.dart';
 
 class Electricity extends StatefulWidget {
-  final Basicinformation electricityList;
-  const Electricity({super.key, required this.electricityList});
+  Basicinformation? electricityList;
+  Electricity({super.key, this.electricityList});
 
 
   @override
@@ -16,6 +16,12 @@ class Electricity extends StatefulWidget {
 }
 
 class _ElectricityState extends State<Electricity> {
+  final electricityFormKey = GlobalKey<FormState>();
+  TextEditingController reading1Controller = TextEditingController();
+  TextEditingController reading2Controller = TextEditingController();
+  TextEditingController descriptionsController = TextEditingController();
+
+
   List<File?> selectedImages = List.filled(7, null);
   int selectedImageIndex = 0;
   @override

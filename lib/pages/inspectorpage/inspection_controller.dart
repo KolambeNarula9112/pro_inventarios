@@ -3,7 +3,6 @@ import 'package:fabioo/services/apiCalls.dart';
 import 'package:fabioo/services/api_path.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
-const constantPath = 'staff/updateByUserId';
 class InspectorController extends GetxController {
 
   // TextEditController
@@ -75,7 +74,7 @@ class InspectorController extends GetxController {
     }
   }
 
-  updateInspectionsDetails(context,id,jsonUpdateData, {path = constantPath}) async {
+  updateInspections(context,id,jsonUpdateData,) async {
     APICalls apiCalls = APICalls(path: '${APIPath.updateInspections}/$id', body:jsonUpdateData );
     inspectionModelLoading = true;
     update();
@@ -96,5 +95,28 @@ class InspectorController extends GetxController {
       update();
     }
   }
+
+  updateInspectionsAllDetails(context,id,jsonUpdateData, {filePath}) async {
+
+    APICalls apiCalls = APICalls(path: '${APIPath.updateInspectionsDetails}/$id', listFile: filePath);
+    inspectionModelLoading = true;
+    update();
+    dynamic response = await apiCalls.multipartPutListData(withHeader: true, multipartBody: jsonUpdateData);
+    print(('updateME@@ ${response}'));
+    if(response["status"] == "success") {
+      await fetchInspections().then((value) {
+        inspectionModelError = null;
+        inspectionModelLoading = false;
+        update();
+      });
+    } else {
+      print('ERROR:');
+      inspectionModelError = 'ERROR';
+      inspectionModelLoading = false;
+      update();
+    }
+  }
+
+
 
 }

@@ -7,8 +7,8 @@ import '../../../component/camera/camera_modeule.dart';
 import '../../../theme/color.dart';
 
 class Gas extends StatefulWidget {
-  final Basicinformation gasList;
-  const Gas({super.key, required this.gasList});
+  Basicinformation? gasList;
+  Gas({super.key, this.gasList});
 
   @override
   State<Gas> createState() => _GasState();

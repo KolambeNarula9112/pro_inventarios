@@ -178,7 +178,7 @@ class _TabContentState extends State<TabContent>
               physics: const NeverScrollableScrollPhysics(),
               children:  [
                 GeneralInformation(inspection: widget.inspection,),
-                Basic(basicinformation: basicInfo,),
+                Basic(basicinformation: basicInfo,id: widget.inspection.sId.toString(),),
                 Dependencies(inspection: widget.inspection,),
                 Summary(),
                 NonConformities(),

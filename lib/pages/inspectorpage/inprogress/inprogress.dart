@@ -374,7 +374,7 @@ class _InprogressState extends State<Inprogress> {
                                           const SizedBox(width: 10),
                                           InkWell(
                                             onTap: (){
-                                              inspectionController.updateInspectionsDetails(
+                                              inspectionController.updateInspections(
                                                   context,
                                                   progressItem.sId,
                                                   {
@@ -439,7 +439,7 @@ class _InprogressState extends State<Inprogress> {
                                           const SizedBox(width: 10),
                                           InkWell(
                                             onTap: (){
-                                              inspectionController.updateInspectionsDetails(
+                                              inspectionController.updateInspections(
                                                   context,
                                                   progressItem.sId,
                                                   {

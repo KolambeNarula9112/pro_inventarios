@@ -7,8 +7,8 @@ import '../../../component/camera/camera_modeule.dart';
 import '../../../theme/color.dart';
 
 class Water extends StatefulWidget {
-  final Basicinformation waterList;
-  const Water({super.key, required this.waterList});
+  Basicinformation? waterList;
+  Water({super.key, this.waterList});
 
   @override
   State<Water> createState() => _WaterState();

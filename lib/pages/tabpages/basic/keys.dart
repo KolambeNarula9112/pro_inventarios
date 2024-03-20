@@ -8,8 +8,8 @@ import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
 
 class Keys extends StatefulWidget {
-  final Basicinformation keysList;
-  const Keys({super.key, required this.keysList});
+  Basicinformation? keysList;
+  Keys({super.key, this.keysList});
 
   @override
   State<Keys> createState() => _KeysState();

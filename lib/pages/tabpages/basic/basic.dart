@@ -12,7 +12,8 @@ import 'water.dart';
 
 class Basic extends StatefulWidget {
   final List <Basicinformation> basicinformation;
-  const Basic({Key? key,required this.basicinformation} ) : super(key: key);
+  final String id;
+  const Basic({Key? key,required this.basicinformation,required this.id} ) : super(key: key);
 
   @override
   State<Basic> createState() => _BasicState();
@@ -181,29 +182,97 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
   Widget _buildTabViewContent(int index) {
     switch (index) {
       case 0:
-        Basicinformation facadeList = widget.basicinformation.firstWhere((element) => element.metertype == 'facades');
-        return Fascade(facadelist : facadeList);
+        // Basicinformation facadeList = widget.basicinformation.firstWhere((element) => element.metertype == 'facades');
+        // return Fascade(facadelist : facadeList);
+        Basicinformation? facadeList;
+        for(var element in widget.basicinformation) {
+          if(element.metertype == 'Fascade') {
+            facadeList = element;
+            break;
+          }
+        }
+         return Fascade(facadelist : facadeList, id: widget.id,);
+
       case 1:
-        //Basicinformation keysList = widget.basicinformation.where((element) => element.metertype == 'keys').toList();
-        Basicinformation keysList = widget.basicinformation.firstWhere((element) => element.metertype == 'keys');
+        Basicinformation? keysList;
+        for(var element in widget.basicinformation) {
+          if(element.metertype == 'Keys') {
+            keysList = element;
+            break;
+          }
+        }
+
         return Keys(keysList: keysList,);
+        widget.basicinformation.where((element) {
+          if(element.metertype == 'keys') {
+            keysList = element;
+            return true;
+          }
+          return false;
+        });
+          return Keys(keysList: keysList,);
+        if(keysList != null){
+        }else{
+          return Keys();
+        }
       case 2:
-        Basicinformation electricityList = widget.basicinformation.firstWhere((element) => element.metertype == 'electricity');
-        return Electricity(electricityList: electricityList);
+        // Basicinformation electricityList = widget.basicinformation.firstWhere((element) => element.metertype == 'electricity');
+        // return Electricity(electricityList: electricityList);
+        Basicinformation? electricityList;
+        for(var element in widget.basicinformation) {
+          if(element.metertype == 'electricity') {
+            electricityList = element;
+            break;
+          }
+        }
+        return Electricity(electricityList : electricityList);
+
       case 3:
-        Basicinformation waterList = widget.basicinformation.firstWhere((element) => element.metertype == 'water');
+        // Basicinformation waterList = widget.basicinformation.firstWhere((element) => element.metertype == 'water');
+        // return Water(waterList: waterList);
+        Basicinformation? waterList;
+        for(var element in widget.basicinformation) {
+          if(element.metertype == 'water') {
+            waterList = element;
+            break;
+          }
+        }
         return Water(waterList: waterList);
       case 4:
-        Basicinformation gasList = widget.basicinformation.firstWhere((element) => element.metertype == 'gas');
+        // Basicinformation gasList = widget.basicinformation.firstWhere((element) => element.metertype == 'gas');
+        // return Gas(gasList: gasList);
+        Basicinformation? gasList;
+        for(var element in widget.basicinformation) {
+          if(element.metertype == 'gas') {
+            gasList = element;
+            break;
+          }
+        }
         return Gas(gasList: gasList);
       case 5:
-        Basicinformation letterBoxList = widget.basicinformation.firstWhere((element) => element.metertype == 'letterBox');
+        // Basicinformation letterBoxList = widget.basicinformation.firstWhere((element) => element.metertype == 'letterBox');
+        // return LetterBox(letterBoxList: letterBoxList);
+        Basicinformation? letterBoxList;
+        for(var element in widget.basicinformation) {
+          if(element.metertype == 'letterBox') {
+            letterBoxList = element;
+            break;
+          }
+        }
         return LetterBox(letterBoxList: letterBoxList);
       case 6:
-        Basicinformation garageList = widget.basicinformation.firstWhere((element) => element.metertype == 'garage');
+        // Basicinformation garageList = widget.basicinformation.firstWhere((element) => element.metertype == 'garage');
+        // return Garage(garageList: garageList);
+        Basicinformation? garageList;
+        for(var element in widget.basicinformation) {
+          if(element.metertype == 'garage') {
+            garageList = element;
+            break;
+          }
+        }
         return Garage(garageList: garageList);
       default:
-        return Container(); // Return an empty container for unknown index
+        return Container(color: Colors.red,); // Return an empty container for unknown index
     }
   }
 }

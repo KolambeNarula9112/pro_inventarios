@@ -7,8 +7,8 @@ import 'package:flutter/material.dart';
 import '../../../component/camera/camera_modeule.dart';
 
 class LetterBox extends StatefulWidget {
-  final Basicinformation letterBoxList;
-  const LetterBox({super.key, required this.letterBoxList});
+  Basicinformation? letterBoxList;
+  LetterBox({super.key, this.letterBoxList});
 
   @override
   State<LetterBox> createState() => _LetterBoxState();

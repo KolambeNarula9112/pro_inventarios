@@ -1,17 +1,21 @@
 import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:fabioo/pages/inspectorpage/inspection_controller.dart';
+import 'package:fabioo/services/apiCalls.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 import '../../../component/camera/camera.dart';
 import '../../../component/camera/videoplayback.dart';
 import '../../../model/inspections_model.dart';
 import '../../../theme/color.dart';
 
 class Fascade extends StatefulWidget {
-  const Fascade({super.key, required this.facadelist});
-  final Basicinformation facadelist;
+  Fascade({super.key,this.facadelist, required this.id});
+  Basicinformation? facadelist;
+  final String id;
   @override
   State<Fascade> createState() => _FascadeState();
 }
@@ -20,23 +24,29 @@ class _FascadeState extends State<Fascade> {
   // controller
   final InspectorController inspectionController = InspectorController();
 
+  final descFormKey = GlobalKey<FormState>();
 
-  String dynamicText = '';
-  List<XFile?> selectedImages = [];// = List.filled(7, null);
-  int selectedImageIndex = 0;
-
-  List<BasicInfoPhoto> bip = <BasicInfoPhoto>[];
+  Map<String,dynamic> updatedFacadeData = {};
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
 
-    if(widget.facadelist.basicPhotos != null && widget.facadelist.basicPhotos! .isNotEmpty){
-      for(String bp in widget.facadelist.basicPhotos!){
-        bip.add(BasicInfoPhoto(id: widget.facadelist.sId!, url: bp ));
-      }
+    updatedFacadeData = widget.facadelist?.toJson()??{};
+
+    if(widget.facadelist !=null){
+      inspectionController.fadeDescriptionsController.text = widget.facadelist!.reading1.toString();
+      // if(widget.facadelist?.basicPhotos != null && widget.facadelist!.basicPhotos! .isNotEmpty){
+      //   for(String bp in widget.facadelist!.basicPhotos!){
+      //     bip.add(BasicInfoPhoto(id: widget.facadelist!.sId!, url: bp ));
+      //   }
+      // }
     }
+    else{
+      inspectionController.fadeDescriptionsController;
+    }
+
 
     // for (Basicinformation bi in widget.facadelist.basicPhotos){
     //   if (bi.basicPhotos != null && bi.basicPhotos!.isNotEmpty){
@@ -52,8 +62,8 @@ class _FascadeState extends State<Fascade> {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
 
-    inspectionController.fadeDescriptionsController.text = widget.facadelist.reading1.toString();
-
+    print('@@@@${widget.id}');
+    print('@@@@${widget.facadelist?.basicPhotos.toString()}');
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -105,36 +115,64 @@ class _FascadeState extends State<Fascade> {
                         color: AppColors.divider,
                       ),
                     ),
-                    child: TextField(
-                      maxLines: 4,
-                      minLines: 3,
-                      controller: inspectionController.fadeDescriptionsController,
-                      decoration: InputDecoration(
-                        hintText: 'Write Your Text',
-                        hintStyle: TextConstants.subheadingTextStyle1.copyWith(
-                          fontSize: 10,
-                          color: AppColors.text.withOpacity(
-                            0.3,
+                    child: Form(
+                      key: descFormKey,
+                      child: TextFormField(
+                        maxLines: 4,
+                        minLines: 3,
+                        controller: inspectionController.fadeDescriptionsController,
+                        onChanged: (s){
+                          updatedFacadeData['reading1'] = s;
+                        },
+                        decoration: InputDecoration(
+                          hintText: 'Write Your Text',
+                          hintStyle: TextConstants.subheadingTextStyle1.copyWith(
+                            fontSize: 10,
+                            color: AppColors.text.withOpacity(0.3,),
                           ),
+                          border: InputBorder.none,
+                          contentPadding:  EdgeInsets.only(left: 0.01 *screenWidth,),
                         ),
-
-                        border: InputBorder.none,
-                        contentPadding:  EdgeInsets.only(
-                          left: 0.01 *screenWidth,
-                        ),
+                        validator: (value) {
+                          if (value!.isEmpty) {
+                            return 'Please enter Descriptions';
+                          }
+                          return null;
+                        },
                       ),
-                    ),
+                    )
+
                   ),
                 ],
               ),
             ),
             const SizedBox(
-              height: 15,
+              height: 5,
+            ),
+            InkWell(
+              onTap: (){
+                //updateDetails();
+
+              },
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
+                  color: Colors.grey
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text('Update',
+                    style: TextStyle(fontSize: 15,fontWeight: FontWeight.w600,color: Colors.black),),
+                ),
+              ),
+            ),
+            const SizedBox(
+              height: 5,
             ),
             GridView.builder(
-              itemCount: bip.length + selectedImages.length + 1,
+              itemCount: updatedFacadeData['basic_photos'].length + 1,
               shrinkWrap: true,
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(5),
               physics: const NeverScrollableScrollPhysics(),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 4,
@@ -151,11 +189,15 @@ class _FascadeState extends State<Fascade> {
                           builder: (context) => CameraPage(
                             onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
                               if (capturedImage != null) {
-                                setState(() {
-                                  selectedImages.add(capturedImage);
+                                APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
+                                await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
+                                  if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
+                                    setState(() {
+                                      updatedFacadeData['basic_photos'].add(uploadFile['file']);
+                                    });
+                                  }
                                 });
                               }
-
                             },
                           ),
                         ),
@@ -186,45 +228,51 @@ class _FascadeState extends State<Fascade> {
                     ),
                   );
                 }
-                if (index < bip.length + 1){
-                  return Image.network(bip[index-1].url);
-                }
-                if (selectedImages[index - 1 - bip.length] != null){
-                  if (selectedImages[index - 1 - bip.length]!.path.endsWith('.mp4')){
-                    return GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => VideoPlayerWidget(
-                              videoPath: selectedImages[index - 1 - bip.length]!.path,
-                            ),
-                          ),
-                        );
-                      },
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          VideoPlayerWidget(
-                            videoPath: selectedImages[index - 1 - bip.length]!.path,
-                          ),
-                          const Center(
-                            child: Icon(
-                              Icons.play_arrow,
-                              size: 50,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  }
-                  return Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Image.file(File(selectedImages[index - 1 - bip.length]!.path)),
+                print('BASIC PHOTOS LENGTH: ${(widget.facadelist?.basicPhotos?.length??0)}');
 
+                if (updatedFacadeData['basic_photos'][index-1].endsWith('.mp4')){
+                  return GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => VideoPlayerWidget(
+                            videoPath: updatedFacadeData['basic_photos'][index - 1],
+                          ),
+                        ),
+                      );
+                    },
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        VideoPlayerWidget(
+                          videoPath: updatedFacadeData['basic_photos'][index - 1],
+                        ),
+                        const Center(
+                          child: Icon(
+                            Icons.play_arrow,
+                            size: 50,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
                   );
                 }
+                if (!updatedFacadeData['basic_photos'][index-1].endsWith('.mp4')){
+                  return Container(
+                    padding: const EdgeInsets.all(8.0),
+                    decoration: BoxDecoration(
+                        border: Border.all(color: Colors.black)
+                    ),
+                    child: Image.network(
+                      updatedFacadeData['basic_photos'][index-1],
+                    ),
+                  );
+                }
+
+                return Container(color: Colors.red, child: Text(index.toString()),);
+
               },
             ),
 
@@ -267,12 +315,16 @@ class _FascadeState extends State<Fascade> {
       ),
     );
   }
-}
 
 
-class BasicInfoPhoto{
-  final String url;
-  final String id;
+  updateDetails(){
+    if(descFormKey.currentState!.validate()){
 
-  BasicInfoPhoto({required this.id, required this.url});
+      inspectionController.updateInspectionsAllDetails(
+        context,
+        widget.id,
+        updatedFacadeData
+      );
+    }
+  }
 }
