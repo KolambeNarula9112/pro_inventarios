@@ -1,4 +1,6 @@
+import 'package:fabioo/model/dependencies_model/dependencies_types_model.dart';
 import 'package:fabioo/theme/color.dart';
+import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
@@ -12,40 +14,49 @@ class MyPopupContent extends StatelessWidget {
     final textController = TextEditingController();
 
     return AlertDialog(
+      scrollable: true,
       title: const Text(
         "Add New",
         style: TextStyle(
           fontSize: 16,
         ),
       ),
-      content: SizedBox(
-        width: 224,
-        height: 32,
-        child: TextFormField(
-          controller: textController,
-          decoration: const InputDecoration(
-            border: OutlineInputBorder(),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextFormField(
+            controller: textController,
+            cursorColor: Colors.black,
+            decoration: const InputDecoration(
+              contentPadding: EdgeInsets.symmetric(horizontal: 14),
+              enabledBorder: OutlineInputBorder(),
+              focusedBorder: OutlineInputBorder(),
+            ),
+            maxLines: 1,
           ),
-        ),
-      ),
-      actions: [
-        Container(
-          width: 234,
-          height: 32,
-          color: AppColors.primary,
-          child: GestureDetector(
+          const SizedBox(height: 10),
+          GestureDetector(
             onTap: () {
               onAdd(textController.text);
+              DependenciesTypes().dependencyTypes.add({textController.text: 0});
               Navigator.of(context).pop();
             },
-            child: const Center(
-              child: Text(
-                "Add",
+            child: Container(
+              width: 234,
+              height: 32,
+              color: AppColors.primary,
+              child: const Center(
+                child: Text(
+                  "Add",
+                ),
               ),
             ),
-          ),
-        )
-      ],
+          )
+        ],
+      ),
+      // actions: [
+      //
+      // ],
     );
   }
 }

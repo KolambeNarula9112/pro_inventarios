@@ -13,6 +13,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Hive.initFlutter();
+  var myLocalDB = await Hive.openBox('myLocalDB');
 
   runApp(const MyApp());
 }

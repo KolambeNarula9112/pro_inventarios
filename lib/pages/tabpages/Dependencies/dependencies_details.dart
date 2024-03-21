@@ -4,14 +4,14 @@ import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
 
-class SaleTVPage extends StatefulWidget {
-  const SaleTVPage({Key? key}) : super(key: key);
+class DependenciesDetails extends StatefulWidget {
+  const DependenciesDetails({Key? key}) : super(key: key);
 
   @override
-  State<SaleTVPage> createState() => _SaleTVPageState();
+  State<DependenciesDetails> createState() => _DependenciesDetailsState();
 }
 
-class _SaleTVPageState extends State<SaleTVPage> {
+class _DependenciesDetailsState extends State<DependenciesDetails> {
   List<String> selectedItems = [];
   String? selectedItem;
 
