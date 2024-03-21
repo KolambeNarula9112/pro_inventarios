@@ -1,6 +1,10 @@
 import 'dart:io';
 
+import 'package:camera/camera.dart';
+import 'package:fabioo/component/camera/camera.dart';
+import 'package:fabioo/component/camera/videoplayback.dart';
 import 'package:fabioo/model/inspections_model.dart';
+import 'package:fabioo/services/apiCalls.dart';
 import 'package:flutter/material.dart';
 
 import '../../../component/camera/camera_modeule.dart';
@@ -15,8 +19,52 @@ class Gas extends StatefulWidget {
 }
 
 class _GasState extends State<Gas> {
-  List<File?> selectedImages = List.filled(7, null);
-  int selectedImageIndex = 0;
+  // List<File?> selectedImages = List.filled(7, null);
+  // int selectedImageIndex = 0;
+
+  TextEditingController reading1Controller = TextEditingController();
+  TextEditingController reading2Controller = TextEditingController();
+  TextEditingController descriptionsController = TextEditingController();
+
+  Map<String,dynamic> updatedGasData = {};
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    updatedGasData = widget.gasList?.toJson()??{};
+    if (widget.gasList == null){
+      if (!updatedGasData.containsKey('metertype')){
+        updatedGasData['metertype'] = 'Gas';
+        updatedGasData['reading1'] = '';
+        updatedGasData['reading2'] = '';
+        updatedGasData['description'] = '';
+        updatedGasData['basic_photos'] = <String>[];
+      }
+      if (!updatedGasData.containsKey('basic_photos')){
+        updatedGasData['basic_photos'] = <String>[];
+      }
+
+    }
+
+    // if(widget.electricityList !=null){
+    //   reading1Controller.text = widget.electricityList!.reading1.toString();
+    //   reading2Controller.text = widget.electricityList!.re.toString();
+    //   descriptionsController.text = widget.electricityList!.reading1.toString();
+    // }
+    // else{
+    //   inspectionController.fadeDescriptionsController;
+    // }
+  }
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    print('Dispose FACADE Gas UPDATED');
+    print(updatedGasData);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -81,7 +129,11 @@ class _GasState extends State<Gas> {
                         ),
                         child: Padding(
                           padding: const EdgeInsets.only(left: 5),
-                          child: TextField(
+                          child: TextFormField(
+                            controller: reading1Controller,
+                            onChanged: (s){
+                              updatedGasData['reading1'] = s;
+                            },
                             decoration: InputDecoration(
                               hintText: 'Write Reading',
                               hintStyle: TextStyle(
@@ -121,7 +173,11 @@ class _GasState extends State<Gas> {
                         ),
                         child: Padding(
                           padding: const EdgeInsets.only(left: 5),
-                          child: TextField(
+                          child: TextFormField(
+                            controller: reading2Controller,
+                            onChanged: (s){
+                              updatedGasData['reading2'] = s;
+                            },
                             decoration: InputDecoration(
                               hintText: 'ID of Equipment ',
                               hintStyle: TextStyle(
@@ -214,7 +270,11 @@ class _GasState extends State<Gas> {
                             left: 5,
                             bottom: 3,
                           ),
-                          child: TextField(
+                          child: TextFormField(
+                            controller: descriptionsController,
+                            onChanged: (s){
+                              updatedGasData['description'] = s;
+                            },
                             decoration: InputDecoration(
                               hintText: 'Observation',
                               hintStyle: TextStyle(
@@ -237,38 +297,147 @@ class _GasState extends State<Gas> {
             const SizedBox(
               height: 10,
             ),
-            Padding(
-              padding: const EdgeInsets.only(left: 15),
-              child: CameraModule(),
-              // child: CameraModule(
-              //   selectedImages: selectedImages,
-              //   selectedImageIndex: selectedImageIndex,
-              //   onImageCaptured: (File? imageFile) {
-              //     setState(() {
-              //       if (imageFile != null && selectedImageIndex < 7) {
-              //         selectedImages[selectedImageIndex] = imageFile;
-              //         selectedImageIndex++;
-              //       }
-              //     });
-              //   },
-              // ),
+
+            GridView.builder(
+              itemCount: updatedGasData['basic_photos'].length + 1,
+              shrinkWrap: true,
+              padding: const EdgeInsets.all(5),
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 4,
+                crossAxisSpacing: 5.0,
+                mainAxisSpacing: 5.0,
+              ),
+              itemBuilder: (BuildContext context, int index){
+                if (index == 0) {
+                  return GestureDetector(
+                    onTap: () async {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => CameraPage(
+                            onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
+                              if (capturedImage != null) {
+                                APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
+                                await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
+                                  if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
+                                    setState(() {
+                                      updatedGasData['basic_photos'].add(uploadFile['file']);
+                                    });
+                                  }
+                                });
+                              }
+                            },
+                          ),
+                        ),
+                      );
+                    },
+                    child: Column(
+                      children: [
+                        const Text(
+                          "Photos",
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black,
+                          ),
+                        ),
+                        Container(
+                          height: 85,
+                          width: 112,
+                          decoration: BoxDecoration(
+                            color: AppColors.imagebox,
+                            borderRadius: BorderRadius.circular(3),
+                          ),
+                          child: Image.asset(
+                            "assets/camera.png",
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                if (updatedGasData['basic_photos'][index-1].endsWith('.mp4')){
+                  return GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => VideoPlayerWidget(
+                            videoPath: updatedGasData['basic_photos'][index - 1],
+                          ),
+                        ),
+                      );
+                    },
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        VideoPlayerWidget(
+                          videoPath: updatedGasData['basic_photos'][index - 1],
+                        ),
+                        const Center(
+                          child: Icon(
+                            Icons.play_arrow,
+                            size: 50,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                if (!updatedGasData['basic_photos'][index-1].endsWith('.mp4')){
+                  return Container(
+                    padding: const EdgeInsets.all(8.0),
+                    decoration: BoxDecoration(
+                        border: Border.all(color: Colors.black)
+                    ),
+                    child: Image.network(
+                      updatedGasData['basic_photos'][index-1],
+                    ),
+                  );
+                }
+
+                return Container(color: Colors.red, child: Text(index.toString()),);
+
+              },
             ),
-            const SizedBox(
-              height: 10,
-            ),
-            Row(
-              children: [
-                for (int i = 3; i < 7; i++)
-                  Container(
-                    height: 85,
-                    width: 102,
-                    margin: const EdgeInsets.only(right: 15),
-                    child: selectedImages[i] != null
-                        ? Image.file(selectedImages[i]!)
-                        : null,
-                  ),
-              ],
-            ),
+
+
+
+            // Padding(
+            //   padding: const EdgeInsets.only(left: 15),
+            //   child: CameraModule(),
+            //   // child: CameraModule(
+            //   //   selectedImages: selectedImages,
+            //   //   selectedImageIndex: selectedImageIndex,
+            //   //   onImageCaptured: (File? imageFile) {
+            //   //     setState(() {
+            //   //       if (imageFile != null && selectedImageIndex < 7) {
+            //   //         selectedImages[selectedImageIndex] = imageFile;
+            //   //         selectedImageIndex++;
+            //   //       }
+            //   //     });
+            //   //   },
+            //   // ),
+            // ),
+            // const SizedBox(
+            //   height: 10,
+            // ),
+            // Row(
+            //   children: [
+            //     for (int i = 3; i < 7; i++)
+            //       Container(
+            //         height: 85,
+            //         width: 102,
+            //         margin: const EdgeInsets.only(right: 15),
+            //         child: selectedImages[i] != null
+            //             ? Image.file(selectedImages[i]!)
+            //             : null,
+            //       ),
+            //   ],
+            // ),
           ],
         ),
       ),

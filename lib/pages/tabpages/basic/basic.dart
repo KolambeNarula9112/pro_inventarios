@@ -216,23 +216,23 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
           return Keys();
         }
       case 2:
-        // Basicinformation electricityList = widget.basicinformation.firstWhere((element) => element.metertype == 'electricity');
-        // return Electricity(electricityList: electricityList);
+
         Basicinformation? electricityList;
         for(var element in widget.basicinformation) {
-          if(element.metertype == 'electricity') {
+          if(element.metertype == 'Electricity') {
             electricityList = element;
             break;
           }
         }
-        return Electricity(electricityList : electricityList);
+        return Electricity(electricityList : electricityList, id: widget.id,);
+
 
       case 3:
         // Basicinformation waterList = widget.basicinformation.firstWhere((element) => element.metertype == 'water');
         // return Water(waterList: waterList);
         Basicinformation? waterList;
         for(var element in widget.basicinformation) {
-          if(element.metertype == 'water') {
+          if(element.metertype == 'Water') {
             waterList = element;
             break;
           }
@@ -243,7 +243,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
         // return Gas(gasList: gasList);
         Basicinformation? gasList;
         for(var element in widget.basicinformation) {
-          if(element.metertype == 'gas') {
+          if(element.metertype == 'Gas') {
             gasList = element;
             break;
           }
@@ -254,7 +254,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
         // return LetterBox(letterBoxList: letterBoxList);
         Basicinformation? letterBoxList;
         for(var element in widget.basicinformation) {
-          if(element.metertype == 'letterBox') {
+          if(element.metertype == 'LetterBox') {
             letterBoxList = element;
             break;
           }
@@ -265,7 +265,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
         // return Garage(garageList: garageList);
         Basicinformation? garageList;
         for(var element in widget.basicinformation) {
-          if(element.metertype == 'garage') {
+          if(element.metertype == 'Garage') {
             garageList = element;
             break;
           }

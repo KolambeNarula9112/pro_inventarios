@@ -1,6 +1,10 @@
 import 'dart:io';
 
+import 'package:camera/camera.dart';
+import 'package:fabioo/component/camera/camera.dart';
+import 'package:fabioo/component/camera/videoplayback.dart';
 import 'package:fabioo/model/inspections_model.dart';
+import 'package:fabioo/services/apiCalls.dart';
 import 'package:flutter/material.dart';
 
 import '../../../component/camera/camera_modeule.dart';
@@ -8,7 +12,8 @@ import '../../../theme/color.dart';
 
 class Electricity extends StatefulWidget {
   Basicinformation? electricityList;
-  Electricity({super.key, this.electricityList});
+  final String id;
+  Electricity({super.key, this.electricityList,required this.id});
 
 
   @override
@@ -21,11 +26,49 @@ class _ElectricityState extends State<Electricity> {
   TextEditingController reading2Controller = TextEditingController();
   TextEditingController descriptionsController = TextEditingController();
 
+  Map<String,dynamic> updatedElectricityData = {};
 
-  List<File?> selectedImages = List.filled(7, null);
-  int selectedImageIndex = 0;
+ 
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    updatedElectricityData = widget.electricityList?.toJson()??{};
+    if (widget.electricityList == null){
+      if (!updatedElectricityData.containsKey('metertype')){
+         updatedElectricityData['metertype'] = 'Electricity';
+         updatedElectricityData['reading1'] = '';
+         updatedElectricityData['reading2'] = '';
+         updatedElectricityData['description'] = '';
+         updatedElectricityData['basic_photos'] = <String>[];
+      }
+      if (!updatedElectricityData.containsKey('basic_photos')){
+          updatedElectricityData['basic_photos'] = <String>[];
+      }
+
+    }
+
+    // if(widget.electricityList !=null){
+    //   reading1Controller.text = widget.electricityList!.reading1.toString();
+    //   reading2Controller.text = widget.electricityList!.re.toString();
+    //   descriptionsController.text = widget.electricityList!.reading1.toString();
+    // }
+    // else{
+    //   inspectionController.fadeDescriptionsController;
+    // }
+  }
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    print('Dispose FACADE Electrical UPDATED');
+    print(updatedElectricityData);
+  }
   @override
   Widget build(BuildContext context) {
+    //print('@@@l ${updatedElectrityData['basic_photos'].length}');
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -88,7 +131,11 @@ class _ElectricityState extends State<Electricity> {
                         ),
                         child: Padding(
                           padding: const EdgeInsets.only(left: 5),
-                          child: TextField(
+                          child: TextFormField(
+                            controller: reading1Controller,
+                            onChanged: (s){
+                              updatedElectricityData['reading1'] = s;
+                            },
                             decoration: InputDecoration(
                               hintText: 'Write Reading',
                               hintStyle: TextStyle(
@@ -128,7 +175,11 @@ class _ElectricityState extends State<Electricity> {
                         ),
                         child: Padding(
                           padding: const EdgeInsets.only(left: 5),
-                          child: TextField(
+                          child: TextFormField(
+                            controller: reading2Controller,
+                            onChanged: (s){
+                              updatedElectricityData['reading2'] = s;
+                            },
                             decoration: InputDecoration(
                               hintText: 'Write Reading',
                               hintStyle: TextStyle(
@@ -221,7 +272,11 @@ class _ElectricityState extends State<Electricity> {
                             left: 5,
                             bottom: 3,
                           ),
-                          child: TextField(
+                          child: TextFormField(
+                            controller: descriptionsController,
+                            onChanged: (s){
+                              updatedElectricityData['description'] = s;
+                            },
                             decoration: InputDecoration(
                               hintText: 'Observation',
                               hintStyle: TextStyle(
@@ -244,38 +299,147 @@ class _ElectricityState extends State<Electricity> {
             const SizedBox(
               height: 10,
             ),
-            Padding(
-              padding: const EdgeInsets.only(left: 15),
-              child: CameraModule(),
-              // child: CameraModule(
-              //   selectedImages: selectedImages,
-              //   selectedImageIndex: selectedImageIndex,
-              //   onImageCaptured: (File? imageFile) {
-              //     setState(() {
-              //       if (imageFile != null && selectedImageIndex < 7) {
-              //         selectedImages[selectedImageIndex] = imageFile;
-              //         selectedImageIndex++;
-              //       }
-              //     });
-              //   },
-              // ),
+
+            GridView.builder(
+              itemCount: updatedElectricityData['basic_photos'].length + 1,
+              shrinkWrap: true,
+              padding: const EdgeInsets.all(5),
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 4,
+                crossAxisSpacing: 5.0,
+                mainAxisSpacing: 5.0,
+              ),
+              itemBuilder: (BuildContext context, int index){
+                if (index == 0) {
+                  return GestureDetector(
+                    onTap: () async {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => CameraPage(
+                            onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
+                              if (capturedImage != null) {
+                                APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
+                                await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
+                                  if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
+                                    setState(() {
+                                      updatedElectricityData['basic_photos'].add(uploadFile['file']);
+                                    });
+                                  }
+                                });
+                              }
+                            },
+                          ),
+                        ),
+                      );
+                    },
+                    child: Column(
+                      children: [
+                        const Text(
+                          "Photos",
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black,
+                          ),
+                        ),
+                        Container(
+                          height: 85,
+                          width: 112,
+                          decoration: BoxDecoration(
+                            color: AppColors.imagebox,
+                            borderRadius: BorderRadius.circular(3),
+                          ),
+                          child: Image.asset(
+                            "assets/camera.png",
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                if (updatedElectricityData['basic_photos'][index-1].endsWith('.mp4')){
+                  return GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => VideoPlayerWidget(
+                            videoPath: updatedElectricityData['basic_photos'][index - 1],
+                          ),
+                        ),
+                      );
+                    },
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        VideoPlayerWidget(
+                          videoPath: updatedElectricityData['basic_photos'][index - 1],
+                        ),
+                        const Center(
+                          child: Icon(
+                            Icons.play_arrow,
+                            size: 50,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                if (!updatedElectricityData['basic_photos'][index-1].endsWith('.mp4')){
+                  return Container(
+                    padding: const EdgeInsets.all(8.0),
+                    decoration: BoxDecoration(
+                        border: Border.all(color: Colors.black)
+                    ),
+                    child: Image.network(
+                      updatedElectricityData['basic_photos'][index-1],
+                    ),
+                  );
+                }
+
+                return Container(color: Colors.red, child: Text(index.toString()),);
+
+              },
             ),
-            const SizedBox(
-              height: 10,
-            ),
-            Row(
-              children: [
-                for (int i = 3; i < 7; i++)
-                  Container(
-                    height: 85,
-                    width: 102,
-                    margin: const EdgeInsets.only(right: 15),
-                    child: selectedImages[i] != null
-                        ? Image.file(selectedImages[i]!)
-                        : null,
-                  ),
-              ],
-            ),
+
+
+
+            // Padding(
+            //   padding: const EdgeInsets.only(left: 15),
+            //   child: CameraModule(),
+            //   // child: CameraModule(
+            //   //   selectedImages: selectedImages,
+            //   //   selectedImageIndex: selectedImageIndex,
+            //   //   onImageCaptured: (File? imageFile) {
+            //   //     setState(() {
+            //   //       if (imageFile != null && selectedImageIndex < 7) {
+            //   //         selectedImages[selectedImageIndex] = imageFile;
+            //   //         selectedImageIndex++;
+            //   //       }
+            //   //     });
+            //   //   },
+            //   // ),
+            // ),
+            // const SizedBox(
+            //   height: 10,
+            // ),
+            // Row(
+            //   children: [
+            //     for (int i = 3; i < 7; i++)
+            //       Container(
+            //         height: 85,
+            //         width: 102,
+            //         margin: const EdgeInsets.only(right: 15),
+            //         child: selectedImages[i] != null
+            //             ? Image.file(selectedImages[i]!)
+            //             : null,
+            //       ),
+            //   ],
+            // ),
           ],
         ),
       ),

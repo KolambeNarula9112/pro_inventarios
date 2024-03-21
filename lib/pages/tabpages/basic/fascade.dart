@@ -34,6 +34,22 @@ class _FascadeState extends State<Fascade> {
     super.initState();
 
     updatedFacadeData = widget.facadelist?.toJson()??{};
+    if (widget.facadelist == null){
+      if (!updatedFacadeData.containsKey('metertype')){
+        updatedFacadeData['metertype'] = 'Fascade';
+        // updatedFacadeData['reading1'] = '';
+        // updatedFacadeData['reading2'] = '';
+        updatedFacadeData['description'] = '';
+        updatedFacadeData['basic_photos'] = <String>[];
+      }
+      if (!updatedFacadeData.containsKey('basic_photos')){
+        updatedFacadeData['basic_photos'] = <String>[];
+      }
+
+    }
+
+    // updatedFacadeData = {'metertype' : 'Facade'};
+
 
     if(widget.facadelist !=null){
       inspectionController.fadeDescriptionsController.text = widget.facadelist!.reading1.toString();
@@ -46,8 +62,6 @@ class _FascadeState extends State<Fascade> {
     else{
       inspectionController.fadeDescriptionsController;
     }
-
-
     // for (Basicinformation bi in widget.facadelist.basicPhotos){
     //   if (bi.basicPhotos != null && bi.basicPhotos!.isNotEmpty){
     //     for(String bp in bi.basicPhotos!){
@@ -55,6 +69,14 @@ class _FascadeState extends State<Fascade> {
     //     }
     //   }
     // }
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    print('FACADE DATA UPDATED');
+    print(updatedFacadeData);
   }
 
   @override
@@ -122,7 +144,7 @@ class _FascadeState extends State<Fascade> {
                         minLines: 3,
                         controller: inspectionController.fadeDescriptionsController,
                         onChanged: (s){
-                          updatedFacadeData['reading1'] = s;
+                          updatedFacadeData['description'] = s;
                         },
                         decoration: InputDecoration(
                           hintText: 'Write Your Text',
@@ -149,23 +171,23 @@ class _FascadeState extends State<Fascade> {
             const SizedBox(
               height: 5,
             ),
-            InkWell(
-              onTap: (){
-                //updateDetails();
-
-              },
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(10)),
-                  color: Colors.grey
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Text('Update',
-                    style: TextStyle(fontSize: 15,fontWeight: FontWeight.w600,color: Colors.black),),
-                ),
-              ),
-            ),
+            // InkWell(
+            //   onTap: (){
+            //     //updateDetails();
+            //
+            //   },
+            //   child: Container(
+            //     decoration: BoxDecoration(
+            //       borderRadius: BorderRadius.all(Radius.circular(10)),
+            //       color: Colors.grey
+            //     ),
+            //     child: Padding(
+            //       padding: const EdgeInsets.all(8.0),
+            //       child: Text('Update',
+            //         style: TextStyle(fontSize: 15,fontWeight: FontWeight.w600,color: Colors.black),),
+            //     ),
+            //   ),
+            // ),
             const SizedBox(
               height: 5,
             ),
