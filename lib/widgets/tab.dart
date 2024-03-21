@@ -88,6 +88,7 @@ class _TabContentState extends State<TabContent>
     return DefaultTabController(
       length: 5,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Padding(
             padding: EdgeInsets.only(
@@ -172,7 +173,7 @@ class _TabContentState extends State<TabContent>
               ),
             ),
           ),
-          Expanded(
+          Flexible(
             child: TabBarView(
               controller: _tabController,
               physics: const NeverScrollableScrollPhysics(),
