@@ -1,11 +1,9 @@
+
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-
-import '../../theme/theme.dart';
-import '../forget/forgot_page.dart';
 import '../../component/quarter.dart';
 import 'login_controller.dart';
 
@@ -40,10 +38,10 @@ class LoginPage extends StatelessWidget {
                       child: Container(
                         width: (MediaQuery.of(context).size.shortestSide < 600)
                             ? 0.15 * screenWidth
-                            : 0.15 * screenWidth,
+                            : 0.2 * screenWidth,
                         height: (MediaQuery.of(context).size.shortestSide < 600)
                             ? 0.15 * screenWidth
-                            : 0.18 * screenWidth,
+                            : 0.2 * screenWidth,
                         color: AppColors.primary,
                       ),
                     ),
@@ -61,20 +59,20 @@ class LoginPage extends StatelessWidget {
                             : 0.2 * screenWidth,
                         height: MediaQuery.of(context).size.shortestSide < 600
                             ? 0.2 * screenHeight
-                            : 0.2 * screenHeight,
+                            : 0.3 * screenHeight,
                         fit: BoxFit.contain,
                       ),
                     ),
                   ],
                 ),
-                SizedBox(
-                  height: 0.05 * screenHeight,
+                const SizedBox(
+                  height: 5,
                 ),
                 Padding(
                   padding: EdgeInsets.only(
                     left: MediaQuery.of(context).size.shortestSide < 600
                         ? 0.21 * screenWidth
-                        : 0.15 * screenWidth,
+                        : 0.2 * screenWidth,
                   ),
                   child: Row(
                     children: [
@@ -92,25 +90,19 @@ class LoginPage extends StatelessWidget {
                                       Expanded(
                                         child: Container(
                                           child: Padding(
-                                            padding: EdgeInsets.only(
-                                              left: MediaQuery.of(context)
-                                                          .size
-                                                          .shortestSide <
-                                                      600
-                                                  ? 0.025 * screenWidth
-                                                  : 15,
-                                            ),
+                                            padding:
+                                            const EdgeInsets.only(left: 20),
                                             child: Text(
                                               "Your Email",
-                                              style: TextConstants
-                                                  .headingTextStyle5
-                                                  .copyWith(
+                                              style: TextStyle(
                                                 fontSize: MediaQuery.of(context)
-                                                            .size
-                                                            .shortestSide <
-                                                        600
+                                                    .size
+                                                    .shortestSide <
+                                                    600
                                                     ? 0.02 * screenWidth
-                                                    : 0.025 * screenWidth,
+                                                    : 0.03 * screenWidth,
+                                                color: AppColors.text,
+                                                fontWeight: FontWeight.w700,
                                               ),
                                             ),
                                           ),
@@ -125,78 +117,43 @@ class LoginPage extends StatelessWidget {
                                       child: Padding(
                                         padding: EdgeInsets.only(
                                           left: MediaQuery.of(context)
-                                                      .size
-                                                      .shortestSide <
-                                                  600
+                                              .size
+                                              .shortestSide <
+                                              600
                                               ? 0.02 * screenWidth
-                                              : 15,
+                                              : 20,
                                         ),
                                         child: Container(
                                           width: emailfieldContainerWidth,
-                                          height: MediaQuery.of(context)
-                                                      .size
-                                                      .shortestSide <
-                                                  600
-                                              ? 0.15 * screenHeight
-                                              : 0.13 * screenHeight,
                                           child: TextFormField(
                                             controller:
-                                                controller.emailController,
-                                            // textAlignVertical:
-                                            //     TextAlignVertical.center,
+                                            controller.emailController,
+                                            textAlignVertical:
+                                            TextAlignVertical.bottom,
                                             decoration: InputDecoration(
                                               hintText:
-                                                  'Enter Your Email Address',
-                                              hintStyle: TextConstants
-                                                  .headingTextStyle1
-                                                  .copyWith(
-                                                      // fontSize: 12,
-                                                      fontSize: MediaQuery.of(
-                                                                      context)
-                                                                  .size
-                                                                  .shortestSide <
-                                                              600
-                                                          ? 0.015 * screenWidth
-                                                          : 0.02 * screenWidth,
-                                                      color: AppColors.text
-                                                          .withOpacity(0.5)),
+                                              'Enter Your Email Address',
                                               prefixIcon: Image.asset(
                                                 'assets/mail.png',
-
-                                                // width: 20,
-                                                // height: 20,
-                                                width: MediaQuery.of(context)
-                                                            .size
-                                                            .shortestSide <
-                                                        600
-                                                    ? 0.01 * screenWidth
-                                                    : 0.2 * screenWidth,
-                                                height: MediaQuery.of(context)
-                                                            .size
-                                                            .shortestSide <
-                                                        600
-                                                    ? 0.14 * screenHeight
-                                                    : 0.3 * screenHeight,
                                               ),
                                               contentPadding:
-                                                  EdgeInsets.symmetric(
-                                                horizontal:
-                                                    MediaQuery.of(context)
-                                                                .size
-                                                                .shortestSide <
-                                                            600
-                                                        ? 0.01 * screenWidth
-                                                        : 0.02 * screenWidth,
+                                              EdgeInsets.symmetric(
+                                                horizontal: MediaQuery.of(context)
+                                                    .size
+                                                    .shortestSide <
+                                                    600
+                                                    ? 0.01 * screenWidth
+                                                    : 0.03 * screenWidth,
                                                 vertical: MediaQuery.of(context)
-                                                            .size
-                                                            .shortestSide <
-                                                        600
+                                                    .size
+                                                    .shortestSide <
+                                                    600
                                                     ? 0.02 * screenWidth
                                                     : 0.03 * screenWidth,
                                               ),
                                               border: OutlineInputBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(10),
+                                                BorderRadius.circular(10),
                                                 borderSide: const BorderSide(
                                                   color: AppColors.text,
                                                 ),
@@ -213,58 +170,32 @@ class LoginPage extends StatelessWidget {
                                     Flexible(
                                       child: Theme(
                                         data: ThemeData(
-                                          checkboxTheme:
-                                              const CheckboxThemeData(
+                                          checkboxTheme: const CheckboxThemeData(
                                             shape: RoundedRectangleBorder(
                                               side: BorderSide(
                                                 color: AppColors.text,
                                               ),
                                             ),
-                                            //visualDensity: VisualDensity.compact,
                                           ),
                                         ),
-                                        child: Padding(
-                                          padding: EdgeInsets.only(
-                                            left: MediaQuery.of(context)
-                                                        .size
-                                                        .shortestSide <
-                                                    600
-                                                ? 0.005 * screenWidth
-                                                : 20,
-                                          ),
-                                          child: Transform.scale(
-                                            scale: 0.7,
-                                            child: Checkbox(
-                                              visualDensity:
-                                                  VisualDensity.compact,
-                                              value: false,
-                                              onChanged: (value) {},
-                                            ),
-                                          ),
+                                        child: Checkbox(
+                                          value: false,
+                                          onChanged: (value) {},
                                         ),
                                       ),
                                     ),
                                     Text(
                                       "Remember me",
-                                      style: TextConstants.subheadingTextStyle1
-                                          .copyWith(
+                                      style: TextStyle(
                                         fontSize: MediaQuery.of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                600
-                                            ? 0.015 * screenWidth
+                                            .size
+                                            .shortestSide <
+                                            600
+                                            ? 0.02 * screenWidth
                                             : 0.015 * screenWidth,
+                                        color: AppColors.text,
+                                        fontWeight: FontWeight.w400,
                                       ),
-                                      // style: TextStyle(
-                                      // fontSize: MediaQuery.of(context)
-                                      //             .size
-                                      //             .shortestSide <
-                                      //         600
-                                      //     ? 0.02 * screenWidth
-                                      //     : 0.015 * screenWidth,
-                                      //   color: AppColors.text,
-                                      //   fontWeight: FontWeight.w400,
-                                      // ),
                                     )
                                   ],
                                 ),
@@ -291,29 +222,19 @@ class LoginPage extends StatelessWidget {
                                         child: Container(
                                           child: Padding(
                                             padding:
-                                                const EdgeInsets.only(left: 20),
+                                            const EdgeInsets.only(left: 20),
                                             child: Text(
                                               "Password",
-                                              style: TextConstants
-                                                  .headingTextStyle5
-                                                  .copyWith(
+                                              style: TextStyle(
                                                 fontSize: MediaQuery.of(context)
-                                                            .size
-                                                            .shortestSide <
-                                                        600
+                                                    .size
+                                                    .shortestSide <
+                                                    600
                                                     ? 0.02 * screenWidth
                                                     : 0.03 * screenWidth,
+                                                color: AppColors.text,
+                                                fontWeight: FontWeight.w700,
                                               ),
-                                              // style: TextStyle(
-                                              //   fontSize: MediaQuery.of(context)
-                                              //               .size
-                                              //               .shortestSide <
-                                              //           600
-                                              //       ? 0.02 * screenWidth
-                                              //       : 0.03 * screenWidth,
-                                              //   color: AppColors.text,
-                                              //   fontWeight: FontWeight.w700,
-                                              // ),
                                             ),
                                           ),
                                         ),
@@ -327,55 +248,53 @@ class LoginPage extends StatelessWidget {
                                       child: Padding(
                                         padding: EdgeInsets.only(
                                             left: MediaQuery.of(context)
-                                                        .size
-                                                        .shortestSide <
-                                                    600
+                                                .size
+                                                .shortestSide <
+                                                600
                                                 ? 0.02 * screenWidth
                                                 : 20),
                                         child: Container(
                                           width: passwordfieldContainerWidth,
                                           child: TextFormField(
                                             controller:
-                                                controller.passwordController,
-                                            obscureText:
-                                                !controller.isPasswordVisible,
+                                            controller.passwordController,
+                                            obscureText: !controller
+                                                .isPasswordVisible,
                                             textAlignVertical:
-                                                TextAlignVertical.bottom,
+                                            TextAlignVertical.bottom,
                                             decoration: InputDecoration(
                                               suffixIcon: GestureDetector(
                                                 onTap: () {
                                                   controller.isPasswordVisible =
-                                                      !controller
-                                                          .isPasswordVisible;
+                                                  !controller
+                                                      .isPasswordVisible;
                                                 },
                                                 child: Icon(
                                                   controller.isPasswordVisible
                                                       ? Icons
-                                                          .visibility_outlined
-                                                      : Icons
-                                                          .visibility_off_outlined,
+                                                      .visibility_outlined
+                                                      : Icons.visibility_off_outlined,
                                                 ),
                                               ),
                                               contentPadding:
-                                                  EdgeInsets.symmetric(
-                                                horizontal:
-                                                    MediaQuery.of(context)
-                                                                .size
-                                                                .shortestSide <
-                                                            600
-                                                        ? 0.01 * screenWidth
-                                                        : 0.03 * screenWidth,
+                                              EdgeInsets.symmetric(
+                                                horizontal: MediaQuery.of(context)
+                                                    .size
+                                                    .shortestSide <
+                                                    600
+                                                    ? 0.01 * screenWidth
+                                                    : 0.03 * screenWidth,
                                                 vertical: MediaQuery.of(context)
-                                                            .size
-                                                            .shortestSide <
-                                                        600
+                                                    .size
+                                                    .shortestSide <
+                                                    600
                                                     ? 0.02 * screenWidth
                                                     : 0.03 * screenWidth,
                                               ),
                                               hintText: '  * * * * * * * *',
                                               border: OutlineInputBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(10),
+                                                BorderRadius.circular(10),
                                                 borderSide: const BorderSide(
                                                   color: AppColors.text,
                                                 ),
@@ -397,36 +316,20 @@ class LoginPage extends StatelessWidget {
                                             Get.toNamed(RoutesClass.forgetPage);
                                           },
                                           child: Padding(
-                                            padding: EdgeInsets.only(
-                                              top: MediaQuery.of(context)
-                                                          .size
-                                                          .shortestSide <
-                                                      600
-                                                  ? 0.015 * screenWidth
-                                                  : 90,
-                                            ),
+                                            padding:
+                                            const EdgeInsets.only(top: 10),
                                             child: Text(
                                               "Forgot Password?",
-                                              style: TextConstants
-                                                  .subheadingTextStyle1
-                                                  .copyWith(
+                                              style: TextStyle(
                                                 fontSize: MediaQuery.of(context)
-                                                            .size
-                                                            .shortestSide <
-                                                        600
-                                                    ? 0.015 * screenWidth
+                                                    .size
+                                                    .shortestSide <
+                                                    600
+                                                    ? 0.02 * screenWidth
                                                     : 0.015 * screenWidth,
+                                                color: AppColors.text,
+                                                fontWeight: FontWeight.w400,
                                               ),
-                                              // style: TextStyle(
-                                              //   fontSize: MediaQuery.of(context)
-                                              //               .size
-                                              //               .shortestSide <
-                                              //           600
-                                              //       ? 0.02 * screenWidth
-                                              //       : 0.015 * screenWidth,
-                                              //   color: AppColors.text,
-                                              //   fontWeight: FontWeight.w400,
-                                              // ),
                                             ),
                                           ),
                                         ),
@@ -445,39 +348,30 @@ class LoginPage extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    GestureDetector(
-                      onTap: () {
-                        controller.signIn();
-                      },
-                      //onTap: controller.signIn,
-                      child: Container(
-                        width: MediaQuery.of(context).size.shortestSide < 600
-                            ? 0.35 * screenWidth
-                            : 0.35 * screenWidth,
-                        height: MediaQuery.of(context).size.shortestSide < 600
-                            ? 0.06 * screenWidth
-                            : 0.06 * screenWidth,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: AppColors.primary,
-                        ),
+                    Container(
+                      width: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.35 * screenWidth
+                          : 0.35 * screenWidth,
+                      height: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.06 * screenWidth
+                          : 0.06 * screenWidth,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: AppColors.primary,
+                      ),
+                      child: GestureDetector(
+                        onTap: controller.signIn,
                         child: Center(
                           child: Text(
                             "Sign In",
-                            style: TextConstants.headingTextStyle5.copyWith(
+                            style: TextStyle(
                               fontSize:
-                                  MediaQuery.of(context).size.shortestSide < 600
-                                      ? 0.025 * screenWidth
-                                      : 0.035 * screenWidth,
+                              MediaQuery.of(context).size.shortestSide < 600
+                                  ? 0.025 * screenWidth
+                                  : 0.035 * screenWidth,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.text,
                             ),
-                            // style: TextStyle(
-                            // fontSize:
-                            //     MediaQuery.of(context).size.shortestSide < 600
-                            //         ? 0.025 * screenWidth
-                            //         : 0.035 * screenWidth,
-                            //   fontWeight: FontWeight.w800,
-                            //   color: AppColors.text,
-                            // ),
                           ),
                         ),
                       ),
@@ -496,18 +390,10 @@ class LoginPage extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Transform.translate(
-                        offset: Offset(
-                          0.0,
-                          MediaQuery.of(context).size.shortestSide < 600
-                              ? 28.0
-                              : 0.0,
-                        ),
-                        child: Image.asset(
-                          "assets/dot-rectangle.png",
-                          width: 0.1 * screenWidth,
-                          height: 0.052 * screenWidth,
-                        ),
+                      Image.asset(
+                        "assets/dot-rectangle.png",
+                        width: 0.1 * screenWidth,
+                        height: 0.052 * screenWidth,
                       )
                     ],
                   ),

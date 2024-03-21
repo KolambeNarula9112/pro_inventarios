@@ -4,6 +4,7 @@ import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:localstorage/localstorage.dart';
 import '../../routes.dart';
 import 'inspection_controller.dart';
 
@@ -16,6 +17,7 @@ class Inspector extends StatefulWidget {
 
 class _InspectorState extends State<Inspector> {
   InspectorController controller = Get.put(InspectorController());
+  final LocalStorage storage = LocalStorage('my_data');
 
 
   @override
@@ -23,7 +25,6 @@ class _InspectorState extends State<Inspector> {
     // TODO: implement initState
     super.initState();
     controller.fetchInspections();
-
   }
 
   @override

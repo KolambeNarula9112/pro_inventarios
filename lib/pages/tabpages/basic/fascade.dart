@@ -7,13 +7,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
+import 'package:localstorage/localstorage.dart';
 import '../../../component/camera/camera.dart';
 import '../../../component/camera/videoplayback.dart';
 import '../../../model/inspections_model.dart';
 import '../../../theme/color.dart';
 
 class Fascade extends StatefulWidget {
-  Fascade({super.key,this.facadelist, required this.id});
+  Fascade({
+    super.key,
+    this.facadelist,
+    required this.id
+  });
   Basicinformation? facadelist;
   final String id;
   @override
@@ -23,6 +28,7 @@ class Fascade extends StatefulWidget {
 class _FascadeState extends State<Fascade> {
   // controller
   final InspectorController inspectionController = InspectorController();
+  final LocalStorage storage = LocalStorage('my_data');
 
   final descFormKey = GlobalKey<FormState>();
 
@@ -32,6 +38,14 @@ class _FascadeState extends State<Fascade> {
   void initState() {
     // TODO: implement initState
     super.initState();
+
+  // retrieveStoredData();
+
+    // storage.ready.then((_) {
+    //   // Storage is ready to be used
+    //
+    //
+    // });
 
     updatedFacadeData = widget.facadelist?.toJson()??{};
     if (widget.facadelist == null){
@@ -48,11 +62,10 @@ class _FascadeState extends State<Fascade> {
 
     }
 
+   // fetchData();
     // updatedFacadeData = {'metertype' : 'Facade'};
-
-
     if(widget.facadelist !=null){
-      inspectionController.fadeDescriptionsController.text = widget.facadelist!.reading1.toString();
+      inspectionController.fadeDescriptionsController.text =  updatedFacadeData['description'] ?? widget.facadelist!.reading1.toString() ;
       // if(widget.facadelist?.basicPhotos != null && widget.facadelist!.basicPhotos! .isNotEmpty){
       //   for(String bp in widget.facadelist!.basicPhotos!){
       //     bip.add(BasicInfoPhoto(id: widget.facadelist!.sId!, url: bp ));
@@ -77,6 +90,8 @@ class _FascadeState extends State<Fascade> {
     super.dispose();
     print('FACADE DATA UPDATED');
     print(updatedFacadeData);
+    // Save updatedFacadeData to local storage
+    storage.setItem('updatedFacadeData', updatedFacadeData);
   }
 
   @override
@@ -84,8 +99,6 @@ class _FascadeState extends State<Fascade> {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
 
-    print('@@@@${widget.id}');
-    print('@@@@${widget.facadelist?.basicPhotos.toString()}');
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -187,6 +200,12 @@ class _FascadeState extends State<Fascade> {
             //         style: TextStyle(fontSize: 15,fontWeight: FontWeight.w600,color: Colors.black),),
             //     ),
             //   ),
+            // ),
+            // ElevatedButton(
+            //   onPressed: () {
+            //     updateDetails();
+            //   },
+            //   child: Text(updatedFacadeData['description'] ?? 'No description available',),
             // ),
             const SizedBox(
               height: 5,
@@ -336,17 +355,55 @@ class _FascadeState extends State<Fascade> {
         ),
       ),
     );
+
   }
 
 
-  updateDetails(){
-    if(descFormKey.currentState!.validate()){
+  updateDetails() {
+    if (descFormKey.currentState!.validate()) {
+      // Update the data
+      updatedFacadeData['last_updated'] = DateTime.now().toString();
 
-      inspectionController.updateInspectionsAllDetails(
-        context,
-        widget.id,
-        updatedFacadeData
-      );
+      // Store the updated data in local storage
+      storage.setItem('facade_data', updatedFacadeData);
+
+      // Optionally, you can also print a message indicating that the data was updated
+      print('Facade data updated and stored.');
     }
   }
+
+  // Future<void> fetchData() async {
+  //   var data = await storage.getItem('facade_data');
+  //   if (data != null) {
+  //     // Data retrieval successful, do something with the data
+  //     print('Retrieved data: $data');
+  //   } else {
+  //     // Data not found or an error occurred
+  //     print('No data found in storage or an error occurred.');
+  //   }
+  // }
+  //
+  // // Retrieve the stored data
+  // void retrieveStoredData() {
+  //   var storedData = storage.getItem('updatedFacadeData');
+  //   if (storedData != null) {
+  //     // Use the retrieved data as needed
+  //     print("srorageDate ${storedData}");
+  //     // Example: Update the UI using setState
+  //     setState(() {
+  //       updatedFacadeData = storedData;
+  //     });
+  //   }
+  // }
+
+  // updateDetails(){
+  //   if(descFormKey.currentState!.validate()){
+  //
+  //     inspectionController.updateInspectionsAllDetails(
+  //       context,
+  //       widget.id,
+  //       updatedFacadeData
+  //     );
+  //   }
+  // }
 }
