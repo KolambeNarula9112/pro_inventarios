@@ -26,12 +26,11 @@ class _CameraModuleState extends State<CameraModule> {
   @override
   void initState() {
     super.initState();
-    debugPrint('local db1 ${Constants.myLocalDB.get('dependencyphotos')}');
-    // Constants.myLocalDB.put('dependencyphotos', capturedFilesForLocalDB);
+    // debugPrint('local db1 ${Constants.myLocalDB.get('dependencyphotos')}');
     if(Constants.myLocalDB.get('dependencyphotos').length > 0) {
-      debugPrint('in if');
+      // debugPrint('in if');
       for(var path in Constants.myLocalDB.get('dependencyphotos')) {
-        debugPrint('in loop ${(Constants.myLocalDB.get('dependencyphotos')).indexOf(path)}');
+        // debugPrint('in loop ${(Constants.myLocalDB.get('dependencyphotos')).indexOf(path)}');
         capturedFiles.add(XFile(path));
       }
       dataFetched = true;

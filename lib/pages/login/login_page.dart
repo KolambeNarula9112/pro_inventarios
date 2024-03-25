@@ -348,19 +348,19 @@ class LoginPage extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(
-                      width: MediaQuery.of(context).size.shortestSide < 600
-                          ? 0.35 * screenWidth
-                          : 0.35 * screenWidth,
-                      height: MediaQuery.of(context).size.shortestSide < 600
-                          ? 0.06 * screenWidth
-                          : 0.06 * screenWidth,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        color: AppColors.primary,
-                      ),
-                      child: GestureDetector(
-                        onTap: controller.signIn,
+                    GestureDetector(
+                      onTap: controller.signIn,
+                      child: Container(
+                        width: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.35 * screenWidth
+                            : 0.35 * screenWidth,
+                        height: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.06 * screenWidth
+                            : 0.06 * screenWidth,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          color: AppColors.primary,
+                        ),
                         child: Center(
                           child: Text(
                             "Sign In",
