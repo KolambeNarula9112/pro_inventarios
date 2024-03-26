@@ -21,6 +21,7 @@ class InspectorController extends GetxController {
   TextEditingController stateController = TextEditingController();
   TextEditingController neighborhoodController = TextEditingController();
   TextEditingController countryController = TextEditingController();
+  TextEditingController dependencyDescriptionController = TextEditingController();
   // basicController
   TextEditingController fadeDescriptionsController = TextEditingController();
 

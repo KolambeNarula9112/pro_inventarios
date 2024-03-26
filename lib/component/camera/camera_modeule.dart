@@ -5,7 +5,9 @@ import 'package:camera/camera.dart';
 import 'package:fabioo/component/camera/camera.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
+import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../theme/color.dart';
@@ -17,10 +19,33 @@ class CameraModule extends StatefulWidget {
 
 class _CameraModuleState extends State<CameraModule> {
   List<XFile?> capturedFiles = [];
+  List capturedFilesForLocalDB = [];
+  bool dataFetched = false;
+
+  
+  @override
+  void initState() {
+    super.initState();
+    // debugPrint('local db1 ${Constants.myLocalDB.get('dependencyphotos')}');
+    if(Constants.myLocalDB.get('dependencyphotos').length > 0) {
+      // debugPrint('in if');
+      for(var path in Constants.myLocalDB.get('dependencyphotos')) {
+        // debugPrint('in loop ${(Constants.myLocalDB.get('dependencyphotos')).indexOf(path)}');
+        capturedFiles.add(XFile(path));
+      }
+      dataFetched = true;
+      setState(() {});
+    } else {
+      dataFetched = true;
+      setState(() {});
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    capturedFilesForLocalDB = [];
+    return dataFetched?
+      Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
@@ -88,7 +113,10 @@ class _CameraModuleState extends State<CameraModule> {
             ],
           ),
       ],
-    );
+    ):
+      const Center(
+        child: CircularProgressIndicator(),
+      );
   }
 
   Widget _buildMediaWidget(int index) {
@@ -113,6 +141,9 @@ class _CameraModuleState extends State<CameraModule> {
   // Determine the left and right padding based on the column index
   double leftPadding = isFirstColumn ? 15.0 : (isSecondColumn ? 15.0 : (isThirdColumn ? 15.0 : 0.0));
   double rightPadding = isFourthColumn ? 1.0 : 0.0;
+
+  capturedFilesForLocalDB.add(capturedFiles[index]?.path);
+  Constants.myLocalDB.put('dependencyphotos', capturedFilesForLocalDB);
 
   return Container(
     padding: EdgeInsets.only(

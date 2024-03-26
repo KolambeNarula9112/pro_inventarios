@@ -15,6 +15,7 @@ void main() async {
 
   await Hive.initFlutter();
   Hive.registerAdapter(UserAdapter());
+  var myLocalDB = await Hive.openBox('myLocalDB');
   runApp(const MyApp());
 }
 

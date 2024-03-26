@@ -1,0 +1,265 @@
+import 'package:fabioo/component/popupmenu/popup_dependency.dart';
+import 'package:fabioo/model/inspections_model.dart';
+import 'package:fabioo/pages/inspectorpage/inspection_controller.dart';
+import 'package:fabioo/pages/tabpages/Dependencies/addnew.dart';
+import 'package:fabioo/pages/tabpages/Dependencies/dependencies_details.dart';
+import 'package:fabioo/theme/color.dart';
+import 'package:fabioo/theme/theme.dart';
+import 'package:fabioo/utility/constants.dart';
+import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
+import '../../../component/camera/camera_modeule.dart';
+import '../../../widgets/appbar.dart';
+import '../../../widgets/drawer/drawer.dart';
+
+class Dependencies extends StatefulWidget {
+  final Inspection inspection;
+  const Dependencies({super.key, required this.inspection});
+
+  @override
+  State<Dependencies> createState() => _DependenciesState();
+}
+
+class _DependenciesState extends State<Dependencies> {
+
+
+  InspectorController inspectorController = InspectorController();
+
+  @override
+  void initState() {
+    super.initState();
+    Constants.myLocalDB.put('dependencyphotos',
+        Constants.myLocalDB.get('dependencyphotos') ?? []);
+    Constants.myLocalDB.put('dependencydescription',
+        Constants.myLocalDB.get('dependencydescription') ?? '');
+    inspectorController.dependencyDescriptionController.text = Constants.myLocalDB.get('dependencydescription');
+    Constants.myLocalDB.put('dependencies',
+        Constants.myLocalDB.get('dependencies') ?? []);
+  }
+
+  callbackFunction() {
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
+
+    return Scaffold(
+      appBar: MyAppBar(
+        title: "", inspection: widget.inspection,
+      ),
+      drawer: MyDrawer(),
+      body: SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: MediaQuery.of(context).size.width,
+              height: MediaQuery.of(context).size.shortestSide < 600
+                  ? 0.001 * MediaQuery.of(context).size.height
+                  : 0.05 * MediaQuery.of(context).size.height,
+              color: AppColors.line,
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: 0.09 * screenWidth,
+                          ),
+                          child: Container(
+                            width: MediaQuery.of(context).size.shortestSide < 600
+                                ? 0.6 * screenWidth
+                                : 0.05 * screenWidth,
+                            height: MediaQuery.of(context).size.shortestSide < 600
+                                ? 0.075 * screenHeight
+                                : 0.05 * screenHeight,
+                            // color: Colors.green,
+                            child: Text(
+                              "Description",
+                              style: TextConstants.headingTextStyle3.copyWith(
+                                  fontSize: 0.015 * screenWidth,
+                                  color: AppColors.text),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: 0.09 * screenWidth,
+                          ),
+                          child: Container(
+                            width:
+                                MediaQuery.of(context).size.shortestSide < 600
+                                    ? 0.6 * screenWidth
+                                    : 0.05 * screenWidth,
+                            height:
+                                MediaQuery.of(context).size.shortestSide < 600
+                                    ? 0.18 * screenHeight
+                                    : 0.05 * screenHeight,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(3),
+                              border: Border.all(
+                                color: AppColors.divider.withOpacity(0.5),
+                              ),
+                            ),
+                            child: TextField(
+                              maxLines: 4,
+                              minLines: 3,
+                              controller: inspectorController.dependencyDescriptionController,
+                              decoration: InputDecoration(
+                                hintText: 'Write Description',
+                                hintStyle: TextConstants.subheadingTextStyle1
+                                    .copyWith(
+                                  fontSize: 0.012 * screenWidth,
+                                  color: AppColors.text.withOpacity(0.3),
+                                ),
+                                border: InputBorder.none,
+                                contentPadding: EdgeInsets.only(
+                                  left: 0.01 * screenWidth,
+                                ),
+                              ),
+                              onChanged: (val) {
+                                Constants.myLocalDB.put('dependencydescription', val);
+                                inspectorController.dependencyDescriptionController.text = Constants.myLocalDB.get('dependencydescription');
+                              },
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: 0.09 * screenWidth,
+                            top: 0.005 * screenHeight,
+                          ),
+                          child: Container(
+                            width: MediaQuery.of(context).size.shortestSide < 600
+                                ? 0.625 * screenWidth
+                                : 0.05 * screenWidth,
+                            child: CameraModule(),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      width: 0.05 * screenWidth,
+                    ),
+                    Column(
+                      children: [
+                        Container(
+                          color: AppColors.dependency,
+                          // width: 180,
+                          width: MediaQuery.of(context).size.shortestSide < 600
+                              ? 0.235 * screenWidth
+                              : 0.05 * screenWidth,
+                          child: ListView(
+                            physics: const NeverScrollableScrollPhysics(),
+                            shrinkWrap: true,
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  PopupMenuWidget.showPopupMenu(context);
+                                },
+                                child: ListTile(
+                                  contentPadding: EdgeInsetsDirectional.symmetric(
+                                    horizontal: 0.02 * screenWidth,
+                                    vertical: -0.2 * screenHeight,
+                                  ),
+                                  visualDensity: const VisualDensity(
+                                    horizontal: 0,
+                                    vertical: -4,
+                                  ),
+                                  title: Text(
+                                    'Dependencies',
+                                    style:
+                                        TextConstants.headingTextStyle3.copyWith(
+                                      fontSize: 0.018 * screenWidth,
+                                      color: AppColors.white,
+                                    ),
+                                  ),
+                                  trailing: Image.asset(
+                                    "assets/navigation.png",
+                                    height: 0.1 * screenHeight,
+                                    width: 0.02 * screenWidth,
+                                  ),
+                                ),
+                              ),
+                              const Divider(
+                                color: AppColors.white,
+                                height: 0,
+                              ),
+                              for(int i=0 ;i< Constants.myLocalDB.get('dependencies').length; i++)
+                                Column(
+                                  children: [
+                                    GestureDetector(
+                                      onTap: () {
+
+                                      },
+                                      child: ListTile(
+                                        visualDensity: const VisualDensity(
+                                          horizontal: 0,
+                                          vertical: -4,
+                                        ),
+                                        title: Text(
+                                          Constants.myLocalDB.get('dependencies')[i]['name'],
+                                          style: TextConstants.subheadingTextStyle1
+                                              .copyWith(
+                                              color: AppColors.white,
+                                              fontSize: 0.015 * screenWidth),
+                                        ),
+                                        trailing: Icon(
+                                          Icons.arrow_forward_ios,
+                                          size: 0.015 * screenWidth,
+                                          color: AppColors.white,
+                                        ),
+                                      ),
+                                    ),
+                                    if(i+1 !=  Constants.myLocalDB.get('dependencies').length)
+                                      const Divider(
+                                        color: AppColors.white,
+                                        height: 0,
+                                      )
+                                  ],
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      floatingActionButton: SizedBox(
+        height: 0.09 * screenHeight,
+        width: 0.045 * screenWidth,
+        child: FloatingActionButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => AddNew(callback: callbackFunction,),
+              ),
+            );
+          },
+          backgroundColor: AppColors.primary,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(100.0),
+          ),
+          child: const Icon(
+            Icons.add,
+          ),
+        ),
+      ),
+    );
+  }
+}

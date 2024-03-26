@@ -1,5 +1,8 @@
+import 'package:hive/hive.dart';
+
 class Constants {
   static String proInventariosBaseAPI = 'http://13.49.18.184:8000/api/';
+  static var myLocalDB = Hive.box('myLocalDB');
 
   // static String userLoggedInKey = 'LOGGEDINKEY',
   //     accessToken = 'ACCESSTOKEN',
