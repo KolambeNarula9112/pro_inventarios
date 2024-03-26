@@ -20,20 +20,20 @@ class GeneralInformation extends StatelessWidget {
         screenWidth < 600 ? 500 : 360; // Adjust the width as needed
 
     // textField controller
-    inspectionController.propertyIdController.text = inspection.propertyId!.uniqueId.toString();
-    inspectionController.surveyorNameController.text = inspection.surveyor!.userId!.name.toString();
-    inspectionController.typeController.text = (inspection.propertyId!.type !=null) ? inspection.propertyId!.type!.name.toString()  : 'null';
-    inspectionController.purposeController.text = (inspection.propertyId!.purpose !=null) ? inspection.propertyId!.purpose!.name.toString()  : 'null';
-    inspectionController.areaController.text = inspection.propertyId!.area.toString();
-    inspectionController.furnishedController.text = inspection.propertyId!.furnished.toString();
-    inspectionController.dateController.text =  (inspection.surveyor!.surveyordate != null)  ? DateFormat('yyyy-MMM-dd').format(DateTime.parse('${inspection.surveyor!.surveyordate}')) : 'null';
+    inspectionController.propertyIdController.text = inspection.propertyId.uniqueId.toString();
+    inspectionController.surveyorNameController.text = inspection.surveyor.userId!.name.toString();
+    inspectionController.typeController.text = inspection.propertyId.type.name.toString();
+    inspectionController.purposeController.text = inspection.propertyId.purpose.name.toString();
+    inspectionController.areaController.text = inspection.propertyId.area.toString();
+    inspectionController.furnishedController.text = inspection.propertyId.furnished.toString();
+    inspectionController.dateController.text =  (inspection.surveyor.surveyordate != null)  ? DateFormat('yyyy-MMM-dd').format(DateTime.parse('${inspection.surveyor.surveyordate}')) : 'null';
     inspectionController.realTimeController = TextEditingController();
     inspectionController.cepController = TextEditingController();
-    inspectionController.cityController.text = inspection.propertyId!.city.toString();
-    inspectionController.streetNumberController.text = inspection.propertyId!.roadno.toString();
-    inspectionController.stateController.text = inspection.propertyId!.state.toString();
-    inspectionController.neighborhoodController.text = inspection.propertyId!.neighborhood.toString();
-   inspectionController.countryController.text = inspection.surveyor!.userId!.email!;
+    inspectionController.cityController.text = inspection.propertyId.city.toString();
+    inspectionController.streetNumberController.text = inspection.propertyId.roadno.toString();
+    inspectionController.stateController.text = inspection.propertyId.state.toString();
+    inspectionController.neighborhoodController.text = inspection.propertyId.neighborhood.toString();
+   inspectionController.countryController.text = inspection.surveyor.userId!.email!;
 
 
     return Scaffold(
@@ -397,7 +397,6 @@ class GeneralInformation extends StatelessWidget {
                   ),
                 ],
               ),
-              ///////////////////container 3
               Row(
                 children: [
                   SizedBox(
@@ -538,7 +537,6 @@ class GeneralInformation extends StatelessWidget {
                   ),
                 ],
               ),
-              //Container 3
               Row(
                 children: [
                   Column(

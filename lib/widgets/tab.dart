@@ -88,91 +88,85 @@ class _TabContentState extends State<TabContent>
     return DefaultTabController(
       length: 5,
       child: Column(
-        mainAxisSize: MainAxisSize.min,
+       // mainAxisSize: MainAxisSize.min,
         children: [
-          Padding(
-            padding: EdgeInsets.only(
-              left: 0.02 * MediaQuery.of(context).size.width,
-              top: 0.02 * MediaQuery.of(context).size.width,
-              bottom: 0.01 * MediaQuery.of(context).size.width,
+          Container(
+            width: MediaQuery.of(context).size.shortestSide < 600
+                ? 0.83 * MediaQuery.of(context).size.width
+                : 0.05 * MediaQuery.of(context).size.width,
+            height: (MediaQuery.of(context).size.shortestSide < 600)
+                ? 0.05 * MediaQuery.of(context).size.width
+                : 0.2 * MediaQuery.of(context).size.width,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(5),
+              color: AppColors.primary.withOpacity(0.2),
+              border: Border.all(color: AppColors.primary),
             ),
-            child: Container(
-              width: MediaQuery.of(context).size.shortestSide < 600
-                  ? 0.83 * MediaQuery.of(context).size.width
-                  : 0.05 * MediaQuery.of(context).size.width,
-              height: (MediaQuery.of(context).size.shortestSide < 600)
-                  ? 0.05 * MediaQuery.of(context).size.width
-                  : 0.2 * MediaQuery.of(context).size.width,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(5),
-                color: AppColors.primary.withOpacity(0.2),
-                border: Border.all(color: AppColors.primary),
-              ),
-              child: GestureDetector(
-                onHorizontalDragEnd: (details) {
-                  if (details.primaryVelocity! < 0) {
-                    // Swiped from right to left, go to index 2
-                    _tabController.animateTo(3);
-                  }
-                },
-                child: TabBar(
-                  indicatorSize: TabBarIndicatorSize.tab,
-                  controller: _tabController,
-                  indicator: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(5),
-                  ),
-                  indicatorPadding: const EdgeInsets.symmetric(
-                    vertical: 5,
-                    horizontal: 5,
-                  ),
-                  labelPadding: const EdgeInsets.symmetric(horizontal: 10),
-                  labelStyle: TextConstants.headingTextStyle5.copyWith(
-                    fontSize: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.014 * screenWidth
-                        : 0.05 * screenWidth,
-                  ),
-                  unselectedLabelStyle: TextConstants.headingTextStyle2.copyWith(
-                    fontSize: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.014 * screenWidth
-                        : 0.05 * screenWidth,
-                  ),
-                  // labelStyle: TextStyle(
-                  // fontSize: MediaQuery.of(context).size.shortestSide < 600
-                  //     ? 0.015 * screenWidth
-                  //     : 0.05 * screenWidth,
-                  //   fontWeight: FontWeight.w700,
-                  // ),
-                  // unselectedLabelStyle: TextStyle(
-                  //   fontSize: MediaQuery.of(context).size.shortestSide < 600
-                  //       ? 0.015 * screenWidth
-                  //       : 0.05 * screenWidth,
-                  //   fontWeight: FontWeight.w400,
-                  // ),
-                  labelColor: AppColors.searchfield,
-                  unselectedLabelColor: AppColors.text,
-                  onTap: _onTabTapped,
-                  tabs: const [
-                    Tab(
-                      text: "General Information",
-                    ),
-                    Tab(
-                      text: "Basics",
-                    ),
-                    Tab(
-                      text: "Dependencies",
-                    ),
-                    Tab(
-                      text: "Summary",
-                    ),
-                    Tab(
-                      text: "Non-Conformities",
-                    ),
-                  ],
+            child: GestureDetector(
+              onHorizontalDragEnd: (details) {
+                if (details.primaryVelocity! < 0) {
+                  // Swiped from right to left, go to index 2
+                  _tabController.animateTo(3);
+                }
+              },
+              child: TabBar(
+                indicatorSize: TabBarIndicatorSize.tab,
+                controller: _tabController,
+                indicator: BoxDecoration(
+                  color: AppColors.primary,
+                  borderRadius: BorderRadius.circular(5),
                 ),
+                indicatorPadding: const EdgeInsets.symmetric(
+                  vertical: 5,
+                  horizontal: 5,
+                ),
+                labelPadding: const EdgeInsets.symmetric(horizontal: 10),
+                labelStyle: TextConstants.headingTextStyle5.copyWith(
+                  fontSize: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.014 * screenWidth
+                      : 0.05 * screenWidth,
+                ),
+                unselectedLabelStyle: TextConstants.headingTextStyle2.copyWith(
+                  fontSize: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.014 * screenWidth
+                      : 0.05 * screenWidth,
+                ),
+                // labelStyle: TextStyle(
+                // fontSize: MediaQuery.of(context).size.shortestSide < 600
+                //     ? 0.015 * screenWidth
+                //     : 0.05 * screenWidth,
+                //   fontWeight: FontWeight.w700,
+                // ),
+                // unselectedLabelStyle: TextStyle(
+                //   fontSize: MediaQuery.of(context).size.shortestSide < 600
+                //       ? 0.015 * screenWidth
+                //       : 0.05 * screenWidth,
+                //   fontWeight: FontWeight.w400,
+                // ),
+                labelColor: AppColors.searchfield,
+                unselectedLabelColor: AppColors.text,
+                onTap: _onTabTapped,
+                tabs: const [
+                  Tab(
+                    text: "General Information",
+                  ),
+                  Tab(
+                    text: "Basics",
+                  ),
+                  Tab(
+                    text: "Dependencies",
+                  ),
+                  Tab(
+                    text: "Summary",
+                  ),
+                  Tab(
+                    text: "Non-Conformities",
+                  ),
+                ],
               ),
             ),
           ),
+          SizedBox(height: 10,),
           Flexible(
             child: TabBarView(
               controller: _tabController,

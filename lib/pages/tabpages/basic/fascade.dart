@@ -306,6 +306,9 @@ class _FascadeState extends State<Fascade> {
                     );
                 }
             ),
+            // SizedBox(
+            //   height: MediaQuery.of(context).viewInsets.bottom,
+            // ),
           ],
         ),
       ),
@@ -313,19 +316,6 @@ class _FascadeState extends State<Fascade> {
 
   }
 
-
-  updateDetails() {
-    if (descFormKey.currentState!.validate()) {
-      // Update the data
-      // updatedFacadeData['last_updated'] = DateTime.now().toString();
-
-      // Store the updated data in local storage
-      // storage.setItem('facade_data', updatedFacadeData);
-
-      // Optionally, you can also print a message indicating that the data was updated
-      print('Facade data updated and stored.');
-    }
-  }
 
   // Future<void> fetchData() async {
   //   var data = await storage.getItem('facade_data');
