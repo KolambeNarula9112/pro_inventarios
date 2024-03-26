@@ -1,16 +1,15 @@
 import 'package:fabioo/model/dependencies_model/dependencies_types_model.dart';
 import 'package:fabioo/theme/color.dart';
-import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/addnew_appbar.dart';
 import 'package:flutter/material.dart';
-
-import '../../../component/popupmenu/addnewpopup.dart';
+import 'package:fabioo/component/popupmenu/addnewpopup.dart';
 
 class AddNew extends StatefulWidget {
   final Function callback;
+  final String title;
 
-  const AddNew({required this.callback, super.key});
+  const AddNew({required this.title, required this.callback, super.key});
 
   @override
   State<AddNew> createState() => _AddNewState();
@@ -22,7 +21,6 @@ class _AddNewState extends State<AddNew> {
   @override
   void initState() {
     super.initState();
-    debugPrint('!@#%^& ${DependenciesTypes().dependencyTypes}');
   }
 
   @override
@@ -30,8 +28,8 @@ class _AddNewState extends State<AddNew> {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
-      appBar: const AddnewAppBar(
-        title: '',
+      appBar: AddnewAppBar(
+        title: widget.title,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -139,34 +137,34 @@ class _AddNewState extends State<AddNew> {
                                 ),
                               ),
                             ),
-                          Positioned(
-                            top: 0,
-                            right: 0,
-                            child: GestureDetector(
-                              onTap: () {
-                                DependenciesTypes().dependencyTypes.removeAt(i);
-                                setState(() {});
-                              },
-                              child: Container(
-                                height: 25,
-                                width: 30,
-                                decoration: BoxDecoration(
-                                  color: Colors.red.withOpacity(0.1),
-                                  border: const Border(
-                                      top: BorderSide(color: Colors.grey),
-                                      right: BorderSide(color: Colors.grey)
-                                  ),
-                                ),
-                                child: const Center(
-                                  child: Icon(
-                                    Icons.delete,
-                                    size: 18,
-                                    color: Colors.red,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
+                          // Positioned(
+                          //   top: 0,
+                          //   right: 0,
+                          //   child: GestureDetector(
+                          //     onTap: () {
+                          //       DependenciesTypes().dependencyTypes.removeAt(i);
+                          //       setState(() {});
+                          //     },
+                          //     child: Container(
+                          //       height: 25,
+                          //       width: 30,
+                          //       decoration: BoxDecoration(
+                          //         color: Colors.red.withOpacity(0.1),
+                          //         border: const Border(
+                          //             top: BorderSide(color: Colors.grey),
+                          //             right: BorderSide(color: Colors.grey)
+                          //         ),
+                          //       ),
+                          //       child: const Center(
+                          //         child: Icon(
+                          //           Icons.delete,
+                          //           size: 18,
+                          //           color: Colors.red,
+                          //         ),
+                          //       ),
+                          //     ),
+                          //   ),
+                          // ),
                         ],
                       )
 

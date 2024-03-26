@@ -34,7 +34,7 @@ class AddnewAppBar extends StatelessWidget implements PreferredSizeWidget {
               width: 20,
             ),
             Text(
-              "Dependencies",
+              title,
               style: TextConstants.bodyTextStyle4.copyWith(
                 fontSize: 14,
                 color: AppColors.primary,

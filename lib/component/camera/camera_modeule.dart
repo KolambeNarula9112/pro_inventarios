@@ -76,6 +76,8 @@ class CameraModuleState extends State<CameraModule> {
         }
         break;
       default:
+        dataFetched = true;
+        setState(() {});
     }
   }
 
