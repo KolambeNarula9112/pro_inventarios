@@ -4,6 +4,7 @@ import 'package:fabioo/pages/tabpages/basic/gas.dart';
 import 'package:fabioo/pages/tabpages/basic/letter_box.dart';
 import 'package:fabioo/pages/tabpages/basic/updated_basic_information_data.dart';
 import 'package:fabioo/theme/color.dart';
+import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -40,9 +41,13 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
 
   final BasicInformationController basicInfo = Get.put(BasicInformationController());
 
+
+
   @override
   void initState() {
     super.initState();
+    Constants.myLocalDB.put('basicinformation',
+        Constants.myLocalDB.get('basicinformation') ??[]);
     tabController = TabController(length: 7, vsync: this);
     tabController.addListener(() {
       setState(() {

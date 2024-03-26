@@ -6,6 +6,7 @@ import 'package:fabioo/component/camera/videoplayback.dart';
 import 'package:fabioo/model/inspections_model.dart';
 import 'package:fabioo/pages/tabpages/basic/updated_basic_information_data.dart';
 import 'package:fabioo/services/apiCalls.dart';
+import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -24,15 +25,38 @@ class Garage extends StatefulWidget {
 
 class _GarageState extends State<Garage> {
   final BasicInformationController basicInfo = Get.find<BasicInformationController>();
-  final TextEditingController descriptionsController = TextEditingController();
+  TextEditingController descriptionsController = TextEditingController();
+
+  // store data in hive
+  Map basicInfooo = {};
+  Basicinformation basicinformation = Basicinformation();
+
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    if (basicInfo.updatedGarage != null && basicInfo.updatedGarage!.description != null){
-      descriptionsController.text = basicInfo.updatedGarage!.description!;
+
+    basicInfooo.addAll({'metertype': 'Garage'});
+    debugPrint('123 ${Constants.myLocalDB.get('basicinformation')}');
+
+    List items = Constants.myLocalDB.get('basicinformation');
+    bool found = false;
+    for(var item in items) {
+      if(item['metertype'] == 'Garage') {
+        int index = items.indexOf(item);
+        descriptionsController = TextEditingController(text: Constants.myLocalDB.get('basicinformation')[index]['description']);
+        found = true;
+        break;
+      }
     }
+    if(!found) {
+      descriptionsController = TextEditingController();
+    }
+
+    // if (basicInfo.updatedGarage != null && basicInfo.updatedGarage!.description != null){
+    //   descriptionsController.text = basicInfo.updatedGarage!.description!;
+    // }
 
     basicInfo.fatchToLocalStorage('${basicInfo.updatedGarage?.sId}');
     // print('@@savedata${basicInfo.fatchToLocalStorage('${basicInfo.updatedGarage?.sId}')}');
@@ -51,6 +75,8 @@ class _GarageState extends State<Garage> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -80,17 +106,18 @@ class _GarageState extends State<Garage> {
 
             GetBuilder<BasicInformationController>(
                 builder: (bic) {
-                  descriptionsController.text = bic.updatedGarage?.description??'';
+                //  descriptionsController.text = bic.updatedGarage?.description??'';
                   return
                     Column(
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(left: 15),
+                          padding: EdgeInsets.only(left: 0.01 * screenWidth),
                           child: Row(
                             children: [
                               Container(
-                                width: 477,
-                                height: 73,
+                                width: MediaQuery.of(context).size.shortestSide < 600
+                                    ? 0.59 * screenWidth
+                                    : 0.05 * screenWidth,
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(
                                     3,
@@ -103,15 +130,42 @@ class _GarageState extends State<Garage> {
                                   maxLines: 4,
                                   minLines: 3,
                                   controller: descriptionsController,
+                                  // onChanged: (s){
+                                  //   if (basicInfo.updatedGarage == null){
+                                  //     basicInfo.setUpdatedGarage(Basicinformation(
+                                  //       metertype: 'Garage',
+                                  //       description: s,
+                                  //     ));
+                                  //   }else {
+                                  //     basicInfo.setUpdatedGarage(basicInfo.updatedGarage!.copyWith(description: s));
+                                  //   }
+                                  // },
                                   onChanged: (s){
-                                    if (basicInfo.updatedGarage == null){
-                                      basicInfo.setUpdatedGarage(Basicinformation(
-                                        metertype: 'Garage',
-                                        description: s,
-                                      ));
-                                    }else {
-                                      basicInfo.setUpdatedGarage(basicInfo.updatedGarage!.copyWith(description: s));
+                                    basicinformation.description = s;
+                                    basicInfooo.addAll({'description': descriptionsController.text});
+
+                                    List items = Constants.myLocalDB.get('basicinformation');
+                                    bool found = false;
+                                    for(var item in items) {
+                                      if(item['metertype'] == 'Garage') {
+                                        int index = items.indexOf(item);
+                                        Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
+                                        found = true;
+                                        break;
+                                      }
                                     }
+                                    if(!found) {
+                                      Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+                                    }
+                                    debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
+                                    // if (basicInfo.updatedFascade == null){
+                                    //   basicInfo.setUpdatedFascade(Basicinformation(
+                                    //     metertype: 'Fascade',
+                                    //     description: s,
+                                    //   ));
+                                    // }else {
+                                    //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
+                                    // }
                                   },
                                   decoration: InputDecoration(
                                     hintText: 'Write Your Text',
@@ -135,120 +189,136 @@ class _GarageState extends State<Garage> {
                         const SizedBox(
                           height: 15,
                         ),
-                        GridView.builder(
-                          itemCount: 1 + (basicInfo.updatedGarage?.basicPhotos?.length??00),
-                          shrinkWrap: true,
-                          padding: const EdgeInsets.all(5),
-                          physics: const NeverScrollableScrollPhysics(),
-                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 4,
-                            crossAxisSpacing: 5.0,
-                            mainAxisSpacing: 5.0,
+
+                        Padding(
+                          padding: const EdgeInsets.only(left: 15),
+                          child: Container(
+                            width: MediaQuery.of(context).size.shortestSide < 600
+                                ? 0.700 * screenWidth
+                                : 0.05 * screenWidth,
+                            child: const CameraModule(
+                              tabName: 'Basics',
+                              sideTabName: 'Garage',
+                            ),
                           ),
-                          itemBuilder: (BuildContext context, int index){
-                            if (index == 0) {
-                              return GestureDetector(
-                                onTap: () async {
-                                  await Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => CameraPage(
-                                        onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
-                                          if (capturedImage != null) {
-                                            APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
-                                            await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
-                                              if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
-                                                if (basicInfo.updatedGarage == null) {
-                                                  basicInfo.setUpdatedGarage(Basicinformation(metertype: 'Garage'));
-                                                }
-                                                if(basicInfo.updatedGarage!.basicPhotos == null){
-                                                  basicInfo.setUpdatedGarage(basicInfo.updatedGarage!.copyWith(basicPhotos: <String>[]));
-                                                }
-                                                basicInfo.setUpdatedGarage(basicInfo.updatedGarage?.copyWith(basicPhotos: List.from([...?basicInfo.updatedGarage?.basicPhotos,uploadFile['file']])));
-                                                basicInfo.upd();
-                                              }
-                                            });
-                                          }
-                                        },
-                                      ),
-                                    ),
-                                  );
-                                },
-                                child: Column(
-                                  children: [
-                                    const Text(
-                                      "Photos",
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.black,
-                                      ),
-                                    ),
-                                    Container(
-                                      height: 85,
-                                      width: 112,
-                                      decoration: BoxDecoration(
-                                        color: AppColors.imagebox,
-                                        borderRadius: BorderRadius.circular(3),
-                                      ),
-                                      child: Image.asset(
-                                        "assets/camera.png",
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            }
-                            print('BASIC PHOTOS LENGTH: ${(basicInfo.updatedGarage?.basicPhotos?.length??0)} ${basicInfo.updatedGarage?.basicPhotos}');
-
-                            if (basicInfo.updatedGarage != null &&
-                                basicInfo.updatedGarage!.basicPhotos != null &&
-                                basicInfo.updatedGarage!.basicPhotos!.isNotEmpty) {
-                              if (basicInfo.updatedGarage!.basicPhotos![index-1].endsWith('.mp4')){
-                                return GestureDetector(
-                                  onTap: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => VideoPlayerWidget(
-                                          videoPath: basicInfo.updatedGarage!.basicPhotos![index - 1],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                  child: Stack(
-                                    alignment: Alignment.center,
-                                    children: [
-                                      VideoPlayerWidget(
-                                        videoPath: basicInfo.updatedGarage!.basicPhotos![index - 1],
-                                      ),
-                                      const Center(
-                                        child: Icon(
-                                          Icons.play_arrow,
-                                          size: 50,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              }
-                              return Container(
-                                padding: const EdgeInsets.all(8.0),
-                                decoration: BoxDecoration(
-                                    border: Border.all(color: Colors.black)
-                                ),
-                                child:
-                                // Container(color: Colors.green,)
-
-                                Image.network(
-                                  basicInfo.updatedGarage!.basicPhotos![index-1],
-                                ),
-                              );
-                            }
-                            return Container(color: Colors.red, child: Text(index.toString()),);
-                          },
                         ),
+
+
+
+                        // GridView.builder(
+                        //   itemCount: 1 + (basicInfo.updatedGarage?.basicPhotos?.length??00),
+                        //   shrinkWrap: true,
+                        //   padding: const EdgeInsets.all(5),
+                        //   physics: const NeverScrollableScrollPhysics(),
+                        //   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        //     crossAxisCount: 4,
+                        //     crossAxisSpacing: 5.0,
+                        //     mainAxisSpacing: 5.0,
+                        //   ),
+                        //   itemBuilder: (BuildContext context, int index){
+                        //     if (index == 0) {
+                        //       return GestureDetector(
+                        //         onTap: () async {
+                        //           await Navigator.push(
+                        //             context,
+                        //             MaterialPageRoute(
+                        //               builder: (context) => CameraPage(
+                        //                 onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
+                        //                   if (capturedImage != null) {
+                        //                     APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
+                        //                     await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
+                        //                       if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
+                        //                         if (basicInfo.updatedGarage == null) {
+                        //                           basicInfo.setUpdatedGarage(Basicinformation(metertype: 'Garage'));
+                        //                         }
+                        //                         if(basicInfo.updatedGarage!.basicPhotos == null){
+                        //                           basicInfo.setUpdatedGarage(basicInfo.updatedGarage!.copyWith(basicPhotos: <String>[]));
+                        //                         }
+                        //                         basicInfo.setUpdatedGarage(basicInfo.updatedGarage?.copyWith(basicPhotos: List.from([...?basicInfo.updatedGarage?.basicPhotos,uploadFile['file']])));
+                        //                         basicInfo.upd();
+                        //                       }
+                        //                     });
+                        //                   }
+                        //                 },
+                        //               ),
+                        //             ),
+                        //           );
+                        //         },
+                        //         child: Column(
+                        //           children: [
+                        //             const Text(
+                        //               "Photos",
+                        //               style: TextStyle(
+                        //                 fontSize: 12,
+                        //                 fontWeight: FontWeight.w600,
+                        //                 color: Colors.black,
+                        //               ),
+                        //             ),
+                        //             Container(
+                        //               height: 85,
+                        //               width: 112,
+                        //               decoration: BoxDecoration(
+                        //                 color: AppColors.imagebox,
+                        //                 borderRadius: BorderRadius.circular(3),
+                        //               ),
+                        //               child: Image.asset(
+                        //                 "assets/camera.png",
+                        //               ),
+                        //             ),
+                        //           ],
+                        //         ),
+                        //       );
+                        //     }
+                        //     print('BASIC PHOTOS LENGTH: ${(basicInfo.updatedGarage?.basicPhotos?.length??0)} ${basicInfo.updatedGarage?.basicPhotos}');
+                        //
+                        //     if (basicInfo.updatedGarage != null &&
+                        //         basicInfo.updatedGarage!.basicPhotos != null &&
+                        //         basicInfo.updatedGarage!.basicPhotos!.isNotEmpty) {
+                        //       if (basicInfo.updatedGarage!.basicPhotos![index-1].endsWith('.mp4')){
+                        //         return GestureDetector(
+                        //           onTap: () {
+                        //             Navigator.push(
+                        //               context,
+                        //               MaterialPageRoute(
+                        //                 builder: (context) => VideoPlayerWidget(
+                        //                   videoPath: basicInfo.updatedGarage!.basicPhotos![index - 1],
+                        //                 ),
+                        //               ),
+                        //             );
+                        //           },
+                        //           child: Stack(
+                        //             alignment: Alignment.center,
+                        //             children: [
+                        //               VideoPlayerWidget(
+                        //                 videoPath: basicInfo.updatedGarage!.basicPhotos![index - 1],
+                        //               ),
+                        //               const Center(
+                        //                 child: Icon(
+                        //                   Icons.play_arrow,
+                        //                   size: 50,
+                        //                   color: Colors.white,
+                        //                 ),
+                        //               ),
+                        //             ],
+                        //           ),
+                        //         );
+                        //       }
+                        //       return Container(
+                        //         padding: const EdgeInsets.all(8.0),
+                        //         decoration: BoxDecoration(
+                        //             border: Border.all(color: Colors.black)
+                        //         ),
+                        //         child:
+                        //         // Container(color: Colors.green,)
+                        //
+                        //         Image.network(
+                        //           basicInfo.updatedGarage!.basicPhotos![index-1],
+                        //         ),
+                        //       );
+                        //     }
+                        //     return Container(color: Colors.red, child: Text(index.toString()),);
+                        //   },
+                        // ),
                       ],
                     );
                 }

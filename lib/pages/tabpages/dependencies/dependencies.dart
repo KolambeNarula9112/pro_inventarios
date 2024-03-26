@@ -30,8 +30,7 @@ class _DependenciesState extends State<Dependencies> {
   @override
   void initState() {
     super.initState();
-    Constants.myLocalDB.put('dependencyphotos',
-        Constants.myLocalDB.get('dependencyphotos') ?? []);
+    Constants.myLocalDB.put('dependencyphotos', Constants.myLocalDB.get('dependencyphotos') ?? []);
     Constants.myLocalDB.put('dependencydescription',
         Constants.myLocalDB.get('dependencydescription') ?? '');
     inspectorController.dependencyDescriptionController.text = Constants.myLocalDB.get('dependencydescription');

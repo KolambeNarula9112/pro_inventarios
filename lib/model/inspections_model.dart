@@ -1,5 +1,3 @@
-import 'package:fabioo/pages/tabpages/basic/basic.dart';
-
 class InspectionModels {
 
   List<Inspection>? inspection;
@@ -41,7 +39,7 @@ class Inspection {
   int? iV;
   String? attachment;
   String? comment;
-  PropertyId? propertyId;
+  final PropertyId propertyId;
 
   Inspection(
       {
@@ -62,7 +60,7 @@ class Inspection {
         this.iV,
         this.attachment,
         this.comment,
-        this.propertyId
+        required this.propertyId
       });
 
   factory Inspection.fromJson(Map<String, dynamic> json) {
@@ -84,7 +82,7 @@ class Inspection {
       iV: json['__v'],
       attachment: json['attachment'],
       comment: json['comment'],
-      propertyId: json['propertyId'] != null ? PropertyId.fromJson(json['propertyId']) : null,
+      propertyId: PropertyId.fromJson(json['propertyId'] ?? {}),
     );
   }
 
@@ -114,10 +112,8 @@ class Inspection {
     data['__v'] = iV;
     data['attachment'] = attachment;
     data['comment'] = comment;
-    if (propertyId != null) {
-      data['propertyId'] = propertyId!.toJson();
-    }
-    return data;
+    data['propertyId'] = propertyId.toJson();
+      return data;
   }
 }
 
@@ -418,10 +414,10 @@ class Basicinformation {
 }
 
 class PropertyId {
-  String? sId;
-  String? uniqueId;
-  Type? type;
-  Purpose? purpose;
+  final String sId;
+  final String uniqueId;
+  final Type type;
+  final Purpose purpose;
   String? area;
   String? furnished;
   int? rooms;
@@ -438,10 +434,10 @@ class PropertyId {
 
   PropertyId(
       {
-        this.sId,
-        this.uniqueId,
-        this.type,
-        this.purpose,
+        required this.sId,
+        required this.uniqueId,
+        required this.type,
+        required this.purpose,
         this.area,
         this.furnished,
         this.rooms,
@@ -456,39 +452,33 @@ class PropertyId {
         this.createdAt,
       });
 
-  PropertyId.fromJson(Map<String, dynamic> json) {
-    sId = json['_id'];
-    uniqueId = json['uniqueId'];
-    type = json['type'] != null
-        ? Type.fromJson(json['type'])
-        : null;
-    purpose = json['purpose'] != null
-        ? Purpose.fromJson(json['purpose'])
-        : null;
-    area = json['area'];
-    furnished = json['furnished'];
-    rooms = json['rooms'];
-    pincode = json['pincode'];
-    city = json['city'];
-    street = json['street'];
-    state = json['state'];
-    neighborhood = json['neighborhood'];
-    complement = json['complement'];
-    roadno = json['roadno'];
-    entityId = json['entityId'];
-    createdAt = json['createdAt'];
+  factory PropertyId.fromJson(Map<String, dynamic> json) {
+    return PropertyId(
+      sId: json['_id'] ?? 'null',
+      uniqueId: json['uniqueId'] ?? 'null',
+      type: Type.fromJson(json['type'] ?? {}),
+      purpose: Purpose.fromJson(json['purpose'] ?? {}),
+      area: json['area'],
+      furnished: json['furnished'],
+      rooms: json['rooms'],
+      pincode: json['pincode'],
+      city: json['city'],
+      street: json['street'],
+      state: json['state'],
+      neighborhood: json['neighborhood'],
+      complement: json['complement'],
+      roadno: json['roadno'],
+      entityId: json['entityId'],
+      createdAt: json['createdAt'],
+    );
   }
 
   Map<String, dynamic> toJson() {
     final  data = <String, dynamic>{};
     data['_id'] = sId;
     data['uniqueId'] = uniqueId;
-    if (type != null) {
-      data['type'] = type!.toJson();
-    }
-    if (purpose != null) {
-      data['purpose'] = purpose!.toJson();
-    }
+    data['type'] = type.toJson();
+    data['purpose'] = purpose.toJson();
     data['area'] = area;
     data['furnished'] = furnished;
     data['rooms'] = rooms;

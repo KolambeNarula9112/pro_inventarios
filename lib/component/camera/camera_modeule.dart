@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'dart:math';
-
 import 'package:camera/camera.dart';
 import 'package:fabioo/component/camera/camera.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
@@ -9,16 +8,16 @@ import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 import 'package:image_picker/image_picker.dart';
-
 import '../../../theme/color.dart';
 
 class CameraModule extends StatefulWidget {
 
-  final String tabName;
+  final String tabName, sideTabName;
 
   const CameraModule({
     super.key,
-    this.tabName = ''
+    this.tabName = '',
+    this.sideTabName = ''
   });
 
   @override
@@ -34,7 +33,6 @@ class CameraModuleState extends State<CameraModule> {
   @override
   void initState() {
     super.initState();
-    // debugPrint('local db1 ${Constants.myLocalDB.get('dependencyphotos')}');
     getPhotos();
   }
 
@@ -44,7 +42,6 @@ class CameraModuleState extends State<CameraModule> {
         if(Constants.myLocalDB.get('dependencyphotos').length > 0) {
           // debugPrint('in if');
           for(var path in Constants.myLocalDB.get('dependencyphotos')) {
-            // debugPrint('in loop ${(Constants.myLocalDB.get('dependencyphotos')).indexOf(path)}');
             capturedFiles.add(XFile(path));
           }
           dataFetched = true;
@@ -55,6 +52,28 @@ class CameraModuleState extends State<CameraModule> {
         }
         break;
       case 'Basics':
+        List items = Constants.myLocalDB.get('basicinformation');
+     //   bool found = false;
+        for(var item in items){
+          if(item['metertype'] == widget.sideTabName) {
+            int index = items.indexOf(item);
+            if(Constants.myLocalDB.get('basicinformation')[index]['basic_photos'] != null) {
+              if(Constants.myLocalDB.get('basicinformation')[index]['basic_photos'].length > 0) {
+                for(var path in   Constants.myLocalDB.get('basicinformation')[index]['basic_photos']) {
+                  capturedFiles.add(XFile(path));
+                }
+              }
+            }
+
+            dataFetched = true;
+            setState(() {});
+
+          }
+          else {
+            dataFetched = true;
+            setState(() {});
+          }
+        }
         break;
       default:
         dataFetched = true;
@@ -170,6 +189,26 @@ class CameraModuleState extends State<CameraModule> {
       Constants.myLocalDB.put('dependencyphotos', capturedFilesForLocalDB);
       break;
     case 'Basics':
+     // Constants.myLocalDB.put('basicinformation', capturedFilesForLocalDB);
+
+
+      List items = Constants.myLocalDB.get('basicinformation');
+      bool found = false;
+      for(var item in items){
+        if(item['metertype'] == widget.sideTabName) {
+          int index = items.indexOf(item);
+          Constants.myLocalDB.get('basicinformation')[index].addAll({
+            'basic_photos': capturedFilesForLocalDB
+          });
+          found = true;
+        }
+      }
+      if(!found) {
+        Constants.myLocalDB.get('basicinformation').add({
+          'metertype': widget.sideTabName,
+          'basic_photos': capturedFilesForLocalDB
+        });
+      }
       break;
     default:
   }
