@@ -8,6 +8,7 @@ import 'package:fabioo/pages/tabpages/basic/updated_basic_information_data.dart'
 import 'package:fabioo/services/apiCalls.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
+import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -25,7 +26,7 @@ class LetterBox extends StatefulWidget {
 
 class _LetterBoxState extends State<LetterBox> {
   final BasicInformationController basicInfo = Get.find<BasicInformationController>();
-  final TextEditingController descriptionsController = TextEditingController();
+  TextEditingController descriptionsController = TextEditingController();
   // Map<String,dynamic> updatedLetterBoxData = {};
 
   // @override
@@ -72,14 +73,36 @@ class _LetterBoxState extends State<LetterBox> {
   //   print('FACADE DATA UPDATED');
   //   print(updatedLetterBoxData);
   // }
+  // store data hive
+  Map basicInfooo = {};
+  Basicinformation basicinformation = Basicinformation();
+
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    if (basicInfo.updatedLetterBox != null && basicInfo.updatedLetterBox!.description != null){
-      descriptionsController.text = basicInfo.updatedLetterBox!.description!;
+
+    basicInfooo.addAll({'metertype': 'LetterBox'});
+    debugPrint('123 ${Constants.myLocalDB.get('basicinformation')}');
+
+    List items = Constants.myLocalDB.get('basicinformation');
+    bool found = false;
+    for(var item in items) {
+      if(item['metertype'] == 'LetterBox') {
+        int index = items.indexOf(item);
+        descriptionsController = TextEditingController(text: Constants.myLocalDB.get('basicinformation')[index]['description']);
+        found = true;
+        break;
+      }
     }
+    if(!found) {
+      descriptionsController = TextEditingController();
+    }
+
+    // if (basicInfo.updatedLetterBox != null && basicInfo.updatedLetterBox!.description != null){
+    //   descriptionsController.text = basicInfo.updatedLetterBox!.description!;
+    // }
 
     basicInfo.fatchToLocalStorage('${basicInfo.updatedLetterBox?.sId}');
    // print('@@savedata${basicInfo.fatchToLocalStorage('${basicInfo.updatedLetterBox?.sId}')}');
@@ -171,7 +194,7 @@ class _LetterBoxState extends State<LetterBox> {
 
             GetBuilder<BasicInformationController>(
                 builder: (bic) {
-                  descriptionsController.text = bic.updatedLetterBox?.description??'';
+                 // descriptionsController.text = bic.updatedLetterBox?.description??'';
                   return
                     Column(
                       children: [
@@ -183,9 +206,7 @@ class _LetterBoxState extends State<LetterBox> {
                                 width: MediaQuery.of(context).size.shortestSide < 600
                                     ? 0.59 * screenWidth
                                     : 0.05 * screenWidth,
-                                height: MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.15 * screenHeight
-                                    : 0.05 * screenHeight,
+
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(
                                     3,
@@ -199,15 +220,42 @@ class _LetterBoxState extends State<LetterBox> {
                                   minLines: 3,
                                   controller: descriptionsController,
                                   onChanged: (s){
-                                    if (basicInfo.updatedLetterBox == null){
-                                      basicInfo.setUpdatedLetterBox(Basicinformation(
-                                        metertype: 'LetterBox',
-                                        description: s,
-                                      ));
-                                    }else {
-                                      basicInfo.setUpdatedLetterBox(basicInfo.updatedLetterBox!.copyWith(description: s));
+                                    basicinformation.description = s;
+                                    basicInfooo.addAll({'description': descriptionsController.text});
+
+                                    List items = Constants.myLocalDB.get('basicinformation');
+                                    bool found = false;
+                                    for(var item in items) {
+                                      if(item['metertype'] == 'LetterBox') {
+                                        int index = items.indexOf(item);
+                                        Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
+                                        found = true;
+                                        break;
+                                      }
                                     }
+                                    if(!found) {
+                                      Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+                                    }
+                                    debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
+                                    // if (basicInfo.updatedFascade == null){
+                                    //   basicInfo.setUpdatedFascade(Basicinformation(
+                                    //     metertype: 'Fascade',
+                                    //     description: s,
+                                    //   ));
+                                    // }else {
+                                    //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
+                                    // }
                                   },
+                                  // onChanged: (s){
+                                  //   if (basicInfo.updatedLetterBox == null){
+                                  //     basicInfo.setUpdatedLetterBox(Basicinformation(
+                                  //       metertype: 'LetterBox',
+                                  //       description: s,
+                                  //     ));
+                                  //   }else {
+                                  //     basicInfo.setUpdatedLetterBox(basicInfo.updatedLetterBox!.copyWith(description: s));
+                                  //   }
+                                  // },
                                   decoration: InputDecoration(
                                     hintText: 'Write Your Text',
                                     hintStyle: TextConstants.subheadingTextStyle1.copyWith(
@@ -230,122 +278,138 @@ class _LetterBoxState extends State<LetterBox> {
                           ),
                         ),
                         const SizedBox(
-                          height: 5,
+                          height: 15,
                         ),
-                        GridView.builder(
-                          itemCount: 1 + (basicInfo.updatedLetterBox?.basicPhotos?.length??00),
-                          shrinkWrap: true,
-                          padding: const EdgeInsets.all(5),
-                          physics: const NeverScrollableScrollPhysics(),
-                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 4,
-                            crossAxisSpacing: 5.0,
-                            mainAxisSpacing: 5.0,
+
+
+                        Padding(
+                          padding: const EdgeInsets.only(left: 15),
+                          child: Container(
+                            width: MediaQuery.of(context).size.shortestSide < 600
+                                ? 0.700 * screenWidth
+                                : 0.05 * screenWidth,
+                            child: const CameraModule(
+                              tabName: 'Basics',
+                              sideTabName: 'LetterBox',
+                            ),
                           ),
-                          itemBuilder: (BuildContext context, int index){
-                            if (index == 0) {
-                              return GestureDetector(
-                                onTap: () async {
-                                  await Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => CameraPage(
-                                        onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
-                                          if (capturedImage != null) {
-                                            APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
-                                            await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
-                                              if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
-                                                if (basicInfo.updatedLetterBox == null) {
-                                                  basicInfo.setUpdatedLetterBox(Basicinformation(metertype: 'LetterBox'));
-                                                }
-                                                if(basicInfo.updatedLetterBox!.basicPhotos == null){
-                                                  basicInfo.setUpdatedLetterBox(basicInfo.updatedLetterBox!.copyWith(basicPhotos: <String>[]));
-                                                }
-                                                basicInfo.setUpdatedLetterBox(basicInfo.updatedLetterBox?.copyWith(basicPhotos: List.from([...?basicInfo.updatedLetterBox?.basicPhotos,uploadFile['file']])));
-                                                basicInfo.upd();
-                                              }
-                                            });
-                                          }
-                                        },
-                                      ),
-                                    ),
-                                  );
-                                },
-                                child: Column(
-                                  children: [
-                                    const Text(
-                                      "Photos",
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.black,
-                                      ),
-                                    ),
-                                    Container(
-                                      height: 85,
-                                      width: 112,
-                                      decoration: BoxDecoration(
-                                        color: AppColors.imagebox,
-                                        borderRadius: BorderRadius.circular(3),
-                                      ),
-                                      child: Image.asset(
-                                        "assets/camera.png",
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            }
-                            print('BASIC PHOTOS LENGTH: ${(basicInfo.updatedLetterBox?.basicPhotos?.length??0)} ${basicInfo.updatedLetterBox?.basicPhotos}');
-
-                            if (basicInfo.updatedLetterBox != null &&
-                                basicInfo.updatedLetterBox!.basicPhotos != null &&
-                                basicInfo.updatedLetterBox!.basicPhotos!.isNotEmpty) {
-                              if (basicInfo.updatedLetterBox!.basicPhotos![index-1].endsWith('.mp4')){
-                                return GestureDetector(
-                                  onTap: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => VideoPlayerWidget(
-                                          videoPath: basicInfo.updatedLetterBox!.basicPhotos![index - 1],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                  child: Stack(
-                                    alignment: Alignment.center,
-                                    children: [
-                                      VideoPlayerWidget(
-                                        videoPath: basicInfo.updatedLetterBox!.basicPhotos![index - 1],
-                                      ),
-                                      const Center(
-                                        child: Icon(
-                                          Icons.play_arrow,
-                                          size: 50,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              }
-                              return Container(
-                                padding: const EdgeInsets.all(8.0),
-                                decoration: BoxDecoration(
-                                    border: Border.all(color: Colors.black)
-                                ),
-                                child:
-                                // Container(color: Colors.green,)
-
-                                Image.network(
-                                  basicInfo.updatedLetterBox!.basicPhotos![index-1],
-                                ),
-                              );
-                            }
-                            return Container(color: Colors.red, child: Text(index.toString()),);
-                          },
                         ),
+
+
+                        // GridView.builder(
+                        //   itemCount: 1 + (basicInfo.updatedLetterBox?.basicPhotos?.length??00),
+                        //   shrinkWrap: true,
+                        //   padding: const EdgeInsets.all(5),
+                        //   physics: const NeverScrollableScrollPhysics(),
+                        //   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        //     crossAxisCount: 4,
+                        //     crossAxisSpacing: 5.0,
+                        //     mainAxisSpacing: 5.0,
+                        //   ),
+                        //   itemBuilder: (BuildContext context, int index){
+                        //     if (index == 0) {
+                        //       return GestureDetector(
+                        //         onTap: () async {
+                        //           await Navigator.push(
+                        //             context,
+                        //             MaterialPageRoute(
+                        //               builder: (context) => CameraPage(
+                        //                 onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
+                        //                   if (capturedImage != null) {
+                        //                     APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
+                        //                     await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
+                        //                       if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
+                        //                         if (basicInfo.updatedLetterBox == null) {
+                        //                           basicInfo.setUpdatedLetterBox(Basicinformation(metertype: 'LetterBox'));
+                        //                         }
+                        //                         if(basicInfo.updatedLetterBox!.basicPhotos == null){
+                        //                           basicInfo.setUpdatedLetterBox(basicInfo.updatedLetterBox!.copyWith(basicPhotos: <String>[]));
+                        //                         }
+                        //                         basicInfo.setUpdatedLetterBox(basicInfo.updatedLetterBox?.copyWith(basicPhotos: List.from([...?basicInfo.updatedLetterBox?.basicPhotos,uploadFile['file']])));
+                        //                         basicInfo.upd();
+                        //                       }
+                        //                     });
+                        //                   }
+                        //                 },
+                        //               ),
+                        //             ),
+                        //           );
+                        //         },
+                        //         child: Column(
+                        //           children: [
+                        //             const Text(
+                        //               "Photos",
+                        //               style: TextStyle(
+                        //                 fontSize: 12,
+                        //                 fontWeight: FontWeight.w600,
+                        //                 color: Colors.black,
+                        //               ),
+                        //             ),
+                        //             Container(
+                        //               height: 85,
+                        //               width: 112,
+                        //               decoration: BoxDecoration(
+                        //                 color: AppColors.imagebox,
+                        //                 borderRadius: BorderRadius.circular(3),
+                        //               ),
+                        //               child: Image.asset(
+                        //                 "assets/camera.png",
+                        //               ),
+                        //             ),
+                        //           ],
+                        //         ),
+                        //       );
+                        //     }
+                        //     print('BASIC PHOTOS LENGTH: ${(basicInfo.updatedLetterBox?.basicPhotos?.length??0)} ${basicInfo.updatedLetterBox?.basicPhotos}');
+                        //
+                        //     if (basicInfo.updatedLetterBox != null &&
+                        //         basicInfo.updatedLetterBox!.basicPhotos != null &&
+                        //         basicInfo.updatedLetterBox!.basicPhotos!.isNotEmpty) {
+                        //       if (basicInfo.updatedLetterBox!.basicPhotos![index-1].endsWith('.mp4')){
+                        //         return GestureDetector(
+                        //           onTap: () {
+                        //             Navigator.push(
+                        //               context,
+                        //               MaterialPageRoute(
+                        //                 builder: (context) => VideoPlayerWidget(
+                        //                   videoPath: basicInfo.updatedLetterBox!.basicPhotos![index - 1],
+                        //                 ),
+                        //               ),
+                        //             );
+                        //           },
+                        //           child: Stack(
+                        //             alignment: Alignment.center,
+                        //             children: [
+                        //               VideoPlayerWidget(
+                        //                 videoPath: basicInfo.updatedLetterBox!.basicPhotos![index - 1],
+                        //               ),
+                        //               const Center(
+                        //                 child: Icon(
+                        //                   Icons.play_arrow,
+                        //                   size: 50,
+                        //                   color: Colors.white,
+                        //                 ),
+                        //               ),
+                        //             ],
+                        //           ),
+                        //         );
+                        //       }
+                        //       return Container(
+                        //         padding: const EdgeInsets.all(8.0),
+                        //         decoration: BoxDecoration(
+                        //             border: Border.all(color: Colors.black)
+                        //         ),
+                        //         child:
+                        //         // Container(color: Colors.green,)
+                        //
+                        //         Image.network(
+                        //           basicInfo.updatedLetterBox!.basicPhotos![index-1],
+                        //         ),
+                        //       );
+                        //     }
+                        //     return Container(color: Colors.red, child: Text(index.toString()),);
+                        //   },
+                        // ),
                       ],
                     );
                 }

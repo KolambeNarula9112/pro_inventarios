@@ -13,8 +13,8 @@ import 'model/login.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Hive.initFlutter();
   Hive.registerAdapter(UserAdapter());
+  await Hive.initFlutter();
   var myLocalDB = await Hive.openBox('myLocalDB');
   runApp(const MyApp());
 }

@@ -84,7 +84,7 @@ class _TabContentState extends State<TabContent>
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
-    basicInfo = widget.inspection.basicinformation!;
+    basicInfo = widget.inspection.basicinformation;
     return DefaultTabController(
       length: 5,
       child: Column(
