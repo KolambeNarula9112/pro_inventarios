@@ -33,7 +33,7 @@ class _InprogressState extends State<Inprogress> {
               child: CircularProgressIndicator(),
             );
           }
-          else if (controller.getInspections()!.isEmpty){
+          else if (controller.getInspections() == null || controller.getInspections()!.isEmpty){
             return const Center(child: Text('No data available'),);
           }
           return ListView.builder(
@@ -277,7 +277,8 @@ class _InprogressState extends State<Inprogress> {
                                           const SizedBox(width: 10),
                                           GestureDetector(
                                             onTap: (){
-                                              Get.to(EditScreen(id: '${progressItem.sId}',));
+                                              controller.setCurrentInspection(progressItem.sId);
+                                              Get.to(EditScreen());
                                               // Get.toNamed(
                                               //     RoutesClass.editscreen);
                                             },
@@ -374,7 +375,8 @@ class _InprogressState extends State<Inprogress> {
                                           const SizedBox(width: 10),
                                           InkWell(
                                             onTap: (){
-                                              inspectionController.updateInspections(
+
+                                              inspectionController.inspectionStatusUpdate(
                                                   context,
                                                   progressItem.sId,
                                                   {
@@ -439,7 +441,7 @@ class _InprogressState extends State<Inprogress> {
                                           const SizedBox(width: 10),
                                           InkWell(
                                             onTap: (){
-                                              inspectionController.updateInspections(
+                                              inspectionController.inspectionStatusUpdate(
                                                   context,
                                                   progressItem.sId,
                                                   {
@@ -487,7 +489,8 @@ class _InprogressState extends State<Inprogress> {
                                           const SizedBox(width: 10),
                                           GestureDetector(
                                             onTap: (){
-                                              Get.to(EditScreen(id: '${progressItem.sId}',));
+                                              controller.setCurrentInspection(progressItem.sId);
+                                              Get.to(EditScreen());
                                             },
                                             child: Container(
                                               width: MediaQuery.of(context)

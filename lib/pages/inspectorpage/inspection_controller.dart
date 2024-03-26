@@ -3,6 +3,7 @@ import 'package:fabioo/services/apiCalls.dart';
 import 'package:fabioo/services/api_path.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+
 class InspectorController extends GetxController {
 
   // TextEditController
@@ -23,9 +24,43 @@ class InspectorController extends GetxController {
   // basicController
   TextEditingController fadeDescriptionsController = TextEditingController();
 
-  InspectionModels? _inspectionModels;
+  InspectionModels? _inspectionData;
   String? inspectionModelError;
   bool inspectionModelLoading = true;
+
+  String? _selectedInspection;
+  String? get selectedInspection => _selectedInspection;
+  void setCurrentInspection(String? s) => _selectedInspection = s;
+  int? get selectedInspectionIndex {
+    if (_selectedInspection == null){
+      return null;
+    }
+    for (int i = 0 ; i < (_inspectionData?.inspection?.length??0) ; i++){
+      if (_inspectionData!.inspection![i].sId == _selectedInspection){
+        return i;
+      }
+    }
+    return null;
+  }
+
+  String? _selectedBasicInfo;
+  String? get selectedBasicInfo => _selectedBasicInfo;
+  void setSelectedBasicInfo(String? s) => _selectedBasicInfo = s;
+  int? get selectedBasicInfoIndex{
+    if (
+    _selectedInspection == null ||
+        _selectedBasicInfo == null ||
+        selectedInspectionIndex == null
+    ){
+      return null;
+    }
+    for (int i = 0 ; i < _inspectionData!.inspection![selectedInspectionIndex!].basicinformation.length ; i++){
+      if(_inspectionData!.inspection![selectedInspectionIndex!].basicinformation[i].sId == _selectedBasicInfo){
+        return i;
+      }
+    }
+    return null;
+  }
 
   int _tabIndex = 0;
   int get tabIndex => _tabIndex;
@@ -35,15 +70,15 @@ class InspectorController extends GetxController {
   }
 
   List<Inspection>? get inProgressInspections {
-    return _inspectionModels?.inspection?.where((element) => element.status == 'Assigned' || element.status == 'Accepted').toList();
+    return _inspectionData?.inspection?.where((element) => element.status == 'Assigned' || element.status == 'Accepted').toList();
   }
 
   List<Inspection>? get finalizedInspections {
-    return _inspectionModels?.inspection?.where((element) => element.status == 'Finalized').toList();
+    return _inspectionData?.inspection?.where((element) => element.status == 'Finalized').toList();
   }
 
   List<Inspection>? get allInspections {
-    return _inspectionModels?.inspection;
+    return _inspectionData?.inspection;
   }
 
   List<Inspection>? getInspections(){
@@ -62,7 +97,7 @@ class InspectorController extends GetxController {
     update();
     dynamic response = await apiCalls.getData(withHeader: true);
     if (response != null){
-      _inspectionModels = InspectionModels.fromJson(response);
+      _inspectionData = InspectionModels.fromJson(response);
       inspectionModelError = null;
       inspectionModelLoading = false;
       update();
@@ -74,7 +109,7 @@ class InspectorController extends GetxController {
     }
   }
 
-  updateInspections(context,id,jsonUpdateData,) async {
+  inspectionStatusUpdate(context,id,jsonUpdateData,) async {
     APICalls apiCalls = APICalls(path: '${APIPath.updateInspections}/$id', body:jsonUpdateData );
     inspectionModelLoading = true;
     update();
@@ -117,6 +152,25 @@ class InspectorController extends GetxController {
     }
   }
 
+  bool updateBasicInfo({required Basicinformation basicInfoData, String? basicInfoId}){
+    bool updated = false;
+    if (_inspectionData != null && _inspectionData!.inspection != null && selectedInspectionIndex != null){
 
+      if (_inspectionData!.inspection![selectedInspectionIndex!].basicinformation == null){
+        _inspectionData!.inspection![selectedInspectionIndex!].basicinformation = <Basicinformation>[basicInfoData];
+        updated = true;
+      }
+
+      if (!updated){
+        if (selectedBasicInfoIndex != null){
+          _inspectionData!.inspection![selectedInspectionIndex!].basicinformation[selectedBasicInfoIndex!] = basicInfoData;
+        } else {
+          _inspectionData!.inspection![selectedInspectionIndex!].basicinformation.add(basicInfoData);
+        }
+        updated = true;
+      }
+    }
+    return updated;
+  }
 
 }

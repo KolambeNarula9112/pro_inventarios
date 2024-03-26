@@ -2,9 +2,13 @@ import 'package:fabioo/model/inspections_model.dart';
 import 'package:fabioo/pages/tabpages/basic/garage.dart';
 import 'package:fabioo/pages/tabpages/basic/gas.dart';
 import 'package:fabioo/pages/tabpages/basic/letter_box.dart';
+import 'package:fabioo/pages/tabpages/basic/updated_basic_information_data.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 
+import '../../inspectorpage/inspection_controller.dart';
 import 'electricity.dart';
 import 'fascade.dart';
 import 'keys.dart';
@@ -13,7 +17,7 @@ import 'water.dart';
 class Basic extends StatefulWidget {
   final List <Basicinformation> basicinformation;
   final String id;
-  const Basic({Key? key,required this.basicinformation,required this.id} ) : super(key: key);
+  const Basic({Key? key, required this.basicinformation, required this.id} ) : super(key: key);
 
   @override
   State<Basic> createState() => _BasicState();
@@ -31,6 +35,10 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
     'Garage'
   ];
   int selectedTabIndex = 0;
+
+  final InspectorController controller = Get.put(InspectorController());
+
+  final BasicInformationController basicInfo = Get.put(BasicInformationController());
 
   @override
   void initState() {
@@ -122,7 +130,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
   }
 
   Widget _buildTab(int index) {
-      double screenWidth = MediaQuery.of(context).size.width;
+    double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
     return InkWell(
       onTap: () {
@@ -132,8 +140,8 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
         padding: const EdgeInsets.only(left: 78),
         child: Container(
           height: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.095 * screenHeight
-                      : 0.05 * screenHeight,
+              ? 0.095 * screenHeight
+              : 0.05 * screenHeight,
           width: 200,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(5),
@@ -179,100 +187,128 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
     );
   }
 
+
+
   Widget _buildTabViewContent(int index) {
+
+    if(widget.basicinformation.any((element) => element.metertype == 'Fascade')){
+      basicInfo.setUpdatedFascade(widget.basicinformation.firstWhere((element) => element.metertype == 'Fascade'));
+    }
+    if(widget.basicinformation.any((element) => element.metertype == 'Keys')){
+      basicInfo.setUpdatedKeys(widget.basicinformation.firstWhere((element) => element.metertype == 'Keys'));
+    }
+    if(widget.basicinformation.any((element) => element.metertype == 'Electricity')){
+      basicInfo.setUpdatedElectricity(widget.basicinformation.firstWhere((element) => element.metertype == 'Electricity'));
+    }
+    if(widget.basicinformation.any((element) => element.metertype == 'Water')){
+      basicInfo.setUpdatedWater(widget.basicinformation.firstWhere((element) => element.metertype == 'Water'));
+    }
+    if(widget.basicinformation.any((element) => element.metertype == 'Gas')){
+      basicInfo.setUpdatedGas(widget.basicinformation.firstWhere((element) => element.metertype == 'Gas'));
+    }
+    if(widget.basicinformation.any((element) => element.metertype == 'LetterBox')){
+      basicInfo.setUpdatedLetterBox(widget.basicinformation.firstWhere((element) => element.metertype == 'LetterBox'));
+    }
+    if(widget.basicinformation.any((element) => element.metertype == 'Garage')){
+      basicInfo.setUpdatedGarage(widget.basicinformation.firstWhere((element) => element.metertype == 'Garage'));
+    }
+
     switch (index) {
       case 0:
-        // Basicinformation facadeList = widget.basicinformation.firstWhere((element) => element.metertype == 'facades');
-        // return Fascade(facadelist : facadeList);
-        Basicinformation? facadeList;
-        for(var element in widget.basicinformation) {
-          if(element.metertype == 'Fascade') {
-            facadeList = element;
-            break;
-          }
-        }
-         return Fascade(facadelist : facadeList, id: widget.id,);
+        //
+        // if (setBasicInfoId('Fascade')){
+        //   controller.setSelectedBasicInfo(controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.firstWhere((element) => element.metertype == 'Fascade').sId);
+        // }
+        return Fascade();
 
       case 1:
-        Basicinformation? keysList;
-        for(var element in widget.basicinformation) {
-          if(element.metertype == 'Keys') {
-            keysList = element;
-            break;
-          }
-        }
-
-        return Keys(keysList: keysList,);
-        widget.basicinformation.where((element) {
-          if(element.metertype == 'keys') {
-            keysList = element;
-            return true;
-          }
-          return false;
-        });
-          return Keys(keysList: keysList,);
-        if(keysList != null){
-        }else{
-          return Keys();
-        }
+        // if (setBasicInfoId('Keys')){
+        //   controller.setSelectedBasicInfo(controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.firstWhere((element) => element.metertype == 'Keys').sId);
+        // }
+        return Keys();
+        // Basicinformation? keysList;
+        // for(var element in widget.basicinformation) {
+        //   if(element.metertype == 'Keys') {
+        //     keysList = element;
+        //     break;
+        //   }
+        // }
+        //
+        // return Keys(keysList: keysList,);
+        // widget.basicinformation.where((element) {
+        //   if(element.metertype == 'keys') {
+        //     keysList = element;
+        //     return true;
+        //   }
+        //   return false;
+        // });
+        //   return Keys(keysList: keysList,);
+        // if(keysList != null){
+        // }else{
+        //   return Keys();
+        // }
       case 2:
-
-        Basicinformation? electricityList;
-        for(var element in widget.basicinformation) {
-          if(element.metertype == 'Electricity') {
-            electricityList = element;
-            break;
-          }
-        }
-        return Electricity(electricityList : electricityList, id: widget.id,);
-
+        // if (setBasicInfoId('Electricity')){
+        //   controller.setSelectedBasicInfo(controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.firstWhere((element) => element.metertype == 'Electricity').sId);
+        // }
+        return Electricity(id: widget.id);
+        // Basicinformation? electricityList;
+        // for(var element in widget.basicinformation) {
+        //   if(element.metertype == 'Electricity') {
+        //     electricityList = element;
+        //     break;
+        //   }
+        // }
+        // return Electricity(electricityList : electricityList, id: widget.id,);
 
       case 3:
-        // Basicinformation waterList = widget.basicinformation.firstWhere((element) => element.metertype == 'water');
+
+        // if (setBasicInfoId('Water')){
+        //   controller.setSelectedBasicInfo(controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.firstWhere((element) => element.metertype == 'Water').sId);
+        // }
+        return Water(id: widget.id);
+        // Basicinformation? waterList;
+        // for(var element in widget.basicinformation) {
+        //   if(element.metertype == 'Water') {
+        //     waterList = element;
+        //     break;
+        //   }
+        // }
         // return Water(waterList: waterList);
-        Basicinformation? waterList;
-        for(var element in widget.basicinformation) {
-          if(element.metertype == 'Water') {
-            waterList = element;
-            break;
-          }
-        }
-        return Water(waterList: waterList);
       case 4:
-        // Basicinformation gasList = widget.basicinformation.firstWhere((element) => element.metertype == 'gas');
+        // if (setBasicInfoId('Gas')){
+        //   controller.setSelectedBasicInfo(controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.firstWhere((element) => element.metertype == 'Gas').sId);
+        // }
+        return Gas(id: widget.id);
+        // Basicinformation? gasList;
+        // for(var element in widget.basicinformation) {
+        //   if(element.metertype == 'Gas') {
+        //     gasList = element;
+        //     break;
+        //   }
+        // }
         // return Gas(gasList: gasList);
-        Basicinformation? gasList;
-        for(var element in widget.basicinformation) {
-          if(element.metertype == 'Gas') {
-            gasList = element;
-            break;
-          }
-        }
-        return Gas(gasList: gasList);
       case 5:
-        // Basicinformation letterBoxList = widget.basicinformation.firstWhere((element) => element.metertype == 'letterBox');
-        // return LetterBox(letterBoxList: letterBoxList);
-        Basicinformation? letterBoxList;
-        for(var element in widget.basicinformation) {
-          if(element.metertype == 'LetterBox') {
-            letterBoxList = element;
-            break;
-          }
-        }
-        return LetterBox(letterBoxList: letterBoxList);
+        // if (setBasicInfoId('LetterBox')){
+        //   controller.setSelectedBasicInfo(controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.firstWhere((element) => element.metertype == 'LetterBox').sId);
+        // }
+        return LetterBox(id: widget.id);
+
       case 6:
-        // Basicinformation garageList = widget.basicinformation.firstWhere((element) => element.metertype == 'garage');
-        // return Garage(garageList: garageList);
-        Basicinformation? garageList;
-        for(var element in widget.basicinformation) {
-          if(element.metertype == 'Garage') {
-            garageList = element;
-            break;
-          }
-        }
-        return Garage(garageList: garageList);
+        // if (setBasicInfoId('Garage')){
+        //   controller.setSelectedBasicInfo(controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.firstWhere((element) => element.metertype == 'Garage').sId);
+        // }
+        return Garage(id: widget.id);
+
       default:
         return Container(color: Colors.red,); // Return an empty container for unknown index
     }
+  }
+
+  bool setBasicInfoId(String tab){
+    return controller.allInspections != null &&
+        controller.selectedInspectionIndex != null &&
+        controller.allInspections![controller.selectedInspectionIndex!].basicinformation != null &&
+        controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.any((element) => element.metertype == tab);
   }
 }

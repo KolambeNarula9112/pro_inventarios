@@ -4,15 +4,19 @@ import 'package:camera/camera.dart';
 import 'package:fabioo/component/camera/camera.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
 import 'package:fabioo/model/inspections_model.dart';
+import 'package:fabioo/pages/tabpages/basic/updated_basic_information_data.dart';
 import 'package:fabioo/services/apiCalls.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 
 import '../../../component/camera/camera_modeule.dart';
 import '../../../theme/color.dart';
 
 class Gas extends StatefulWidget {
-  Basicinformation? gasList;
-  Gas({super.key, this.gasList});
+  // Basicinformation? gasList;
+  final String id;
+  Gas({super.key, required this.id});
 
   @override
   State<Gas> createState() => _GasState();
@@ -22,47 +26,40 @@ class _GasState extends State<Gas> {
   // List<File?> selectedImages = List.filled(7, null);
   // int selectedImageIndex = 0;
 
-  TextEditingController reading1Controller = TextEditingController();
-  TextEditingController reading2Controller = TextEditingController();
-  TextEditingController descriptionsController = TextEditingController();
+  final BasicInformationController basicInfo = Get.find<BasicInformationController>();
+  final TextEditingController reading1Controller = TextEditingController();
+  final TextEditingController reading2Controller = TextEditingController();
+  final TextEditingController descriptionsController = TextEditingController();
 
-  Map<String,dynamic> updatedGasData = {};
+  // Map<String,dynamic> updatedGasData = {};
 
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    updatedGasData = widget.gasList?.toJson()??{};
-    if (widget.gasList == null){
-      if (!updatedGasData.containsKey('metertype')){
-        updatedGasData['metertype'] = 'Gas';
-        updatedGasData['reading1'] = '';
-        updatedGasData['reading2'] = '';
-        updatedGasData['description'] = '';
-        updatedGasData['basic_photos'] = <String>[];
-      }
-      if (!updatedGasData.containsKey('basic_photos')){
-        updatedGasData['basic_photos'] = <String>[];
-      }
 
+    if (basicInfo.updatedGas != null && basicInfo.updatedGas!.reading1 != null && basicInfo.updatedGas!.reading2 != null && basicInfo.updatedGas!.description != null ){
+      reading1Controller.text = basicInfo.updatedGas!.reading1!;
+      reading2Controller.text = basicInfo.updatedGas!.reading2!;
+      descriptionsController.text = basicInfo.updatedGas!.description!;
     }
 
-    // if(widget.electricityList !=null){
-    //   reading1Controller.text = widget.electricityList!.reading1.toString();
-    //   reading2Controller.text = widget.electricityList!.re.toString();
-    //   descriptionsController.text = widget.electricityList!.reading1.toString();
-    // }
-    // else{
-    //   inspectionController.fadeDescriptionsController;
-    // }
+
+    basicInfo.fatchToLocalStorage('${basicInfo.updatedGas?.sId}');
+    basicInfo.upd();
+
   }
+
   @override
   void dispose() {
     // TODO: implement dispose
     super.dispose();
-    print('Dispose FACADE Gas UPDATED');
-    print(updatedGasData);
+    basicInfo.saveToLocalStorage('${basicInfo.updatedGas?.sId}');
+    reading1Controller.dispose();
+    reading2Controller.dispose();
+    descriptionsController.dispose();
+    basicInfo.upd();
   }
 
   @override
@@ -105,304 +102,760 @@ class _GasState extends State<Gas> {
                 )
               ],
             ),
-            const SizedBox(
-              height: 5,
-            ),
-            Row(
-              children: [
-                Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        left: 15,
-                      ),
-                      child: Container(
-                        width: 200,
-                        height: 30,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(
-                            3,
-                          ),
-                          border: Border.all(
-                            color: AppColors.divider,
-                          ),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 5),
-                          child: TextFormField(
-                            controller: reading1Controller,
-                            onChanged: (s){
-                              updatedGasData['reading1'] = s;
-                            },
-                            decoration: InputDecoration(
-                              hintText: 'Write Reading',
-                              hintStyle: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.text.withOpacity(
-                                  0.3,
-                                ),
-                              ),
-                              border: InputBorder.none,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  width: 40,
-                ),
-                Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        left: 15,
-                      ),
-                      child: Container(
-                        width: 200,
-                        height: 30,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(
-                            3,
-                          ),
-                          border: Border.all(
-                            color: AppColors.divider,
-                          ),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 5),
-                          child: TextFormField(
-                            controller: reading2Controller,
-                            onChanged: (s){
-                              updatedGasData['reading2'] = s;
-                            },
-                            decoration: InputDecoration(
-                              hintText: 'ID of Equipment ',
-                              hintStyle: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.text.withOpacity(
-                                  0.3,
-                                ),
-                              ),
-                              border: InputBorder.none,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            Row(
-              children: [
-                Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(left: 15, top: 7),
-                      child: Container(
-                        width: 10,
-                        height: 10,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: AppColors.divider,
-                            width: 1.5,
-                          ),
-                        ),
-                        child: const CircleAvatar(
-                          backgroundColor: AppColors.container,
-                          radius: 5,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        left: 5,
-                        top: 6,
-                      ),
-                      child: Text(
-                        "I was not able to access the equipment",
-                        style: TextStyle(
-                          fontSize: 9,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.text.withOpacity(
-                            0.5,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 15,
-            ),
-            Row(
-              children: [
-                Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        left: 15,
-                      ),
-                      child: Container(
-                        width: 455,
-                        height: 36,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(
-                            3,
-                          ),
-                          border: Border.all(
-                            color: AppColors.divider,
-                          ),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.only(
-                            left: 5,
-                            bottom: 3,
-                          ),
-                          child: TextFormField(
-                            controller: descriptionsController,
-                            onChanged: (s){
-                              updatedGasData['description'] = s;
-                            },
-                            decoration: InputDecoration(
-                              hintText: 'Observation',
-                              hintStyle: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.text.withOpacity(
-                                  0.3,
-                                ),
-                              ),
-                              border: InputBorder.none,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+            // const SizedBox(
+            //   height: 5,
+            // ),
+            // Row(
+            //   children: [
+            //     Column(
+            //       children: [
+            //         Padding(
+            //           padding: const EdgeInsets.only(
+            //             left: 15,
+            //           ),
+            //           child: Container(
+            //             width: 200,
+            //             height: 30,
+            //             decoration: BoxDecoration(
+            //               borderRadius: BorderRadius.circular(
+            //                 3,
+            //               ),
+            //               border: Border.all(
+            //                 color: AppColors.divider,
+            //               ),
+            //             ),
+            //             child: Padding(
+            //               padding: const EdgeInsets.only(left: 5),
+            //               child: TextFormField(
+            //                 controller: reading1Controller,
+            //                 onChanged: (s){
+            //                   updatedGasData['reading1'] = s;
+            //                 },
+            //                 decoration: InputDecoration(
+            //                   hintText: 'Write Reading',
+            //                   hintStyle: TextStyle(
+            //                     fontSize: 12,
+            //                     fontWeight: FontWeight.w400,
+            //                     color: AppColors.text.withOpacity(
+            //                       0.3,
+            //                     ),
+            //                   ),
+            //                   border: InputBorder.none,
+            //                 ),
+            //               ),
+            //             ),
+            //           ),
+            //         ),
+            //       ],
+            //     ),
+            //     const SizedBox(
+            //       width: 40,
+            //     ),
+            //     Column(
+            //       children: [
+            //         Padding(
+            //           padding: const EdgeInsets.only(
+            //             left: 15,
+            //           ),
+            //           child: Container(
+            //             width: 200,
+            //             height: 30,
+            //             decoration: BoxDecoration(
+            //               borderRadius: BorderRadius.circular(
+            //                 3,
+            //               ),
+            //               border: Border.all(
+            //                 color: AppColors.divider,
+            //               ),
+            //             ),
+            //             child: Padding(
+            //               padding: const EdgeInsets.only(left: 5),
+            //               child: TextFormField(
+            //                 controller: reading2Controller,
+            //                 onChanged: (s){
+            //                   updatedGasData['reading2'] = s;
+            //                 },
+            //                 decoration: InputDecoration(
+            //                   hintText: 'ID of Equipment ',
+            //                   hintStyle: TextStyle(
+            //                     fontSize: 12,
+            //                     fontWeight: FontWeight.w400,
+            //                     color: AppColors.text.withOpacity(
+            //                       0.3,
+            //                     ),
+            //                   ),
+            //                   border: InputBorder.none,
+            //                 ),
+            //               ),
+            //             ),
+            //           ),
+            //         ),
+            //       ],
+            //     ),
+            //   ],
+            // ),
+            // Row(
+            //   children: [
+            //     Column(
+            //       children: [
+            //         Padding(
+            //           padding: const EdgeInsets.only(left: 15, top: 7),
+            //           child: Container(
+            //             width: 10,
+            //             height: 10,
+            //             decoration: BoxDecoration(
+            //               shape: BoxShape.circle,
+            //               border: Border.all(
+            //                 color: AppColors.divider,
+            //                 width: 1.5,
+            //               ),
+            //             ),
+            //             child: const CircleAvatar(
+            //               backgroundColor: AppColors.container,
+            //               radius: 5,
+            //             ),
+            //           ),
+            //         ),
+            //       ],
+            //     ),
+            //     Column(
+            //       children: [
+            //         Padding(
+            //           padding: const EdgeInsets.only(
+            //             left: 5,
+            //             top: 6,
+            //           ),
+            //           child: Text(
+            //             "I was not able to access the equipment",
+            //             style: TextStyle(
+            //               fontSize: 9,
+            //               fontWeight: FontWeight.w400,
+            //               color: AppColors.text.withOpacity(
+            //                 0.5,
+            //               ),
+            //             ),
+            //           ),
+            //         ),
+            //       ],
+            //     ),
+            //   ],
+            // ),
+            // const SizedBox(
+            //   height: 15,
+            // ),
+            // Row(
+            //   children: [
+            //     Column(
+            //       children: [
+            //         Padding(
+            //           padding: const EdgeInsets.only(
+            //             left: 15,
+            //           ),
+            //           child: Container(
+            //             width: 455,
+            //             height: 36,
+            //             decoration: BoxDecoration(
+            //               borderRadius: BorderRadius.circular(
+            //                 3,
+            //               ),
+            //               border: Border.all(
+            //                 color: AppColors.divider,
+            //               ),
+            //             ),
+            //             child: Padding(
+            //               padding: const EdgeInsets.only(
+            //                 left: 5,
+            //                 bottom: 3,
+            //               ),
+            //               child: TextFormField(
+            //                 controller: descriptionsController,
+            //                 onChanged: (s){
+            //                   updatedGasData['description'] = s;
+            //                 },
+            //                 decoration: InputDecoration(
+            //                   hintText: 'Observation',
+            //                   hintStyle: TextStyle(
+            //                     fontSize: 12,
+            //                     fontWeight: FontWeight.w400,
+            //                     color: AppColors.text.withOpacity(
+            //                       0.3,
+            //                     ),
+            //                   ),
+            //                   border: InputBorder.none,
+            //                 ),
+            //               ),
+            //             ),
+            //           ),
+            //         ),
+            //       ],
+            //     ),
+            //   ],
+            // ),
             const SizedBox(
               height: 10,
             ),
 
-            GridView.builder(
-              itemCount: updatedGasData['basic_photos'].length + 1,
-              shrinkWrap: true,
-              padding: const EdgeInsets.all(5),
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 4,
-                crossAxisSpacing: 5.0,
-                mainAxisSpacing: 5.0,
-              ),
-              itemBuilder: (BuildContext context, int index){
-                if (index == 0) {
-                  return GestureDetector(
-                    onTap: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => CameraPage(
-                            onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
-                              if (capturedImage != null) {
-                                APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
-                                await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
-                                  if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
-                                    setState(() {
-                                      updatedGasData['basic_photos'].add(uploadFile['file']);
-                                    });
-                                  }
-                                });
+            GetBuilder<BasicInformationController>(
+                builder: (gc) {
+                  reading1Controller.text = gc.updatedGas?.reading1??'';
+                  reading2Controller.text = gc.updatedGas?.reading2??'';
+                  descriptionsController.text = gc.updatedGas?.description??'';
+                  return
+                    Column(
+                      children: [
+                        Row(
+                          children: [
+                            Column(
+                              children: [
+                                Padding(
+                                  padding:  const EdgeInsets.only(
+                                    left: 15,
+                                  ),
+                                  child: Container(
+                                    width: 200,
+                                    height: 30,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(
+                                        3,
+                                      ),
+                                      border: Border.all(
+                                        color: AppColors.divider,
+                                      ),
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(left: 5),
+                                      child: TextFormField(
+                                        controller: reading1Controller,
+                                        onChanged: (s){
+                                          if (basicInfo.updatedGas == null){
+                                            basicInfo.setUpdatedGas(Basicinformation(
+                                              metertype: 'Gas',
+                                              reading1: s,
+                                            ));
+                                          }else {
+                                            basicInfo.setUpdatedGas(basicInfo.updatedGas!.copyWith(reading1: s));
+                                          }
+                                        },
+                                        decoration: InputDecoration(
+                                          hintText: 'Write Reading',
+                                          hintStyle: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppColors.text.withOpacity(
+                                              0.3,
+                                            ),
+                                          ),
+                                          border: InputBorder.none,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(
+                              width: 40,
+                            ),
+                            Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    left: 15,
+                                  ),
+                                  child: Container(
+                                    width: 200,
+                                    height: 30,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(
+                                        3,
+                                      ),
+                                      border: Border.all(
+                                        color: AppColors.divider,
+                                      ),
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(left: 5),
+                                      child: TextFormField(
+                                        controller: reading2Controller,
+                                        onChanged: (s){
+                                          if (basicInfo.updatedGas == null){
+                                            basicInfo.setUpdatedGas(Basicinformation(
+                                              metertype: 'Gas',
+                                              reading2: s,
+                                            ));
+                                          }else {
+                                            basicInfo.setUpdatedGas(basicInfo.updatedGas!.copyWith(reading2: s));
+                                          }
+                                        },
+                                        decoration: InputDecoration(
+                                          hintText: 'ID of Equipment ',
+                                          hintStyle: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppColors.text.withOpacity(
+                                              0.3,
+                                            ),
+                                          ),
+                                          border: InputBorder.none,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 15, top: 7),
+                                  child: Container(
+                                    width: 10,
+                                    height: 10,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: AppColors.divider,
+                                        width: 1.5,
+                                      ),
+                                    ),
+                                    child: const CircleAvatar(
+                                      backgroundColor: AppColors.container,
+                                      radius: 5,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    left: 5,
+                                    top: 6,
+                                  ),
+                                  child: Text(
+                                    "I was not able to access the equipment",
+                                    style: TextStyle(
+                                      fontSize: 9,
+                                      fontWeight: FontWeight.w400,
+                                      color: AppColors.text.withOpacity(
+                                        0.5,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 15  ,
+                        ),
+                        Row(
+                          children: [
+                            Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    left: 15,
+                                  ),
+                                  child: Container(
+                                    width: 455,
+                                    height: 36,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(
+                                        3,
+                                      ),
+                                      border: Border.all(
+                                        color: AppColors.divider,
+                                      ),
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(
+                                        left: 5,
+                                        bottom: 3,
+                                      ),
+                                      child: TextFormField(
+                                        controller: descriptionsController,
+                                        onChanged: (s){
+                                          if (basicInfo.updatedGas == null){
+                                            basicInfo.setUpdatedGas(Basicinformation(
+                                              metertype: 'Gas',
+                                              description: s,
+                                            ));
+                                          }else {
+                                            basicInfo.setUpdatedGas(basicInfo.updatedGas!.copyWith(description: s));
+                                          }
+                                        },
+                                        decoration: InputDecoration(
+                                          hintText: 'Observation',
+                                          hintStyle: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppColors.text.withOpacity(
+                                              0.3,
+                                            ),
+                                          ),
+                                          border: InputBorder.none,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+
+
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        GridView.builder(
+                          itemCount: 1 + (basicInfo.updatedGas?.basicPhotos?.length??00),
+                          shrinkWrap: true,
+                          padding: const EdgeInsets.all(5),
+                          physics: const NeverScrollableScrollPhysics(),
+                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 4,
+                            crossAxisSpacing: 5.0,
+                            mainAxisSpacing: 5.0,
+                          ),
+                          itemBuilder: (BuildContext context, int index){
+                            if (index == 0) {
+                              return GestureDetector(
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => CameraPage(
+                                        onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
+                                          if (capturedImage != null) {
+                                            APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
+                                            await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
+                                              if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
+                                                if (basicInfo.updatedGas == null) {
+                                                  basicInfo.setUpdatedGas(Basicinformation(metertype: 'Gas'));
+                                                }
+                                                if(basicInfo.updatedGas!.basicPhotos == null){
+                                                  basicInfo.setUpdatedGas(basicInfo.updatedGas!.copyWith(basicPhotos: <String>[]));
+                                                }
+                                                basicInfo.setUpdatedGas(basicInfo.updatedGas?.copyWith(basicPhotos: List.from([...?basicInfo.updatedGas?.basicPhotos,uploadFile['file']])));
+                                                basicInfo.upd();
+                                              }
+                                            });
+                                          }
+                                        },
+                                      ),
+                                    ),
+                                  );
+                                },
+                                child: Column(
+                                  children: [
+                                    const Text(
+                                      "Photos",
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                    Container(
+                                      height: 85,
+                                      width: 112,
+                                      decoration: BoxDecoration(
+                                        color: AppColors.imagebox,
+                                        borderRadius: BorderRadius.circular(3),
+                                      ),
+                                      child: Image.asset(
+                                        "assets/camera.png",
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            }
+                            print('BASIC PHOTOS LENGTH: ${(basicInfo.updatedGas?.basicPhotos?.length??0)} ${basicInfo.updatedGas?.basicPhotos}');
+
+                            if (basicInfo.updatedGas != null &&
+                                basicInfo.updatedGas!.basicPhotos != null &&
+                                basicInfo.updatedGas!.basicPhotos!.isNotEmpty) {
+                              if (basicInfo.updatedGas!.basicPhotos![index-1].endsWith('.mp4')){
+                                return GestureDetector(
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => VideoPlayerWidget(
+                                          videoPath: basicInfo.updatedGas!.basicPhotos![index - 1],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  child: Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      VideoPlayerWidget(
+                                        videoPath: basicInfo.updatedGas!.basicPhotos![index - 1],
+                                      ),
+                                      const Center(
+                                        child: Icon(
+                                          Icons.play_arrow,
+                                          size: 50,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
                               }
-                            },
-                          ),
+                              return Container(
+                                padding: const EdgeInsets.all(8.0),
+                                decoration: BoxDecoration(
+                                    border: Border.all(color: Colors.black)
+                                ),
+                                child:
+                                // Container(color: Colors.green,)
+
+                                Image.network(
+                                  basicInfo.updatedGas!.basicPhotos![index-1],
+                                ),
+                              );
+                            }
+                            return Container(color: Colors.red, child: Text(index.toString()),);
+                          },
                         ),
-                      );
-                    },
-                    child: Column(
-                      children: [
-                        const Text(
-                          "Photos",
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.black,
-                          ),
-                        ),
-                        Container(
-                          height: 85,
-                          width: 112,
-                          decoration: BoxDecoration(
-                            color: AppColors.imagebox,
-                            borderRadius: BorderRadius.circular(3),
-                          ),
-                          child: Image.asset(
-                            "assets/camera.png",
-                          ),
-                        ),
+
+
+
+
+
+                        // GridView.builder(
+                        //   itemCount: updatedGasData['basic_photos'].length + 1,
+                        //   shrinkWrap: true,
+                        //   padding: const EdgeInsets.all(5),
+                        //   physics: const NeverScrollableScrollPhysics(),
+                        //   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        //     crossAxisCount: 4,
+                        //     crossAxisSpacing: 5.0,
+                        //     mainAxisSpacing: 5.0,
+                        //   ),
+                        //   itemBuilder: (BuildContext context, int index){
+                        //     if (index == 0) {
+                        //       return GestureDetector(
+                        //         onTap: () async {
+                        //           await Navigator.push(
+                        //             context,
+                        //             MaterialPageRoute(
+                        //               builder: (context) => CameraPage(
+                        //                 onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
+                        //                   if (capturedImage != null) {
+                        //                     APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
+                        //                     await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
+                        //                       if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
+                        //                         setState(() {
+                        //                           updatedGasData['basic_photos'].add(uploadFile['file']);
+                        //                         });
+                        //                       }
+                        //                     });
+                        //                   }
+                        //                 },
+                        //               ),
+                        //             ),
+                        //           );
+                        //         },
+                        //         child: Column(
+                        //           children: [
+                        //             const Text(
+                        //               "Photos",
+                        //               style: TextStyle(
+                        //                 fontSize: 12,
+                        //                 fontWeight: FontWeight.w600,
+                        //                 color: Colors.black,
+                        //               ),
+                        //             ),
+                        //             Container(
+                        //               height: 85,
+                        //               width: 112,
+                        //               decoration: BoxDecoration(
+                        //                 color: AppColors.imagebox,
+                        //                 borderRadius: BorderRadius.circular(3),
+                        //               ),
+                        //               child: Image.asset(
+                        //                 "assets/camera.png",
+                        //               ),
+                        //             ),
+                        //           ],
+                        //         ),
+                        //       );
+                        //     }
+                        //
+                        //     if (updatedGasData['basic_photos'][index-1].endsWith('.mp4')){
+                        //       return GestureDetector(
+                        //         onTap: () {
+                        //           Navigator.push(
+                        //             context,
+                        //             MaterialPageRoute(
+                        //               builder: (context) => VideoPlayerWidget(
+                        //                 videoPath: updatedGasData['basic_photos'][index - 1],
+                        //               ),
+                        //             ),
+                        //           );
+                        //         },
+                        //         child: Stack(
+                        //           alignment: Alignment.center,
+                        //           children: [
+                        //             VideoPlayerWidget(
+                        //               videoPath: updatedGasData['basic_photos'][index - 1],
+                        //             ),
+                        //             const Center(
+                        //               child: Icon(
+                        //                 Icons.play_arrow,
+                        //                 size: 50,
+                        //                 color: Colors.white,
+                        //               ),
+                        //             ),
+                        //           ],
+                        //         ),
+                        //       );
+                        //     }
+                        //     if (!updatedGasData['basic_photos'][index-1].endsWith('.mp4')){
+                        //       return Container(
+                        //         padding: const EdgeInsets.all(8.0),
+                        //         decoration: BoxDecoration(
+                        //             border: Border.all(color: Colors.black)
+                        //         ),
+                        //         child: Image.network(
+                        //           updatedGasData['basic_photos'][index-1],
+                        //         ),
+                        //       );
+                        //     }
+                        //
+                        //     return Container(color: Colors.red, child: Text(index.toString()),);
+                        //
+                        //   },
+                        // ),
                       ],
-                    ),
-                  );
+                    );
                 }
-
-                if (updatedGasData['basic_photos'][index-1].endsWith('.mp4')){
-                  return GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => VideoPlayerWidget(
-                            videoPath: updatedGasData['basic_photos'][index - 1],
-                          ),
-                        ),
-                      );
-                    },
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        VideoPlayerWidget(
-                          videoPath: updatedGasData['basic_photos'][index - 1],
-                        ),
-                        const Center(
-                          child: Icon(
-                            Icons.play_arrow,
-                            size: 50,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }
-                if (!updatedGasData['basic_photos'][index-1].endsWith('.mp4')){
-                  return Container(
-                    padding: const EdgeInsets.all(8.0),
-                    decoration: BoxDecoration(
-                        border: Border.all(color: Colors.black)
-                    ),
-                    child: Image.network(
-                      updatedGasData['basic_photos'][index-1],
-                    ),
-                  );
-                }
-
-                return Container(color: Colors.red, child: Text(index.toString()),);
-
-              },
             ),
+
+
+
+
+
+
+
+            // GridView.builder(
+            //   itemCount: updatedGasData['basic_photos'].length + 1,
+            //   shrinkWrap: true,
+            //   padding: const EdgeInsets.all(5),
+            //   physics: const NeverScrollableScrollPhysics(),
+            //   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            //     crossAxisCount: 4,
+            //     crossAxisSpacing: 5.0,
+            //     mainAxisSpacing: 5.0,
+            //   ),
+            //   itemBuilder: (BuildContext context, int index){
+            //     if (index == 0) {
+            //       return GestureDetector(
+            //         onTap: () async {
+            //           await Navigator.push(
+            //             context,
+            //             MaterialPageRoute(
+            //               builder: (context) => CameraPage(
+            //                 onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
+            //                   if (capturedImage != null) {
+            //                     APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
+            //                     await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
+            //                       if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
+            //                         setState(() {
+            //                           updatedGasData['basic_photos'].add(uploadFile['file']);
+            //                         });
+            //                       }
+            //                     });
+            //                   }
+            //                 },
+            //               ),
+            //             ),
+            //           );
+            //         },
+            //         child: Column(
+            //           children: [
+            //             const Text(
+            //               "Photos",
+            //               style: TextStyle(
+            //                 fontSize: 12,
+            //                 fontWeight: FontWeight.w600,
+            //                 color: Colors.black,
+            //               ),
+            //             ),
+            //             Container(
+            //               height: 85,
+            //               width: 112,
+            //               decoration: BoxDecoration(
+            //                 color: AppColors.imagebox,
+            //                 borderRadius: BorderRadius.circular(3),
+            //               ),
+            //               child: Image.asset(
+            //                 "assets/camera.png",
+            //               ),
+            //             ),
+            //           ],
+            //         ),
+            //       );
+            //     }
+            //
+            //     if (updatedGasData['basic_photos'][index-1].endsWith('.mp4')){
+            //       return GestureDetector(
+            //         onTap: () {
+            //           Navigator.push(
+            //             context,
+            //             MaterialPageRoute(
+            //               builder: (context) => VideoPlayerWidget(
+            //                 videoPath: updatedGasData['basic_photos'][index - 1],
+            //               ),
+            //             ),
+            //           );
+            //         },
+            //         child: Stack(
+            //           alignment: Alignment.center,
+            //           children: [
+            //             VideoPlayerWidget(
+            //               videoPath: updatedGasData['basic_photos'][index - 1],
+            //             ),
+            //             const Center(
+            //               child: Icon(
+            //                 Icons.play_arrow,
+            //                 size: 50,
+            //                 color: Colors.white,
+            //               ),
+            //             ),
+            //           ],
+            //         ),
+            //       );
+            //     }
+            //     if (!updatedGasData['basic_photos'][index-1].endsWith('.mp4')){
+            //       return Container(
+            //         padding: const EdgeInsets.all(8.0),
+            //         decoration: BoxDecoration(
+            //             border: Border.all(color: Colors.black)
+            //         ),
+            //         child: Image.network(
+            //           updatedGasData['basic_photos'][index-1],
+            //         ),
+            //       );
+            //     }
+            //
+            //     return Container(color: Colors.red, child: Text(index.toString()),);
+            //
+            //   },
+            // ),
+
 
 
 

@@ -9,8 +9,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 
 class EditScreen extends StatefulWidget {
-  final String id;
-  EditScreen({super.key,required this.id});
+  EditScreen({super.key});
 
   @override
   State<EditScreen> createState() => _EditScreenState();
@@ -28,14 +27,13 @@ class _EditScreenState extends State<EditScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 5, vsync: this);
-    print("idddd ${widget.id}");
   }
 
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
-    inspectionData = inspectionController.allInspections!.firstWhere((element) => element.sId == widget.id);
+    inspectionData = inspectionController.allInspections!.firstWhere((element) => element.sId == inspectionController.selectedInspection);
 
     return Scaffold(
       drawer:  MyDrawer(),
@@ -61,8 +59,5 @@ class _EditScreenState extends State<EditScreen>
       ),
     );
   }
-
-
-
 
 }

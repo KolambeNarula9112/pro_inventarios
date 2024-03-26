@@ -1,3 +1,5 @@
+import 'package:fabioo/pages/tabpages/basic/basic.dart';
+
 class InspectionModels {
 
   List<Inspection>? inspection;
@@ -22,18 +24,18 @@ class InspectionModels {
 }
 
 class Inspection {
-  Surveyor? surveyor;
+  final Surveyor surveyor;
   Accessinformation? accessinformation;
   Accompanyinspection? accompanyinspection;
-  String? sId;
-  String? type;
+  final String sId;
+  final String type;
   String? approvalstatus;
-  String? uniqueId;
+  final String uniqueId;
   bool? isdelete;
-  String? status;
+  final String status;
   List<People>? people;
   String? entityId;
-  List<Basicinformation>? basicinformation;
+  List<Basicinformation> basicinformation = [];
   String? createdAt;
   String? updatedAt;
   int? iV;
@@ -43,72 +45,53 @@ class Inspection {
 
   Inspection(
       {
-        this.surveyor,
+        required this.surveyor,
         this.accessinformation,
         this.accompanyinspection,
-        this.sId,
-        this.type,
+        required this.sId,
+        required this.type,
         this.approvalstatus,
-        this.uniqueId,
+        required this.uniqueId,
         this.isdelete,
-        this.status,
+        required this.status,
         this.people,
         this.entityId,
-        this.basicinformation,
+        required this.basicinformation,
         this.createdAt,
         this.updatedAt,
         this.iV,
         this.attachment,
         this.comment,
-        this.propertyId});
-
-  Inspection.fromJson(Map<String, dynamic> json) {
-    surveyor = json['surveyor'] != null
-        ? Surveyor.fromJson(json['surveyor'])
-        : null;
-    accessinformation = json['accessinformation'] != null
-        ? Accessinformation.fromJson(json['accessinformation'])
-        : null;
-    accompanyinspection = json['accompanyinspection'] != null
-        ? Accompanyinspection.fromJson(json['accompanyinspection'])
-        : null;
-    sId = json['_id'];
-    type = json['type'];
-    approvalstatus = json['approvalstatus'];
-    uniqueId = json['uniqueId'];
-    isdelete = json['isdelete'];
-    status = json['status'];
-    if (json['people'] != null) {
-      people = <People>[];
-      json['people'].forEach((v) {
-        people!.add(People.fromJson(v));
+        this.propertyId
       });
-    }
 
-    entityId = json['entityId'];
-    if (json['basicinformation'] != null) {
-      basicinformation = <Basicinformation>[];
-      json['basicinformation'].forEach((v) {
-        basicinformation!.add(Basicinformation.fromJson(v));
-      });
-    }
-
-    createdAt = json['createdAt'];
-    updatedAt = json['updatedAt'];
-    iV = json['__v'];
-    attachment = json['attachment'];
-    comment = json['comment'];
-    propertyId = json['propertyId'] != null
-        ? PropertyId.fromJson(json['propertyId'])
-        : null;
+  factory Inspection.fromJson(Map<String, dynamic> json) {
+    return Inspection(
+      surveyor: Surveyor.fromJson(json['surveyor'] ?? {}),
+      accessinformation: json['accessinformation'] != null ? Accessinformation.fromJson(json['accessinformation']) : null,
+      accompanyinspection: json['accompanyinspection'] != null ? Accompanyinspection.fromJson(json['accompanyinspection']) : null,
+      sId: json['_id'] ?? 'null',
+      type: json['type'] ?? 'null',
+      approvalstatus: json['approvalstatus'],
+      uniqueId: json['uniqueId'] ?? 'null',
+      isdelete: json['isdelete'],
+      status: json['status'] ?? 'null',
+      people: json['people'] != null ? List<People>.from(json['people'].map((x) => People.fromJson(x))) : null,
+      entityId: json['entityId'],
+      basicinformation: json['basicinformation'] != null ? List<Basicinformation>.from(json['basicinformation'].map((x) => Basicinformation.fromJson(x))) : [],
+      createdAt: json['createdAt'],
+      updatedAt: json['updatedAt'],
+      iV: json['__v'],
+      attachment: json['attachment'],
+      comment: json['comment'],
+      propertyId: json['propertyId'] != null ? PropertyId.fromJson(json['propertyId']) : null,
+    );
   }
 
   Map<String, dynamic> toJson() {
     final  data = <String, dynamic>{};
-    if (surveyor != null) {
-      data['surveyor'] = surveyor!.toJson();
-    }
-    if (accessinformation != null) {
+    data['surveyor'] = surveyor.toJson();
+      if (accessinformation != null) {
       data['accessinformation'] = accessinformation!.toJson();
     }
     if (accompanyinspection != null) {
@@ -124,11 +107,9 @@ class Inspection {
       data['people'] = people!.map((v) => v.toJson()).toList();
     }
     data['entityId'] = entityId;
-    if (basicinformation != null) {
-      data['basicinformation'] =
-          basicinformation!.map((v) => v.toJson()).toList();
-    }
-    data['createdAt'] = createdAt;
+    data['basicinformation'] =
+        basicinformation.map((v) => v.toJson()).toList();
+      data['createdAt'] = createdAt;
     data['updatedAt'] = updatedAt;
     data['__v'] = iV;
     data['attachment'] = attachment;
@@ -382,15 +363,24 @@ class ClientId {
 class Basicinformation {
   String? metertype;
   String? reading1;
+  String? reading2;
+  String? noTableToAccess;
+  String? description;
   List<String>? basicPhotos;
   String? sId;
 
-  Basicinformation({this.metertype, this.reading1, this.basicPhotos, this.sId});
+  Basicinformation({this.metertype, this.reading1,this.reading2,this.noTableToAccess,this.description, this.basicPhotos, this.sId});
 
   Basicinformation.fromJson(Map<String, dynamic> json) {
     metertype = json['metertype'];
     reading1 = json['reading1'];
-    basicPhotos = json['basic_photos'].cast<String>();
+    reading2 = json['reading2'];
+    noTableToAccess = json['notabletoaccess'];
+    description = json['description'];
+    // basicPhotos = json['basic_photos'].cast<String>();
+    basicPhotos = json['basic_photos'] != null
+        ? List<String>.from(json['basic_photos'].map((x) => x.toString()))
+        : null;
     sId = json['_id'];
   }
 
@@ -398,9 +388,32 @@ class Basicinformation {
     final  data = <String, dynamic>{};
     data['metertype'] = metertype;
     data['reading1'] = reading1;
+    data['reading2'] = reading2;
+    data['notabletoaccess'] = noTableToAccess;
+    data['description'] = description;
     data['basic_photos'] = basicPhotos;
     data['_id'] = sId;
     return data;
+  }
+
+  Basicinformation copyWith({
+    String? metertype,
+    String? reading1,
+    String? reading2,
+    String? noTableToAccess,
+    String? description,
+    List<String>? basicPhotos,
+    String? sId,
+  }){
+    return Basicinformation(
+      metertype : metertype??this.metertype,
+      reading1 : reading1??this.reading1,
+      reading2 : reading2??this.reading2,
+      noTableToAccess : noTableToAccess??this.noTableToAccess,
+      description : description??this.description,
+      basicPhotos : basicPhotos??this.basicPhotos,
+      sId : sId??this.sId,
+    );
   }
 }
 

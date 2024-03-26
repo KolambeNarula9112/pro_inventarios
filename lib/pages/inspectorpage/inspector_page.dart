@@ -16,7 +16,7 @@ class Inspector extends StatefulWidget {
 }
 
 class _InspectorState extends State<Inspector> {
-  InspectorController controller = Get.put(InspectorController());
+  final InspectorController controller = Get.put(InspectorController());
   final LocalStorage storage = LocalStorage('my_data');
 
 
@@ -220,7 +220,7 @@ class _InspectorState extends State<Inspector> {
                   ),
                 ],
               ),
-              Expanded( child: Inprogress()),
+              Expanded(child: Inprogress()),
             ],
           ),
         ),
