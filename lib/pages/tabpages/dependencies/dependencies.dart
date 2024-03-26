@@ -247,7 +247,11 @@ class _DependenciesState extends State<Dependencies> {
         width: 0.045 * screenWidth,
         child: FloatingActionButton(
           onPressed: () {
-            nextScreen(context, AddNew(callback: callbackFunction));
+            nextScreen(context, AddNew(
+                title: 'Dependencies',
+                callback: callbackFunction,
+
+            ));
           },
           backgroundColor: AppColors.primary,
           shape: RoundedRectangleBorder(

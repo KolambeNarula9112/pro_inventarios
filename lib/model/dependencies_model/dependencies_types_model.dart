@@ -8,5 +8,6 @@ class DependenciesTypes {
   DependenciesTypes._internal();
 
   List dependencyTypes = [];
+  List dependencyItems = [];
 
 }

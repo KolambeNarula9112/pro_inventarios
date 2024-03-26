@@ -57,6 +57,8 @@ class CameraModuleState extends State<CameraModule> {
       case 'Basics':
         break;
       default:
+        dataFetched = true;
+        setState(() {});
     }
   }
 
