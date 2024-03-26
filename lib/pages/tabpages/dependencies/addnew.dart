@@ -18,6 +18,13 @@ class AddNew extends StatefulWidget {
 
 class _AddNewState extends State<AddNew> {
   String enteredText = '';
+
+  @override
+  void initState() {
+    super.initState();
+    debugPrint('!@#%^& ${DependenciesTypes().dependencyTypes}');
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -93,9 +100,12 @@ class _AddNewState extends State<AddNew> {
                               setState(() {
                                 DependenciesTypes().dependencyTypes[i][DependenciesTypes().dependencyTypes[i].keys.first] =
                                     DependenciesTypes().dependencyTypes[i][DependenciesTypes().dependencyTypes[i].keys.first]! + 1;
-                                Constants.myLocalDB.get('dependencies').add(
-                                  {'name' :'${DependenciesTypes().dependencyTypes[i].keys.first} ${DependenciesTypes().dependencyTypes[i].values.first}'}
-                                );
+                                List depens = Constants.myLocalDB.get('dependencies');
+                                depens.add( {'name' :'${DependenciesTypes().dependencyTypes[i].keys.first} ${DependenciesTypes().dependencyTypes[i].values.first}'});
+                                Constants.myLocalDB.put('dependencies', depens);
+
+                                Constants.myLocalDB.put('DependenciesTypes', DependenciesTypes().dependencyTypes);
+
                                 widget.callback();
                               });
                             },
@@ -112,23 +122,23 @@ class _AddNewState extends State<AddNew> {
                           ),
                           if(DependenciesTypes().dependencyTypes[i].values.first > 0)
                             Positioned(
-                            top: 0,
-                            left: 0,
-                            child: Container(
-                              height: 25,
-                              width: 30,
-                              decoration: const BoxDecoration(
-                                color: Color.fromRGBO(35, 35, 35, 0.15),
-                                border: Border(
+                              top: 0,
+                              left: 0,
+                              child: Container(
+                                height: 25,
+                                width: 30,
+                                decoration: const BoxDecoration(
+                                  color: Color.fromRGBO(35, 35, 35, 0.15),
+                                  border: Border(
                                     top: BorderSide(color: Colors.grey),
                                     left: BorderSide(color: Colors.grey)
+                                  ),
+                                ),
+                                child: Center(
+                                  child: Text(DependenciesTypes().dependencyTypes[i].values.first.toString())
                                 ),
                               ),
-                              child: Center(
-                                  child: Text(DependenciesTypes().dependencyTypes[i].values.first.toString())
-                              ),
                             ),
-                          ),
                           Positioned(
                             top: 0,
                             right: 0,

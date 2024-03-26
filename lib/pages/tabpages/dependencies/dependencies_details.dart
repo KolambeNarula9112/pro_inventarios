@@ -2,6 +2,8 @@ import 'package:fabioo/component/camera/camera_modeule.dart';
 import 'package:fabioo/pages/tabpages/Dependencies/floor.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
+import 'package:fabioo/utility/constants.dart';
+import 'package:fabioo/widgets/screen_navigations.dart';
 import 'package:flutter/material.dart';
 
 class DependenciesDetails extends StatefulWidget {
@@ -26,66 +28,78 @@ class _DependenciesDetailsState extends State<DependenciesDetails> {
             children: [
               Container(
                 color: AppColors.dependency,
+                // width: 180,
                 width: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.235 * screenWidth
                     : 0.05 * screenWidth,
-                height: MediaQuery.of(context).size.shortestSide < 600
-                    ? 1 * screenHeight
-                    : 0.05 * screenHeight,
-                // width: 191,
-                // height: 410,
                 child: ListView(
+                  physics: const NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
                   children: [
-                    ListTile(
-                      contentPadding: const EdgeInsetsDirectional.symmetric(
-                        horizontal: 12,
-                        vertical: -10,
-                      ),
-                      visualDensity: const VisualDensity(
-                        horizontal: 0,
-                        vertical: -4,
-                      ),
-                      title: Text(
-                        'Dependencies',
-                        style: TextConstants.headingTextStyle4.copyWith(
+                    GestureDetector(
+                      onTap: () {
+                      },
+                      child: ListTile(
+                        contentPadding: EdgeInsetsDirectional.symmetric(
+                          horizontal: 0.02 * screenWidth,
+                          vertical: -0.2 * screenHeight,
+                        ),
+                        visualDensity: const VisualDensity(
+                          horizontal: 0,
+                          vertical: -4,
+                        ),
+                        title: Text(
+                          'Dependencies',
+                          style:
+                          TextConstants.headingTextStyle3.copyWith(
+                            fontSize: 0.018 * screenWidth,
                             color: AppColors.white,
-                            fontSize: 0.02 * screenWidth),
-                        // style: TextStyle(
-                        //   color: Colors.white,
-                        //   fontSize: 16,
-                        //   fontWeight: FontWeight.w700,
-                        // ),
-                      ),
-                      trailing: Image.asset(
-                        "assets/navigation.png",
-                        height: 0.2 * screenHeight,
-                        width: 0.025 * screenWidth,
+                          ),
+                        ),
+                        trailing: Image.asset(
+                          "assets/navigation.png",
+                          height: 0.1 * screenHeight,
+                          width: 0.02 * screenWidth,
+                        ),
                       ),
                     ),
                     const Divider(
-                      color: Colors.white,
+                      color: AppColors.white,
                       height: 0,
                     ),
-                    buildDependency('Sale TV'),
-                    Divider(
-                      color: Colors.white.withOpacity(0.5),
-                      height: 0,
-                    ),
-                    buildDependency('Bedroom 2'),
-                    Divider(
-                      color: Colors.white.withOpacity(0.5),
-                      height: 0,
-                    ),
-                    buildDependency('Kitchen'),
-                    Divider(
-                      color: Colors.white.withOpacity(0.5),
-                      height: 0,
-                    ),
-                    buildDependency('Bathroom 1'),
-                    Divider(
-                      color: Colors.white.withOpacity(0.5),
-                      height: 0,
-                    ),
+                    for(int i=0 ;i< Constants.myLocalDB.get('dependencies').length; i++)
+                      Column(
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+
+                            },
+                            child: ListTile(
+                              visualDensity: const VisualDensity(
+                                horizontal: 0,
+                                vertical: -4,
+                              ),
+                              title: Text(
+                                Constants.myLocalDB.get('dependencies')[i]['name'],
+                                style: TextConstants.subheadingTextStyle1
+                                    .copyWith(
+                                    color: AppColors.white,
+                                    fontSize: 0.015 * screenWidth),
+                              ),
+                              trailing: Icon(
+                                Icons.arrow_forward_ios,
+                                size: 0.015 * screenWidth,
+                                color: AppColors.white,
+                              ),
+                            ),
+                          ),
+                          if(i+1 !=  Constants.myLocalDB.get('dependencies').length)
+                            const Divider(
+                              color: AppColors.white,
+                              height: 0,
+                            )
+                        ],
+                      ),
                   ],
                 ),
               ),
@@ -98,24 +112,26 @@ class _DependenciesDetailsState extends State<DependenciesDetails> {
                 height: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.2 * screenHeight
                     : 0.05 * screenHeight,
-                // height: 70,
-                // width: 460,
                 width: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.564 * screenWidth
                     : 0.05 * screenWidth,
-                // color: Colors.red,
 
                 child: Row(
                   children: [
-                    Padding(
-                      padding: EdgeInsets.only(
-                        left: 0.03 * screenWidth,
-                        top: 0.05 * screenHeight,
-                      ),
-                      child: Image.asset(
-                        "assets/backarrow.png",
-                        height: 0.04 * screenHeight,
-                        color: AppColors.text,
+                    GestureDetector(
+                      onTap: () {
+                        popScreen(context);
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          left: 0.03 * screenWidth,
+                          top: 0.05 * screenHeight,
+                        ),
+                        child: Image.asset(
+                          "assets/backarrow.png",
+                          height: 0.04 * screenHeight,
+                          color: AppColors.text,
+                        ),
                       ),
                     ),
                     SizedBox(
@@ -131,10 +147,6 @@ class _DependenciesDetailsState extends State<DependenciesDetails> {
                         style: TextConstants.bodyTextStyle4.copyWith(
                           fontSize: 0.02 * screenWidth,
                         ),
-                        // style: TextStyle(
-                        //   fontSize: 16,
-                        //   fontWeight: FontWeight.w700,
-                        // ),
                       ),
                     ),
                     SizedBox(

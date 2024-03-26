@@ -1,6 +1,5 @@
 import 'package:fabioo/model/dependencies_model/dependencies_types_model.dart';
 import 'package:fabioo/theme/color.dart';
-import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
@@ -54,9 +53,6 @@ class MyPopupContent extends StatelessWidget {
           )
         ],
       ),
-      // actions: [
-      //
-      // ],
     );
   }
 }

@@ -21,7 +21,7 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
     super.initState();
     _controller = VideoPlayerController.file(File(widget.videoPath));
     _initializeVideoPlayerFuture = _controller.initialize();
-    _controller.setLooping(true); // Set looping to true
+    _controller.setLooping(false); // Set looping to true
     _controller.play(); // Start playing the video
   }
 

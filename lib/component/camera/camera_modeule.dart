@@ -13,11 +13,19 @@ import 'package:image_picker/image_picker.dart';
 import '../../../theme/color.dart';
 
 class CameraModule extends StatefulWidget {
+
+  final String tabName;
+
+  const CameraModule({
+    super.key,
+    this.tabName = ''
+  });
+
   @override
-  _CameraModuleState createState() => _CameraModuleState();
+  CameraModuleState createState() => CameraModuleState();
 }
 
-class _CameraModuleState extends State<CameraModule> {
+class CameraModuleState extends State<CameraModule> {
   List<XFile?> capturedFiles = [];
   List capturedFilesForLocalDB = [];
   bool dataFetched = false;
@@ -27,17 +35,28 @@ class _CameraModuleState extends State<CameraModule> {
   void initState() {
     super.initState();
     // debugPrint('local db1 ${Constants.myLocalDB.get('dependencyphotos')}');
-    if(Constants.myLocalDB.get('dependencyphotos').length > 0) {
-      // debugPrint('in if');
-      for(var path in Constants.myLocalDB.get('dependencyphotos')) {
-        // debugPrint('in loop ${(Constants.myLocalDB.get('dependencyphotos')).indexOf(path)}');
-        capturedFiles.add(XFile(path));
-      }
-      dataFetched = true;
-      setState(() {});
-    } else {
-      dataFetched = true;
-      setState(() {});
+    getPhotos();
+  }
+
+  getPhotos() {
+    switch(widget.tabName) {
+      case 'Dependencies':
+        if(Constants.myLocalDB.get('dependencyphotos').length > 0) {
+          // debugPrint('in if');
+          for(var path in Constants.myLocalDB.get('dependencyphotos')) {
+            // debugPrint('in loop ${(Constants.myLocalDB.get('dependencyphotos')).indexOf(path)}');
+            capturedFiles.add(XFile(path));
+          }
+          dataFetched = true;
+          setState(() {});
+        } else {
+          dataFetched = true;
+          setState(() {});
+        }
+        break;
+      case 'Basics':
+        break;
+      default:
     }
   }
 
@@ -143,7 +162,15 @@ class _CameraModuleState extends State<CameraModule> {
   double rightPadding = isFourthColumn ? 1.0 : 0.0;
 
   capturedFilesForLocalDB.add(capturedFiles[index]?.path);
-  Constants.myLocalDB.put('dependencyphotos', capturedFilesForLocalDB);
+
+  switch(widget.tabName) {
+    case 'Dependencies':
+      Constants.myLocalDB.put('dependencyphotos', capturedFilesForLocalDB);
+      break;
+    case 'Basics':
+      break;
+    default:
+  }
 
   return Container(
     padding: EdgeInsets.only(
