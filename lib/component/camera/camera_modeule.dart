@@ -64,16 +64,14 @@ class CameraModuleState extends State<CameraModule> {
                 }
               }
             }
-
-            dataFetched = true;
-            setState(() {});
-
           }
           else {
             dataFetched = true;
             setState(() {});
           }
         }
+        dataFetched = true;
+        setState(() {});
         break;
       default:
         dataFetched = true;

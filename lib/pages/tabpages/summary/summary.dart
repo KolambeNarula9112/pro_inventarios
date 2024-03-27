@@ -1,5 +1,7 @@
+import 'package:fabioo/model/inspections_model.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
+import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'dart:ui' as ui;
 
@@ -11,7 +13,34 @@ class Summary extends StatefulWidget {
 }
 
 class _SummaryState extends State<Summary> {
+  TextEditingController bedRoomController = TextEditingController();
+  TextEditingController livingRoomController = TextEditingController();
+  TextEditingController bathRoomController = TextEditingController();
+  TextEditingController suiteController = TextEditingController();
+  TextEditingController terraceController = TextEditingController();
+  TextEditingController verandaController = TextEditingController();
+
+  Map summaryDetails = {};
+  SummaryTab sm = SummaryTab();
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    Constants.myLocalDB.put('summary', Constants.myLocalDB.get('summary') ??{});
+    var data = Constants.myLocalDB.get('summary');
+    print('dataaa@ ${data}');
+    summaryDetails = data;
+    if (data != null) {
+      bedRoomController = TextEditingController(text: data['bedroom'] ?? '');
+      livingRoomController = TextEditingController(text: data['livingroom'] ?? '');
+      bathRoomController = TextEditingController(text: data['bathroom'] ?? '');
+      suiteController = TextEditingController(text: data['suite'] ?? '');
+      terraceController = TextEditingController(text: data['terrace'] ?? '');
+      verandaController = TextEditingController(text: data['veranda'] ?? '');
+    } else {
+      print('@@@@');
+    }
+  }
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -26,58 +55,7 @@ class _SummaryState extends State<Summary> {
             children: [
               Column(
                 children: [
-                  // Container(
-                  //   // width: 320,
-                  //   width: MediaQuery.of(context).size.shortestSide < 600
-                  //       ? 0.4 * screenWidth
-                  //       : 0.05 * screenWidth,
-                  //   height: MediaQuery.of(context).size.shortestSide < 600
-                  //       ? 0.14 * screenHeight
-                  //       : 0.05 * screenHeight,
-                  //   // height: 60,
-                  //   //color: Colors.green,
-                  //   child: Column(
-                  //     crossAxisAlignment: CrossAxisAlignment.start,
-                  //     children: [
-                  //       Padding(
-                  //         padding: EdgeInsets.only(
-                  //           top: 0.02 * screenHeight,
-                  //           left: 0.02 * screenWidth,
-                  //         ),
-                  //         child: Row(
-                  //           children: [
-                  //             Text(
-                  //               "Bedroom ",
-                  //               style: TextConstants.bodyTextStyle3.copyWith(
-                  //                 fontSize: 0.02 * screenWidth,
-                  //               ),
-                  //               // style: TextStyle(
-                  //               //     fontWeight: FontWeight.w500,
-                  //               //     fontSize: 16,
-                  //               //     color: AppColors.text),
-                  //             ),
-                  //             const Spacer(),
-                  //             Text(
-                  //               "1 ",
-                  //               style: TextConstants.bodyTextStyle2.copyWith(
-                  //                 fontSize: 0.018 * screenWidth,
-                  //               ),
-                  //               // style: TextStyle(
-                  //               //     fontWeight: FontWeight.w500,
-                  //               //     fontSize: 14,
-                  //               //     color: AppColors.text),
-                  //             ),
-                  //           ],
-                  //         ),
-                  //       ),
-                  //       const Divider(
-                  //         color: Colors.black,
-                  //         thickness: 1.0,
-                  //         height: 1,
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
+
                   Container(
                     width: 320,
                     height: 60,
@@ -108,7 +86,15 @@ class _SummaryState extends State<Summary> {
                                 flex: 2,
                                 child: TextFormField(
                                  textDirection: ui.TextDirection.rtl,
-                                  //controller: inspectionController.propertyIdController,
+                                  controller: bedRoomController,
+                                  onChanged: (s){
+                                   sm.bedroom = s;
+                                   summaryDetails.addAll({'bedroom': bedRoomController.text});
+                                   debugPrint('!@# $summaryDetails');
+                                   debugPrint('!@# ${Constants.myLocalDB.get('summary')}');
+                                   Constants.myLocalDB.put('summary', summaryDetails);
+                                  // bool found = false;
+                                  },
                                   decoration: const InputDecoration(
                                     hintText: "",
                                     hintTextDirection: ui.TextDirection.rtl,
@@ -161,7 +147,12 @@ class _SummaryState extends State<Summary> {
                                 flex: 2,
                                 child: TextFormField(
                                   textDirection: ui.TextDirection.rtl,
-                                  //controller: inspectionController.propertyIdController,
+                                  controller: bathRoomController ,
+                                  onChanged: (s){
+                                    sm.bathroom = s;
+                                    summaryDetails.addAll({'bathroom': bathRoomController.text});
+                                    Constants.myLocalDB.put('summary', summaryDetails);
+                                  },
                                   decoration: const InputDecoration(
                                     hintText: "",
                                     hintTextDirection: ui.TextDirection.rtl,
@@ -184,59 +175,6 @@ class _SummaryState extends State<Summary> {
                       ],
                     ),
                   ),
-                  // Container(
-                  //   width: MediaQuery.of(context).size.shortestSide < 600
-                  //       ? 0.4 * screenWidth
-                  //       : 0.05 * screenWidth,
-                  //
-                  //   height: MediaQuery.of(context).size.shortestSide < 600
-                  //       ? 0.14 * screenHeight
-                  //       : 0.05 * screenHeight,
-                  //   //color: Colors.green,
-                  //   child: Column(
-                  //     crossAxisAlignment: CrossAxisAlignment.start,
-                  //     children: [
-                  //       Padding(
-                  //         padding: EdgeInsets.only(
-                  //           top: 0.02 * screenHeight,
-                  //           left: 0.02 * screenWidth,
-                  //         ),
-                  //         child: Row(
-                  //           children: [
-                  //             Text(
-                  //               "Bathroom ",
-                  //               style: TextConstants.bodyTextStyle3.copyWith(
-                  //                 fontSize: 0.02 * screenWidth,
-                  //               ),
-                  //               // style: TextStyle(
-                  //               //     fontWeight: FontWeight.w500,
-                  //               //     fontSize: 16,
-                  //               //     color: AppColors.text),
-                  //             ),
-                  //             const Spacer(),
-                  //             Text(
-                  //               "2 ",
-                  //               // style: TextStyle(
-                  //               //     fontWeight: FontWeight.w500,
-                  //               //     fontSize: 14,
-                  //               //     color: AppColors.text),
-                  //               style: TextConstants.bodyTextStyle2.copyWith(
-                  //                 fontSize: 0.018 * screenWidth,
-                  //               ),
-                  //             ),
-                  //           ],
-                  //         ),
-                  //       ),
-                  //       const Divider(
-                  //         color: Colors.black,
-                  //         thickness: 1.0,
-                  //         height: 1,
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
-                  //type
-
                   Container(
                     width: 320,
                     height: 60,
@@ -267,7 +205,12 @@ class _SummaryState extends State<Summary> {
                                 flex: 2,
                                 child: TextFormField(
                                   textDirection: ui.TextDirection.rtl,
-                                  //controller: inspectionController.propertyIdController,
+                                  controller: terraceController,
+                                  onChanged: (s){
+                                    sm.terrace = s;
+                                    summaryDetails.addAll({'terrace': terraceController.text});
+                                    Constants.myLocalDB.put('summary', summaryDetails);
+                                  },
                                   decoration: const InputDecoration(
                                     hintText: "",
                                     hintTextDirection: ui.TextDirection.rtl,
@@ -290,57 +233,6 @@ class _SummaryState extends State<Summary> {
                       ],
                     ),
                   ),
-                  // Container(
-                  //   width: MediaQuery.of(context).size.shortestSide < 600
-                  //       ? 0.4 * screenWidth
-                  //       : 0.05 * screenWidth,
-                  //   height: MediaQuery.of(context).size.shortestSide < 600
-                  //       ? 0.14 * screenHeight
-                  //       : 0.05 * screenHeight,
-                  //   // height: 60,
-                  //   //color: Colors.green,
-                  //   child: Column(
-                  //     crossAxisAlignment: CrossAxisAlignment.start,
-                  //     children: [
-                  //       Padding(
-                  //         padding: EdgeInsets.only(
-                  //           top: 0.02 * screenHeight,
-                  //           left: 0.02 * screenWidth,
-                  //         ),
-                  //         child: Row(
-                  //           children: [
-                  //             Text(
-                  //               "Terrace ",
-                  //               style: TextConstants.bodyTextStyle3.copyWith(
-                  //                 fontSize: 0.02 * screenWidth,
-                  //               ),
-                  //               // style: TextStyle(
-                  //               //     fontWeight: FontWeight.w500,
-                  //               //     fontSize: 16,
-                  //               //     color: AppColors.text),
-                  //             ),
-                  //             const Spacer(),
-                  //             Text(
-                  //               "3  ",
-                  //               // style: TextStyle(
-                  //               //     fontWeight: FontWeight.w500,
-                  //               //     fontSize: 14,
-                  //               //     color: AppColors.text),
-                  //               style: TextConstants.bodyTextStyle2.copyWith(
-                  //                 fontSize: 0.018 * screenWidth,
-                  //               ),
-                  //             ),
-                  //           ],
-                  //         ),
-                  //       ),
-                  //       const Divider(
-                  //         color: Colors.black,
-                  //         thickness: 1.0,
-                  //         height: 1,
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
                 ],
               ),
               ///////////////////container 3
@@ -429,7 +321,12 @@ class _SummaryState extends State<Summary> {
                                     flex: 2,
                                     child: TextFormField(
                                       textDirection: ui.TextDirection.rtl,
-                                      //controller: inspectionController.propertyIdController,
+                                      controller: livingRoomController,
+                                      onChanged: (s){
+                                        sm.livingroom = s;
+                                        summaryDetails.addAll({'livingroom': livingRoomController.text});
+                                        Constants.myLocalDB.put('summary', summaryDetails);
+                                      },
                                       decoration: const InputDecoration(
                                         hintText: "",
                                         hintTextDirection: ui.TextDirection.rtl,
@@ -452,71 +349,6 @@ class _SummaryState extends State<Summary> {
                           ],
                         ),
                       ),
-                      // Container(
-                      //   width: MediaQuery.of(context).size.shortestSide < 600
-                      //       ? 0.4 * screenWidth
-                      //       : 0.05 * screenWidth,
-                      //   // width: 320,
-                      //   height: MediaQuery.of(context).size.shortestSide < 600
-                      //       ? 0.14 * screenHeight
-                      //       : 0.05 * screenHeight,
-                      //   // height: 60,
-                      //   //color: Colors.green,
-                      //   child: Column(
-                      //     crossAxisAlignment: CrossAxisAlignment.start,
-                      //     children: [
-                      //       Padding(
-                      //         padding: EdgeInsets.only(
-                      //           top: 0.02 * screenHeight,
-                      //           left: 0.02 * screenWidth,
-                      //         ),
-                      //         child: Row(
-                      //           children: [
-                      //             Text(
-                      //               "Living Room ",
-                      //               style: TextConstants.bodyTextStyle3.copyWith(
-                      //                 fontSize: 0.02 * screenWidth,
-                      //               ),
-                      //               // style: TextStyle(
-                      //               //     fontWeight: FontWeight.w500,
-                      //               //     fontSize: 16,
-                      //               //     color: AppColors.text),
-                      //             ),
-                      //             const Spacer(),
-                      //             Text(
-                      //               "2 ",
-                      //               style: TextConstants.bodyTextStyle2.copyWith(
-                      //                 fontSize: 0.018 * screenWidth,
-                      //               ),
-                      //               // style: TextStyle(
-                      //               //     fontWeight: FontWeight.w500,
-                      //               //     fontSize: 14,
-                      //               //     color: AppColors.text),
-                      //             ),
-                      //             // Expanded(
-                      //             //   child: TextFormField(
-                      //             //     decoration: const InputDecoration(
-                      //             //       hintText: "Location",
-                      //             //       hintStyle: TextStyle(
-                      //             //         fontSize: 12,
-                      //             //         fontWeight: FontWeight.w400,
-                      //             //       ),
-                      //             //       border: InputBorder.none,
-                      //             //     ),
-                      //             //   ),
-                      //             // ),
-                      //           ],
-                      //         ),
-                      //       ),
-                      //       const Divider(
-                      //         color: Colors.black,
-                      //         thickness: 1.0,
-                      //         height: 1,
-                      //       ),
-                      //     ],
-                      //   ),
-                      // ),
-                      //Purpose
                       Container(
                         width: 320,
                         height: 60,
@@ -547,7 +379,12 @@ class _SummaryState extends State<Summary> {
                                     flex: 2,
                                     child: TextFormField(
                                       textDirection: ui.TextDirection.rtl,
-                                      //controller: inspectionController.propertyIdController,
+                                      controller: suiteController,
+                                      onChanged: (s){
+                                        sm.suite = s;
+                                        summaryDetails.addAll({'suite': suiteController.text});
+                                        Constants.myLocalDB.put('summary', summaryDetails);
+                                      },
                                       decoration: const InputDecoration(
                                         hintText: "",
                                         hintTextDirection: ui.TextDirection.rtl,
@@ -570,71 +407,6 @@ class _SummaryState extends State<Summary> {
                           ],
                         ),
                       ),
-                      // Container(
-                      //   // width: 320,
-                      //   width: MediaQuery.of(context).size.shortestSide < 600
-                      //       ? 0.4 * screenWidth
-                      //       : 0.05 * screenWidth,
-                      //   // height: 60,
-                      //   height: MediaQuery.of(context).size.shortestSide < 600
-                      //       ? 0.14 * screenHeight
-                      //       : 0.05 * screenHeight,
-                      //   //color: Colors.green,
-                      //   child: Column(
-                      //     crossAxisAlignment: CrossAxisAlignment.start,
-                      //     children: [
-                      //       Padding(
-                      //         padding: EdgeInsets.only(
-                      //           top: 0.02 * screenHeight,
-                      //           left: 0.02 * screenWidth,
-                      //         ),
-                      //         child: Row(
-                      //           children: [
-                      //             Text(
-                      //               "Suite ",
-                      //               style: TextConstants.bodyTextStyle3.copyWith(
-                      //                 fontSize: 0.02 * screenWidth,
-                      //               ),
-                      //               // style: TextStyle(
-                      //               //     fontWeight: FontWeight.w500,
-                      //               //     fontSize: 16,
-                      //               //     color: AppColors.text),
-                      //             ),
-                      //             const Spacer(),
-                      //             Text(
-                      //               "2 ",
-                      //               // style: TextStyle(
-                      //               //     fontWeight: FontWeight.w500,
-                      //               //     fontSize: 14,
-                      //               //     color: AppColors.text),
-                      //               style: TextConstants.bodyTextStyle2.copyWith(
-                      //                 fontSize: 0.018 * screenWidth,
-                      //               ),
-                      //             ),
-                      //             // Expanded(
-                      //             //   child: TextFormField(
-                      //             //     decoration: const InputDecoration(
-                      //             //       hintText: "Location",
-                      //             //       hintStyle: TextStyle(
-                      //             //         fontSize: 12,
-                      //             //         fontWeight: FontWeight.w400,
-                      //             //       ),
-                      //             //       border: InputBorder.none,
-                      //             //     ),
-                      //             //   ),
-                      //             // ),
-                      //           ],
-                      //         ),
-                      //       ),
-                      //       const Divider(
-                      //         color: Colors.black,
-                      //         thickness: 1.0,
-                      //         height: 1,
-                      //       ),
-                      //     ],
-                      //   ),
-                      // ),
-                      //Furnsihed
                       Container(
                         width: 320,
                         height: 60,
@@ -665,7 +437,12 @@ class _SummaryState extends State<Summary> {
                                     flex: 2,
                                     child: TextFormField(
                                       textDirection: ui.TextDirection.rtl,
-                                      //controller: inspectionController.propertyIdController,
+                                      controller: verandaController,
+                                      onChanged: (s){
+                                        sm.veranda = s;
+                                        summaryDetails.addAll({'veranda': verandaController.text});
+                                        Constants.myLocalDB.put('summary', summaryDetails);
+                                      },
                                       decoration: const InputDecoration(
                                         hintText: "",
                                         hintTextDirection: ui.TextDirection.rtl,
@@ -688,67 +465,7 @@ class _SummaryState extends State<Summary> {
                           ],
                         ),
                       ),
-                      // Container(
-                      //   // width: 320,
-                      //   width: MediaQuery.of(context).size.shortestSide < 600
-                      //       ? 0.4 * screenWidth
-                      //       : 0.05 * screenWidth,
-                      //   height: 60,
-                      //   //color: Colors.green,
-                      //   child: Column(
-                      //     crossAxisAlignment: CrossAxisAlignment.start,
-                      //     children: [
-                      //       Padding(
-                      //         padding: EdgeInsets.only(
-                      //           top: 0.02 * screenHeight,
-                      //           left: 0.02 * screenWidth,
-                      //         ),
-                      //         child: Row(
-                      //           children: [
-                      //             Text(
-                      //               "Veranda ",
-                      //               style: TextConstants.bodyTextStyle3.copyWith(
-                      //                 fontSize: 0.02 * screenWidth,
-                      //               ),
-                      //               // style: TextStyle(
-                      //               //     fontWeight: FontWeight.w500,
-                      //               //     fontSize: 16,
-                      //               //     color: AppColors.text),
-                      //             ),
-                      //             const Spacer(),
-                      //             Text(
-                      //               "2 ",
-                      //               style: TextConstants.bodyTextStyle2.copyWith(
-                      //                 fontSize: 0.018 * screenWidth,
-                      //               ),
-                      //               // style: TextStyle(
-                      //               //     fontWeight: FontWeight.w500,
-                      //               //     fontSize: 14,
-                      //               //     color: AppColors.text),
-                      //             ),
-                      //             // Expanded(
-                      //             //   child: TextFormField(
-                      //             //     decoration: const InputDecoration(
-                      //             //       hintText: "Location",
-                      //             //       hintStyle: TextStyle(
-                      //             //         fontSize: 12,
-                      //             //         fontWeight: FontWeight.w400,
-                      //             //       ),
-                      //             //       border: InputBorder.none,
-                      //             //     ),
-                      //             //   ),
-                      //             // ),
-                      //           ],
-                      //         ),
-                      //       ),
-                      //       const Divider(
-                      //         color: Colors.black,
-                      //         thickness: 1.0,
-                      //         height: 1,
-                      //       ),
-                      //     ],
-                      //   ),
-                      // ),
+
                     ],
                   ),
                 ],

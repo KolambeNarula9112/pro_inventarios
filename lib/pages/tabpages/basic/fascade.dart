@@ -33,7 +33,7 @@ class _FascadeState extends State<Fascade> {
   Map basicInfooo = {};
 
   final descFormKey = GlobalKey<FormState>();
-  Basicinformation basicinformation = Basicinformation();
+  Basicinformation basicInformation = Basicinformation();
 
   @override
   void initState() {
@@ -44,13 +44,13 @@ class _FascadeState extends State<Fascade> {
     if(Constants.myLocalDB.get('basicinformation') != null && Constants.myLocalDB.get('basicinformation').isNotEmpty) {
       descriptionController = TextEditingController(text: Constants.myLocalDB.get('basicinformation')[0]['description']);
     }
-    if (basicInfo.updatedFascade != null && basicInfo.updatedFascade!.description != null){
-      descriptionsController.text = basicInfo.updatedFascade!.description!;
-    }
+    // if (basicInfo.updatedFascade != null && basicInfo.updatedFascade!.description != null){
+    //   descriptionsController.text = basicInfo.updatedFascade!.description!;
+    // }
 
-    basicInfo.fatchToLocalStorage('${basicInfo.updatedFascade?.sId}');
+   // basicInfo.fatchToLocalStorage('${basicInfo.updatedFascade?.sId}');
     // print('@@savedata${basicInfo.fatchToLocalStorage('${basicInfo.updatedFascade?.sId}')}');
-    basicInfo.upd();
+  //  basicInfo.upd();
 
   }
 
@@ -60,7 +60,7 @@ class _FascadeState extends State<Fascade> {
     super.dispose();
     basicInfo.saveToLocalStorage('${basicInfo.updatedFascade?.sId}');
     descriptionsController.dispose();
-    basicInfo.upd();
+    // basicInfo.upd();
   }
 
   @override
@@ -96,216 +96,295 @@ class _FascadeState extends State<Fascade> {
                 ],
               ),
             ),
-            GetBuilder<BasicInformationController>(
-                builder: (bic) {
-                  //descriptionsController.text = bic.updatedFascade?.description??'';
-                  return
-                    Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(left: 15),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 477,
-                                height: 73,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(
-                                    3,
-                                  ),
-                                  border: Border.all(
-                                    color: AppColors.divider,
-                                  ),
-                                ),
-                                child: TextFormField(
-                                  maxLines: 4,
-                                  minLines: 3,
-                                  controller: descriptionController,
-                                  onChanged: (s){
-                                    basicinformation.description = s;
-                                    basicInfooo.addAll({'description': descriptionController.text});
+            Padding(
+              padding: const EdgeInsets.only(left: 15),
+              child: Row(
+                children: [
+                  Container(
+                    width: 477,
+                    height: 73,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                        3,
+                      ),
+                      border: Border.all(
+                        color: AppColors.divider,
+                      ),
+                    ),
+                    child: TextFormField(
+                      maxLines: 4,
+                      minLines: 3,
+                      controller: descriptionController,
+                      onChanged: (s){
+                        basicInformation.description = s;
+                        basicInfooo.addAll({'description': descriptionController.text});
 
-                                    List items = Constants.myLocalDB.get('basicinformation');
-                                    bool found = false;
-                                    for(var item in items) {
-                                      if(item['metertype'] == 'Fascade') {
-                                        int index = items.indexOf(item);
-                                        Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
-                                        found = true;
-                                        break;
-                                      }
-                                    }
-                                    if(!found) {
-                                      Constants.myLocalDB.get('basicinformation').add(basicInfooo);
-                                    }
-                                    debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
-                                    // if (basicInfo.updatedFascade == null){
-                                    //   basicInfo.setUpdatedFascade(Basicinformation(
-                                    //     metertype: 'Fascade',
-                                    //     description: s,
-                                    //   ));
-                                    // }else {
-                                    //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
-                                    // }
-                                  },
-                                  decoration: InputDecoration(
-                                    hintText: 'Write Your Text',
-                                    hintStyle: TextStyle(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w400,
-                                      color: AppColors.text.withOpacity(
-                                        0.3,
-                                      ),
-                                    ),
-                                    border: InputBorder.none,
-                                    contentPadding: const EdgeInsets.only(
-                                      left: 10,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
+                        List items = Constants.myLocalDB.get('basicinformation');
+                        bool found = false;
+                        for(var item in items) {
+                          if(item['metertype'] == 'Fascade') {
+                            int index = items.indexOf(item);
+                            Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
+                            found = true;
+                            break;
+                          }
+                        }
+                        if(!found) {
+                          Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+                        }
+                        debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
+                        // if (basicInfo.updatedFascade == null){
+                        //   basicInfo.setUpdatedFascade(Basicinformation(
+                        //     metertype: 'Fascade',
+                        //     description: s,
+                        //   ));
+                        // }else {
+                        //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
+                        // }
+                      },
+                      decoration: InputDecoration(
+                        hintText: 'Write Your Text',
+                        hintStyle: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.text.withOpacity(
+                            0.3,
                           ),
                         ),
-                        const SizedBox(
-                          height: 15,
+                        border: InputBorder.none,
+                        contentPadding: const EdgeInsets.only(
+                          left: 10,
                         ),
-
-
-                        Padding(
-                          padding: const EdgeInsets.only(left: 15),
-                          child: Container(
-                            width: MediaQuery.of(context).size.shortestSide < 600
-                                ? 0.700 * screenWidth
-                                : 0.05 * screenWidth,
-                            child: const CameraModule(
-                              tabName: 'Basics',
-                              sideTabName: 'Fascade',
-                            ),
-                          ),
-                        ),
-
-
-
-
-                        // GridView.builder(
-                        //   itemCount: 1 + (basicInfo.updatedFascade?.basicPhotos?.length??00),
-                        //   shrinkWrap: true,
-                        //   padding: const EdgeInsets.all(5),
-                        //   physics: const NeverScrollableScrollPhysics(),
-                        //   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        //     crossAxisCount: 4,
-                        //     crossAxisSpacing: 5.0,
-                        //     mainAxisSpacing: 5.0,
-                        //   ),
-                        //   itemBuilder: (BuildContext context, int index){
-                        //     if (index == 0) {
-                        //       return GestureDetector(
-                        //         onTap: () async {
-                        //           await Navigator.push(
-                        //             context,
-                        //             MaterialPageRoute(
-                        //               builder: (context) => CameraPage(
-                        //                 onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
-                        //                   if (capturedImage != null) {
-                        //                     APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
-                        //                     await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
-                        //                       if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
-                        //                         if (basicInfo.updatedFascade == null) {
-                        //                           basicInfo.setUpdatedFascade(Basicinformation(metertype: 'Fascade'));
-                        //                         }
-                        //                         if(basicInfo.updatedFascade!.basicPhotos == null){
-                        //                           basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(basicPhotos: <String>[]));
-                        //                         }
-                        //                         basicInfo.setUpdatedFascade(basicInfo.updatedFascade?.copyWith(basicPhotos: List.from([...?basicInfo.updatedFascade?.basicPhotos,uploadFile['file']])));
-                        //                         basicInfo.upd();
-                        //                       }
-                        //                     });
-                        //                   }
-                        //                 },
-                        //               ),
-                        //             ),
-                        //           );
-                        //         },
-                        //         child: Column(
-                        //           children: [
-                        //             const Text(
-                        //               "Photos",
-                        //               style: TextStyle(
-                        //                 fontSize: 12,
-                        //                 fontWeight: FontWeight.w600,
-                        //                 color: Colors.black,
-                        //               ),
-                        //             ),
-                        //             Container(
-                        //               height: 85,
-                        //               width: 112,
-                        //               decoration: BoxDecoration(
-                        //                 color: AppColors.imagebox,
-                        //                 borderRadius: BorderRadius.circular(3),
-                        //               ),
-                        //               child: Image.asset(
-                        //                 "assets/camera.png",
-                        //               ),
-                        //             ),
-                        //           ],
-                        //         ),
-                        //       );
-                        //     }
-                        //     print('BASIC PHOTOS LENGTH: ${(basicInfo.updatedFascade?.basicPhotos?.length??0)} ${basicInfo.updatedFascade?.basicPhotos}');
-                        //
-                        //     if (basicInfo.updatedFascade != null &&
-                        //         basicInfo.updatedFascade!.basicPhotos != null &&
-                        //         basicInfo.updatedFascade!.basicPhotos!.isNotEmpty) {
-                        //       if (basicInfo.updatedFascade!.basicPhotos![index-1].endsWith('.mp4')){
-                        //         return GestureDetector(
-                        //           onTap: () {
-                        //             Navigator.push(
-                        //               context,
-                        //               MaterialPageRoute(
-                        //                 builder: (context) => VideoPlayerWidget(
-                        //                   videoPath: basicInfo.updatedFascade!.basicPhotos![index - 1],
-                        //                 ),
-                        //               ),
-                        //             );
-                        //           },
-                        //           child: Stack(
-                        //             alignment: Alignment.center,
-                        //             children: [
-                        //               VideoPlayerWidget(
-                        //                 videoPath: basicInfo.updatedFascade!.basicPhotos![index - 1],
-                        //               ),
-                        //               const Center(
-                        //                 child: Icon(
-                        //                   Icons.play_arrow,
-                        //                   size: 50,
-                        //                   color: Colors.white,
-                        //                 ),
-                        //               ),
-                        //             ],
-                        //           ),
-                        //         );
-                        //       }
-                        //       return Container(
-                        //         padding: const EdgeInsets.all(8.0),
-                        //         decoration: BoxDecoration(
-                        //             border: Border.all(color: Colors.black)
-                        //         ),
-                        //         child:
-                        //         // Container(color: Colors.green,)
-                        //
-                        //         Image.network(
-                        //           basicInfo.updatedFascade!.basicPhotos![index-1],
-                        //         ),
-                        //       );
-                        //     }
-                        //     return Container(color: Colors.red, child: Text(index.toString()),);
-                        //   },
-                        // ),
-                      ],
-                    );
-                }
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
+            const SizedBox(
+              height: 15,
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 15),
+              child: Container(
+                width: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.700 * screenWidth
+                    : 0.05 * screenWidth,
+                child: const CameraModule(
+                  tabName: 'Basics',
+                  sideTabName: 'Fascade',
+                ),
+              ),
+            ),
+
+            // GetBuilder<BasicInformationController>(
+            //     builder: (bic) {
+            //       //descriptionsController.text = bic.updatedFascade?.description??'';
+            //       return
+            //         Column(
+            //           children: [
+            //             Padding(
+            //               padding: const EdgeInsets.only(left: 15),
+            //               child: Row(
+            //                 children: [
+            //                   Container(
+            //                     width: 477,
+            //                     height: 73,
+            //                     decoration: BoxDecoration(
+            //                       borderRadius: BorderRadius.circular(
+            //                         3,
+            //                       ),
+            //                       border: Border.all(
+            //                         color: AppColors.divider,
+            //                       ),
+            //                     ),
+            //                     child: TextFormField(
+            //                       maxLines: 4,
+            //                       minLines: 3,
+            //                       controller: descriptionController,
+            //                       onChanged: (s){
+            //                         basicinformation.description = s;
+            //                         basicInfooo.addAll({'description': descriptionController.text});
+            //
+            //                         List items = Constants.myLocalDB.get('basicinformation');
+            //                         bool found = false;
+            //                         for(var item in items) {
+            //                           if(item['metertype'] == 'Fascade') {
+            //                             int index = items.indexOf(item);
+            //                             Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
+            //                             found = true;
+            //                             break;
+            //                           }
+            //                         }
+            //                         if(!found) {
+            //                           Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+            //                         }
+            //                         debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
+            //                         // if (basicInfo.updatedFascade == null){
+            //                         //   basicInfo.setUpdatedFascade(Basicinformation(
+            //                         //     metertype: 'Fascade',
+            //                         //     description: s,
+            //                         //   ));
+            //                         // }else {
+            //                         //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
+            //                         // }
+            //                       },
+            //                       decoration: InputDecoration(
+            //                         hintText: 'Write Your Text',
+            //                         hintStyle: TextStyle(
+            //                           fontSize: 10,
+            //                           fontWeight: FontWeight.w400,
+            //                           color: AppColors.text.withOpacity(
+            //                             0.3,
+            //                           ),
+            //                         ),
+            //                         border: InputBorder.none,
+            //                         contentPadding: const EdgeInsets.only(
+            //                           left: 10,
+            //                         ),
+            //                       ),
+            //                     ),
+            //                   ),
+            //                 ],
+            //               ),
+            //             ),
+            //             const SizedBox(
+            //               height: 15,
+            //             ),
+            //             Padding(
+            //               padding: const EdgeInsets.only(left: 15),
+            //               child: Container(
+            //                 width: MediaQuery.of(context).size.shortestSide < 600
+            //                     ? 0.700 * screenWidth
+            //                     : 0.05 * screenWidth,
+            //                 child: const CameraModule(
+            //                   tabName: 'Basics',
+            //                   sideTabName: 'Fascade',
+            //                 ),
+            //               ),
+            //             ),
+            //
+            //
+            //
+            //
+            //             // GridView.builder(
+            //             //   itemCount: 1 + (basicInfo.updatedFascade?.basicPhotos?.length??00),
+            //             //   shrinkWrap: true,
+            //             //   padding: const EdgeInsets.all(5),
+            //             //   physics: const NeverScrollableScrollPhysics(),
+            //             //   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            //             //     crossAxisCount: 4,
+            //             //     crossAxisSpacing: 5.0,
+            //             //     mainAxisSpacing: 5.0,
+            //             //   ),
+            //             //   itemBuilder: (BuildContext context, int index){
+            //             //     if (index == 0) {
+            //             //       return GestureDetector(
+            //             //         onTap: () async {
+            //             //           await Navigator.push(
+            //             //             context,
+            //             //             MaterialPageRoute(
+            //             //               builder: (context) => CameraPage(
+            //             //                 onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
+            //             //                   if (capturedImage != null) {
+            //             //                     APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
+            //             //                     await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
+            //             //                       if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
+            //             //                         if (basicInfo.updatedFascade == null) {
+            //             //                           basicInfo.setUpdatedFascade(Basicinformation(metertype: 'Fascade'));
+            //             //                         }
+            //             //                         if(basicInfo.updatedFascade!.basicPhotos == null){
+            //             //                           basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(basicPhotos: <String>[]));
+            //             //                         }
+            //             //                         basicInfo.setUpdatedFascade(basicInfo.updatedFascade?.copyWith(basicPhotos: List.from([...?basicInfo.updatedFascade?.basicPhotos,uploadFile['file']])));
+            //             //                         basicInfo.upd();
+            //             //                       }
+            //             //                     });
+            //             //                   }
+            //             //                 },
+            //             //               ),
+            //             //             ),
+            //             //           );
+            //             //         },
+            //             //         child: Column(
+            //             //           children: [
+            //             //             const Text(
+            //             //               "Photos",
+            //             //               style: TextStyle(
+            //             //                 fontSize: 12,
+            //             //                 fontWeight: FontWeight.w600,
+            //             //                 color: Colors.black,
+            //             //               ),
+            //             //             ),
+            //             //             Container(
+            //             //               height: 85,
+            //             //               width: 112,
+            //             //               decoration: BoxDecoration(
+            //             //                 color: AppColors.imagebox,
+            //             //                 borderRadius: BorderRadius.circular(3),
+            //             //               ),
+            //             //               child: Image.asset(
+            //             //                 "assets/camera.png",
+            //             //               ),
+            //             //             ),
+            //             //           ],
+            //             //         ),
+            //             //       );
+            //             //     }
+            //             //     print('BASIC PHOTOS LENGTH: ${(basicInfo.updatedFascade?.basicPhotos?.length??0)} ${basicInfo.updatedFascade?.basicPhotos}');
+            //             //
+            //             //     if (basicInfo.updatedFascade != null &&
+            //             //         basicInfo.updatedFascade!.basicPhotos != null &&
+            //             //         basicInfo.updatedFascade!.basicPhotos!.isNotEmpty) {
+            //             //       if (basicInfo.updatedFascade!.basicPhotos![index-1].endsWith('.mp4')){
+            //             //         return GestureDetector(
+            //             //           onTap: () {
+            //             //             Navigator.push(
+            //             //               context,
+            //             //               MaterialPageRoute(
+            //             //                 builder: (context) => VideoPlayerWidget(
+            //             //                   videoPath: basicInfo.updatedFascade!.basicPhotos![index - 1],
+            //             //                 ),
+            //             //               ),
+            //             //             );
+            //             //           },
+            //             //           child: Stack(
+            //             //             alignment: Alignment.center,
+            //             //             children: [
+            //             //               VideoPlayerWidget(
+            //             //                 videoPath: basicInfo.updatedFascade!.basicPhotos![index - 1],
+            //             //               ),
+            //             //               const Center(
+            //             //                 child: Icon(
+            //             //                   Icons.play_arrow,
+            //             //                   size: 50,
+            //             //                   color: Colors.white,
+            //             //                 ),
+            //             //               ),
+            //             //             ],
+            //             //           ),
+            //             //         );
+            //             //       }
+            //             //       return Container(
+            //             //         padding: const EdgeInsets.all(8.0),
+            //             //         decoration: BoxDecoration(
+            //             //             border: Border.all(color: Colors.black)
+            //             //         ),
+            //             //         child:
+            //             //         // Container(color: Colors.green,)
+            //             //
+            //             //         Image.network(
+            //             //           basicInfo.updatedFascade!.basicPhotos![index-1],
+            //             //         ),
+            //             //       );
+            //             //     }
+            //             //     return Container(color: Colors.red, child: Text(index.toString()),);
+            //             //   },
+            //             // ),
+            //           ],
+            //         );
+            //     }
+            // ),
             // SizedBox(
             //   height: MediaQuery.of(context).viewInsets.bottom,
             // ),

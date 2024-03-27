@@ -23,6 +23,7 @@ class InspectionModels {
 
 class Inspection {
   final Surveyor surveyor;
+  final SummaryTab summary;
   Accessinformation? accessinformation;
   Accompanyinspection? accompanyinspection;
   final String sId;
@@ -44,6 +45,7 @@ class Inspection {
   Inspection(
       {
         required this.surveyor,
+        required this.summary,
         this.accessinformation,
         this.accompanyinspection,
         required this.sId,
@@ -66,6 +68,7 @@ class Inspection {
   factory Inspection.fromJson(Map<String, dynamic> json) {
     return Inspection(
       surveyor: Surveyor.fromJson(json['surveyor'] ?? {}),
+      summary: SummaryTab.fromJson(json['summary'] ?? {}),
       accessinformation: json['accessinformation'] != null ? Accessinformation.fromJson(json['accessinformation']) : null,
       accompanyinspection: json['accompanyinspection'] != null ? Accompanyinspection.fromJson(json['accompanyinspection']) : null,
       sId: json['_id'] ?? 'null',
@@ -89,6 +92,7 @@ class Inspection {
   Map<String, dynamic> toJson() {
     final  data = <String, dynamic>{};
     data['surveyor'] = surveyor.toJson();
+    data['summary'] = summary.toJson();
       if (accessinformation != null) {
       data['accessinformation'] = accessinformation!.toJson();
     }
@@ -142,6 +146,46 @@ class Surveyor {
     return data;
   }
 }
+class SummaryTab {
+  String? bedroom;
+  String? livingroom;
+  String? bathroom;
+  String? suite;
+  String? terrace;
+  String? veranda;
+
+  SummaryTab({
+    this.bedroom,
+    this.livingroom,
+    this.bathroom,
+    this.suite,
+    this.terrace,
+    this.veranda,
+  });
+
+  factory SummaryTab.fromJson(Map<String, dynamic> json) {
+    return SummaryTab(
+      bedroom: json['bedroom'] ?? 'null',
+      livingroom: json['livingroom'] ?? 'null',
+      bathroom: json['bathroom'] ?? 'null',
+      suite: json['suite'] ?? 'null',
+      terrace: json['terrace'] ?? 'null',
+      veranda: json['veranda'] ?? 'null',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    data['bedroom'] = bedroom;
+    data['livingroom'] = livingroom;
+    data['bathroom'] = bathroom;
+    data['suite'] = suite;
+    data['terrace'] = terrace;
+    data['veranda'] = veranda;
+    return data;
+  }
+}
+
 class UserId {
   String? id;
   String? name;

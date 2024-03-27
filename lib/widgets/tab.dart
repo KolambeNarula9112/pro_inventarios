@@ -6,6 +6,7 @@ import 'package:fabioo/pages/tabpages/summary/summary.dart';
 import 'package:fabioo/routes.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
+import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -37,6 +38,7 @@ class _TabContentState extends State<TabContent>
         _tabController.animateTo(3);
       }
     });
+    Constants.myLocalDB.put('summary', Constants.myLocalDB.get('summary') ??{});
   }
 
   // void _scrollListener() {

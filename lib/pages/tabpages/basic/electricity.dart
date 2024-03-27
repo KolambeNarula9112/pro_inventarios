@@ -84,7 +84,7 @@ class _ElectricityState extends State<Electricity> {
 
     basicInfo.fatchToLocalStorage('${basicInfo.updatedElectricity?.sId}');
     //print('@@savedata${basicInfo.fatchToLocalStorage('${basicInfo.updatedElectricity?.sId}')}');
-    basicInfo.upd();
+   // basicInfo.upd();
 
 
 
@@ -111,7 +111,7 @@ class _ElectricityState extends State<Electricity> {
     // TODO: implement dispose
     super.dispose();
     basicInfo.saveToLocalStorage('${basicInfo.updatedElectricity?.sId}');
-    basicInfo.upd();
+   // basicInfo.upd();
     reading1Controller.dispose();
     reading2Controller.dispose();
     descriptionsController.dispose();
@@ -159,27 +159,19 @@ class _ElectricityState extends State<Electricity> {
                 )
               ],
             ),
-            const SizedBox(
-              height: 5,
-            ),
+            const SizedBox(height: 5,),
             Row(
               children: [
                 Column(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.only(
-                        left: 15,
-                      ),
+                      padding: const EdgeInsets.only(left: 15,),
                       child: Container(
                         width: 200,
                         height: 30,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(
-                            3,
-                          ),
-                          border: Border.all(
-                            color: AppColors.divider,
-                          ),
+                          borderRadius: BorderRadius.circular(3,),
+                          border: Border.all(color: AppColors.divider,),
                         ),
                         child: Padding(
                           padding: const EdgeInsets.only(left: 5),

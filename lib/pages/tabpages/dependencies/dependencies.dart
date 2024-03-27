@@ -31,11 +31,9 @@ class _DependenciesState extends State<Dependencies> {
   void initState() {
     super.initState();
     Constants.myLocalDB.put('dependencyphotos', Constants.myLocalDB.get('dependencyphotos') ?? []);
-    Constants.myLocalDB.put('dependencydescription',
-        Constants.myLocalDB.get('dependencydescription') ?? '');
+    Constants.myLocalDB.put('dependencydescription', Constants.myLocalDB.get('dependencydescription') ?? '');
     inspectorController.dependencyDescriptionController.text = Constants.myLocalDB.get('dependencydescription');
-    Constants.myLocalDB.put('dependencies',
-        Constants.myLocalDB.get('dependencies') ?? []);
+    Constants.myLocalDB.put('dependencies', Constants.myLocalDB.get('dependencies') ?? []);
     DependenciesTypes().dependencyTypes = Constants.myLocalDB.get('DependenciesTypes') ?? [];
   }
 
