@@ -29,11 +29,11 @@ class GeneralInformation extends StatelessWidget {
     inspectionController.dateController.text =  (inspection.surveyor!.surveyorDate != null)  ? DateFormat('yyyy-MMM-dd').format(DateTime.parse('${inspection.surveyor!.surveyorDate}')) : 'null';
     inspectionController.realTimeController = TextEditingController();
     inspectionController.cepController = TextEditingController();
-    inspectionController.cityController.text = inspection.propertyId!.city.toString();
-    inspectionController.streetNumberController.text = inspection.propertyId!.roadno.toString();
-    inspectionController.stateController.text = inspection.propertyId!.state.toString();
-    inspectionController.neighborhoodController.text = inspection.propertyId!.neighborhood.toString();
-   inspectionController.countryController.text = inspection.surveyor!.userId!.email!;
+    inspectionController.cityController.text = (inspection.propertyId?.city).toString();
+    inspectionController.streetNumberController.text = (inspection.propertyId?.roadno).toString();
+    inspectionController.stateController.text = (inspection.propertyId?.state).toString();
+    inspectionController.neighborhoodController.text = (inspection.propertyId?.neighborhood).toString();
+   inspectionController.countryController.text = (inspection.surveyor?.userId?.email) ?? '' ;
 
 
     return Scaffold(
@@ -397,7 +397,6 @@ class GeneralInformation extends StatelessWidget {
                   ),
                 ],
               ),
-              ///////////////////container 3
               Row(
                 children: [
                   SizedBox(
@@ -538,7 +537,6 @@ class GeneralInformation extends StatelessWidget {
                   ),
                 ],
               ),
-              //Container 3
               Row(
                 children: [
                   Column(

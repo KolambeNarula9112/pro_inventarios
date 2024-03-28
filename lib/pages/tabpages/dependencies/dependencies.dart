@@ -30,7 +30,6 @@ class _DependenciesState extends State<Dependencies> {
   void initState() {
     super.initState();
     inspectorController.dependencyDescriptionController.text = Constants.inspection.dependencyDescription ?? '';
-
   }
 
   callbackFunction() {

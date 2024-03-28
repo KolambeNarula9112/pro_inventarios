@@ -106,7 +106,7 @@ class _LetterBoxState extends State<LetterBox> {
 
     basicInfo.fatchToLocalStorage('${basicInfo.updatedLetterBox?.sId}');
    // print('@@savedata${basicInfo.fatchToLocalStorage('${basicInfo.updatedLetterBox?.sId}')}');
-    basicInfo.upd();
+  //  basicInfo.upd();
 
   }
 
@@ -116,7 +116,7 @@ class _LetterBoxState extends State<LetterBox> {
     super.dispose();
     basicInfo.saveToLocalStorage('${basicInfo.updatedLetterBox?.sId}');
     descriptionsController.dispose();
-    basicInfo.upd();
+   // basicInfo.upd();
   }
 
 
@@ -130,7 +130,7 @@ class _LetterBoxState extends State<LetterBox> {
         child: Column(
           children: [
             Padding(
-            padding: const EdgeInsets.only(left: 15),
+              padding: const EdgeInsets.only(left: 15),
               child: Row(
                 children: [
                   Container(
@@ -189,231 +189,322 @@ class _LetterBoxState extends State<LetterBox> {
             //     ],
             //   ),
             // ),
+            Padding(
+              padding: EdgeInsets.only(left: 0.01 * screenWidth),
+              child: Row(
+                children: [
+                  Container(
+                    width: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.59 * screenWidth
+                        : 0.05 * screenWidth,
 
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                        3,
+                      ),
+                      border: Border.all(
+                        color: AppColors.divider,
+                      ),
+                    ),
+                    child: TextFormField(
+                      maxLines: 4,
+                      minLines: 3,
+                      controller: descriptionsController,
+                      onChanged: (s){
+                        basicinformation.description = s;
+                        basicInfooo.addAll({'description': descriptionsController.text});
 
-
-            GetBuilder<BasicInformationController>(
-                builder: (bic) {
-                 // descriptionsController.text = bic.updatedLetterBox?.description??'';
-                  return
-                    Column(
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(left: 0.01 * screenWidth),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.59 * screenWidth
-                                    : 0.05 * screenWidth,
-
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(
-                                    3,
-                                  ),
-                                  border: Border.all(
-                                    color: AppColors.divider,
-                                  ),
-                                ),
-                                child: TextFormField(
-                                  maxLines: 4,
-                                  minLines: 3,
-                                  controller: descriptionsController,
-                                  onChanged: (s){
-                                    basicinformation.description = s;
-                                    basicInfooo.addAll({'description': descriptionsController.text});
-
-                                    List items = Constants.myLocalDB.get('basicinformation');
-                                    bool found = false;
-                                    for(var item in items) {
-                                      if(item['metertype'] == 'LetterBox') {
-                                        int index = items.indexOf(item);
-                                        Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
-                                        found = true;
-                                        break;
-                                      }
-                                    }
-                                    if(!found) {
-                                      Constants.myLocalDB.get('basicinformation').add(basicInfooo);
-                                    }
-                                    debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
-                                    // if (basicInfo.updatedFascade == null){
-                                    //   basicInfo.setUpdatedFascade(Basicinformation(
-                                    //     metertype: 'Fascade',
-                                    //     description: s,
-                                    //   ));
-                                    // }else {
-                                    //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
-                                    // }
-                                  },
-                                  // onChanged: (s){
-                                  //   if (basicInfo.updatedLetterBox == null){
-                                  //     basicInfo.setUpdatedLetterBox(Basicinformation(
-                                  //       metertype: 'LetterBox',
-                                  //       description: s,
-                                  //     ));
-                                  //   }else {
-                                  //     basicInfo.setUpdatedLetterBox(basicInfo.updatedLetterBox!.copyWith(description: s));
-                                  //   }
-                                  // },
-                                  decoration: InputDecoration(
-                                    hintText: 'Write Your Text',
-                                    hintStyle: TextConstants.subheadingTextStyle1.copyWith(
-                                      fontSize: 10,
-                                      color: AppColors.text.withOpacity(0.3,),
-                                    ),
-                                    border: InputBorder.none,
-                                    contentPadding:  EdgeInsets.only(left: 0.01 *screenWidth,),
-                                  ),
-                                  validator: (value) {
-                                    if (value!.isEmpty) {
-                                      return 'Please enter Descriptions';
-                                    }
-                                    return null;
-                                  },
-                                ),
-
-                              ),
-                            ],
-                          ),
+                        List items = Constants.myLocalDB.get('basicinformation');
+                        bool found = false;
+                        for(var item in items) {
+                          if(item['metertype'] == 'LetterBox') {
+                            int index = items.indexOf(item);
+                            Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
+                            found = true;
+                            break;
+                          }
+                        }
+                        if(!found) {
+                          Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+                        }
+                        debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
+                        // if (basicInfo.updatedFascade == null){
+                        //   basicInfo.setUpdatedFascade(Basicinformation(
+                        //     metertype: 'Fascade',
+                        //     description: s,
+                        //   ));
+                        // }else {
+                        //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
+                        // }
+                      },
+                      // onChanged: (s){
+                      //   if (basicInfo.updatedLetterBox == null){
+                      //     basicInfo.setUpdatedLetterBox(Basicinformation(
+                      //       metertype: 'LetterBox',
+                      //       description: s,
+                      //     ));
+                      //   }else {
+                      //     basicInfo.setUpdatedLetterBox(basicInfo.updatedLetterBox!.copyWith(description: s));
+                      //   }
+                      // },
+                      decoration: InputDecoration(
+                        hintText: 'Write Your Text',
+                        hintStyle: TextConstants.subheadingTextStyle1.copyWith(
+                          fontSize: 10,
+                          color: AppColors.text.withOpacity(0.3,),
                         ),
-                        const SizedBox(
-                          height: 15,
-                        ),
+                        border: InputBorder.none,
+                        contentPadding:  EdgeInsets.only(left: 0.01 *screenWidth,),
+                      ),
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'Please enter Descriptions';
+                        }
+                        return null;
+                      },
+                    ),
 
-
-                        Padding(
-                          padding: const EdgeInsets.only(left: 15),
-                          child: Container(
-                            width: MediaQuery.of(context).size.shortestSide < 600
-                                ? 0.700 * screenWidth
-                                : 0.05 * screenWidth,
-                            child: const CameraModule(
-                              tabName: 'Basics',
-                              sideTabName: 'LetterBox',
-                            ),
-                          ),
-                        ),
-
-
-                        // GridView.builder(
-                        //   itemCount: 1 + (basicInfo.updatedLetterBox?.basicPhotos?.length??00),
-                        //   shrinkWrap: true,
-                        //   padding: const EdgeInsets.all(5),
-                        //   physics: const NeverScrollableScrollPhysics(),
-                        //   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        //     crossAxisCount: 4,
-                        //     crossAxisSpacing: 5.0,
-                        //     mainAxisSpacing: 5.0,
-                        //   ),
-                        //   itemBuilder: (BuildContext context, int index){
-                        //     if (index == 0) {
-                        //       return GestureDetector(
-                        //         onTap: () async {
-                        //           await Navigator.push(
-                        //             context,
-                        //             MaterialPageRoute(
-                        //               builder: (context) => CameraPage(
-                        //                 onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
-                        //                   if (capturedImage != null) {
-                        //                     APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
-                        //                     await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
-                        //                       if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
-                        //                         if (basicInfo.updatedLetterBox == null) {
-                        //                           basicInfo.setUpdatedLetterBox(Basicinformation(metertype: 'LetterBox'));
-                        //                         }
-                        //                         if(basicInfo.updatedLetterBox!.basicPhotos == null){
-                        //                           basicInfo.setUpdatedLetterBox(basicInfo.updatedLetterBox!.copyWith(basicPhotos: <String>[]));
-                        //                         }
-                        //                         basicInfo.setUpdatedLetterBox(basicInfo.updatedLetterBox?.copyWith(basicPhotos: List.from([...?basicInfo.updatedLetterBox?.basicPhotos,uploadFile['file']])));
-                        //                         basicInfo.upd();
-                        //                       }
-                        //                     });
-                        //                   }
-                        //                 },
-                        //               ),
-                        //             ),
-                        //           );
-                        //         },
-                        //         child: Column(
-                        //           children: [
-                        //             const Text(
-                        //               "Photos",
-                        //               style: TextStyle(
-                        //                 fontSize: 12,
-                        //                 fontWeight: FontWeight.w600,
-                        //                 color: Colors.black,
-                        //               ),
-                        //             ),
-                        //             Container(
-                        //               height: 85,
-                        //               width: 112,
-                        //               decoration: BoxDecoration(
-                        //                 color: AppColors.imagebox,
-                        //                 borderRadius: BorderRadius.circular(3),
-                        //               ),
-                        //               child: Image.asset(
-                        //                 "assets/camera.png",
-                        //               ),
-                        //             ),
-                        //           ],
-                        //         ),
-                        //       );
-                        //     }
-                        //     print('BASIC PHOTOS LENGTH: ${(basicInfo.updatedLetterBox?.basicPhotos?.length??0)} ${basicInfo.updatedLetterBox?.basicPhotos}');
-                        //
-                        //     if (basicInfo.updatedLetterBox != null &&
-                        //         basicInfo.updatedLetterBox!.basicPhotos != null &&
-                        //         basicInfo.updatedLetterBox!.basicPhotos!.isNotEmpty) {
-                        //       if (basicInfo.updatedLetterBox!.basicPhotos![index-1].endsWith('.mp4')){
-                        //         return GestureDetector(
-                        //           onTap: () {
-                        //             Navigator.push(
-                        //               context,
-                        //               MaterialPageRoute(
-                        //                 builder: (context) => VideoPlayerWidget(
-                        //                   videoPath: basicInfo.updatedLetterBox!.basicPhotos![index - 1],
-                        //                 ),
-                        //               ),
-                        //             );
-                        //           },
-                        //           child: Stack(
-                        //             alignment: Alignment.center,
-                        //             children: [
-                        //               VideoPlayerWidget(
-                        //                 videoPath: basicInfo.updatedLetterBox!.basicPhotos![index - 1],
-                        //               ),
-                        //               const Center(
-                        //                 child: Icon(
-                        //                   Icons.play_arrow,
-                        //                   size: 50,
-                        //                   color: Colors.white,
-                        //                 ),
-                        //               ),
-                        //             ],
-                        //           ),
-                        //         );
-                        //       }
-                        //       return Container(
-                        //         padding: const EdgeInsets.all(8.0),
-                        //         decoration: BoxDecoration(
-                        //             border: Border.all(color: Colors.black)
-                        //         ),
-                        //         child:
-                        //         // Container(color: Colors.green,)
-                        //
-                        //         Image.network(
-                        //           basicInfo.updatedLetterBox!.basicPhotos![index-1],
-                        //         ),
-                        //       );
-                        //     }
-                        //     return Container(color: Colors.red, child: Text(index.toString()),);
-                        //   },
-                        // ),
-                      ],
-                    );
-                }
+                  ),
+                ],
+              ),
             ),
+            const SizedBox(
+              height: 15,
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 15),
+              child: Container(
+                width: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.700 * screenWidth
+                    : 0.05 * screenWidth,
+                child: const CameraModule(
+                  tabName: 'Basics',
+                  sideTabName: 'LetterBox',
+                ),
+              ),
+            ),
+
+
+            // GetBuilder<BasicInformationController>(
+            //     builder: (bic) {
+            //      // descriptionsController.text = bic.updatedLetterBox?.description??'';
+            //       return
+            //         Column(
+            //           children: [
+            //             Padding(
+            //               padding: EdgeInsets.only(left: 0.01 * screenWidth),
+            //               child: Row(
+            //                 children: [
+            //                   Container(
+            //                     width: MediaQuery.of(context).size.shortestSide < 600
+            //                         ? 0.59 * screenWidth
+            //                         : 0.05 * screenWidth,
+            //
+            //                     decoration: BoxDecoration(
+            //                       borderRadius: BorderRadius.circular(
+            //                         3,
+            //                       ),
+            //                       border: Border.all(
+            //                         color: AppColors.divider,
+            //                       ),
+            //                     ),
+            //                     child: TextFormField(
+            //                       maxLines: 4,
+            //                       minLines: 3,
+            //                       controller: descriptionsController,
+            //                       onChanged: (s){
+            //                         basicinformation.description = s;
+            //                         basicInfooo.addAll({'description': descriptionsController.text});
+            //
+            //                         List items = Constants.myLocalDB.get('basicinformation');
+            //                         bool found = false;
+            //                         for(var item in items) {
+            //                           if(item['metertype'] == 'LetterBox') {
+            //                             int index = items.indexOf(item);
+            //                             Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
+            //                             found = true;
+            //                             break;
+            //                           }
+            //                         }
+            //                         if(!found) {
+            //                           Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+            //                         }
+            //                         debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
+            //                         // if (basicInfo.updatedFascade == null){
+            //                         //   basicInfo.setUpdatedFascade(Basicinformation(
+            //                         //     metertype: 'Fascade',
+            //                         //     description: s,
+            //                         //   ));
+            //                         // }else {
+            //                         //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
+            //                         // }
+            //                       },
+            //                       // onChanged: (s){
+            //                       //   if (basicInfo.updatedLetterBox == null){
+            //                       //     basicInfo.setUpdatedLetterBox(Basicinformation(
+            //                       //       metertype: 'LetterBox',
+            //                       //       description: s,
+            //                       //     ));
+            //                       //   }else {
+            //                       //     basicInfo.setUpdatedLetterBox(basicInfo.updatedLetterBox!.copyWith(description: s));
+            //                       //   }
+            //                       // },
+            //                       decoration: InputDecoration(
+            //                         hintText: 'Write Your Text',
+            //                         hintStyle: TextConstants.subheadingTextStyle1.copyWith(
+            //                           fontSize: 10,
+            //                           color: AppColors.text.withOpacity(0.3,),
+            //                         ),
+            //                         border: InputBorder.none,
+            //                         contentPadding:  EdgeInsets.only(left: 0.01 *screenWidth,),
+            //                       ),
+            //                       validator: (value) {
+            //                         if (value!.isEmpty) {
+            //                           return 'Please enter Descriptions';
+            //                         }
+            //                         return null;
+            //                       },
+            //                     ),
+            //
+            //                   ),
+            //                 ],
+            //               ),
+            //             ),
+            //             const SizedBox(
+            //               height: 15,
+            //             ),
+            //             Padding(
+            //               padding: const EdgeInsets.only(left: 15),
+            //               child: Container(
+            //                 width: MediaQuery.of(context).size.shortestSide < 600
+            //                     ? 0.700 * screenWidth
+            //                     : 0.05 * screenWidth,
+            //                 child: const CameraModule(
+            //                   tabName: 'Basics',
+            //                   sideTabName: 'LetterBox',
+            //                 ),
+            //               ),
+            //             ),
+            //
+            //
+            //             // GridView.builder(
+            //             //   itemCount: 1 + (basicInfo.updatedLetterBox?.basicPhotos?.length??00),
+            //             //   shrinkWrap: true,
+            //             //   padding: const EdgeInsets.all(5),
+            //             //   physics: const NeverScrollableScrollPhysics(),
+            //             //   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            //             //     crossAxisCount: 4,
+            //             //     crossAxisSpacing: 5.0,
+            //             //     mainAxisSpacing: 5.0,
+            //             //   ),
+            //             //   itemBuilder: (BuildContext context, int index){
+            //             //     if (index == 0) {
+            //             //       return GestureDetector(
+            //             //         onTap: () async {
+            //             //           await Navigator.push(
+            //             //             context,
+            //             //             MaterialPageRoute(
+            //             //               builder: (context) => CameraPage(
+            //             //                 onCapture: (XFile? capturedImage, XFile? capturedVideo)async {
+            //             //                   if (capturedImage != null) {
+            //             //                     APICalls apiCalls = APICalls(path: 'upload-file', file: File(capturedImage.path));
+            //             //                     await apiCalls.multipartPostData(multipartBody: {'file' : capturedImage.name}).then((uploadFile) {
+            //             //                       if (uploadFile.containsKey('status') && uploadFile['status'] == 'success'){
+            //             //                         if (basicInfo.updatedLetterBox == null) {
+            //             //                           basicInfo.setUpdatedLetterBox(Basicinformation(metertype: 'LetterBox'));
+            //             //                         }
+            //             //                         if(basicInfo.updatedLetterBox!.basicPhotos == null){
+            //             //                           basicInfo.setUpdatedLetterBox(basicInfo.updatedLetterBox!.copyWith(basicPhotos: <String>[]));
+            //             //                         }
+            //             //                         basicInfo.setUpdatedLetterBox(basicInfo.updatedLetterBox?.copyWith(basicPhotos: List.from([...?basicInfo.updatedLetterBox?.basicPhotos,uploadFile['file']])));
+            //             //                         basicInfo.upd();
+            //             //                       }
+            //             //                     });
+            //             //                   }
+            //             //                 },
+            //             //               ),
+            //             //             ),
+            //             //           );
+            //             //         },
+            //             //         child: Column(
+            //             //           children: [
+            //             //             const Text(
+            //             //               "Photos",
+            //             //               style: TextStyle(
+            //             //                 fontSize: 12,
+            //             //                 fontWeight: FontWeight.w600,
+            //             //                 color: Colors.black,
+            //             //               ),
+            //             //             ),
+            //             //             Container(
+            //             //               height: 85,
+            //             //               width: 112,
+            //             //               decoration: BoxDecoration(
+            //             //                 color: AppColors.imagebox,
+            //             //                 borderRadius: BorderRadius.circular(3),
+            //             //               ),
+            //             //               child: Image.asset(
+            //             //                 "assets/camera.png",
+            //             //               ),
+            //             //             ),
+            //             //           ],
+            //             //         ),
+            //             //       );
+            //             //     }
+            //             //     print('BASIC PHOTOS LENGTH: ${(basicInfo.updatedLetterBox?.basicPhotos?.length??0)} ${basicInfo.updatedLetterBox?.basicPhotos}');
+            //             //
+            //             //     if (basicInfo.updatedLetterBox != null &&
+            //             //         basicInfo.updatedLetterBox!.basicPhotos != null &&
+            //             //         basicInfo.updatedLetterBox!.basicPhotos!.isNotEmpty) {
+            //             //       if (basicInfo.updatedLetterBox!.basicPhotos![index-1].endsWith('.mp4')){
+            //             //         return GestureDetector(
+            //             //           onTap: () {
+            //             //             Navigator.push(
+            //             //               context,
+            //             //               MaterialPageRoute(
+            //             //                 builder: (context) => VideoPlayerWidget(
+            //             //                   videoPath: basicInfo.updatedLetterBox!.basicPhotos![index - 1],
+            //             //                 ),
+            //             //               ),
+            //             //             );
+            //             //           },
+            //             //           child: Stack(
+            //             //             alignment: Alignment.center,
+            //             //             children: [
+            //             //               VideoPlayerWidget(
+            //             //                 videoPath: basicInfo.updatedLetterBox!.basicPhotos![index - 1],
+            //             //               ),
+            //             //               const Center(
+            //             //                 child: Icon(
+            //             //                   Icons.play_arrow,
+            //             //                   size: 50,
+            //             //                   color: Colors.white,
+            //             //                 ),
+            //             //               ),
+            //             //             ],
+            //             //           ),
+            //             //         );
+            //             //       }
+            //             //       return Container(
+            //             //         padding: const EdgeInsets.all(8.0),
+            //             //         decoration: BoxDecoration(
+            //             //             border: Border.all(color: Colors.black)
+            //             //         ),
+            //             //         child:
+            //             //         // Container(color: Colors.green,)
+            //             //
+            //             //         Image.network(
+            //             //           basicInfo.updatedLetterBox!.basicPhotos![index-1],
+            //             //         ),
+            //             //       );
+            //             //     }
+            //             //     return Container(color: Colors.red, child: Text(index.toString()),);
+            //             //   },
+            //             // ),
+            //           ],
+            //         );
+            //     }
+            // ),
 
           ],
         ),

@@ -160,6 +160,46 @@ class Surveyor {
     return data;
   }
 }
+class SummaryTab {
+  String? bedroom;
+  String? livingroom;
+  String? bathroom;
+  String? suite;
+  String? terrace;
+  String? veranda;
+
+  SummaryTab({
+    this.bedroom,
+    this.livingroom,
+    this.bathroom,
+    this.suite,
+    this.terrace,
+    this.veranda,
+  });
+
+  factory SummaryTab.fromJson(Map<String, dynamic> json) {
+    return SummaryTab(
+      bedroom: json['bedroom'] ?? 'null',
+      livingroom: json['livingroom'] ?? 'null',
+      bathroom: json['bathroom'] ?? 'null',
+      suite: json['suite'] ?? 'null',
+      terrace: json['terrace'] ?? 'null',
+      veranda: json['veranda'] ?? 'null',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    final  data = <String, dynamic>{};
+    data['bedroom'] = bedroom;
+    data['livingroom'] = livingroom;
+    data['bathroom'] = bathroom;
+    data['suite'] = suite;
+    data['terrace'] = terrace;
+    data['veranda'] = veranda;
+    return data;
+  }
+}
+
 class UserId {
   String? id;
   String? name;

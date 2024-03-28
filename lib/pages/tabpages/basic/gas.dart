@@ -72,7 +72,7 @@ class _GasState extends State<Gas> {
 
 
     basicInfo.fatchToLocalStorage('${basicInfo.updatedGas?.sId}');
-    basicInfo.upd();
+  //  basicInfo.upd();
 
   }
 
@@ -84,7 +84,7 @@ class _GasState extends State<Gas> {
     reading1Controller.dispose();
     reading2Controller.dispose();
     descriptionsController.dispose();
-    basicInfo.upd();
+   // basicInfo.upd();
   }
 
   @override
