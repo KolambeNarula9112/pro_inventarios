@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 
-import '../../../component/camera/camera_modeule.dart';
+import '../../../component/camera/camera_module.dart';
 import '../../../theme/color.dart';
 
 class Water extends StatefulWidget {
@@ -33,7 +33,7 @@ class _WaterState extends State<Water> {
 
 // store data hive
   Map basicInfooo = {};
-  Basicinformation basicinformation = Basicinformation();
+  BasicInformation basicinformation = BasicInformation();
 
 
 

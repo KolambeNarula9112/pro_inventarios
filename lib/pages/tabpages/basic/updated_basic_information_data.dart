@@ -5,21 +5,21 @@ import 'package:localstorage/localstorage.dart';
 
 class BasicInformationController extends GetxController{
 
-  Basicinformation? _updatedFascade;
-  Basicinformation? _updatedKeys;
-  Basicinformation? _updatedElectricity;
-  Basicinformation? _updatedWater;
-  Basicinformation? _updatedGas;
-  Basicinformation? _updatedLetterBox;
-  Basicinformation? _updatedGarage;
+  BasicInformation? _updatedFascade;
+  BasicInformation? _updatedKeys;
+  BasicInformation? _updatedElectricity;
+  BasicInformation? _updatedWater;
+  BasicInformation? _updatedGas;
+  BasicInformation? _updatedLetterBox;
+  BasicInformation? _updatedGarage;
 
-  Basicinformation? get updatedFascade => _updatedFascade;
-  Basicinformation? get updatedKeys => _updatedKeys;
-  Basicinformation? get updatedElectricity => _updatedElectricity;
-  Basicinformation? get updatedWater => _updatedWater;
-  Basicinformation? get updatedGas => _updatedGas;
-  Basicinformation? get updatedLetterBox => _updatedLetterBox;
-  Basicinformation? get updatedGarage => _updatedGarage;
+  BasicInformation? get updatedFascade => _updatedFascade;
+  BasicInformation? get updatedKeys => _updatedKeys;
+  BasicInformation? get updatedElectricity => _updatedElectricity;
+  BasicInformation? get updatedWater => _updatedWater;
+  BasicInformation? get updatedGas => _updatedGas;
+  BasicInformation? get updatedLetterBox => _updatedLetterBox;
+  BasicInformation? get updatedGarage => _updatedGarage;
 
   upd() => update();
 
@@ -33,7 +33,7 @@ class BasicInformationController extends GetxController{
     _updatedGarage = null;
   }
 
-  void setUpdatedFascade(Basicinformation? updatedData){
+  void setUpdatedFascade(BasicInformation? updatedData){
 
     _updatedFascade = updatedData;
     if (_updatedFascade != null && _updatedFascade!.metertype == null){
@@ -42,12 +42,12 @@ class BasicInformationController extends GetxController{
     print('UPDATING FASCADE ${updatedData?.basicPhotos?.length} ${updatedData?.metertype}. ${updatedData?.reading1} ${updatedData?.description}');
   }
 
-  void setUpdatedKeys(Basicinformation? updatedData){
+  void setUpdatedKeys(BasicInformation? updatedData){
     _updatedKeys = updatedData;
     update();
   }
 
-  void setUpdatedElectricity(Basicinformation? updatedData){
+  void setUpdatedElectricity(BasicInformation? updatedData){
     _updatedElectricity = updatedData;
     if (_updatedElectricity != null && _updatedElectricity!.metertype == null){
       _updatedElectricity!.metertype = 'Electricity';
@@ -56,7 +56,7 @@ class BasicInformationController extends GetxController{
     update();
   }
 
-  void setUpdatedWater(Basicinformation? updatedData){
+  void setUpdatedWater(BasicInformation? updatedData){
     _updatedWater = updatedData;
     if (_updatedWater != null && _updatedWater!.metertype == null){
       _updatedWater!.metertype = 'Water';
@@ -65,7 +65,7 @@ class BasicInformationController extends GetxController{
     update();
   }
 
-  void setUpdatedGas(Basicinformation? updatedData){
+  void setUpdatedGas(BasicInformation? updatedData){
     _updatedGas = updatedData;
     if (_updatedGas != null && _updatedGas!.metertype == null){
       _updatedGas!.metertype = 'Gas';
@@ -74,7 +74,7 @@ class BasicInformationController extends GetxController{
     update();
   }
 
-  void setUpdatedLetterBox(Basicinformation? updatedData){
+  void setUpdatedLetterBox(BasicInformation? updatedData){
     _updatedLetterBox = updatedData;
     if (_updatedLetterBox != null && _updatedLetterBox!.metertype == null){
       _updatedGas!.metertype = 'LetterBox';
@@ -83,7 +83,7 @@ class BasicInformationController extends GetxController{
     update();
   }
 
-  void setUpdatedGarage(Basicinformation? updatedData){
+  void setUpdatedGarage(BasicInformation? updatedData){
     _updatedGarage = updatedData;
     if (_updatedGarage != null && _updatedGarage!.metertype == null){
       _updatedGarage!.metertype = 'Garage';
@@ -118,13 +118,13 @@ class BasicInformationController extends GetxController{
     if (storedData != null && storedData['basicinformation'] != null) {
       // Retrieve data for each category and set it in your controller
       var basicInformation = storedData['basicinformation'];
-      setUpdatedFascade(Basicinformation.fromJson(basicInformation[0]));
-      setUpdatedKeys(Basicinformation.fromJson(basicInformation[1]));
-      setUpdatedElectricity(Basicinformation.fromJson(basicInformation[2]));
-      setUpdatedWater(Basicinformation.fromJson(basicInformation[3]));
-      setUpdatedGas(Basicinformation.fromJson(basicInformation[4]));
-      setUpdatedLetterBox(Basicinformation.fromJson(basicInformation[5]));
-      setUpdatedGarage(Basicinformation.fromJson(basicInformation[6]));
+      setUpdatedFascade(BasicInformation.fromJson(basicInformation[0]));
+      setUpdatedKeys(BasicInformation.fromJson(basicInformation[1]));
+      setUpdatedElectricity(BasicInformation.fromJson(basicInformation[2]));
+      setUpdatedWater(BasicInformation.fromJson(basicInformation[3]));
+      setUpdatedGas(BasicInformation.fromJson(basicInformation[4]));
+      setUpdatedLetterBox(BasicInformation.fromJson(basicInformation[5]));
+      setUpdatedGarage(BasicInformation.fromJson(basicInformation[6]));
     }
   }
 

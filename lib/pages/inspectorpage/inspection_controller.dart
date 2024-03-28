@@ -55,8 +55,8 @@ class InspectorController extends GetxController {
     ){
       return null;
     }
-    for (int i = 0 ; i < _inspectionData!.inspection![selectedInspectionIndex!].basicinformation.length ; i++){
-      if(_inspectionData!.inspection![selectedInspectionIndex!].basicinformation[i].sId == _selectedBasicInfo){
+    for (int i = 0 ; i < (_inspectionData!.inspection![selectedInspectionIndex!].basicInformation ?? []).length ; i++){
+      if(_inspectionData!.inspection![selectedInspectionIndex!].basicInformation?[i].sId == _selectedBasicInfo){
         return i;
       }
     }
@@ -153,20 +153,20 @@ class InspectorController extends GetxController {
     }
   }
 
-  bool updateBasicInfo({required Basicinformation basicInfoData, String? basicInfoId}){
+  bool updateBasicInfo({required BasicInformation basicInfoData, String? basicInfoId}){
     bool updated = false;
     if (_inspectionData != null && _inspectionData!.inspection != null && selectedInspectionIndex != null){
 
-      if (_inspectionData!.inspection![selectedInspectionIndex!].basicinformation == null){
-        _inspectionData!.inspection![selectedInspectionIndex!].basicinformation = <Basicinformation>[basicInfoData];
+      if (_inspectionData!.inspection![selectedInspectionIndex!].basicInformation == null){
+        _inspectionData!.inspection![selectedInspectionIndex!].basicInformation = <BasicInformation>[basicInfoData];
         updated = true;
       }
 
       if (!updated){
         if (selectedBasicInfoIndex != null){
-          _inspectionData!.inspection![selectedInspectionIndex!].basicinformation[selectedBasicInfoIndex!] = basicInfoData;
+          _inspectionData!.inspection![selectedInspectionIndex!].basicInformation?[selectedBasicInfoIndex!] = basicInfoData;
         } else {
-          _inspectionData!.inspection![selectedInspectionIndex!].basicinformation.add(basicInfoData);
+          _inspectionData!.inspection![selectedInspectionIndex!].basicInformation?.add(basicInfoData);
         }
         updated = true;
       }

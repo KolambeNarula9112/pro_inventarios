@@ -4,7 +4,7 @@ import 'package:fabioo/component/popupmenu/pop_character.dart';
 import 'package:fabioo/pages/tabpages/basic/basic.dart';
 import 'package:flutter/material.dart';
 
-import '../../../component/camera/camera_modeule.dart';
+import '../../../component/camera/camera_module.dart';
 import '../../../component/popupmenu/pop_comodities.dart';
 import '../../../theme/color.dart';
 

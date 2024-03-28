@@ -1,4 +1,4 @@
-import 'package:fabioo/component/camera/camera_modeule.dart';
+import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/pages/tabpages/Dependencies/addnew.dart';
 import 'package:fabioo/pages/tabpages/Dependencies/floor.dart';
 import 'package:fabioo/theme/color.dart';
@@ -8,7 +8,8 @@ import 'package:fabioo/widgets/screen_navigations.dart';
 import 'package:flutter/material.dart';
 
 class DependenciesDetails extends StatefulWidget {
-  const DependenciesDetails({Key? key}) : super(key: key);
+  final int currentIndex;
+  const DependenciesDetails({required this.currentIndex, Key? key}) : super(key: key);
 
   @override
   State<DependenciesDetails> createState() => _DependenciesDetailsState();
@@ -16,10 +17,19 @@ class DependenciesDetails extends StatefulWidget {
 
 class _DependenciesDetailsState extends State<DependenciesDetails> {
   List<String> selectedItems = [];
+  late int currentIndex;
   String? selectedItem;
+
+
 
   callbackFunction() {
     setState(() {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    currentIndex = widget.currentIndex;
   }
 
   @override
@@ -75,7 +85,8 @@ class _DependenciesDetailsState extends State<DependenciesDetails> {
                       children: [
                         GestureDetector(
                           onTap: () {
-
+                            currentIndex = i;
+                            setState(() {});
                           },
                           child: ListTile(
                             visualDensity: const VisualDensity(
@@ -86,13 +97,13 @@ class _DependenciesDetailsState extends State<DependenciesDetails> {
                               Constants.myLocalDB.get('dependencies')[i]['name'],
                               style: TextConstants.subheadingTextStyle1
                                   .copyWith(
-                                  color: AppColors.white,
+                                  color: i==currentIndex? AppColors.primary : AppColors.white,
                                   fontSize: 0.015 * screenWidth),
                             ),
                             trailing: Icon(
                               Icons.arrow_forward_ios,
                               size: 0.015 * screenWidth,
-                              color: AppColors.white,
+                              color: i==currentIndex? AppColors.primary: AppColors.white,
                             ),
                           ),
                         ),
@@ -375,6 +386,8 @@ class _DependenciesDetailsState extends State<DependenciesDetails> {
         width: 34,
         child: FloatingActionButton(
           onPressed: () {
+
+
             nextScreen(context, AddNew(
                 callback: callbackFunction,
               title: 'Items',

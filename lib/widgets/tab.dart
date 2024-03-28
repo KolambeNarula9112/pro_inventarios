@@ -25,7 +25,7 @@ class _TabContentState extends State<TabContent>
   late TabController _tabController;
   late ScrollController _scrollController;
 
-  List<Basicinformation> basicInfo = <Basicinformation>[];
+  List<BasicInformation> basicInfo = <BasicInformation>[];
 
   @override
   void initState() {
@@ -84,7 +84,7 @@ class _TabContentState extends State<TabContent>
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
-    basicInfo = widget.inspection.basicinformation;
+    basicInfo = widget.inspection.basicInformation!;
     return DefaultTabController(
       length: 5,
       child: Column(

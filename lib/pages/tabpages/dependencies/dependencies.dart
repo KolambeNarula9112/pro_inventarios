@@ -1,5 +1,5 @@
 import 'package:fabioo/component/popupmenu/popup_dependency.dart';
-import 'package:fabioo/model/dependencies_model/dependencies_types_model.dart';
+import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
 import 'package:fabioo/model/inspections_model.dart';
 import 'package:fabioo/pages/inspectorpage/inspection_controller.dart';
 import 'package:fabioo/pages/tabpages/Dependencies/addnew.dart';
@@ -9,8 +9,7 @@ import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/screen_navigations.dart';
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
-import '../../../component/camera/camera_modeule.dart';
+import '../../../component/camera/camera_module.dart';
 import '../../../widgets/appbar.dart';
 import '../../../widgets/drawer/drawer.dart';
 
@@ -30,13 +29,8 @@ class _DependenciesState extends State<Dependencies> {
   @override
   void initState() {
     super.initState();
-    Constants.myLocalDB.put('dependencyphotos', Constants.myLocalDB.get('dependencyphotos') ?? []);
-    Constants.myLocalDB.put('dependencydescription',
-        Constants.myLocalDB.get('dependencydescription') ?? '');
-    inspectorController.dependencyDescriptionController.text = Constants.myLocalDB.get('dependencydescription');
-    Constants.myLocalDB.put('dependencies',
-        Constants.myLocalDB.get('dependencies') ?? []);
-    DependenciesTypes().dependencyTypes = Constants.myLocalDB.get('DependenciesTypes') ?? [];
+    inspectorController.dependencyDescriptionController.text = Constants.inspection.dependencyDescription ?? '';
+
   }
 
   callbackFunction() {
@@ -77,7 +71,7 @@ class _DependenciesState extends State<Dependencies> {
                           padding: EdgeInsets.only(
                             left: 0.09 * screenWidth,
                           ),
-                          child: Container(
+                          child: SizedBox(
                             width: MediaQuery.of(context).size.shortestSide < 600
                                 ? 0.6 * screenWidth
                                 : 0.05 * screenWidth,
@@ -129,8 +123,12 @@ class _DependenciesState extends State<Dependencies> {
                                 ),
                               ),
                               onChanged: (val) {
-                                Constants.myLocalDB.put('dependencydescription', val);
-                                inspectorController.dependencyDescriptionController.text = Constants.myLocalDB.get('dependencydescription');
+                                Constants.inspection.dependencyDescription = val;
+                                debugPrint('inspection: ${Constants.inspection.dependencyDescription}');
+                                Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                debugPrint('inspection 12: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                // Constants.myLocalDB.put('dependencydescription', val);
+                                // inspectorController.dependencyDescriptionController.text = Constants.myLocalDB.get('dependencydescription');
                               },
                             ),
                           ),
@@ -140,7 +138,7 @@ class _DependenciesState extends State<Dependencies> {
                             left: 0.09 * screenWidth,
                             top: 0.005 * screenHeight,
                           ),
-                          child: Container(
+                          child: SizedBox(
                             width: MediaQuery.of(context).size.shortestSide < 600
                                 ? 0.625 * screenWidth
                                 : 0.05 * screenWidth,
@@ -196,12 +194,16 @@ class _DependenciesState extends State<Dependencies> {
                                 color: AppColors.white,
                                 height: 0,
                               ),
-                              for(int i=0 ;i< Constants.myLocalDB.get('dependencies').length; i++)
+                              for(int i=0 ;i< DependenciesTypes().items.length; i++)
                                 Column(
                                   children: [
                                     GestureDetector(
                                       onTap: () {
-                                        nextScreen(context, const DependenciesDetails());
+                                        Constants.myLocalDB.get('dependencies')[i].addAll({'item': 'Constants.myLocalDB'});
+                                        debugPrint('!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
+                                        nextScreen(context, DependenciesDetails(
+                                            currentIndex: i
+                                        ));
                                       },
                                       child: ListTile(
                                         visualDensity: const VisualDensity(
@@ -246,10 +248,10 @@ class _DependenciesState extends State<Dependencies> {
         width: 0.045 * screenWidth,
         child: FloatingActionButton(
           onPressed: () {
+
             nextScreen(context, AddNew(
                 title: 'Dependencies',
                 callback: callbackFunction,
-
             ));
           },
           backgroundColor: AppColors.primary,

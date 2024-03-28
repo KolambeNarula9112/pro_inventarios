@@ -1,14 +1,19 @@
-import 'package:fabioo/model/dependencies_model/dependencies_types_model.dart';
+import 'dart:convert';
+
+import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
 import 'package:fabioo/theme/color.dart';
+import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/screen_navigations.dart';
 import 'package:fabioo/widgets/show_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 class MyPopupContent extends StatelessWidget {
-  final Function(String) onAdd;
+  final Function callback;
+  List cards;
+  final String title;
 
-  const MyPopupContent({Key? key, required this.onAdd}) : super(key: key);
+  MyPopupContent({Key? key, required this.callback, required this.cards, required this.title}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -38,18 +43,31 @@ class MyPopupContent extends StatelessWidget {
           const SizedBox(height: 10),
           GestureDetector(
             onTap: () {
-              onAdd(textController.text);
+              // onAdd(textController.text);
               bool found = false;
-              for(var item in DependenciesTypes().dependencyTypes) {
-                if(item.keys.first.toString().toLowerCase() == textController.text.toLowerCase()) {
+              for(var item in DependenciesTypes().items) {
+                if(item.cardName?.toLowerCase() == textController.text.toLowerCase()) {
                   found = true;
                 }
               }
               if(!found) {
-                DependenciesTypes().dependencyTypes.add({textController.text: 0});
-                Navigator.of(context).pop();
+                cards.add({textController.text: 0});
+                callback(cards);
+                var json = {
+                  "inspectionId" : Constants.currentInspectionId,
+                  "primaryName" : title,
+                  "cardName" : textController.text,
+                  "count" : 0
+                };
+                DependenciesTypes().items.add(DependenciesItems.fromJson(json));
+                Constants.myLocalDB.put('dependenciesType', jsonEncode(DependenciesTypes().items));
+                popScreen(context);
               } else {
-               showSnackbar(context, 'Dependency of same name already exists!');
+                if(textController.text.isEmpty){
+                  showSnackbar(context, 'Dependency name can not be empty!');
+                } else {
+                  showSnackbar(context, 'Dependency of same name already exists!');
+                }
                popScreen(context);
               }
             },

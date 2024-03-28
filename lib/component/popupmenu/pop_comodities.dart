@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
-import '../camera/camera_modeule.dart';
+import '../camera/camera_module.dart';
 import 'package:flutter/material.dart';
 
 class PopupDialogg extends StatefulWidget {

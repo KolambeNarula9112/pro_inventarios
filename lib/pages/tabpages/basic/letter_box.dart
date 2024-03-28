@@ -13,7 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 
-import '../../../component/camera/camera_modeule.dart';
+import '../../../component/camera/camera_module.dart';
 
 class LetterBox extends StatefulWidget {
   // Basicinformation? letterBoxList;
@@ -75,7 +75,7 @@ class _LetterBoxState extends State<LetterBox> {
   // }
   // store data hive
   Map basicInfooo = {};
-  Basicinformation basicinformation = Basicinformation();
+  BasicInformation basicinformation = BasicInformation();
 
 
   @override

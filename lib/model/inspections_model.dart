@@ -1,3 +1,5 @@
+import 'package:fabioo/model/inspectionModel/dependencies.dart';
+
 class InspectionModels {
 
   List<Inspection>? inspection;
@@ -22,61 +24,72 @@ class InspectionModels {
 }
 
 class Inspection {
-  final Surveyor surveyor;
-  Accessinformation? accessinformation;
-  Accompanyinspection? accompanyinspection;
-  final String sId;
-  final String type;
-  String? approvalstatus;
-  final String uniqueId;
-  bool? isdelete;
-  final String status;
+  Surveyor? surveyor;
+  AccessInformation? accessInformation;
+  Accompanyinspection? accompanyInspection;
+  String? sId;
+  String? type;
+  String? approvalStatus;
+  String? uniqueId;
+  bool? isDelete;
+  String? status;
   List<People>? people;
-  String? entityId;
-  List<Basicinformation> basicinformation = [];
+  String? entityId, dependencyDescription;
+  List<BasicInformation>? basicInformation;
+  List<String>? dependencyPhotos;
+  List<Dependencies>? dependencies;
   String? createdAt;
   String? updatedAt;
   int? iV;
   String? attachment;
   String? comment;
-  final PropertyId propertyId;
+  PropertyId? propertyId;
 
-  Inspection(
-      {
-        required this.surveyor,
-        this.accessinformation,
-        this.accompanyinspection,
-        required this.sId,
-        required this.type,
-        this.approvalstatus,
-        required this.uniqueId,
-        this.isdelete,
-        required this.status,
-        this.people,
-        this.entityId,
-        required this.basicinformation,
-        this.createdAt,
-        this.updatedAt,
-        this.iV,
-        this.attachment,
-        this.comment,
-        required this.propertyId
-      });
+  Inspection({
+    this.surveyor,
+    this.accessInformation,
+    this.accompanyInspection,
+    this.sId,
+    this.type,
+    this.approvalStatus,
+    this.uniqueId,
+    this.isDelete,
+    this.status,
+    this.people,
+    this.dependencyDescription,
+    this.dependencyPhotos,
+    this.dependencies,
+    this.entityId,
+    this.basicInformation,
+    this.createdAt,
+    this.updatedAt,
+    this.iV,
+    this.attachment,
+    this.comment,
+    this.propertyId
+  });
 
-  factory Inspection.fromJson(Map<String, dynamic> json) {
+  factory Inspection.fromJson(Map<dynamic, dynamic> json) {
     return Inspection(
-      surveyor: Surveyor.fromJson(json['surveyor'] ?? {}),
-      accessinformation: json['accessinformation'] != null ? Accessinformation.fromJson(json['accessinformation']) : null,
-      accompanyinspection: json['accompanyinspection'] != null ? Accompanyinspection.fromJson(json['accompanyinspection']) : null,
+      surveyor: json['surveyor'] != null? Surveyor.fromJson(json['surveyor']): null,
+      accessInformation: json['accessinformation'] != null ? AccessInformation.fromJson(json['accessinformation']) : null,
+      accompanyInspection: json['accompanyinspection'] != null ? Accompanyinspection.fromJson(json['accompanyinspection']) : null,
       sId: json['_id'] ?? 'null',
       type: json['type'] ?? 'null',
-      approvalstatus: json['approvalstatus'],
+      approvalStatus: json['approvalstatus'],
       uniqueId: json['uniqueId'] ?? 'null',
-      isdelete: json['isdelete'],
+      isDelete: json['isdelete'],
       status: json['status'] ?? 'null',
       people: json['people'] != null ? List<People>.from(json['people'].map((x) => People.fromJson(x))) : null,
       entityId: json['entityId'],
-      basicinformation: json['basicinformation'] != null ? List<Basicinformation>.from(json['basicinformation'].map((x) => Basicinformation.fromJson(x))) : [],
+      basicInformation: json['basicinformation'] != null ? List<BasicInformation>.from(json['basicinformation'].map((x) => BasicInformation.fromJson(x))) : [],
+      dependencyDescription: json['dependencydescription'],
+      dependencyPhotos: json['dependencyphotos'] != null
+        ? List<String>.from(json['dependencyphotos'].map((x) => x.toString()))
+        : [],
+      dependencies: json['dependencies'] != null
+          ? List<Dependencies>.from(json['dependencies'].map((e) => Dependencies.fromJson(e)))
+          : <Dependencies>[],
       createdAt: json['createdAt'],
       updatedAt: json['updatedAt'],
       iV: json['__v'],
@@ -88,48 +101,53 @@ class Inspection {
 
   Map<String, dynamic> toJson() {
     final  data = <String, dynamic>{};
-    data['surveyor'] = surveyor.toJson();
-      if (accessinformation != null) {
-      data['accessinformation'] = accessinformation!.toJson();
+    data['surveyor'] = surveyor?.toJson();
+      if (accessInformation != null) {
+      data['accessinformation'] = accessInformation!.toJson();
     }
-    if (accompanyinspection != null) {
-      data['accompanyinspection'] = accompanyinspection!.toJson();
+    if (accompanyInspection != null) {
+      data['accompanyinspection'] = accompanyInspection!.toJson();
     }
     data['_id'] = sId;
     data['type'] = type;
-    data['approvalstatus'] = approvalstatus;
+    data['approvalstatus'] = approvalStatus;
     data['uniqueId'] = uniqueId;
-    data['isdelete'] = isdelete;
+    data['isdelete'] = isDelete;
     data['status'] = status;
     if (people != null) {
       data['people'] = people!.map((v) => v.toJson()).toList();
     }
     data['entityId'] = entityId;
     data['basicinformation'] =
-        basicinformation.map((v) => v.toJson()).toList();
-      data['createdAt'] = createdAt;
+        basicInformation?.map((v) => v.toJson()).toList();
+    data['dependencydescription'] = dependencyDescription;
+    if(dependencyPhotos != null) {
+      data['dependencyphotos'] = dependencyPhotos;
+    }
+    data['dependencies'] = dependencies?.map((e) => e.toJson()).toList();
+    data['createdAt'] = createdAt;
     data['updatedAt'] = updatedAt;
     data['__v'] = iV;
     data['attachment'] = attachment;
     data['comment'] = comment;
-    data['propertyId'] = propertyId.toJson();
-      return data;
+    data['propertyId'] = propertyId?.toJson();
+    return data;
   }
 }
 
 class Surveyor {
   UserId? userId;
-  String? surveyordate;
-  String? surveyorcomments;
+  String? surveyorDate;
+  String? surveyorComments;
 
-  Surveyor({this.userId, this.surveyordate, this.surveyorcomments});
+  Surveyor({this.userId, this.surveyorDate, this.surveyorComments});
 
-  Surveyor.fromJson(Map<String, dynamic> json) {
+  Surveyor.fromJson(Map<dynamic, dynamic> json) {
     userId = json['userId'] != null
         ? UserId.fromJson(json['userId'])
         : null;
-    surveyordate = json['surveyordate'];
-    surveyorcomments = json['surveyorcomments'];
+    surveyorDate = json['surveyordate'];
+    surveyorComments = json['surveyorcomments'];
   }
 
   Map<String, dynamic> toJson() {
@@ -137,8 +155,8 @@ class Surveyor {
     if (userId != null) {
       data['userId'] = userId!.toJson();
     }
-    data['surveyordate'] = surveyordate;
-    data['surveyorcomments'] = surveyorcomments;
+    data['surveyordate'] = surveyorDate;
+    data['surveyorcomments'] = surveyorComments;
     return data;
   }
 }
@@ -149,7 +167,7 @@ class UserId {
 
   UserId({this.id, this.name, this.email});
 
-  UserId.fromJson(Map<String, dynamic> json) {
+  UserId.fromJson(Map<dynamic, dynamic> json) {
     id = json['_id'];
     name = json['name'];
     email = json['email'];
@@ -164,14 +182,14 @@ class UserId {
   }
 }
 
-class Accessinformation {
+class AccessInformation {
   Removalkeysother? removalkeysother;
   Returnkeysother? returnkeysother;
   String? removalkeys;
   String? returnkeys;
   String? comment1;
 
-  Accessinformation(
+  AccessInformation(
       {
         this.removalkeysother,
         this.returnkeysother,
@@ -180,7 +198,7 @@ class Accessinformation {
         this.comment1
       });
 
-  Accessinformation.fromJson(Map<String, dynamic> json) {
+  AccessInformation.fromJson(Map<dynamic, dynamic> json) {
     removalkeysother = json['removalkeysother'] != null
         ? Removalkeysother.fromJson(json['removalkeysother'])
         : null;
@@ -217,7 +235,7 @@ class Removalkeysother {
   Removalkeysother(
       {this.houseno1, this.street1, this.pincode1, this.city1, this.state1});
 
-  Removalkeysother.fromJson(Map<String, dynamic> json) {
+  Removalkeysother.fromJson(Map<dynamic, dynamic> json) {
     houseno1 = json['houseno1'];
     street1 = json['street1'];
     pincode1 = json['pincode1'];
@@ -246,7 +264,7 @@ class Returnkeysother {
   Returnkeysother(
       {this.houseno2, this.street2, this.pincode2, this.city2, this.state2});
 
-  Returnkeysother.fromJson(Map<String, dynamic> json) {
+  Returnkeysother.fromJson(Map<dynamic, dynamic> json) {
     houseno2 = json['houseno2'];
     street2 = json['street2'];
     pincode2 = json['pincode2'];
@@ -283,7 +301,7 @@ class Accompanyinspection {
         this.email1,
         this.comment2});
 
-  Accompanyinspection.fromJson(Map<String, dynamic> json) {
+  Accompanyinspection.fromJson(Map<dynamic, dynamic> json) {
     going = json['going'];
     name = json['name'];
     date = json['date'];
@@ -314,7 +332,7 @@ class People {
 
   People({this.clientId, this.role, this.addToReport, this.sId});
 
-  People.fromJson(Map<String, dynamic> json) {
+  People.fromJson(Map<dynamic, dynamic> json) {
     clientId = json['clientId'] != null
         ? ClientId.fromJson(json['clientId'])
         : null;
@@ -341,7 +359,7 @@ class ClientId {
 
   ClientId({this.id, this.name, this.cpf});
 
-  ClientId.fromJson(Map<String, dynamic> json) {
+  ClientId.fromJson(Map<dynamic, dynamic> json) {
     id = json['_id'];
     name = json['name'];
     cpf = json['cpf'];
@@ -356,7 +374,7 @@ class ClientId {
   }
 }
 
-class Basicinformation {
+class BasicInformation {
   String? metertype;
   String? reading1;
   String? reading2;
@@ -365,9 +383,9 @@ class Basicinformation {
   List<String>? basicPhotos;
   String? sId;
 
-  Basicinformation({this.metertype, this.reading1,this.reading2,this.noTableToAccess,this.description, this.basicPhotos, this.sId});
+  BasicInformation({this.metertype, this.reading1,this.reading2,this.noTableToAccess,this.description, this.basicPhotos, this.sId});
 
-  Basicinformation.fromJson(Map<String, dynamic> json) {
+  BasicInformation.fromJson(Map<dynamic, dynamic> json) {
     metertype = json['metertype'];
     reading1 = json['reading1'];
     reading2 = json['reading2'];
@@ -392,7 +410,7 @@ class Basicinformation {
     return data;
   }
 
-  Basicinformation copyWith({
+  BasicInformation copyWith({
     String? metertype,
     String? reading1,
     String? reading2,
@@ -401,7 +419,7 @@ class Basicinformation {
     List<String>? basicPhotos,
     String? sId,
   }){
-    return Basicinformation(
+    return BasicInformation(
       metertype : metertype??this.metertype,
       reading1 : reading1??this.reading1,
       reading2 : reading2??this.reading2,
@@ -452,7 +470,7 @@ class PropertyId {
         this.createdAt,
       });
 
-  factory PropertyId.fromJson(Map<String, dynamic> json) {
+  factory PropertyId.fromJson(Map<dynamic, dynamic> json) {
     return PropertyId(
       sId: json['_id'] ?? 'null',
       uniqueId: json['uniqueId'] ?? 'null',
@@ -501,7 +519,7 @@ class Type {
 
   Type({this.id, this.name, this.status});
 
-  Type.fromJson(Map<String, dynamic> json) {
+  Type.fromJson(Map<dynamic, dynamic> json) {
     id = json['_id'];
     name = json['name'];
     status = json['status'];
@@ -523,7 +541,7 @@ class Purpose {
 
   Purpose({this.id, this.name, this.status});
 
-  Purpose.fromJson(Map<String, dynamic> json) {
+  Purpose.fromJson(Map<dynamic, dynamic> json) {
     id = json['_id'];
     name = json['name'];
     status = json['status'];

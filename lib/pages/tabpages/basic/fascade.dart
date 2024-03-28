@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:camera/camera.dart';
-import 'package:fabioo/component/camera/camera_modeule.dart';
+import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/pages/inspectorpage/inspection_controller.dart';
 import 'package:fabioo/pages/tabpages/basic/basic.dart';
 import 'package:fabioo/pages/tabpages/basic/updated_basic_information_data.dart';
@@ -33,7 +33,7 @@ class _FascadeState extends State<Fascade> {
   Map basicInfooo = {};
 
   final descFormKey = GlobalKey<FormState>();
-  Basicinformation basicinformation = Basicinformation();
+  BasicInformation basicinformation = BasicInformation();
 
   @override
   void initState() {

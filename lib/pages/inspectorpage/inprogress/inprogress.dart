@@ -1,10 +1,13 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:fabioo/component/popupmenu/popupmenu.dart';
+import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
 import 'package:fabioo/model/inspections_model.dart';
 import 'package:fabioo/pages/edit/edit_screen.dart';
 import 'package:fabioo/routes.dart';
 import 'package:fabioo/theme/theme.dart';
+import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -177,7 +180,7 @@ class _InprogressState extends State<Inprogress> {
                                 top: 0.01 * screenWidth,
                               ),
                               child: Text(
-                                (progressItem.surveyor!.surveyordate != null)  ? DateFormat('dd-MMM-yyyy').format(DateTime.parse('${progressItem.surveyor!.surveyordate}')) : 'null',
+                                (progressItem.surveyor!.surveyorDate != null)  ? DateFormat('dd-MMM-yyyy').format(DateTime.parse('${progressItem.surveyor!.surveyorDate}')) : 'null',
                                 style:
                                 TextConstants.subheadingTextStyle1.copyWith(
                                   fontSize:
@@ -489,6 +492,20 @@ class _InprogressState extends State<Inprogress> {
                                           const SizedBox(width: 10),
                                           GestureDetector(
                                             onTap: (){
+                                              Constants.currentInspectionId = progressItem.sId ?? '';
+                                              if(Constants.myLocalDB.keys.contains(progressItem.sId)) {
+                                                Constants.inspection = Inspection.fromJson(Constants.myLocalDB.get(progressItem.sId));
+                                              }
+                                              debugPrint('material 1: ${Constants.myLocalDB.get('dependenciesType')}');
+                                              DependenciesTypes().items = [];
+                                              if(Constants.myLocalDB.containsKey('dependenciesType')) {
+                                                for(var item in jsonDecode((Constants.myLocalDB.get('dependenciesType')))) {
+                                                  debugPrint('!@# $item');
+                                                  DependenciesTypes().items.add(DependenciesItems.fromJson(item));
+                                                }
+                                                // List<DependenciesItems> temp = jsonDecode((Constants.myLocalDB.get('dependenciesType')));
+                                                // DependenciesTypes().items = temp;
+                                              }
                                               controller.setCurrentInspection(progressItem.sId);
                                               Get.to(EditScreen());
                                             },

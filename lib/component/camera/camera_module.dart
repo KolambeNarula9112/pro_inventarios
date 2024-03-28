@@ -26,7 +26,7 @@ class CameraModule extends StatefulWidget {
 
 class CameraModuleState extends State<CameraModule> {
   List<XFile?> capturedFiles = [];
-  List capturedFilesForLocalDB = [];
+  List<String> capturedFilesForLocalDB = [];
   bool dataFetched = false;
 
   
@@ -39,17 +39,11 @@ class CameraModuleState extends State<CameraModule> {
   getPhotos() {
     switch(widget.tabName) {
       case 'Dependencies':
-        if(Constants.myLocalDB.get('dependencyphotos').length > 0) {
-          // debugPrint('in if');
-          for(var path in Constants.myLocalDB.get('dependencyphotos')) {
-            capturedFiles.add(XFile(path));
-          }
-          dataFetched = true;
-          setState(() {});
-        } else {
-          dataFetched = true;
-          setState(() {});
+        for(var path in (Constants.inspection.dependencyPhotos ?? [])) {
+          capturedFiles.add(XFile(path));
         }
+        dataFetched = true;
+        setState(() {});
         break;
       case 'Basics':
         List items = Constants.myLocalDB.get('basicinformation');
@@ -182,15 +176,14 @@ class CameraModuleState extends State<CameraModule> {
   double leftPadding = isFirstColumn ? 15.0 : (isSecondColumn ? 15.0 : (isThirdColumn ? 15.0 : 0.0));
   double rightPadding = isFourthColumn ? 1.0 : 0.0;
 
-  capturedFilesForLocalDB.add(capturedFiles[index]?.path);
+  capturedFilesForLocalDB.add(capturedFiles[index]!.path);
 
   switch(widget.tabName) {
     case 'Dependencies':
-      Constants.myLocalDB.put('dependencyphotos', capturedFilesForLocalDB);
+      Constants.inspection.dependencyPhotos = capturedFilesForLocalDB;
+      Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
       break;
     case 'Basics':
-     // Constants.myLocalDB.put('basicinformation', capturedFilesForLocalDB);
-
 
       List items = Constants.myLocalDB.get('basicinformation');
       bool found = false;
@@ -221,7 +214,7 @@ class CameraModuleState extends State<CameraModule> {
     ),
     child: Column(
       children: [
-        Container(
+        SizedBox(
           height: 85,
           width: 112,
           child: capturedFiles[index] != null

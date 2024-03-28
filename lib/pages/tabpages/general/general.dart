@@ -26,7 +26,7 @@ class GeneralInformation extends StatelessWidget {
     inspectionController.purposeController.text = (inspection.propertyId!.purpose !=null) ? inspection.propertyId!.purpose!.name.toString()  : 'null';
     inspectionController.areaController.text = inspection.propertyId!.area.toString();
     inspectionController.furnishedController.text = inspection.propertyId!.furnished.toString();
-    inspectionController.dateController.text =  (inspection.surveyor!.surveyordate != null)  ? DateFormat('yyyy-MMM-dd').format(DateTime.parse('${inspection.surveyor!.surveyordate}')) : 'null';
+    inspectionController.dateController.text =  (inspection.surveyor!.surveyorDate != null)  ? DateFormat('yyyy-MMM-dd').format(DateTime.parse('${inspection.surveyor!.surveyorDate}')) : 'null';
     inspectionController.realTimeController = TextEditingController();
     inspectionController.cepController = TextEditingController();
     inspectionController.cityController.text = inspection.propertyId!.city.toString();

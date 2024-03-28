@@ -1,4 +1,7 @@
-import 'package:fabioo/model/dependencies_model/dependencies_types_model.dart';
+import 'dart:convert';
+
+import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
+import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/addnew_appbar.dart';
@@ -17,10 +20,12 @@ class AddNew extends StatefulWidget {
 
 class _AddNewState extends State<AddNew> {
   String enteredText = '';
+  List cards = [];
 
   @override
   void initState() {
     super.initState();
+
   }
 
   @override
@@ -61,11 +66,13 @@ class _AddNewState extends State<AddNew> {
                           context: context,
                           builder: (BuildContext context) {
                             return MyPopupContent(
-                              onAdd: (text) {
+                              callback: (updatedCards) {
                                 setState(() {
-                                  enteredText = text;
+                                  cards = updatedCards;
                                 });
                               },
+                              cards: cards,
+                              title: widget.title,
                             );
                           },
                         );
@@ -90,20 +97,17 @@ class _AddNewState extends State<AddNew> {
                         ),
                       ),
                     ),
-                    for(int i=0 ; i< DependenciesTypes().dependencyTypes.length; i++)
+                    for(int i=0 ; i< DependenciesTypes().items.length; i++)
                       Stack(
                         children: [
                           GestureDetector(
                             onTap: () {
                               setState(() {
-                                DependenciesTypes().dependencyTypes[i][DependenciesTypes().dependencyTypes[i].keys.first] =
-                                    DependenciesTypes().dependencyTypes[i][DependenciesTypes().dependencyTypes[i].keys.first]! + 1;
-                                List depens = Constants.myLocalDB.get('dependencies');
-                                depens.add( {'name' :'${DependenciesTypes().dependencyTypes[i].keys.first} ${DependenciesTypes().dependencyTypes[i].values.first}'});
-                                Constants.myLocalDB.put('dependencies', depens);
-
-                                Constants.myLocalDB.put('DependenciesTypes', DependenciesTypes().dependencyTypes);
-
+                                DependenciesTypes().items[i].count = DependenciesTypes().items[i].count! + 1;
+                                Constants.myLocalDB.put('dependenciesType', jsonEncode(DependenciesTypes().items));
+                                Dependencies dependency = Dependencies();
+                                // dependency.name = '${DependenciesTypes().items[i].cardName}'
+                                // Constants.inspection.dependencies.add('value')
                                 widget.callback();
                               });
                             },
@@ -114,11 +118,11 @@ class _AddNewState extends State<AddNew> {
                                 border: Border.all(color: Colors.grey),
                               ),
                               child: Center(
-                                  child: Text(DependenciesTypes().dependencyTypes[i].keys.first)
+                                  child: Text(DependenciesTypes().items[i].cardName!)
                               ),
                             ),
                           ),
-                          if(DependenciesTypes().dependencyTypes[i].values.first > 0)
+                          if(DependenciesTypes().items[i].count! > 0)
                             Positioned(
                               top: 0,
                               left: 0,
@@ -133,7 +137,7 @@ class _AddNewState extends State<AddNew> {
                                   ),
                                 ),
                                 child: Center(
-                                  child: Text(DependenciesTypes().dependencyTypes[i].values.first.toString())
+                                  child: Text(DependenciesTypes().items[i].count!.toString())
                                 ),
                               ),
                             ),

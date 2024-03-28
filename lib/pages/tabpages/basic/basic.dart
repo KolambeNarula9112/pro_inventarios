@@ -16,7 +16,7 @@ import 'keys.dart';
 import 'water.dart';
 
 class Basic extends StatefulWidget {
-  final List <Basicinformation> basicinformation;
+  final List <BasicInformation> basicinformation;
   final String id;
   const Basic({Key? key, required this.basicinformation, required this.id} ) : super(key: key);
 
@@ -313,7 +313,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
   bool setBasicInfoId(String tab){
     return controller.allInspections != null &&
         controller.selectedInspectionIndex != null &&
-        controller.allInspections![controller.selectedInspectionIndex!].basicinformation != null &&
-        controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.any((element) => element.metertype == tab);
+        controller.allInspections![controller.selectedInspectionIndex!].basicInformation != null &&
+        controller.allInspections![controller.selectedInspectionIndex!].basicInformation!.any((element) => element.metertype == tab);
   }
 }
