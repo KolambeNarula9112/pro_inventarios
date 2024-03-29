@@ -27,49 +27,37 @@ class Fascade extends StatefulWidget {
 }
 
 class _FascadeState extends State<Fascade> {
-  final BasicInformationController basicInfo = Get.find<BasicInformationController>();
-  final TextEditingController descriptionsController = TextEditingController();
+
   TextEditingController descriptionController = TextEditingController();
-  Map basicInfooo = {};
-
-  final descFormKey = GlobalKey<FormState>();
-
   BasicInformation basicInformation = BasicInformation();
+  bool found  = false;
 
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    basicInfooo.addAll({'metertype': 'Fascade'});
-    debugPrint('123 ${Constants.myLocalDB.get('basicinformation')}');
-    if(Constants.myLocalDB.get('basicinformation') != null && Constants.myLocalDB.get('basicinformation').isNotEmpty) {
-      descriptionController = TextEditingController(text: Constants.myLocalDB.get('basicinformation')[0]['description']);
+    debugPrint('changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+    if(Constants.inspection.basicInformation != null) {
+      for(BasicInformation ele in (Constants.inspection.basicInformation ?? [])) {
+        if(ele.metertype == 'Fascade') {
+          descriptionController.text = ele.description ?? '';
+          basicInformation = ele;
+          found = true;
+          break;
+        }
+      }
     }
-    // if (basicInfo.updatedFascade != null && basicInfo.updatedFascade!.description != null){
-    //   descriptionsController.text = basicInfo.updatedFascade!.description!;
-    // }
-
-   // basicInfo.fatchToLocalStorage('${basicInfo.updatedFascade?.sId}');
-    // print('@@savedata${basicInfo.fatchToLocalStorage('${basicInfo.updatedFascade?.sId}')}');
-  //  basicInfo.upd();
+    if(!found){
+      basicInformation.metertype = 'Fascade';
+    }
 
   }
 
-  @override
-  void dispose() {
-    // TODO: implement dispose
-    super.dispose();
-    basicInfo.saveToLocalStorage('${basicInfo.updatedFascade?.sId}');
-    descriptionsController.dispose();
-    // basicInfo.upd();
-  }
 
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
-
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -119,30 +107,19 @@ class _FascadeState extends State<Fascade> {
                       controller: descriptionController,
                       onChanged: (s){
                         basicInformation.description = s;
-                        basicInfooo.addAll({'description': descriptionController.text});
-
-                        List items = Constants.myLocalDB.get('basicinformation');
+                        Constants.inspection.basicInformation ?? [];
                         bool found = false;
-                        for(var item in items) {
-                          if(item['metertype'] == 'Fascade') {
-                            int index = items.indexOf(item);
-                            Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
+                        for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
+                          if(item.metertype == 'Fascade') {
+                            item.description = s;
                             found = true;
-                            break;
                           }
                         }
                         if(!found) {
-                          Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+                          Constants.inspection.basicInformation?.add(basicInformation);
                         }
-                        debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
-                        // if (basicInfo.updatedFascade == null){
-                        //   basicInfo.setUpdatedFascade(Basicinformation(
-                        //     metertype: 'Fascade',
-                        //     description: s,
-                        //   ));
-                        // }else {
-                        //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
-                        // }
+                        Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                        debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
                       },
                       decoration: InputDecoration(
                         hintText: 'Write Your Text',
@@ -163,9 +140,7 @@ class _FascadeState extends State<Fascade> {
                 ],
               ),
             ),
-            const SizedBox(
-              height: 15,
-            ),
+            const SizedBox(height: 15,),
             Padding(
               padding: const EdgeInsets.only(left: 15),
               child: Container(
@@ -394,42 +369,6 @@ class _FascadeState extends State<Fascade> {
         ),
       ),
     );
-
   }
 
-
-  // Future<void> fetchData() async {
-  //   var data = await storage.getItem('facade_data');
-  //   if (data != null) {
-  //     // Data retrieval successful, do something with the data
-  //     print('Retrieved data: $data');
-  //   } else {
-  //     // Data not found or an error occurred
-  //     print('No data found in storage or an error occurred.');
-  //   }
-  // }
-  //
-  // // Retrieve the stored data
-  // void retrieveStoredData() {
-  //   var storedData = storage.getItem('updatedFacadeData');
-  //   if (storedData != null) {
-  //     // Use the retrieved data as needed
-  //     print("srorageDate ${storedData}");
-  //     // Example: Update the UI using setState
-  //     setState(() {
-  //       updatedFacadeData = storedData;
-  //     });
-  //   }
-  // }
-
-  // updateDetails(){
-  //   if(descFormKey.currentState!.validate()){
-  //
-  //     inspectionController.updateInspectionsAllDetails(
-  //       context,
-  //       widget.id,
-  //       updatedFacadeData
-  //     );
-  //   }
-  // }
 }

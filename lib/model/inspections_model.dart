@@ -38,6 +38,7 @@ class Inspection {
   List<BasicInformation>? basicInformation;
   List<String>? dependencyPhotos;
   List<Dependencies>? dependencies;
+  SummaryTab? summaryTab;
   String? createdAt;
   String? updatedAt;
   int? iV;
@@ -61,6 +62,7 @@ class Inspection {
     this.dependencies,
     this.entityId,
     this.basicInformation,
+    this.summaryTab,
     this.createdAt,
     this.updatedAt,
     this.iV,
@@ -82,7 +84,7 @@ class Inspection {
       status: json['status'] ?? 'null',
       people: json['people'] != null ? List<People>.from(json['people'].map((x) => People.fromJson(x))) : null,
       entityId: json['entityId'],
-      basicInformation: json['basicinformation'] != null ? List<BasicInformation>.from(json['basicinformation'].map((x) => BasicInformation.fromJson(x))) : [],
+      basicInformation: json['basicinformation'] != null ? List<BasicInformation>.from(json['basicinformation'].map((x) => BasicInformation.fromJson(x))) : <BasicInformation>[],
       dependencyDescription: json['dependencydescription'],
       dependencyPhotos: json['dependencyphotos'] != null
         ? List<String>.from(json['dependencyphotos'].map((x) => x.toString()))
@@ -90,6 +92,7 @@ class Inspection {
       dependencies: json['dependencies'] != null
           ? List<Dependencies>.from(json['dependencies'].map((e) => Dependencies.fromJson(e)))
           : <Dependencies>[],
+      summaryTab: json['summary'] != null? SummaryTab.fromJson(json['summary']): null,
       createdAt: json['createdAt'],
       updatedAt: json['updatedAt'],
       iV: json['__v'],
@@ -125,6 +128,7 @@ class Inspection {
       data['dependencyphotos'] = dependencyPhotos;
     }
     data['dependencies'] = dependencies?.map((e) => e.toJson()).toList();
+    data['summary'] = summaryTab?.toJson();
     data['createdAt'] = createdAt;
     data['updatedAt'] = updatedAt;
     data['__v'] = iV;
@@ -177,14 +181,14 @@ class SummaryTab {
     this.veranda,
   });
 
-  factory SummaryTab.fromJson(Map<String, dynamic> json) {
+  factory SummaryTab.fromJson(Map<dynamic, dynamic> json) {
     return SummaryTab(
-      bedroom: json['bedroom'] ?? 'null',
-      livingroom: json['livingroom'] ?? 'null',
-      bathroom: json['bathroom'] ?? 'null',
-      suite: json['suite'] ?? 'null',
-      terrace: json['terrace'] ?? 'null',
-      veranda: json['veranda'] ?? 'null',
+      bedroom: json['bedroom'],
+      livingroom: json['livingroom'],
+      bathroom: json['bathroom'],
+      suite: json['suite'],
+      terrace: json['terrace'],
+      veranda: json['veranda'],
     );
   }
 

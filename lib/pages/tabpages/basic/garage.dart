@@ -29,7 +29,8 @@ class _GarageState extends State<Garage> {
 
   // store data in hive
   Map basicInfooo = {};
-  BasicInformation basicinformation = BasicInformation();
+  BasicInformation basicInformation = BasicInformation();
+  bool found  = false;
 
 
   @override
@@ -37,22 +38,38 @@ class _GarageState extends State<Garage> {
     // TODO: implement initState
     super.initState();
 
-    basicInfooo.addAll({'metertype': 'Garage'});
-    debugPrint('123 ${Constants.myLocalDB.get('basicinformation')}');
+    debugPrint('changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+    if(Constants.inspection.basicInformation != null) {
+      for(BasicInformation ele in (Constants.inspection.basicInformation ?? [])) {
+        if(ele.metertype == 'Garage') {
+          descriptionsController.text = ele.description ?? '';
+          basicInformation = ele;
+          found = true;
+          break;
+        }
 
-    List items = Constants.myLocalDB.get('basicinformation');
-    bool found = false;
-    for(var item in items) {
-      if(item['metertype'] == 'Garage') {
-        int index = items.indexOf(item);
-        descriptionsController = TextEditingController(text: Constants.myLocalDB.get('basicinformation')[index]['description']);
-        found = true;
-        break;
       }
     }
-    if(!found) {
-      descriptionsController = TextEditingController();
+    if(!found){
+      basicInformation.metertype = 'Garage';
     }
+
+    // basicInfooo.addAll({'metertype': 'Garage'});
+    // debugPrint('123 ${Constants.myLocalDB.get('basicinformation')}');
+    //
+    // List items = Constants.myLocalDB.get('basicinformation');
+    // bool found = false;
+    // for(var item in items) {
+    //   if(item['metertype'] == 'Garage') {
+    //     int index = items.indexOf(item);
+    //     descriptionsController = TextEditingController(text: Constants.myLocalDB.get('basicinformation')[index]['description']);
+    //     found = true;
+    //     break;
+    //   }
+    // }
+    // if(!found) {
+    //   descriptionsController = TextEditingController();
+    // }
 
     // if (basicInfo.updatedGarage != null && basicInfo.updatedGarage!.description != null){
     //   descriptionsController.text = basicInfo.updatedGarage!.description!;
@@ -120,43 +137,49 @@ class _GarageState extends State<Garage> {
                       maxLines: 4,
                       minLines: 3,
                       controller: descriptionsController,
-                      // onChanged: (s){
-                      //   if (basicInfo.updatedGarage == null){
-                      //     basicInfo.setUpdatedGarage(Basicinformation(
-                      //       metertype: 'Garage',
-                      //       description: s,
-                      //     ));
-                      //   }else {
-                      //     basicInfo.setUpdatedGarage(basicInfo.updatedGarage!.copyWith(description: s));
-                      //   }
-                      // },
                       onChanged: (s){
-                        basicinformation.description = s;
-                        basicInfooo.addAll({'description': descriptionsController.text});
-
-                        List items = Constants.myLocalDB.get('basicinformation');
+                        basicInformation.description = s;
+                        Constants.inspection.basicInformation ?? [];
                         bool found = false;
-                        for(var item in items) {
-                          if(item['metertype'] == 'Garage') {
-                            int index = items.indexOf(item);
-                            Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
+                        for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
+                          if(item.metertype == 'Garage') {
+                            item.description = s;
                             found = true;
-                            break;
                           }
                         }
                         if(!found) {
-                          Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+                          Constants.inspection.basicInformation?.add(basicInformation);
                         }
-                        debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
-                        // if (basicInfo.updatedFascade == null){
-                        //   basicInfo.setUpdatedFascade(Basicinformation(
-                        //     metertype: 'Fascade',
-                        //     description: s,
-                        //   ));
-                        // }else {
-                        //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
-                        // }
+                        Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                        debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
                       },
+                      // onChanged: (s){
+                      //   basicinformation.description = s;
+                      //   basicInfooo.addAll({'description': descriptionsController.text});
+                      //
+                      //   List items = Constants.myLocalDB.get('basicinformation');
+                      //   bool found = false;
+                      //   for(var item in items) {
+                      //     if(item['metertype'] == 'Garage') {
+                      //       int index = items.indexOf(item);
+                      //       Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
+                      //       found = true;
+                      //       break;
+                      //     }
+                      //   }
+                      //   if(!found) {
+                      //     Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+                      //   }
+                      //   debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
+                      //   // if (basicInfo.updatedFascade == null){
+                      //   //   basicInfo.setUpdatedFascade(Basicinformation(
+                      //   //     metertype: 'Fascade',
+                      //   //     description: s,
+                      //   //   ));
+                      //   // }else {
+                      //   //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
+                      //   // }
+                      // },
                       decoration: InputDecoration(
                         hintText: 'Write Your Text',
                         hintStyle: TextStyle(
