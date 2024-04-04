@@ -252,21 +252,33 @@ class _KeysState extends State<Keys> {
               ],
             ),
             Padding(
-              padding:  EdgeInsets.only(left: 0.01 * screenWidth),
-              child: CameraModule(),
-              // child: CameraModule(
-              //   selectedImages: selectedImages,
-              //   selectedImageIndex: selectedImageIndex,
-              //   onImageCaptured: (File? imageFile) {
-              //     setState(() {
-              //       if (imageFile != null && selectedImageIndex < 7) {
-              //         selectedImages[selectedImageIndex] = imageFile;
-              //         selectedImageIndex++;
-              //       }
-              //     });
-              //   },
-              // ),
+              padding: const EdgeInsets.only(left: 15),
+              child: Container(
+                width: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.700 * screenWidth
+                    : 0.05 * screenWidth,
+                child: const CameraModule(
+                  tabName: 'Basics',
+                  sideTabName: 'Keys',
+                ),
+              ),
             ),
+            // Padding(
+            //   padding:  EdgeInsets.only(left: 0.01 * screenWidth),
+            //   child: CameraModule(),
+            //   // child: CameraModule(
+            //   //   selectedImages: selectedImages,
+            //   //   selectedImageIndex: selectedImageIndex,
+            //   //   onImageCaptured: (File? imageFile) {
+            //   //     setState(() {
+            //   //       if (imageFile != null && selectedImageIndex < 7) {
+            //   //         selectedImages[selectedImageIndex] = imageFile;
+            //   //         selectedImageIndex++;
+            //   //       }
+            //   //     });
+            //   //   },
+            //   // ),
+            // ),
             const SizedBox(
               height: 10,
             ),

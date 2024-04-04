@@ -22,23 +22,28 @@ class _SummaryState extends State<Summary> {
 
   Map summaryDetails = {};
   SummaryTab sm = SummaryTab();
+  bool found  = false;
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    Constants.myLocalDB.put('summary', Constants.myLocalDB.get('summary') ??{});
-    var data = Constants.myLocalDB.get('summary');
-    summaryDetails = data;
-    if (data != null) {
-      bedRoomController = TextEditingController(text: data['bedroom'] ?? '');
-      livingRoomController = TextEditingController(text: data['livingroom'] ?? '');
-      bathRoomController = TextEditingController(text: data['bathroom'] ?? '');
-      suiteController = TextEditingController(text: data['suite'] ?? '');
-      terraceController = TextEditingController(text: data['terrace'] ?? '');
-      verandaController = TextEditingController(text: data['veranda'] ?? '');
+
+    debugPrint('summary: ${Constants.inspection.summaryTab}');
+    debugPrint('changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+    if(Constants.inspection.summaryTab != null) {
+      bedRoomController.text = Constants.inspection.summaryTab!.bedroom ?? '';
+      livingRoomController.text = Constants.inspection.summaryTab!.livingroom ?? '';
+      bathRoomController.text = Constants.inspection.summaryTab!.bathroom ?? '';
+      suiteController.text = Constants.inspection.summaryTab!.suite ?? '';
+      terraceController.text = Constants.inspection.summaryTab!.terrace ?? '';
+      verandaController.text = Constants.inspection.summaryTab!.veranda ?? '';
+      sm = Constants.inspection.summaryTab!;
     } else {
-      print('@@@@');
+     bathRoomController = TextEditingController();
     }
+
+    debugPrint('@5: ${terraceController.text}');
   }
   @override
   Widget build(BuildContext context) {
@@ -47,14 +52,11 @@ class _SummaryState extends State<Summary> {
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.only(
-            left: 0.099 * screenWidth,
-          ),
+          padding: EdgeInsets.only(left: 0.099 * screenWidth,),
           child: Row(
             children: [
               Column(
                 children: [
-
                   Container(
                     width: 320,
                     height: 60,
@@ -88,11 +90,11 @@ class _SummaryState extends State<Summary> {
                                   controller: bedRoomController,
                                   onChanged: (s){
                                    sm.bedroom = s;
-                                   summaryDetails.addAll({'bedroom': bedRoomController.text});
-                                   debugPrint('!@# $summaryDetails');
-                                   debugPrint('!@# ${Constants.myLocalDB.get('summary')}');
-                                   Constants.myLocalDB.put('summary', summaryDetails);
-                                  // bool found = false;
+                                   Constants.inspection.summaryTab = sm;
+                                   Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                   debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                   debugPrint('@2: ${Constants.inspection.summaryTab?.bedroom}');
+                                   debugPrint('@3: ${sm.bedroom}');
                                   },
                                   decoration: const InputDecoration(
                                     hintText: "",
@@ -149,9 +151,10 @@ class _SummaryState extends State<Summary> {
                                   controller: bathRoomController ,
                                   onChanged: (s){
                                     sm.bathroom = s;
-                                    summaryDetails.addAll({'bathroom': bathRoomController.text});
-                                    Constants.myLocalDB.put('summary', summaryDetails);
+                                    Constants.inspection.summaryTab = sm;
+                                    Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
                                   },
+
                                   decoration: const InputDecoration(
                                     hintText: "",
                                     hintTextDirection: ui.TextDirection.rtl,
@@ -207,8 +210,8 @@ class _SummaryState extends State<Summary> {
                                   controller: terraceController,
                                   onChanged: (s){
                                     sm.terrace = s;
-                                    summaryDetails.addAll({'terrace': terraceController.text});
-                                    Constants.myLocalDB.put('summary', summaryDetails);
+                                    Constants.inspection.summaryTab = sm;
+                                    Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
                                   },
                                   decoration: const InputDecoration(
                                     hintText: "",
@@ -323,8 +326,12 @@ class _SummaryState extends State<Summary> {
                                       controller: livingRoomController,
                                       onChanged: (s){
                                         sm.livingroom = s;
-                                        summaryDetails.addAll({'livingroom': livingRoomController.text});
-                                        Constants.myLocalDB.put('summary', summaryDetails);
+                                        //if(Con)
+                                        Constants.inspection.summaryTab = sm;
+                                        Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                        debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                        debugPrint('@2: ${Constants.inspection.summaryTab?.bedroom}');
+                                        debugPrint('@3: ${sm.bedroom}');
                                       },
                                       decoration: const InputDecoration(
                                         hintText: "",
@@ -381,8 +388,11 @@ class _SummaryState extends State<Summary> {
                                       controller: suiteController,
                                       onChanged: (s){
                                         sm.suite = s;
-                                        summaryDetails.addAll({'suite': suiteController.text});
-                                        Constants.myLocalDB.put('summary', summaryDetails);
+                                        Constants.inspection.summaryTab = sm;
+                                        Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                        debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                        debugPrint('@2: ${Constants.inspection.summaryTab?.suite}');
+                                        debugPrint('@3: ${sm.bedroom}');
                                       },
                                       decoration: const InputDecoration(
                                         hintText: "",
@@ -439,8 +449,11 @@ class _SummaryState extends State<Summary> {
                                       controller: verandaController,
                                       onChanged: (s){
                                         sm.veranda = s;
-                                        summaryDetails.addAll({'veranda': verandaController.text});
-                                        Constants.myLocalDB.put('summary', summaryDetails);
+                                        Constants.inspection.summaryTab = sm;
+                                        Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                        // debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                        // debugPrint('@2: ${Constants.inspection.summaryTab?.bedroom}');
+                                        // debugPrint('@3: ${sm.bedroom}');
                                       },
                                       decoration: const InputDecoration(
                                         hintText: "",

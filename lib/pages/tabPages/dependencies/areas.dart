@@ -40,6 +40,14 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
     });
     dependencyCurrentIndex = widget.dependencyCurrentIndex;
     areaCurrentIndex = widget.areaCurrentIndex;
+    initializeControllers();
+  }
+
+  initializeControllers() {
+    cameraDescriptionController.clear();
+    if(Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].description != null) {
+      cameraDescriptionController = TextEditingController(text: Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].description);
+    }
   }
 
   @override
@@ -93,9 +101,9 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                       children: [
                         GestureDetector(
                           onTap: () {
-                            setState(() {
-                              areaCurrentIndex = i;
-                            });
+                            areaCurrentIndex = i;
+                            initializeControllers();
+                            setState(() {});
                           },
                           child: ListTile(
                             visualDensity: const VisualDensity(
@@ -249,6 +257,10 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                                     cursorColor: Colors.black,
                                     minLines: 4,
                                     maxLines: 4,
+                                    onChanged: (val) {
+                                      Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].description = val;
+                                      Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+                                    },
                                     decoration: InputDecoration(
                                       hintText: 'Write Description',
                                       hintStyle: TextStyle(
@@ -268,7 +280,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                                     ),
                                   ),
                                   const SizedBox(height: 10),
-                                  SingleChildScrollView(
+                                  const SingleChildScrollView(
                                     scrollDirection: Axis.horizontal,
                                     child: Row(
                                       children: <Widget>[

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
 
 
-class BasicInformationController extends GetxController{
+class   BasicInformationController extends GetxController{
 
   BasicInformation? _updatedFascade;
   BasicInformation? _updatedKeys;

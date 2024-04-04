@@ -19,78 +19,49 @@ class LetterBox extends StatefulWidget {
 class _LetterBoxState extends State<LetterBox> {
   final BasicInformationController basicInfo = Get.find<BasicInformationController>();
   TextEditingController descriptionsController = TextEditingController();
-  // Map<String,dynamic> updatedLetterBoxData = {};
-
-  // @override
-  // void initState() {
-  //   // TODO: implement initState
-  //   super.initState();
-  //
-  //   updatedLetterBoxData = widget.letterBoxList?.toJson()??{};
-  //   if (widget.letterBoxList == null){
-  //     if (!updatedLetterBoxData.containsKey('metertype')){
-  //       updatedLetterBoxData['metertype'] = 'LetterBox';
-  //       // updatedFacadeData['reading1'] = '';
-  //       // updatedFacadeData['reading2'] = '';
-  //       updatedLetterBoxData['description'] = '';
-  //       updatedLetterBoxData['basic_photos'] = <String>[];
-  //     }
-  //     if (!updatedLetterBoxData.containsKey('basic_photos')){
-  //       updatedLetterBoxData['basic_photos'] = <String>[];
-  //     }
-  //
-  //   }
-  //
-  //   // updatedFacadeData = {'metertype' : 'Facade'};
-  //
-  //
-  //   // if(widget.letterBoxList !=null){
-  //   //   inspectionController.fadeDescriptionsController.text = widget.facadelist!.reading1.toString();
-  //   //   // if(widget.facadelist?.basicPhotos != null && widget.facadelist!.basicPhotos! .isNotEmpty){
-  //   //   //   for(String bp in widget.facadelist!.basicPhotos!){
-  //   //   //     bip.add(BasicInfoPhoto(id: widget.facadelist!.sId!, url: bp ));
-  //   //   //   }
-  //   //   // }
-  //   // }
-  //   // else{
-  //   //   inspectionController.fadeDescriptionsController;
-  //   // }
-  //   //
-  // }
-  //
-  // @override
-  // void dispose() {
-  //   // TODO: implement dispose
-  //   super.dispose();
-  //   print('FACADE DATA UPDATED');
-  //   print(updatedLetterBoxData);
-  // }
-  // store data hive
   Map basicInfooo = {};
-  BasicInformation basicinformation = BasicInformation();
+
+  BasicInformation basicInformation = BasicInformation();
+  bool found  = false;
 
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    debugPrint('changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+    if(Constants.inspection.basicInformation != null) {
+      for(BasicInformation ele in (Constants.inspection.basicInformation ?? [])) {
+        if(ele.metertype == 'LetterBox') {
+          descriptionsController.text = ele.description ?? '';
+          basicInformation = ele;
+          found = true;
+          break;
+        }
 
-    basicInfooo.addAll({'metertype': 'LetterBox'});
-    debugPrint('123 ${Constants.myLocalDB.get('basicinformation')}');
-
-    List items = Constants.myLocalDB.get('basicinformation');
-    bool found = false;
-    for(var item in items) {
-      if(item['metertype'] == 'LetterBox') {
-        int index = items.indexOf(item);
-        descriptionsController = TextEditingController(text: Constants.myLocalDB.get('basicinformation')[index]['description']);
-        found = true;
-        break;
       }
     }
-    if(!found) {
-      descriptionsController = TextEditingController();
+    if(!found){
+      basicInformation.metertype = 'LetterBox';
     }
+
+
+    // basicInfooo.addAll({'metertype': 'LetterBox'});
+    // debugPrint('123 ${Constants.myLocalDB.get('basicinformation')}');
+    //
+    // List items = Constants.myLocalDB.get('basicinformation');
+    // bool found = false;
+    // for(var item in items) {
+    //   if(item['metertype'] == 'LetterBox') {
+    //     int index = items.indexOf(item);
+    //     descriptionsController = TextEditingController(text: Constants.myLocalDB.get('basicinformation')[index]['description']);
+    //     found = true;
+    //     break;
+    //   }
+    // }
+    // if(!found) {
+    //   descriptionsController = TextEditingController();
+    // }
 
     // if (basicInfo.updatedLetterBox != null && basicInfo.updatedLetterBox!.description != null){
     //   descriptionsController.text = basicInfo.updatedLetterBox!.description!;
@@ -140,47 +111,6 @@ class _LetterBoxState extends State<LetterBox> {
                 ],
               ),
             ),
-            // Padding(
-            // padding: const EdgeInsets.only(left: 15),
-            //   child: Row(
-            //     children: [
-            //       Container(
-            //         width: 477,
-            //         height: 73,
-            //         decoration: BoxDecoration(
-            //           borderRadius: BorderRadius.circular(
-            //             3 ,
-            //           ),
-            //           border: Border.all(
-            //             color: AppColors.divider,
-            //           ),
-            //         ),
-            //         child: TextFormField(
-            //           maxLines: 4,
-            //           minLines: 3,
-            //           controller: descriptionsController,
-            //           onChanged: (s){
-            //             updatedLetterBoxData['description'] = s;
-            //           },
-            //           decoration: InputDecoration(
-            //             hintText: 'Write Your Text',
-            //             hintStyle: TextStyle(
-            //               fontSize: 10,
-            //               fontWeight: FontWeight.w400,
-            //               color: AppColors.text.withOpacity(
-            //                 0.3,
-            //               ),
-            //             ),
-            //             border: InputBorder.none,
-            //             contentPadding: const EdgeInsets.only(
-            //               left: 10,
-            //             ),
-            //           ),
-            //         ),
-            //       ),
-            //     ],
-            //   ),
-            // ),
             Padding(
               padding: EdgeInsets.only(left: 0.01 * screenWidth),
               child: Row(
@@ -203,41 +133,48 @@ class _LetterBoxState extends State<LetterBox> {
                       minLines: 3,
                       controller: descriptionsController,
                       onChanged: (s){
-                        basicinformation.description = s;
-                        basicInfooo.addAll({'description': descriptionsController.text});
-
-                        List items = Constants.myLocalDB.get('basicinformation');
+                        basicInformation.description = s;
+                        Constants.inspection.basicInformation ?? [];
                         bool found = false;
-                        for(var item in items) {
-                          if(item['metertype'] == 'LetterBox') {
-                            int index = items.indexOf(item);
-                            Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
+                        for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
+                          if(item.metertype == 'LetterBox') {
+                            item.description = s;
                             found = true;
-                            break;
                           }
                         }
                         if(!found) {
-                          Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+                          Constants.inspection.basicInformation?.add(basicInformation);
                         }
-                        debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
-                        // if (basicInfo.updatedFascade == null){
-                        //   basicInfo.setUpdatedFascade(Basicinformation(
-                        //     metertype: 'Fascade',
-                        //     description: s,
-                        //   ));
-                        // }else {
-                        //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
-                        // }
+                        Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                        debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
                       },
+
                       // onChanged: (s){
-                      //   if (basicInfo.updatedLetterBox == null){
-                      //     basicInfo.setUpdatedLetterBox(Basicinformation(
-                      //       metertype: 'LetterBox',
-                      //       description: s,
-                      //     ));
-                      //   }else {
-                      //     basicInfo.setUpdatedLetterBox(basicInfo.updatedLetterBox!.copyWith(description: s));
+                      //   basicinformation.description = s;
+                      //   basicInfooo.addAll({'description': descriptionsController.text});
+                      //
+                      //   List items = Constants.myLocalDB.get('basicinformation');
+                      //   bool found = false;
+                      //   for(var item in items) {
+                      //     if(item['metertype'] == 'LetterBox') {
+                      //       int index = items.indexOf(item);
+                      //       Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
+                      //       found = true;
+                      //       break;
+                      //     }
                       //   }
+                      //   if(!found) {
+                      //     Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+                      //   }
+                      //   debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
+                      //   // if (basicInfo.updatedFascade == null){
+                      //   //   basicInfo.setUpdatedFascade(Basicinformation(
+                      //   //     metertype: 'Fascade',
+                      //   //     description: s,
+                      //   //   ));
+                      //   // }else {
+                      //   //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
+                      //   // }
                       // },
                       decoration: InputDecoration(
                         hintText: 'Write Your Text',

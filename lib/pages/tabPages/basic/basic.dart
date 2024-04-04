@@ -45,8 +45,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    Constants.myLocalDB.put('basicinformation',
-        Constants.myLocalDB.get('basicinformation') ??[]);
+    Constants.myLocalDB.put('basicinformation', Constants.myLocalDB.get('basicinformation') ??[]);
     tabController = TabController(length: 7, vsync: this);
     tabController.addListener(() {
       setState(() {
@@ -219,89 +218,23 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
 
     switch (index) {
       case 0:
-        //
-        // if (setBasicInfoId('Fascade')){
-        //   controller.setSelectedBasicInfo(controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.firstWhere((element) => element.metertype == 'Fascade').sId);
-        // }
         return Fascade();
 
       case 1:
-        // if (setBasicInfoId('Keys')){
-        //   controller.setSelectedBasicInfo(controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.firstWhere((element) => element.metertype == 'Keys').sId);
-        // }
         return Keys();
-        // Basicinformation? keysList;
-        // for(var element in widget.basicinformation) {
-        //   if(element.metertype == 'Keys') {
-        //     keysList = element;
-        //     break;
-        //   }
-        // }
-        //
-        // return Keys(keysList: keysList,);
-        // widget.basicinformation.where((element) {
-        //   if(element.metertype == 'keys') {
-        //     keysList = element;
-        //     return true;
-        //   }
-        //   return false;
-        // });
-        //   return Keys(keysList: keysList,);
-        // if(keysList != null){
-        // }else{
-        //   return Keys();
-        // }
       case 2:
-        // if (setBasicInfoId('Electricity')){
-        //   controller.setSelectedBasicInfo(controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.firstWhere((element) => element.metertype == 'Electricity').sId);
-        // }
         return Electricity(id: widget.id);
-        // Basicinformation? electricityList;
-        // for(var element in widget.basicinformation) {
-        //   if(element.metertype == 'Electricity') {
-        //     electricityList = element;
-        //     break;
-        //   }
-        // }
-        // return Electricity(electricityList : electricityList, id: widget.id,);
 
       case 3:
-
-        // if (setBasicInfoId('Water')){
-        //   controller.setSelectedBasicInfo(controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.firstWhere((element) => element.metertype == 'Water').sId);
-        // }
         return Water(id: widget.id);
-        // Basicinformation? waterList;
-        // for(var element in widget.basicinformation) {
-        //   if(element.metertype == 'Water') {
-        //     waterList = element;
-        //     break;
-        //   }
-        // }
-        // return Water(waterList: waterList);
+
       case 4:
-        // if (setBasicInfoId('Gas')){
-        //   controller.setSelectedBasicInfo(controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.firstWhere((element) => element.metertype == 'Gas').sId);
-        // }
         return Gas(id: widget.id);
-        // Basicinformation? gasList;
-        // for(var element in widget.basicinformation) {
-        //   if(element.metertype == 'Gas') {
-        //     gasList = element;
-        //     break;
-        //   }
-        // }
-        // return Gas(gasList: gasList);
+
       case 5:
-        // if (setBasicInfoId('LetterBox')){
-        //   controller.setSelectedBasicInfo(controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.firstWhere((element) => element.metertype == 'LetterBox').sId);
-        // }
         return LetterBox(id: widget.id);
 
       case 6:
-        // if (setBasicInfoId('Garage')){
-        //   controller.setSelectedBasicInfo(controller.allInspections![controller.selectedInspectionIndex!].basicinformation!.firstWhere((element) => element.metertype == 'Garage').sId);
-        // }
         return Garage(id: widget.id);
 
       default:

@@ -4,9 +4,9 @@ import 'package:camera/camera.dart';
 import 'package:fabioo/component/camera/camera.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
+import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../theme/color.dart';
 
@@ -31,7 +31,6 @@ class CameraModuleState extends State<CameraModule> {
   List<String> capturedFilesForLocalDB = [];
   bool dataFetched = false;
   late int dependencyCurrentIndex, areaCurrentIndex;
-
   @override
   void initState() {
     super.initState();
@@ -53,21 +52,13 @@ class CameraModuleState extends State<CameraModule> {
         }
         break;
       case 'Basics':
-        List items = Constants.myLocalDB.get('basicinformation');
-        for(var item in items) {
-          if(item['metertype'] == widget.sideTabName) {
-            int index = items.indexOf(item);
-            if(Constants.myLocalDB.get('basicinformation')[index]['basic_photos'] != null) {
-              if(Constants.myLocalDB.get('basicinformation')[index]['basic_photos'].length > 0) {
-                for(var path in   Constants.myLocalDB.get('basicinformation')[index]['basic_photos']) {
-                  capturedFiles.add(XFile(path));
-                }
-              }
+
+        for(BasicInformation basicInfo in Constants.inspection.basicInformation ?? []) {
+          if(basicInfo.metertype == widget.sideTabName) {
+            for(var path in basicInfo.basicPhotos ?? []) {
+              capturedFiles.add(XFile(path));
             }
-          }
-          else {
-            dataFetched = true;
-            setState(() {});
+            break;
           }
         }
         break;
@@ -95,8 +86,6 @@ class CameraModuleState extends State<CameraModule> {
           children: [
             GestureDetector(
               onTap: () async {
-                XFile? imageFile;
-                XFile? videoFile;
                 await Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -157,125 +146,130 @@ class CameraModuleState extends State<CameraModule> {
           ),
       ],
     ):
-      const Center(
-        child: CircularProgressIndicator(),
-      );
+    const Center(
+      child: CircularProgressIndicator(),
+    );
   }
 
   Widget _buildMediaWidget(int index) {
-  // Calculate the column index within the row
-  int colIndex = index % 4;
+    // Calculate the column index within the row
+    int colIndex = index % 4;
 
-  // Determine if it's the first column within the row
-  bool isFirstColumn = colIndex == 0;
+    // Determine if it's the first column within the row
+    bool isFirstColumn = colIndex == 0;
 
-  // Determine if it's the second column within the row
-  bool isSecondColumn = colIndex == 1;
+    // Determine if it's the second column within the row
+    bool isSecondColumn = colIndex == 1;
 
-  // Determine if it's the third column within the row
-  bool isThirdColumn = colIndex == 2;
+    // Determine if it's the third column within the row
+    bool isThirdColumn = colIndex == 2;
 
-  // Determine if it's the fourth column within the row
-  bool isFourthColumn = colIndex == 3;
+    // Determine if it's the fourth column within the row
+    bool isFourthColumn = colIndex == 3;
 
-  // Determine top padding for the first row
-  double topPadding = index < 3 ? 14.0 : 10.0;
+    // Determine top padding for the first row
+    double topPadding = index < 3 ? 14.0 : 10.0;
 
-  // Determine the left and right padding based on the column index
-  double leftPadding = isFirstColumn ? 15.0 : (isSecondColumn ? 15.0 : (isThirdColumn ? 15.0 : 0.0));
-  double rightPadding = isFourthColumn ? 1.0 : 0.0;
+    // Determine the left and right padding based on the column index
+    double leftPadding = isFirstColumn ? 15.0 : (isSecondColumn ? 15.0 : (isThirdColumn ? 15.0 : 0.0));
+    double rightPadding = isFourthColumn ? 1.0 : 0.0;
 
-  capturedFilesForLocalDB.add(capturedFiles[index]!.path);
+    capturedFilesForLocalDB.add(capturedFiles[index]!.path);
 
-  switch(widget.tabName) {
-    case 'Dependencies':
-      Constants.inspection.dependencyPhotos = capturedFilesForLocalDB;
-      Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
-      break;
-    case 'DependencyCamera':
-      Constants.inspection.dependencies?[dependencyCurrentIndex].dependenciesPhotos = capturedFilesForLocalDB;
-      Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
-      break;
-    case 'Basics':
-      List items = Constants.myLocalDB.get('basicinformation');
-      bool found = false;
-      for(var item in items){
-        if(item['metertype'] == widget.sideTabName) {
-          int index = items.indexOf(item);
-          Constants.myLocalDB.get('basicinformation')[index].addAll({
-            'basic_photos': capturedFilesForLocalDB
-          });
-          found = true;
+
+    switch(widget.tabName) {
+      case 'Dependencies':
+        Constants.inspection.dependencyPhotos = capturedFilesForLocalDB;
+        Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+        break;
+
+      case 'DependencyCamera':
+        Constants.inspection.dependencies?[dependencyCurrentIndex].dependenciesPhotos = capturedFilesForLocalDB;
+        Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+        break;
+
+      case 'Basics':
+        BasicInformation info = BasicInformation();
+        bool found = false;
+        for(BasicInformation basicInfo in Constants.inspection.basicInformation ?? []) {
+          if(basicInfo.metertype == widget.sideTabName) {
+            basicInfo.basicPhotos = capturedFilesForLocalDB;
+            found = true;
+          }
+          debugPrint('@@1 $basicInfo');
+
         }
-      }
-      if(!found) {
-        Constants.myLocalDB.get('basicinformation').add({
-          'metertype': widget.sideTabName,
-          'basic_photos': capturedFilesForLocalDB
-        });
-      }
-      break;
-    default:
-  }
+        if(!found) {
+          info.metertype = widget.sideTabName;
+          info.basicPhotos = capturedFilesForLocalDB;
+          (Constants.inspection.basicInformation ??= []).add(info);
+          debugPrint('@@2 ${info.metertype}');
+        }
+        Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+        debugPrint('%^&*&^(*^( ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
 
-  return Container(
-    padding: EdgeInsets.only(
-      left: leftPadding,
-      right: rightPadding,
-      top: topPadding,
-    ),
-    child: Column(
-      children: [
-        SizedBox(
-          height: 85,
-          width: 112,
-          child: capturedFiles[index] != null
-              ? capturedFiles[index]!.path.endsWith('.mp4')
-                  ? GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => VideoPlayerWidget(
-                              videoPath: capturedFiles[index]!.path,
-                            ),
-                          ),
-                        );
-                      },
-                      child: Stack(
-                        children: [
-                          VideoPlayerWidget(
-                            videoPath: capturedFiles[index]!.path,
-                          ),
-                          const Center(
-                            child: Icon(
-                              Icons.play_arrow,
-                              size: 50,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
-                  : GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => ImagePreview(
-                              imagePath: capturedFiles[index]!.path,
-                            ),
-                          ),
-                        );
-                      },
-                      child: Image.file(
-                        File(capturedFiles[index]!.path),
-                      ),
-                    )
-              : Container(),
-        ),
-      ],
-    ),
-  );
-}
+        break;
+      default:
+    }
+
+    return Container(
+      padding: EdgeInsets.only(
+        left: leftPadding,
+        right: rightPadding,
+        top: topPadding,
+      ),
+      child: Column(
+        children: [
+          SizedBox(
+            height: 85,
+            width: 112,
+            child: capturedFiles[index] != null
+                ? capturedFiles[index]!.path.endsWith('.mp4')
+                ? GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => VideoPlayerWidget(
+                      videoPath: capturedFiles[index]!.path,
+                    ),
+                  ),
+                );
+              },
+              child: Stack(
+                children: [
+                  VideoPlayerWidget(
+                    videoPath: capturedFiles[index]!.path,
+                  ),
+                  const Center(
+                    child: Icon(
+                      Icons.play_arrow,
+                      size: 50,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
+              ),
+            )
+                : GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ImagePreview(
+                      imagePath: capturedFiles[index]!.path,
+                    ),
+                  ),
+                );
+              },
+              child: Image.file(
+                File(capturedFiles[index]!.path),
+              ),
+            )
+                : Container(),
+          ),
+        ],
+      ),
+    );
+  }
 }
