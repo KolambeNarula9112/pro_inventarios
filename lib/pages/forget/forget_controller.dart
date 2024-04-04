@@ -1,10 +1,8 @@
 import 'package:fabioo/model/user.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-
-import '../../routes.dart';
-import '../../services/auth.dart';
-import '../inspectorpage/inspector_page.dart';
+import 'package:fabioo/routes.dart';
+import 'package:fabioo/services/auth.dart';
 
 class ForgetPageController extends GetxController {
   final TextEditingController emailController = TextEditingController();

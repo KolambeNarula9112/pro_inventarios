@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:fabioo/model/inspections_model.dart';
+import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/model/user.dart';
 import 'package:fabioo/pages/support/contacts.dart';
 import 'package:fabioo/services/apiCalls.dart';

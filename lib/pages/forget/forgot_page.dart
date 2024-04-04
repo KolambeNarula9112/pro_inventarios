@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:fabioo/pages/login/login_page.dart';
 
-import 'package:fabioo/pages/otppage/optpage.dart';
+import 'package:fabioo/pages/otppage/otp_page.dart';
 import 'package:fabioo/routes.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';

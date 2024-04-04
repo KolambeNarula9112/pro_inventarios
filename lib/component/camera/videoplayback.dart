@@ -5,14 +5,15 @@ import 'package:video_player/video_player.dart';
 
 class VideoPlayerWidget extends StatefulWidget {
   final String videoPath;
+  final double aspectRatio, iconSize;
 
-  const VideoPlayerWidget({required this.videoPath});
+  const VideoPlayerWidget({super.key, this.aspectRatio = -1, required this.videoPath, this.iconSize = 35});
 
   @override
-  _VideoPlayerWidgetState createState() => _VideoPlayerWidgetState();
+  VideoPlayerWidgetState createState() => VideoPlayerWidgetState();
 }
 
-class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
+class VideoPlayerWidgetState extends State<VideoPlayerWidget> {
   late VideoPlayerController _controller;
   late Future<void> _initializeVideoPlayerFuture;
 
@@ -21,27 +22,41 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
     super.initState();
     _controller = VideoPlayerController.file(File(widget.videoPath));
     _initializeVideoPlayerFuture = _controller.initialize();
-    _controller.setLooping(false); // Set looping to true
-    _controller.play(); // Start playing the video
+    // _controller.setLooping(false);
+    // _controller.play();
+    _controller.addListener(() {
+      if(_controller.value.isCompleted) {
+        _controller.pause();
+      }
+      setState(() {});
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    var screenWidth = MediaQuery.of(context).size.width;
     return FutureBuilder(
       future: _initializeVideoPlayerFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           // If the VideoPlayerController has finished initialization, use it to display the video
           return AspectRatio(
-            aspectRatio: _controller.value.aspectRatio,
+            aspectRatio: (widget.aspectRatio == -1)? _controller.value.aspectRatio: widget.aspectRatio,
             child: Stack(
               alignment: Alignment.center,
               children: [
                 VideoPlayer(_controller),
                 IconButton(
-                  icon: _controller.value.isPlaying
-                      ? const Icon(Icons.pause)
-                      : const Icon(Icons.play_arrow),
+                  icon: _controller.value.isPlaying ?
+                  const Icon(
+                    Icons.pause,
+                    color: Colors.white,
+                  ) :
+                  Icon(
+                    Icons.play_arrow,
+                    color: Colors.white,
+                    size: widget.iconSize,
+                  ),
                   onPressed: () {
                     setState(() {
                       if (_controller.value.isPlaying) {

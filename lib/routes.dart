@@ -1,18 +1,11 @@
-import 'package:fabioo/pages/edit/edit_screen.dart';
-import 'package:fabioo/pages/inspectorpage/createnew.dart';
-import 'package:fabioo/pages/inspectorpage/inspector_page.dart';
+import 'package:fabioo/pages/inspectorPage/inspector_page.dart';
 import 'package:fabioo/pages/login/login_page.dart';
 import 'package:fabioo/pages/notification/notifications.dart';
 import 'package:fabioo/pages/support/contacts.dart';
-import 'package:fabioo/pages/tabpages/Dependencies/dependencies.dart';
-import 'package:fabioo/pages/tabpages/basic/fascade.dart';
-import 'package:fabioo/pages/tabpages/basic/keys.dart';
-import 'package:fabioo/pages/tabpages/general/general.dart';
 import 'package:get/get.dart';
-
 import 'pages/forget/forgot_page.dart';
-import 'pages/otppage/optpage.dart';
-import 'pages/resetpage/resetpage.dart';
+import 'pages/otppage/otp_page.dart';
+import 'pages/resetpage/reset_page.dart';
 import 'pages/support/support.dart';
 
 class RoutesClass {

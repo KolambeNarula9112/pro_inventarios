@@ -1,4 +1,4 @@
-import 'package:fabioo/model/inspections_model.dart';
+import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -28,7 +28,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
               Get.back(); // Use Get.back() to navigate back
             },
             child: Image.asset(
-              "assets/backarrow.png",
+              "assets/back_arrow.png",
               width: MediaQuery.of(context).size.shortestSide < 600
                   ? 0.04 * screenWidth
                   : 0.05 * screenWidth,

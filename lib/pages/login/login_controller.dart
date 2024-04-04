@@ -1,4 +1,4 @@
-import 'package:fabioo/pages/inspectorpage/inspector_page.dart';
+import 'package:fabioo/pages/inspectorPage/inspector_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../model/login.dart';

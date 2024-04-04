@@ -1,17 +1,13 @@
+import 'package:fabioo/pages/tabPages/basic/basic.dart';
+import 'package:fabioo/pages/tabPages/general/general.dart';
+import 'package:fabioo/pages/tabPages/nonConformities/non_conformities.dart';
+import 'package:fabioo/pages/tabPages/summary/summary.dart';
 import 'package:fabioo/pages/tabpages/Dependencies/dependencies.dart';
-
-import 'package:fabioo/pages/tabpages/basic/basic.dart';
-import 'package:fabioo/pages/tabpages/general/general.dart';
-import 'package:fabioo/pages/tabpages/summary/summary.dart';
-import 'package:fabioo/routes.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-
-import '../model/inspections_model.dart';
-import '../pages/tabpages/non-conformities/nonconformities.dart';
+import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 
 class TabContent extends StatefulWidget {
   const TabContent({Key? key, required this.inspection}) : super(key: key);

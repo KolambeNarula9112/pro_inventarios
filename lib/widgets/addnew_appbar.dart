@@ -24,7 +24,7 @@ class AddnewAppBar extends StatelessWidget implements PreferredSizeWidget {
             GestureDetector(
               onTap: Navigator.of(context).pop,
               child: Image.asset(
-                "assets/backarrow.png",
+                "assets/back_arrow.png",
                 width: 17,
                 height: 12,
                 color: AppColors.text,

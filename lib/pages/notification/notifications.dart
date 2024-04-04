@@ -28,7 +28,7 @@ class _NotificationsState extends State<Notifications> {
                 Get.back(); // Use Get.back() to navigate back
               },
               child: Image.asset(
-                "assets/backarrow.png",
+                "assets/back_arrow.png",
                 width: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.04 * screenWidth
                     : 0.05 * screenWidth,

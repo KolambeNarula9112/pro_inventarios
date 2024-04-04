@@ -1,0 +1,630 @@
+import 'package:fabioo/theme/theme.dart';
+import 'package:fabioo/utility/constants.dart';
+import 'package:fabioo/widgets/dependencies/areas/add_characteristics.dart';
+import 'package:fabioo/widgets/dependencies/areas/add_non_conformities.dart';
+import 'package:fabioo/widgets/screen_navigation.dart';
+import 'package:fabioo/widgets/text_style.dart';
+import 'package:flutter/material.dart';
+import 'package:fabioo/component/camera/camera_module.dart';
+import 'package:fabioo/theme/color.dart';
+
+class Areas extends StatefulWidget {
+  final int dependencyCurrentIndex, areaCurrentIndex;
+  const Areas({super.key, required this.dependencyCurrentIndex, required this.areaCurrentIndex});
+
+  @override
+  State<Areas> createState() => _AreasState();
+}
+
+class _AreasState extends State<Areas> with TickerProviderStateMixin{
+
+
+  late int dependencyCurrentIndex, areaCurrentIndex;
+  int tabIndex = 0;
+  late TabController tabController;
+  TextEditingController cameraDescriptionController = TextEditingController();
+  TextEditingController nonConformitiesDescriptionController = TextEditingController();
+
+
+  List<String> selectedItems = [];
+  String? selectedItem;
+  String? selectedRadioValue;
+
+  @override
+  void initState() {
+    super.initState();
+    tabController = TabController(length: 3, vsync: this);
+    tabController.addListener(() {
+      tabIndex = tabController.index;
+      setState(() {});
+    });
+    dependencyCurrentIndex = widget.dependencyCurrentIndex;
+    areaCurrentIndex = widget.areaCurrentIndex;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
+    return Scaffold(
+      body: SafeArea(
+        child: Row(
+          children: [
+            Container(
+              color: AppColors.dependency,
+              width: 163,
+              height: 410,
+              child: ListView(
+                children: [
+                  ListTile(
+                    contentPadding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: 12,
+                      vertical: -10,
+                    ),
+                    visualDensity: const VisualDensity(
+                      horizontal: 0,
+                      vertical: -4,
+                    ),
+                    title: const Padding(
+                      padding: EdgeInsets.only(left: 30),
+                      child: Center(
+                        child: Text(
+                          'Items',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                    trailing: Image.asset(
+                      "assets/navigation.png",
+                      height: 32,
+                      width: 32,
+                    ),
+                  ),
+                  const Divider(
+                    color: Colors.white,
+                    height: 0,
+                  ),
+                  for(int i=0; i < (Constants.inspection.dependencies?[dependencyCurrentIndex].areas ?? []).length; i++)
+                    Column(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              areaCurrentIndex = i;
+                            });
+                          },
+                          child: ListTile(
+                            visualDensity: const VisualDensity(
+                              horizontal: 0,
+                              vertical: -4,
+                            ),
+                            title: Text(
+                              Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[i].name ?? '',
+                              style: TextConstants.subheadingTextStyle1
+                                  .copyWith(
+                                  color: i==areaCurrentIndex? AppColors.primary: AppColors.white,
+                                  fontSize: 0.015 * screenWidth),
+                            ),
+                            trailing: Icon(
+                              Icons.arrow_forward_ios,
+                              size: 0.015 * screenWidth,
+                              color: AppColors.white,
+                            ),
+                          ),
+                        ),
+                        if(i+1 !=  (Constants.inspection.dependencies?[dependencyCurrentIndex].areas ?? []).length)
+                          Divider(
+                            color: Colors.white.withOpacity(0.5),
+                            height: 0,
+                          ),
+                      ],
+                    ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: NestedScrollView(
+                headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) => [
+
+                ],
+                body: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                            onPressed: () {
+                              popScreen(context);
+                            },
+                            icon: Image.asset(
+                              "assets/back_arrow.png",
+                              height: 0.04 * screenHeight,
+                              color: AppColors.text,
+                            )
+                        ),
+                        const Expanded(child: SizedBox()),
+                        Text(
+                          'Photos',
+                          style: TextConstants.bodyTextStyle4.copyWith(
+                            fontSize: 0.02 * screenWidth,
+                          ),
+                        ),
+                        const Expanded(child: SizedBox()),
+                        IconButton(
+                            onPressed: () {
+
+                            },
+                            icon: Image.asset(
+                              "assets/attachment.png",
+                              height: 0.045 * screenHeight,
+                            )
+                        )
+                      ],
+                    ),
+                    const Divider(height: 1),
+                    TabBar(
+                      controller: tabController,
+                      dividerHeight: 0,
+                      labelColor: AppColors.primary,
+                      indicatorColor: AppColors.primary,
+                      labelPadding: EdgeInsets.zero,
+                      padding: EdgeInsets.zero,
+                      labelStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                      unselectedLabelStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w400),
+                      tabs: [
+                        const Tab(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            // mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.camera_alt, size: 25,),
+                              SizedBox(width: 5),
+                              Text('Camera'),
+                            ],
+                          ),
+                        ),
+                        Tab(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              tabIndex == 1?
+                              Image.asset(
+                                "assets/characteristics_selected.png",
+                                scale: 2.2,
+                              ):
+                              Image.asset(
+                                "assets/characteristics_unselected.png",
+                                scale: 2.2,
+                              ),
+                              const SizedBox(width: 5),
+                              const Text('Characteristics'),
+                            ],
+                          ),
+                        ),
+                        Tab(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              tabIndex == 2?
+                              Image.asset(
+                                "assets/non_conformities_selected.png",
+                                scale: 2.2,
+                              ):
+                              Image.asset(
+                                "assets/non_conformities_unselected.png",
+                                scale: 2.2,
+                              ),
+                              const SizedBox(width: 5),
+                              const Text('Non-Conformities'),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    Flexible(
+                      child: Padding(
+                        padding: EdgeInsets.only(left: 20, right: 20, bottom: MediaQuery.of(context).viewInsets.bottom, top: 10),
+                        child: TabBarView(
+                          controller: tabController,
+                          children: [
+                            SingleChildScrollView(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Description',
+                                    style: TextConstants.headingTextStyle1.copyWith(
+                                      fontSize: 0.015 * screenWidth,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  TextFormField(
+                                    controller: cameraDescriptionController,
+                                    cursorColor: Colors.black,
+                                    minLines: 4,
+                                    maxLines: 4,
+                                    decoration: InputDecoration(
+                                      hintText: 'Write Description',
+                                      hintStyle: TextStyle(
+                                        fontSize: 0.015 * screenWidth,
+                                        fontWeight: FontWeight.w400,
+                                        color: Colors.black.withOpacity(0.3),
+                                      ),
+                                      contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                                      enabledBorder: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(5),
+                                          borderSide: const BorderSide(width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))
+                                      ),
+                                      focusedBorder: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(5),
+                                          borderSide: const BorderSide(width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(
+                                      children: <Widget>[
+                                        CameraModule(),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(height: 20),
+                                ],
+                              ),
+                            ),
+                            Column(
+                              children: [
+                                Expanded(
+                                  child: Center(
+                                    child: Text(
+                                      'No Data Available',
+                                      style: TextConstants.headingTextStyle1.copyWith(
+                                        fontSize: 34,
+                                        color: const Color.fromRGBO(35, 35, 35, 0.2)
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                MaterialButton(
+                                  onPressed: () {
+                                    showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          return AddCharacteristics(
+                                            dependencyName: Constants.inspection.dependencies?[dependencyCurrentIndex].name ?? '',
+                                            areaName: Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].name ?? '',
+                                          );
+                                        },
+                                    );
+                                  },
+                                  color: AppColors.primary,
+                                  elevation: 0,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5)
+                                  ),
+                                  padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 10),
+                                  child: Text(
+                                    'Add',
+                                    style: TextConstants.bodyTextStyle4.copyWith(
+                                      fontSize: 18
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 10)
+                              ],
+                            ),
+                            false?
+                            Column(
+                              children: [
+                                Expanded(
+                                  child: Center(
+                                    child: Text(
+                                      'No Data Available',
+                                      style: TextConstants.headingTextStyle1.copyWith(
+                                          fontSize: 34,
+                                          color: const Color.fromRGBO(35, 35, 35, 0.2)
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                MaterialButton(
+                                  onPressed: () {
+                                    showDialog(
+                                      context: context,
+                                      builder: (context) {
+                                        return const AddNonConformities();
+                                      },
+                                    );
+                                  },
+                                  color: AppColors.primary,
+                                  elevation: 0,
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(5)
+                                  ),
+                                  padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 10),
+                                  child: Text(
+                                    'Add',
+                                    style: TextConstants.bodyTextStyle4.copyWith(
+                                        fontSize: 18
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 10)
+                              ],
+                            ):
+                            Stack(
+                              alignment: Alignment.bottomCenter,
+                              children: [
+                                SingleChildScrollView(
+                                  child: Column(
+                                    children: [
+                                      for(int i =0; i< 7; i++)
+                                        Container(
+                                          decoration: BoxDecoration(
+                                              color: const Color.fromRGBO(166, 166, 166, 0.1),
+                                              border: Border.all(
+                                                  color: Colors.transparent
+                                              )
+                                          ),
+                                          padding: const EdgeInsets.all(5),
+                                          child: Row(
+                                            children: [
+                                              SizedBox(
+                                                width: 70,
+                                                height: 70,
+                                                child: Image.network(
+                                                  'https://media.istockphoto.com/id/1146517111/photo/taj-mahal-mausoleum-in-agra.jpg?s=612x612&w=0&k=20&c=vcIjhwUrNyjoKbGbAQ5sOcEzDUgOfCsm9ySmJ8gNeRk=',
+                                                  fit: BoxFit.cover,
+                                                ),
+                                              ),
+                                              const SizedBox(width: 5),
+                                              Stack(
+                                                alignment: Alignment.center,
+                                                children: [
+                                                  SizedBox(
+                                                    width: 70,
+                                                    height: 70,
+                                                    child: Opacity(
+                                                      opacity: 0.3,
+                                                      child: Image.network(
+                                                        'https://media.istockphoto.com/id/1146517111/photo/taj-mahal-mausoleum-in-agra.jpg?s=612x612&w=0&k=20&c=vcIjhwUrNyjoKbGbAQ5sOcEzDUgOfCsm9ySmJ8gNeRk=',
+                                                        fit: BoxFit.cover,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    '+ 4',
+                                                    style: setTextStyle(22, FontWeight.w700),
+                                                  )
+                                                ],
+                                              ),
+                                              Flexible(
+                                                child: Padding(
+                                                  padding: const EdgeInsets.symmetric(horizontal: 5),
+                                                  child: Text(
+                                                    'https://media.istockphoto.com/id/1146517111/photo/taj-mahal-mausoleum-in-agra.jpg?s=612x612&w=0&k=20&c=vcIjhwUrNyjoKbGbAQ5sOcEzDUgOfCsm9ySmJ8gNeRk=',
+                                                    style: setTextStyle(12, FontWeight.w400),
+                                                    maxLines: 4,
+                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              )
+                                            ],
+                                          ),
+                                        )
+                                    ],
+                                  ),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 10),
+                                  child: MaterialButton(
+                                    onPressed: () {
+                                      showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          return const AddNonConformities();
+                                        },
+                                      );
+                                    },
+                                    color: AppColors.primary,
+                                    elevation: 0,
+                                    shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(5)
+                                    ),
+                                    padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 10),
+                                    child: Text(
+                                      'Add',
+                                      style: TextConstants.bodyTextStyle4.copyWith(
+                                          fontSize: 18
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+
+                          ],
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            ),
+            Container(
+              color: AppColors.dependency,
+              width: 193,
+              height: 410,
+              child: ListView(
+                children: [
+                  ListTile(
+                    contentPadding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: 12,
+                      vertical: -10,
+                    ),
+                    visualDensity: const VisualDensity(
+                      horizontal: 0,
+                      vertical: -4,
+                    ),
+                    title: const Padding(
+                      padding: EdgeInsets.only(left: 30),
+                      child: Center(
+                        child: Text(
+                          'House ',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                    trailing: Image.asset(
+                      "assets/navigation.png",
+                      height: 32,
+                      width: 32,
+                    ),
+                  ),
+                  const Divider(
+                    color: Colors.white,
+                    height: 0,
+                  ),
+                  buildItems('New'),
+                  Divider(
+                    color: Colors.white.withOpacity(0.5),
+                    height: 0,
+                  ),
+                  buildItems('Good'),
+                  Divider(
+                    color: Colors.white.withOpacity(0.5),
+                    height: 0,
+                  ),
+                  buildItems('Regular'),
+                  Divider(
+                    color: Colors.white.withOpacity(0.5),
+                    height: 0,
+                  ),
+                  buildItems("Bad Connection"),
+                  Divider(
+                    color: Colors.white.withOpacity(0.5),
+                    height: 0,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      // floatingActionButton: SizedBox(
+      //   height: 34,
+      //   width: 34,
+      //   child: FloatingActionButton(
+      //     onPressed: () {},
+      //     backgroundColor: AppColors.primary,
+      //
+      //     shape: RoundedRectangleBorder(
+      //       borderRadius: BorderRadius.circular(100.0),
+      //     ),
+      //     child: const Icon(
+      //       Icons.add,
+      //     ), // Set the desired color
+      //   ),
+      // ),
+    );
+  }
+
+
+  Widget buildItems(String item) {
+    Color radioButtonColor;
+    switch (item) {
+      case 'New':
+        radioButtonColor = Colors.green;
+        break;
+      case 'Good':
+        radioButtonColor = Colors.blue;
+        break;
+      case 'Regular':
+        radioButtonColor = Colors.orange;
+        break;
+      case 'Bad Connection':
+        radioButtonColor = Colors.red;
+        break;
+      default:
+        radioButtonColor = AppColors.primary;
+    }
+
+    return Theme(
+      data: ThemeData(
+        unselectedWidgetColor:
+            radioButtonColor, // Outline color matches the radio button color when not selected
+        radioTheme: RadioThemeData(
+          fillColor: MaterialStateColor.resolveWith((states) {
+            if (states.contains(MaterialState.selected)) {
+              return radioButtonColor; // Color when selected
+            } else if (item == 'New') {
+              return Colors.green; // Pink color for unselected "New" option
+            } else if (item == 'Good') {
+              return Colors.blue; // Pink color for unselected "New" option
+            } else if (item == 'Regular') {
+              return Colors.orange; // Pink color for unselected "New" option
+            } else if (item == 'Bad Connection') {
+              return Colors.red; // Pink color for unselected "New" option
+            }
+            return Colors.white; // White color for other unselected options
+          }),
+        ),
+      ),
+      child: GestureDetector(
+        onTap: () {
+          setState(() {
+            selectedRadioValue = item; // Update the selected radio value
+            selectedItem = item; // Update the selected item
+          });
+        },
+        child: Container(
+          color: Colors.transparent,
+          child: Row(
+            children: [
+              Radio<String>(
+                value: item,
+                groupValue: selectedRadioValue, // Assign the selected radio value
+                onChanged: (value) {
+                  setState(() {
+                    selectedRadioValue = value; // Update the selected radio value
+                    selectedItem = value; // Update the selected item
+                  });
+                },
+                activeColor: radioButtonColor, // Active color when selected
+              ),
+              Text(
+                item,
+                style: const TextStyle(
+                  color: AppColors.white,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+              const Spacer(),
+              const Padding(
+                padding: EdgeInsets.only(right: 20),
+                child: Icon(
+                  Icons.arrow_forward_ios,
+                  size: 12,
+                  color: AppColors.white,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

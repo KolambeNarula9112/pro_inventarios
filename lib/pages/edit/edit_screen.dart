@@ -1,5 +1,5 @@
-import 'package:fabioo/model/inspections_model.dart';
-import 'package:fabioo/pages/inspectorpage/inspection_controller.dart';
+import 'package:fabioo/model/inspectionModel/inspections_model.dart';
+import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 import 'package:fabioo/widgets/appbar.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';

@@ -1,4 +1,4 @@
-import 'package:fabioo/model/inspections_model.dart';
+import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:hive/hive.dart';
 
 class Constants {

@@ -11,11 +11,13 @@ import 'package:image_picker/image_picker.dart';
 import '../../../theme/color.dart';
 
 class CameraModule extends StatefulWidget {
-
   final String tabName, sideTabName;
+  final int dependencyCurrentIndex, areaCurrentIndex;
 
   const CameraModule({
     super.key,
+    this.dependencyCurrentIndex = -1,
+    this.areaCurrentIndex = -1,
     this.tabName = '',
     this.sideTabName = ''
   });
@@ -28,27 +30,31 @@ class CameraModuleState extends State<CameraModule> {
   List<XFile?> capturedFiles = [];
   List<String> capturedFilesForLocalDB = [];
   bool dataFetched = false;
+  late int dependencyCurrentIndex, areaCurrentIndex;
 
-  
   @override
   void initState() {
     super.initState();
+    dependencyCurrentIndex = widget.dependencyCurrentIndex;
     getPhotos();
   }
 
   getPhotos() {
+    capturedFiles = [];
     switch(widget.tabName) {
       case 'Dependencies':
         for(var path in (Constants.inspection.dependencyPhotos ?? [])) {
           capturedFiles.add(XFile(path));
         }
-        dataFetched = true;
-        setState(() {});
+        break;
+      case 'DependencyCamera':
+        for(var path in (Constants.inspection.dependencies?[dependencyCurrentIndex].dependenciesPhotos ?? [])) {
+          capturedFiles.add(XFile(path));
+        }
         break;
       case 'Basics':
         List items = Constants.myLocalDB.get('basicinformation');
-     //   bool found = false;
-        for(var item in items){
+        for(var item in items) {
           if(item['metertype'] == widget.sideTabName) {
             int index = items.indexOf(item);
             if(Constants.myLocalDB.get('basicinformation')[index]['basic_photos'] != null) {
@@ -64,20 +70,25 @@ class CameraModuleState extends State<CameraModule> {
             setState(() {});
           }
         }
-        dataFetched = true;
-        setState(() {});
         break;
       default:
-        dataFetched = true;
-        setState(() {});
     }
+    dataFetched = true;
+    setState(() {});
+  }
+
+  @override
+  void didUpdateWidget(covariant CameraModule oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    dependencyCurrentIndex = widget.dependencyCurrentIndex;
+    getPhotos();
   }
 
   @override
   Widget build(BuildContext context) {
     capturedFilesForLocalDB = [];
     return dataFetched?
-      Column(
+    Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
@@ -181,8 +192,11 @@ class CameraModuleState extends State<CameraModule> {
       Constants.inspection.dependencyPhotos = capturedFilesForLocalDB;
       Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
       break;
+    case 'DependencyCamera':
+      Constants.inspection.dependencies?[dependencyCurrentIndex].dependenciesPhotos = capturedFilesForLocalDB;
+      Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+      break;
     case 'Basics':
-
       List items = Constants.myLocalDB.get('basicinformation');
       bool found = false;
       for(var item in items){

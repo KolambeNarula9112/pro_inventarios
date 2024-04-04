@@ -6,9 +6,6 @@ class DependenciesTypes {
   }
 
   DependenciesTypes._internal();
-
-  // List dependencyTypes = [];
-  // List<Map<String, List<Map<String, int>>>> dependencyItems = [];
   List<DependenciesItems> items = [];
 }
 
