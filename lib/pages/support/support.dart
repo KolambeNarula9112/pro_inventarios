@@ -30,12 +30,16 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
     },
   ];
 
-  ExpandableController descriptionController = ExpandableController();
+  List<ExpandableController> descriptionController = [];
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
+    for (int i = 0; i < faqList.length; i++) {
+      descriptionController.add(ExpandableController());
+    }
+
   }
 
   @override
@@ -178,7 +182,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                                 color: AppColors.container,
                               ),
                               child: ExpandablePanel(
-                                  controller: descriptionController..addListener(() {
+                                  controller: descriptionController[index]..addListener(() {
                                     setState(() {});
                                   }),
                                   theme: const ExpandableThemeData(
@@ -188,7 +192,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                                       Duration(milliseconds: 200)),
                                   header: Container(
                                     decoration: BoxDecoration(
-                                      borderRadius: descriptionController.expanded
+                                      borderRadius: descriptionController[index].expanded
                                           ? const BorderRadius.only(topLeft: Radius.circular(10),topRight: Radius.circular(10))
                                           : BorderRadius.circular(10),
                                       color: AppColors.container,
@@ -203,7 +207,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                                            ' ${faqListItem['title']}',
                                             style:  const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                                           ),
-                                          descriptionController.expanded
+                                          descriptionController[index].expanded
                                               ? const Icon(Icons.keyboard_arrow_up_rounded,)
                                               : const Icon(Icons.keyboard_arrow_down_rounded,),
                                         ],
