@@ -1,6 +1,7 @@
 import 'package:fabioo/pages/inspectorPage/inProgress/in_progress.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
+import 'package:fabioo/widgets/common_drawer.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,12 +20,13 @@ class _InspectorState extends State<Inspector> {
   final InspectorController controller = Get.put(InspectorController());
   final LocalStorage storage = LocalStorage('my_data');
 
-
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    controller.fetchInspections();
+    if (controller.getInspections() == null){
+      controller.fetchInspections();
+    }
   }
 
   @override
@@ -32,7 +34,8 @@ class _InspectorState extends State<Inspector> {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
     return  Scaffold(
-      drawer:  MyDrawer(),
+      // drawer:  MyDrawer(),
+      drawer: const CommonDrawer(),
       appBar: AppBar(
         title: Row(
           children: [

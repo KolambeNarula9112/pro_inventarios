@@ -1,4 +1,6 @@
+import 'package:expandable/expandable.dart';
 import 'package:fabioo/routes.dart';
+import 'package:fabioo/widgets/common_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
@@ -15,6 +17,20 @@ class Support extends StatefulWidget {
 
 class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  bool tapMode = true;
+  List faqList = [
+    {
+      'title': 'Lorem Ipsum is simply dummy text of the printing and typesetting?',
+    },
+    {
+      'title': 'Lorem Ipsum is simply dummy text of the printing and typesetting?',
+    },
+    {
+      'title': 'Lorem Ipsum is simply dummy text of the printing and typesetting?',
+    },
+  ];
+
+  ExpandableController descriptionController = ExpandableController();
 
   @override
   void initState() {
@@ -28,7 +44,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
     double screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
-      drawer:  MyDrawer(),
+      drawer:  const CommonDrawer(),
       appBar: AppBar(
         title: Row(
           children: [
@@ -59,17 +75,31 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
             const SizedBox(
               width: 400,
             ),
-            Container(
-              width: 70,
-              height: 26,
-              color: AppColors.primary.withOpacity(0.2),
-              child: const Center(
-                child: Text(
-                  "FAQ's",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
+            InkWell(
+              onTap: (){
+                setState(() {
+                  tapMode = true;
+                });
+              },
+              child: Container(
+
+                height: 26,
+                color: tapMode ? AppColors.primary.withOpacity(0.2) : Colors.transparent,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 2),
+                  child: Text(
+                    "FAQ's",
+                    style: tapMode
+                        ? const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primary,
+                    )
+                        : const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
                 ),
               ),
@@ -77,20 +107,28 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
             const SizedBox(
               width: 20,
             ),
-            Container(
-              width: 76,
-              height: 18,
-              // color: Colors.red,
-              child:  Center(
-                child: GestureDetector(
-                   onTap: () {
-                         Get.toNamed(RoutesClass.contact);
-                    },
-                  child: const Text(
+            InkWell(
+              onTap: (){
+                setState(() {
+                  tapMode = false;
+                });
+              },
+              child: Container(
+                height: 26,
+                color: tapMode ? Colors.transparent : AppColors.primary.withOpacity(0.2),
+                child:  Padding(
+                  padding: EdgeInsets.only(left: 10,right: 10,top: 2,bottom: 2),
+                  child: Text(
                     "Contacts",
-                    style: TextStyle(
+                    style: tapMode
+                        ? TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w400,
+                    )
+                        : TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primary,
                     ),
                   ),
                 ),
@@ -100,7 +138,8 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
         ),
       ),
       body: SingleChildScrollView(
-        child: Column(
+        child: tapMode
+        ? Column(
           children: [
             Container(
               width: MediaQuery.of(context).size.shortestSide < 600
@@ -111,184 +150,204 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                   : 0.05 * screenHeight,
               color: AppColors.line,
             ),
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Container(
-                width: 675,
-                height: 50,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(
-                    5,
-                  ),
-                  color: AppColors.container,
-                  border: Border.all(
-                    color: AppColors.line,
-                  ),
-                ),
-                child: const Row(
-                  children: [
-                    Column(
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(top: 15, left: 15),
-                          child: Text(
-                            "Lorem Ipsum is simply dummy text of the printing and typesetting?",
-                            style: TextStyle(
-                                fontSize: 14, fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
+            const SizedBox(
+              height: 10,
             ),
-            // const SizedBox(
-            //   height: 5,
-            // ),
-            Padding(
-              padding: const EdgeInsets.only(top: 10, left: 70),
-              child: Row(
-                children: [
-                  Container(
-                    width: 673,
-                    height: 85,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      color: AppColors.container,
-                      border: Border.all(
-                        color: AppColors.line,
-                      ),
-                    ),
-                    child: const Padding(
-                      padding: EdgeInsets.only(left: 15, top: 10),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Lorem Ipsum is simply dummy text of the printing and typesetting?",
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
+            ListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: faqList.length,
+                itemBuilder: (context,index){
+                  final faqListItem = faqList[index];
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 0, bottom: 10),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Align(
+                          alignment: Alignment.center,
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 0, bottom: 10,),
+                            child: Container(
+                              width: MediaQuery.of(context).size.shortestSide < 600
+                                  ? .85 * screenWidth
+                                  : .85 * screenWidth,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(5),
+                                border: Border.all(color: AppColors.line,),
+                                color: AppColors.container,
+                              ),
+                              child: ExpandablePanel(
+                                  controller: descriptionController..addListener(() {
+                                    setState(() {});
+                                  }),
+                                  theme: const ExpandableThemeData(
+                                      hasIcon: false,
+                                      useInkWell: false,
+                                      animationDuration:
+                                      Duration(milliseconds: 200)),
+                                  header: Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: descriptionController.expanded
+                                          ? const BorderRadius.only(topLeft: Radius.circular(10),topRight: Radius.circular(10))
+                                          : BorderRadius.circular(10),
+                                      color: AppColors.container,
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(left: 20,right: 20, top: 15,bottom: 15),
+                                      child: Row(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                           ' ${faqListItem['title']}',
+                                            style:  const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                                          ),
+                                          descriptionController.expanded
+                                              ? const Icon(Icons.keyboard_arrow_up_rounded,)
+                                              : const Icon(Icons.keyboard_arrow_down_rounded,),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+
+                                  collapsed: Container(),
+                                  expanded: const Padding(
+                                    padding: EdgeInsets.only(left: 20,right: 20,bottom: 10),
+                                    child: Text(
+                                      'Lorem Ipsum is simply dummy text of the printing and typesetting? '
+                                          ' Lorem Ipsum is simply dummy text of the printing and typesetting? '
+                                          'Lorem Ipsum is simply dummy text of the printing and typesetting?  Lorem Ipsum is simply dummy text of the printing and typesetting?',
+
+                                      style:  TextStyle(
+                                          fontSize: 10, fontWeight: FontWeight.w400),
+                                    ),
+                                  )),
                             ),
                           ),
-                          SizedBox(
-                              height: 10), // Add some space between the texts
-                          Text(
-                            "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been industry's standard \ndummy text ever since the 1500s, when an unknown printer took a galley",
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Container(
-                width: 675,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: AppColors.container,
-                  borderRadius: BorderRadius.circular(
-                    5,
-                  ),
-                  border: Border.all(
-                    color: AppColors.line,
-                  ),
-                ),
-                child: const Row(
-                  children: [
-                    Column(
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(top: 15, left: 15),
-                          child: Text(
-                            "Lorem Ipsum is simply dummy text of the printing and typesetting?",
-                            style: TextStyle(
-                                fontSize: 14, fontWeight: FontWeight.w600),
-                          ),
                         ),
                       ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Container(
-                width: 675,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: AppColors.container,
-                  borderRadius: BorderRadius.circular(
-                    5,
-                  ),
-                  border: Border.all(
-                    color: AppColors.line,
-                  ),
-                ),
-                child: const Row(
-                  children: [
-                    Column(
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(top: 15, left: 15),
-                          child: Text(
-                            "Lorem Ipsum is simply dummy text of the printing and typesetting?",
-                            style: TextStyle(
-                                fontSize: 14, fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Container(
-                width: 675,
-                height: 50,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(
-                    5,
-                  ),
-                  color: AppColors.container,
-                  border: Border.all(
-                    color: AppColors.line,
-                  ),
-                ),
-                child: const Row(
-                  children: [
-                    Column(
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(top: 15, left: 15),
-                          child: Text(
-                            "Lorem Ipsum is simply dummy text of the printing and typesetting?",
-                            style: TextStyle(
-                                fontSize: 14, fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Container(
-              width: 360,
-              height: 20,
-            )
+                    )
+                  ) ;
+                }),
           ],
+        )
+        : Column(
+        children: [
+          Container(
+            width: MediaQuery.of(context).size.shortestSide < 600
+                ? 1 * screenWidth
+                : 1 * screenWidth,
+            height: MediaQuery.of(context).size.shortestSide < 600
+                ? 0.001 * screenHeight
+                : 0.05 * screenHeight,
+            color: AppColors.line,
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          Container(
+            width: 673,
+            height: 260,
+            //color: Colors.green,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(5),
+              border: Border.all(color: AppColors.line),
+              color: AppColors.container,
+            ),
+            child: Column(
+              children: [
+                Container(
+                  width: 673,
+                  height: 60,
+                  //color: Colors.red,
+                  child: Row(
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.only(left: 30.0),
+                        child: Icon(
+                          Icons.call,
+                          size: 23,
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 20,
+                      ),
+                      const Text(
+                        "+91 987 456 332 0",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(right: 30),
+                        child: Image.asset(
+                          'assets/Whatsapp.png',
+                          height: 30,
+                          width: 30,
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+                const Divider(),
+                Container(
+                  width: 673,
+                  height: 60,
+                  child: const Row(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(left: 30.0),
+                        child: Icon(
+                          Icons.mail,
+                          size: 23,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 20,
+                      ),
+                      Text(
+                        "infofabio@gmail.com",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Divider(),
+                Container(
+                  width: 673,
+                  height: 60,
+                  child: const Row(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(left: 30.0),
+                        child: Icon(
+                          Icons.place,
+                          size: 23,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 20,
+                      ),
+                      Text(
+                        "B /11,2nd Flr, B Wing, Hanuman Terrace Ii, Tara Temple \nLane,laminton Road, Nr Laxmi Narayan Temple,",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
         ),
       ),
     );

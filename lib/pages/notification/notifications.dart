@@ -1,4 +1,5 @@
 import 'package:fabioo/theme/theme.dart';
+import 'package:fabioo/widgets/common_drawer.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,7 +20,7 @@ class _NotificationsState extends State<Notifications> {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
-      drawer:  MyDrawer(),
+      drawer:  const CommonDrawer(),
       appBar: AppBar(
         title: Row(
           children: [

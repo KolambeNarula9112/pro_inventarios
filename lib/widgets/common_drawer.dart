@@ -1,0 +1,209 @@
+import 'package:fabioo/pages/createProfile/create_profile.dart';
+import 'package:fabioo/pages/inspectorPage/inspector_page.dart';
+import 'package:fabioo/pages/resetpage/reset_page.dart';
+import 'package:fabioo/pages/support/support.dart';
+import 'package:fabioo/theme/color.dart';
+import 'package:fabioo/theme/theme.dart';
+import 'package:fabioo/widgets/screen_navigation.dart';
+import 'package:flutter/material.dart';
+
+class CommonDrawer extends StatefulWidget {
+  const CommonDrawer({super.key});
+
+  @override
+  State<CommonDrawer> createState() => _CommonDrawerState();
+}
+
+class _CommonDrawerState extends State<CommonDrawer> {
+
+  List drawerList = [
+    {'item_name': "Inspection", 'image': "assets/inspection_search.png"},
+    {'item_name': "Calendar", 'image': "assets/calendar.png"},
+    {'item_name': "Support", 'image': "assets/support.png"},
+    {'item_name': "Settings", 'image': "assets/settings.png"},
+    {'item_name': "Reset Password", 'image': "assets/resetpassword.png"},
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
+    return Drawer(
+        width: 0.2 * screenWidth,
+        child: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Column(
+                  children: [
+                    GestureDetector(
+                      onTap: (){
+                        nextScreen(context, const CreateProfile());
+                      },
+                      child: const CircleAvatar(
+                        radius: 25,
+                        backgroundImage: AssetImage("assets/profile_pic.png"),
+                      ),
+                    ),
+                    const SizedBox(height: 2,),
+                    Text(
+                      'Daniel Christiania',
+                      style: TextConstants.headingTextStyle4.copyWith(
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Divider(
+                color: AppColors.line.withOpacity(.8),
+                height: .5,
+                thickness: .88,
+              ),
+              const SizedBox(height: 5,),
+              ListView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: drawerList.length,
+                  itemBuilder: (context, index) {
+                    final drawerItem = drawerList[index];
+                    return InkWell(
+                      onTap: () {
+                        switch (index) {
+                          case 0:
+                           nextScreen(context, const Inspector());
+                            break;
+                          case 1:
+                            nextScreen(context, const Inspector());
+                            break;
+                          case 2:
+                            nextScreen(context, const Support());
+                            break;
+                          case 3:
+                            break;
+                          case 4:
+                            nextScreen(context, ResetPage());
+                            break;
+                        }
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 15, right: 15,),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 0),
+                              child: Row(
+                                children: [
+                                  Image.asset(
+                                    drawerItem['image'],
+                                    height: 20,
+                                    color: Colors.black,
+                                  ),
+                                  const SizedBox(width: 12,),
+                                  Text(drawerItem['item_name'],
+                                    style: TextConstants.headingTextStyle2.copyWith(
+                                      fontSize: 10,
+                                    ),),
+                                ],
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top:6,bottom: 6),
+                              child: Divider(
+                                color: AppColors.line.withOpacity(.8),
+                                height: .5,
+                                thickness: .88,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }),
+              Padding(
+                padding: const EdgeInsets.only(left: 15,right: 15,top: 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          '1.5 GB',
+                          style: TextConstants.headingTextStyle2.copyWith(
+                            fontSize: 0.011 * screenWidth,
+                          ),
+                        ),
+                        Text(
+                          '7 GB',
+                          style: TextConstants.headingTextStyle2.copyWith(
+                            fontSize: 0.011 * screenWidth,
+                          ),
+                        ),
+                      ],
+                    ),
+                    LinearProgressIndicator(
+                      borderRadius: BorderRadius.circular(5),
+                      value: .5,
+                      backgroundColor: AppColors.lineargradient,
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                        AppColors.primary,
+                      ),
+                    ),
+                    SizedBox(
+                      height: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.01 * screenHeight
+                          : 0.05 * screenHeight,
+                    ),
+                    Text(
+                      'Utilization',
+                      style: TextConstants.subheadingTextStyle1.copyWith(
+                        fontSize: 10,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(left: 15,right: 15,top: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    GestureDetector(
+                      onTap: () {},
+                      child: Image.asset(
+                        'assets/logout.png',
+                        height: 16,
+                      ),
+                    ),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.005 * screenWidth
+                          : 0.05 * screenWidth,
+                    ),
+                    Column(
+                      children: [
+                        GestureDetector(
+                          onTap: () {},
+                          child: Text(
+                            "Log Out",
+                            style: TextConstants.headingTextStyle4.copyWith(
+                              fontSize: 0.013 * screenWidth,
+                              color: AppColors.primary,
+                            ),
+                          ),
+                        )
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            ],
+            // color: AppColors.white,
+          ),
+        )
+    );
+  }
+}
