@@ -1,7 +1,9 @@
+import 'package:fabioo/model/login.dart';
 import 'package:fabioo/pages/createProfile/create_profile.dart';
 import 'package:fabioo/pages/inspectorPage/inspector_page.dart';
 import 'package:fabioo/pages/resetpage/reset_page.dart';
 import 'package:fabioo/pages/support/support.dart';
+import 'package:fabioo/save_data.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
@@ -168,36 +170,31 @@ class _CommonDrawerState extends State<CommonDrawer> {
               ),
               Padding(
                 padding: const EdgeInsets.only(left: 15,right: 15,top: 10),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    GestureDetector(
-                      onTap: () {},
-                      child: Image.asset(
+                child: GestureDetector(
+                  onTap: () async {
+                    //await UserRepository.singOut(context);
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Image.asset(
                         'assets/logout.png',
                         height: 16,
                       ),
-                    ),
-                    SizedBox(
-                      width: MediaQuery.of(context).size.shortestSide < 600
-                          ? 0.005 * screenWidth
-                          : 0.05 * screenWidth,
-                    ),
-                    Column(
-                      children: [
-                        GestureDetector(
-                          onTap: () {},
-                          child: Text(
-                            "Log Out",
-                            style: TextConstants.headingTextStyle4.copyWith(
-                              fontSize: 0.013 * screenWidth,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                        )
-                      ],
-                    )
-                  ],
+                      SizedBox(
+                        width: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.005 * screenWidth
+                            : 0.05 * screenWidth,
+                      ),
+                      Text(
+                        "Log Out",
+                        style: TextConstants.headingTextStyle4.copyWith(
+                          fontSize: 0.013 * screenWidth,
+                          color: AppColors.primary,
+                        ),
+                      )
+                    ],
+                  ),
                 ),
               ),
             ],

@@ -14,7 +14,6 @@ import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:intl_phone_field/countries.dart';
 import 'package:path/path.dart' as Path;
 
-
 class CreateProfile extends StatefulWidget {
   const CreateProfile({super.key});
 
@@ -31,7 +30,6 @@ class _CreateProfileState extends State<CreateProfile> {
   TextEditingController locationController = TextEditingController();
 
   Country country= countries.firstWhere((element) => element.code == 'IN');
-
 
   final List<String> statusList = [
     'Active',
@@ -116,6 +114,7 @@ class _CreateProfileState extends State<CreateProfile> {
       body: SingleChildScrollView(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
               flex: 1,
@@ -174,41 +173,44 @@ class _CreateProfileState extends State<CreateProfile> {
                       });
                     },
                     child: CircleAvatar(
-                        radius: 40,
-                       backgroundColor: Colors.grey,
-                        child: image != null
-                            ? CircleAvatar(
-                            radius: 37,
-                           // backgroundColor: Colors.red,
-                            foregroundImage: FileImage(File(image!.path))
-                        )
-                            : CircleAvatar(
-                            radius: 37,
-                            backgroundColor: Colors.grey,
-                            child: Container(
-                                padding: const EdgeInsets.all(3),
-                                decoration:const BoxDecoration(shape: BoxShape.circle, color: Colors.grey),
-                                child: const Image(image: AssetImage('assets/profile.png'),fit: BoxFit.cover,)
-                            )
-                        )
-                        // ((image == null && employeeData.staff?.userId?.profilePic !=null )?
-                        // CircleAvatar(
-                        //     radius: 52,
-                        //     backgroundColor: appColorYellow,
-                        //     foregroundImage: NetworkImage((employeeData.staff?.userId?.profilePic ?? ''))
-                        // ):
-                        // CircleAvatar(
-                        //     radius: 52,
-                        //     backgroundColor: Colors.white,
-                        //     child: Container(
-                        //         padding: const EdgeInsets.all(3),
-                        //         decoration:const BoxDecoration(shape: BoxShape.circle, color: Colors.grey),
-                        //         child: const Image(image: AssetImage('assets/profileIcons/upload.png'),height: 25,)
-                        //     )
-                        // )
-                        // )
-                    ),
-                  ),
+                      radius: 40,
+                      backgroundColor: Colors.grey,
+                      child: image != null
+                          ? CircleAvatar(
+                              radius: 37,
+                              foregroundImage: FileImage(File(image!.path)))
+                          : CircleAvatar(
+                              radius: 37,
+                              backgroundColor: Colors.grey,
+                              child: Container(
+                                  padding: const EdgeInsets.all(3),
+                                  decoration: const BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: Colors.grey),
+                                  child: const Image(
+                                    image: AssetImage('assets/profile.png'),
+                                    fit: BoxFit.cover,
+                                  )
+                              )
+                      )
+                      // ((image == null && employeeData.staff?.userId?.profilePic !=null )?
+                      // CircleAvatar(
+                      //     radius: 52,
+                      //     backgroundColor: appColorYellow,
+                      //     foregroundImage: NetworkImage((employeeData.staff?.userId?.profilePic ?? ''))
+                      // ):
+                      // CircleAvatar(
+                      //     radius: 52,
+                      //     backgroundColor: Colors.white,
+                      //     child: Container(
+                      //         padding: const EdgeInsets.all(3),
+                      //         decoration:const BoxDecoration(shape: BoxShape.circle, color: Colors.grey),
+                      //         child: const Image(image: AssetImage('assets/profileIcons/upload.png'),height: 25,)
+                      //     )
+                      // )
+                      // )
+                      ),
+                ),
                   vGap(10),
                   Container(
                     padding: const EdgeInsets.only(left: 20,right: 20,top: 8, bottom: 8),
@@ -460,7 +462,8 @@ class _CreateProfileState extends State<CreateProfile> {
                   ],
                 ),
               ),
-            )
+            ),
+            hGap(30)
           ],
         )
       ),

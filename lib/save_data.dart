@@ -1,4 +1,8 @@
 // user_repository.dart
+
+import 'package:fabioo/pages/login/login_page.dart';
+import 'package:fabioo/widgets/screen_navigation.dart';
+import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 
 import 'model/login.dart';
@@ -16,4 +20,24 @@ class UserRepository {
     var box = await Hive.openBox<User>(_boxName);
     return box.get('user');
   }
+
+  static Future <void> singOut(context) async {
+    // Check if the box is already open
+    if (!Hive.isBoxOpen(_boxName)) {
+      await Hive.openBox<User>(_boxName);
+    }
+
+    // Get the box
+    var box = Hive.box<User>(_boxName);
+
+    // Clear the data in the box
+    await box.clear();
+
+    // Close the box
+    await box.close();
+
+   nextScreenReplacement(context, LoginPage());
+
+  }
+
 }

@@ -1,12 +1,8 @@
 import 'package:expandable/expandable.dart';
-import 'package:fabioo/routes.dart';
 import 'package:fabioo/widgets/common_drawer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-
 import '../../theme/color.dart';
-import '../../widgets/drawer/drawer.dart';
 
 class Support extends StatefulWidget {
   const Support({Key? key});
@@ -237,7 +233,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
           ],
         )
         : Column(
-        children: [
+          children: [
           Container(
             width: MediaQuery.of(context).size.shortestSide < 600
                 ? 1 * screenWidth
