@@ -1,6 +1,9 @@
 import 'package:fabioo/theme/theme.dart';
+import 'package:fabioo/widgets/colors.dart';
 import 'package:fabioo/widgets/common_drawer.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
+import 'package:fabioo/widgets/tags.dart';
+import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -15,6 +18,33 @@ class Notifications extends StatefulWidget {
 }
 
 class _NotificationsState extends State<Notifications> {
+  List notificationList = [
+    {
+      'title': 'Lorem Ipsum is simply dummy text of the printing and typesetting?',
+    },
+    // {
+    //   'title': 'Lorem Ipsum is simply dummy text of the printing and typesetting?',
+    // },
+    // {
+    //   'title': 'Lorem Ipsum is simply dummy text of the printing and typesetting?',
+    // },
+    // {
+    //   'title': 'Lorem Ipsum is simply dummy text of the printing and typesetting?',
+    // },
+    // {
+    //   'title': 'Lorem Ipsum is simply dummy text of the printing and typesetting?',
+    // },
+    // {
+    //   'title': 'Lorem Ipsum is simply dummy text of the printing and typesetting?',
+    // },
+    // {
+    //   'title': 'Lorem Ipsum is simply dummy text of the printing and typesetting?',
+    // },
+    // {
+    //   'title': 'Lorem Ipsum is simply dummy text of the printing and typesetting?',
+    // },
+  ];
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -38,21 +68,10 @@ class _NotificationsState extends State<Notifications> {
                     : 0.05 * screenHeight,
               ),
             ),
-            const SizedBox(
-              width: 20,
-            ),
+           hGap(20),
             Text(
               "Notification",
-              style: TextConstants.bodyTextStyle4.copyWith(
-                //fontSize: 18,
-                fontSize: MediaQuery.of(context).size.shortestSide < 600
-                    ? 0.025 * screenWidth
-                    : 0.05 * screenWidth,
-              ),
-              // style: TextStyle(
-              //   fontWeight: FontWeight.w700,
-              //   fontSize: 18,
-              // ),
+              style: setTextStyle(18, FontWeight.w700),
             ),
           ],
         ),
@@ -70,98 +89,93 @@ class _NotificationsState extends State<Notifications> {
                   : 0.05 * screenHeight,
               color: AppColors.line,
             ),
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Container(
-                width: 650,
-                height: 60,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(
-                    5,
-                  ),
-                  border: Border.all(
-                    color: AppColors.line,
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    const Padding(
-                      padding: EdgeInsets.only(
-                        left: 15,
+            SizedBox(
+              width: MediaQuery.of(context).size.shortestSide < 600
+                  ? .88 * screenWidth
+                  : .88 * screenWidth,
+              child: ListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: notificationList.length,
+                itemBuilder: (context,index){
+                  final notificationItem = notificationList[index];
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(5,),
+                        border: Border.all(color: AppColors.line,),
                       ),
-                      child: CircleAvatar(
-                        radius: 20,
-                        backgroundColor: Colors.red,
-                        backgroundImage: AssetImage(
-                          "assets/profile_pic.png",
-                        ),
-                      ),
-                    ),
-                    Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 10, left: 10),
-                          child: RichText(
-                            text: TextSpan(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          CircleAvatar(
+                            radius: 20,
+                            backgroundColor: appColorGrey,
+                            backgroundImage: const AssetImage("assets/profile_pic.png",),
+                          ),
+                          Flexible(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
                               children: [
-                                TextSpan(
-                                    text: "Lorem Ipsum is simply",
-                                    style: TextConstants.headingTextStyle5
-                                        .copyWith(
-                                      fontSize: MediaQuery.of(context)
-                                                  .size
-                                                  .shortestSide <
-                                              600
-                                          ? 0.014 * screenWidth
-                                          : 0.05 * screenWidth,
-                                    )
-                                    // style: TextStyle(
-                                    //   fontSize: 12,
-                                    //   color: AppColors.text,
-                                    //   fontWeight: FontWeight.w700,
-                                    // ),
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 10, left: 10),
+                                  child: RichText(
+                                    text: TextSpan(
+                                      children: [
+                                        TextSpan(
+                                            text: "Lorem Ipsum is simply",
+                                            // style: TextConstants.headingTextStyle5
+                                            //     .copyWith(
+                                            //   fontSize: MediaQuery.of(context)
+                                            //       .size
+                                            //       .shortestSide <
+                                            //       600
+                                            //       ? 0.014 * screenWidth
+                                            //       : 0.05 * screenWidth,
+                                            // )
+                                          style: setTextStyle(12, FontWeight.w700),
+                                        ),
+                                        TextSpan(
+                                            text:
+                                            " Lorem Ipsum is simply dummy text of the printing and "
+                                                "typesetting industry. Lorem Ipsum has been the "
+                                                "industry's industry. Lorem Ipsum has been the",
+                                            // style: TextConstants.headingTextStyle2
+                                            //     .copyWith(
+                                            //   fontSize: MediaQuery.of(context)
+                                            //       .size
+                                            //       .shortestSide <
+                                            //       600
+                                            //       ? 0.0135 * screenWidth
+                                            //       : 0.05 * screenWidth,
+                                            // )
+                                          style: setTextStyle(12, FontWeight.w400),
+                                        ),
+                                      ],
                                     ),
-                                TextSpan(
-                                    text:
-                                        " Lorem Ipsum is simply dummy text of the printing and typesetting \nindustry. Lorem Ipsum has been the industry's",
-                                    style: TextConstants.headingTextStyle2
-                                        .copyWith(
-                                      fontSize: MediaQuery.of(context)
-                                                  .size
-                                                  .shortestSide <
-                                              600
-                                          ? 0.0135 * screenWidth
-                                          : 0.05 * screenWidth,
-                                    )
-                                    // style: TextStyle(
-                                    //   fontSize: 12,
-                                    //   color: AppColors.text,
-                                    //   fontWeight: FontWeight.w400,
-                                    // ),
-                                    ),
+                                  ),
+                                ),
+                                Align(
+                                  alignment: AlignmentDirectional.topEnd,
+                                  child: Text(
+                                    "4:43 PM, 10, Oct, 2023",
+                                    style:setTextStyle(10, FontWeight.w400),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    Transform.translate(
-                      offset: const Offset(-20, 18),
-                      child: Text(
-                        "4:43 PM, 10, Oct, 2023",
-                        style: TextConstants.subheadingTextStyle2.copyWith(
-                          fontSize: 10,
-                        ),
-                        // style: TextStyle(
-                        //   fontSize: 10,
-                        //   color: AppColors.text,
-                        // ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
+                  );
+                },
+
               ),
-            ),
+            )
+
           ],
         ),
       ),

@@ -60,332 +60,335 @@ class _WaterState extends State<Water> {
     double screenHeight = MediaQuery.of(context).size.height;
     return  Scaffold(
         body: SingleChildScrollView(
-         child: Column(
-            children: [
-              const Row(
-                children: [
-                  Column(
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(
-                          left: 15,
+         child: Padding(
+           padding: const EdgeInsets.only(bottom: 8.0),
+           child: Column(
+              children: [
+                const Row(
+                  children: [
+                    Column(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: 15,
+                          ),
+                          child: Text(
+                            "Reading 1",
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ),
-                        child: Text(
-                          "Reading 1",
+                      ],
+                    ),
+                    SizedBox(width: 200,),
+                    Column(
+                      children: [
+                        Text(
+                          "ID of Equipment",
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(width: 200,),
-                  Column(
-                    children: [
-                      Text(
-                        "ID of Equipment",
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  )
-                ],
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              Row(
-                children: [
-                  Column(
-                    children: [
-                      Padding(
-                        padding:  const EdgeInsets.only(
-                          left: 15,
-                        ),
-                        child: Container(
-                          width: 200,
-                          height: 30,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(
-                              3,
-                            ),
-                            border: Border.all(
-                              color: AppColors.divider,
-                            ),
+                      ],
+                    )
+                  ],
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  children: [
+                    Column(
+                      children: [
+                        Padding(
+                          padding:  const EdgeInsets.only(
+                            left: 15,
                           ),
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 5),
-                            child: TextFormField(
-                              controller: reading1Controller,
-                              onChanged: (s){
-                                info.reading1 = s;
-                                Constants.inspection.basicInformation ?? [];
-                                bool found = false;
-                                for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
-                                  if(item.metertype == 'Water') {
-                                    item.reading1 = s;
-                                    found = true;
+                          child: Container(
+                            width: 200,
+                            height: 30,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                3,
+                              ),
+                              border: Border.all(
+                                color: AppColors.divider,
+                              ),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 5),
+                              child: TextFormField(
+                                controller: reading1Controller,
+                                onChanged: (s){
+                                  info.reading1 = s;
+                                  Constants.inspection.basicInformation ?? [];
+                                  bool found = false;
+                                  for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
+                                    if(item.metertype == 'Water') {
+                                      item.reading1 = s;
+                                      found = true;
+                                    }
                                   }
-                                }
-                                if(!found) {
-                                  Constants.inspection.basicInformation?.add(info);
-                                }
-                                Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                              },
-                              decoration: InputDecoration(
-                                hintText: 'Write Reading',
-                                hintStyle: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.text.withOpacity(0.3,),),
-                                border: InputBorder.none,
+                                  if(!found) {
+                                    Constants.inspection.basicInformation?.add(info);
+                                  }
+                                  Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                  debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                },
+                                decoration: InputDecoration(
+                                  hintText: 'Write Reading',
+                                  hintStyle: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.text.withOpacity(0.3,),),
+                                  border: InputBorder.none,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(width: 40),
-                  Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          left: 15,
-                        ),
-                        child: Container(
-                          width: 200,
-                          height: 30,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(3,),
-                            border: Border.all(color: AppColors.divider,),
+                      ],
+                    ),
+                    const SizedBox(width: 40),
+                    Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            left: 15,
                           ),
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 5),
-                            child: TextFormField(
-                              controller: reading2Controller,
-                              onChanged: (s){
-                                info.reading2 = s;
-                                Constants.inspection.basicInformation ?? [];
-                                bool found = false;
-                                for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
-                                  if(item.metertype == 'Water') {
-                                    item.reading2 = s;
-                                    found = true;
+                          child: Container(
+                            width: 200,
+                            height: 30,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(3,),
+                              border: Border.all(color: AppColors.divider,),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 5),
+                              child: TextFormField(
+                                controller: reading2Controller,
+                                onChanged: (s){
+                                  info.reading2 = s;
+                                  Constants.inspection.basicInformation ?? [];
+                                  bool found = false;
+                                  for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
+                                    if(item.metertype == 'Water') {
+                                      item.reading2 = s;
+                                      found = true;
+                                    }
                                   }
-                                }
-                                if(!found) {
-                                  Constants.inspection.basicInformation?.add(info);
-                                }
-                                Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                // debugPrint('!@# 0');
-                                // if(Constants.inspection.basicInformation != null){
-                                //   debugPrint('!@# 1');
-                                //
-                                //   for(int i=0; i<(Constants.inspection.basicInformation ?? []).length; i++){
-                                //     if(Constants.inspection.basicInformation?[i].metertype == 'Electricity'){
-                                //       Constants.inspection.basicInformation?[i].reading1 = s;
-                                //     } else {
-                                //
-                                //       info.metertype = 'Electricity';
-                                //       info.reading1 = s;
-                                //       Constants.inspection.basicInformation?.add(info);
-                                //       Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                //     }
-                                //     debugPrint('Basic inspection: ${Constants.inspection.basicInformation}');
-                                //     Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                //     debugPrint('inspection 12: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                //   }
-                                //
-                                // }
-                                // else{
-                                //   debugPrint('!@# -1');
-                                //
-                                //   Constants.inspection.basicInformation = [];
-                                //   BasicInformation info = BasicInformation();
-                                //   info.metertype = 'Electricity';
-                                //   info.reading1 = s;
-                                //   Constants.inspection.basicInformation?.add(info);
-                                //   Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                //   debugPrint('inspection: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                // }
+                                  if(!found) {
+                                    Constants.inspection.basicInformation?.add(info);
+                                  }
+                                  Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                  debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                  // debugPrint('!@# 0');
+                                  // if(Constants.inspection.basicInformation != null){
+                                  //   debugPrint('!@# 1');
+                                  //
+                                  //   for(int i=0; i<(Constants.inspection.basicInformation ?? []).length; i++){
+                                  //     if(Constants.inspection.basicInformation?[i].metertype == 'Electricity'){
+                                  //       Constants.inspection.basicInformation?[i].reading1 = s;
+                                  //     } else {
+                                  //
+                                  //       info.metertype = 'Electricity';
+                                  //       info.reading1 = s;
+                                  //       Constants.inspection.basicInformation?.add(info);
+                                  //       Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                  //     }
+                                  //     debugPrint('Basic inspection: ${Constants.inspection.basicInformation}');
+                                  //     Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                  //     debugPrint('inspection 12: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                  //   }
+                                  //
+                                  // }
+                                  // else{
+                                  //   debugPrint('!@# -1');
+                                  //
+                                  //   Constants.inspection.basicInformation = [];
+                                  //   BasicInformation info = BasicInformation();
+                                  //   info.metertype = 'Electricity';
+                                  //   info.reading1 = s;
+                                  //   Constants.inspection.basicInformation?.add(info);
+                                  //   Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                  //   debugPrint('inspection: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                  // }
 
 
-                                // basicinformation.reading1 = s;
-                                // basicInfooo.addAll({'reading1': reading1Controller.text});
-                                //
-                                // List items = Constants.myLocalDB.get('basicinformation');
-                                // bool found = false;
-                                // for(var item in items) {
-                                //   if(item['metertype'] == 'Electricity') {
-                                //     int index = items.indexOf(item);
-                                //     Constants.myLocalDB.get('basicinformation')[index]['reading1'] = s;
-                                //     found = true;
-                                //     break;
-                                //   }
-                                // }
-                                // if(!found) {
-                                //   Constants.myLocalDB.get('basicinformation').add(basicInfooo);
-                                // }
-                                // debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
-                                // if (basicInfo.updatedFascade == null){
-                                //   basicInfo.setUpdatedFascade(Basicinformation(
-                                //     metertype: 'Fascade',
-                                //     description: s,
-                                //   ));
-                                // }else {
-                                //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
-                                // }
-                              },
-                              decoration: InputDecoration(
-                                hintText: 'ID of Equipment ',
-                                hintStyle: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.text.withOpacity(
-                                    0.3,
+                                  // basicinformation.reading1 = s;
+                                  // basicInfooo.addAll({'reading1': reading1Controller.text});
+                                  //
+                                  // List items = Constants.myLocalDB.get('basicinformation');
+                                  // bool found = false;
+                                  // for(var item in items) {
+                                  //   if(item['metertype'] == 'Electricity') {
+                                  //     int index = items.indexOf(item);
+                                  //     Constants.myLocalDB.get('basicinformation')[index]['reading1'] = s;
+                                  //     found = true;
+                                  //     break;
+                                  //   }
+                                  // }
+                                  // if(!found) {
+                                  //   Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+                                  // }
+                                  // debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
+                                  // if (basicInfo.updatedFascade == null){
+                                  //   basicInfo.setUpdatedFascade(Basicinformation(
+                                  //     metertype: 'Fascade',
+                                  //     description: s,
+                                  //   ));
+                                  // }else {
+                                  //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
+                                  // }
+                                },
+                                decoration: InputDecoration(
+                                  hintText: 'ID of Equipment ',
+                                  hintStyle: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.text.withOpacity(
+                                      0.3,
+                                    ),
                                   ),
+                                  border: InputBorder.none,
                                 ),
-                                border: InputBorder.none,
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              Row(
-                children: [
-                  Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left: 15, top: 7),
-                        child: Container(
-                          width: 10,
-                          height: 10,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: AppColors.divider,
-                              width: 1.5,
+                      ],
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(left: 15, top: 7),
+                          child: Container(
+                            width: 10,
+                            height: 10,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: AppColors.divider,
+                                width: 1.5,
+                              ),
                             ),
-                          ),
-                          child: const CircleAvatar(
-                            backgroundColor: AppColors.container,
-                            radius: 5,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          left: 5,
-                          top: 6,
-                        ),
-                        child: Text(
-                          "I was not able to access the equipment",
-                          style: TextStyle(
-                            fontSize: 9,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.text.withOpacity(
-                              0.5,
+                            child: const CircleAvatar(
+                              backgroundColor: AppColors.container,
+                              radius: 5,
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 15  ,
-              ),
-              Row(
-                children: [
-                  Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          left: 15,
-                        ),
-                        child: Container(
-                          width: 455,
-                          height: 36,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(
-                              3,
-                            ),
-                            border: Border.all(
-                              color: AppColors.divider,
+                      ],
+                    ),
+                    Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            left: 5,
+                            top: 6,
+                          ),
+                          child: Text(
+                            "I was not able to access the equipment",
+                            style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.text.withOpacity(
+                                0.5,
+                              ),
                             ),
                           ),
-                          child: Padding(
-                            padding: const EdgeInsets.only(
-                              left: 5,
-                              bottom: 3,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 15  ,
+                ),
+                Row(
+                  children: [
+                    Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            left: 15,
+                          ),
+                          child: Container(
+                            width: 455,
+                            height: 36,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                3,
+                              ),
+                              border: Border.all(
+                                color: AppColors.divider,
+                              ),
                             ),
-                            child: TextFormField(
-                              controller: descriptionsController,
-                              onChanged: (s){
-                                info.description = s;
-                                Constants.inspection.basicInformation ?? [];
-                                bool found = false;
-                                for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
-                                  if(item.metertype == 'Water') {
-                                    item.description = s;
-                                    found = true;
+                            child: Padding(
+                              padding: const EdgeInsets.only(
+                                left: 5,
+                                bottom: 3,
+                              ),
+                              child: TextFormField(
+                                controller: descriptionsController,
+                                onChanged: (s){
+                                  info.description = s;
+                                  Constants.inspection.basicInformation ?? [];
+                                  bool found = false;
+                                  for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
+                                    if(item.metertype == 'Water') {
+                                      item.description = s;
+                                      found = true;
+                                    }
                                   }
-                                }
-                                if(!found) {
-                                  Constants.inspection.basicInformation?.add(info);
-                                }
-                                Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                              },
-                              decoration: InputDecoration(
-                                hintText: 'Observation',
-                                hintStyle: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.text.withOpacity(
-                                    0.3,
+                                  if(!found) {
+                                    Constants.inspection.basicInformation?.add(info);
+                                  }
+                                  Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                  debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                },
+                                decoration: InputDecoration(
+                                  hintText: 'Observation',
+                                  hintStyle: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppColors.text.withOpacity(
+                                      0.3,
+                                    ),
                                   ),
+                                  border: InputBorder.none,
                                 ),
-                                border: InputBorder.none,
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10,),
-              Padding(
-                padding: const EdgeInsets.only(left: 15),
-                child: Container(
-                  width: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.700 * screenWidth
-                      : 0.05 * screenWidth,
-                  child: CameraModule(
-                    tabName: 'Basics',
-                    sideTabName: 'Water',
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10,),
+                Padding(
+                  padding: const EdgeInsets.only(left: 15),
+                  child: Container(
+                    width: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.700 * screenWidth
+                        : 0.05 * screenWidth,
+                    child: CameraModule(
+                      tabName: 'Basics',
+                      sideTabName: 'Water',
+                    ),
                   ),
                 ),
-              ),
-          ],
-        ),
+            ],
+                   ),
+         ),
       ),
     );
   }

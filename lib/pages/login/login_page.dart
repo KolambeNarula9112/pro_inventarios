@@ -1,6 +1,7 @@
 
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/routes.dart';
+import 'package:fabioo/widgets/tags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
@@ -18,7 +19,7 @@ class LoginPage extends StatelessWidget {
     double emailContainerHeight = screenHeight * 0.10;
     double emailfieldContainerHeight = screenHeight * 0.25;
     double emailfieldContainerWidth = screenWidth * 0.48;
-    double containerWidth = screenWidth * 0.30;
+    double containerWidth = screenWidth * 0.40;
     double containerHeight = screenHeight * 0.40;
 
     double passwordfieldContainerWidth = screenWidth * 0.2;
@@ -48,7 +49,7 @@ class LoginPage extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.only(
                         left: MediaQuery.of(context).size.shortestSide < 600
-                            ? 250
+                            ? 210
                             : 0.25 * screenWidth,
                         top: screenHeight < 600 ? 0.05 : 0.01 * screenHeight,
                       ),
@@ -65,20 +66,18 @@ class LoginPage extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(
-                  height: 5,
-                ),
+               vGap(5),
                 Padding(
                   padding: EdgeInsets.only(
                     left: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.21 * screenWidth
+                        ? 0.07 * screenWidth
                         : 0.2 * screenWidth,
                   ),
                   child: Row(
                     children: [
                       Column(
                         children: [
-                          Container(
+                          SizedBox(
                             height: containerHeight,
                             width: containerWidth,
                             child: Column(
@@ -88,22 +87,20 @@ class LoginPage extends StatelessWidget {
                                   child: Row(
                                     children: [
                                       Expanded(
-                                        child: Container(
-                                          child: Padding(
-                                            padding:
-                                            const EdgeInsets.only(left: 20),
-                                            child: Text(
-                                              "Your Email",
-                                              style: TextStyle(
-                                                fontSize: MediaQuery.of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                    600
-                                                    ? 0.02 * screenWidth
-                                                    : 0.03 * screenWidth,
-                                                color: AppColors.text,
-                                                fontWeight: FontWeight.w700,
-                                              ),
+                                        child: Padding(
+                                          padding:
+                                          const EdgeInsets.only(left: 20),
+                                          child: Text(
+                                            "Your Email",
+                                            style: TextStyle(
+                                              fontSize: MediaQuery.of(context)
+                                                  .size
+                                                  .shortestSide <
+                                                  600
+                                                  ? 0.02 * screenWidth
+                                                  : 0.03 * screenWidth,
+                                              color: AppColors.text,
+                                              fontWeight: FontWeight.w700,
                                             ),
                                           ),
                                         ),
@@ -352,8 +349,8 @@ class LoginPage extends StatelessWidget {
                       onTap: controller.signIn,
                       child: Container(
                         width: MediaQuery.of(context).size.shortestSide < 600
-                            ? 0.35 * screenWidth
-                            : 0.35 * screenWidth,
+                            ? 0.30 * screenWidth
+                            : 0.30 * screenWidth,
                         height: MediaQuery.of(context).size.shortestSide < 600
                             ? 0.06 * screenWidth
                             : 0.06 * screenWidth,

@@ -172,7 +172,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                 padding: const EdgeInsets.only(left: 15,right: 15,top: 10),
                 child: GestureDetector(
                   onTap: () async {
-                    //await UserRepository.singOut(context);
+                    await UserRepository.singOut(context);
                   },
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,

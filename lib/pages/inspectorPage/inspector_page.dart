@@ -116,7 +116,7 @@ class _InspectorState extends State<Inspector> {
             SizedBox(width: 0.025 * screenWidth),
             GestureDetector(
               onTap: () {
-                controller.fetchInspections();
+                //controller.fetchInspections();
               },
               child: Container(
                 width: MediaQuery.of(context).size.shortestSide < 600
@@ -175,53 +175,48 @@ class _InspectorState extends State<Inspector> {
           length: 3,
           child: Column(
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(
-                      left: 0.02 * screenWidth,
-                      top: 0.02 * screenWidth,
-                      bottom: 0.01 * screenWidth,
-                    ),
-                    child: Container(
-                      width: MediaQuery.of(context).size.shortestSide < 600
-                          ? 0.83 * screenWidth
-                          : 0.05 * screenWidth,
-                      height: (MediaQuery.of(context).size.shortestSide < 600)
-                          ? 0.05 * screenWidth
-                          : 0.2 * screenWidth,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        color: AppColors.primary.withOpacity(0.2),
-                        border: Border.all(color: AppColors.primary),
-                      ),
-                      child: TabBar(
-                        indicator: BoxDecoration(
-                          color: AppColors.primary,
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-
-                        onTap: (i){
-                          controller.setTabIndex(i);
-                        },
-                        labelStyle: const TextStyle(color: Colors.white),
-                        indicatorSize: TabBarIndicatorSize.tab,
-                        tabs: const [
-                          Tab(
-                            text: "In Progress",
-                          ),
-                          Tab(
-                            text: "Finalized",
-                          ),
-                          Tab(
-                            text: "Templates",
-                          ),
-                        ],
-                      ),
-                    ),
+              Padding(
+                padding: EdgeInsets.only(
+                  left: 0.01 * screenWidth,
+                  top: 0.02 * screenWidth,
+                  bottom: 0.01 * screenWidth,
+                ),
+                child: Container(
+                  width: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.83 * screenWidth
+                      : 0.05 * screenWidth,
+                  height: (MediaQuery.of(context).size.shortestSide < 600)
+                      ? 0.05 * screenWidth
+                      : 0.2 * screenWidth,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(5),
+                    color: AppColors.primary.withOpacity(0.2),
+                    border: Border.all(color: AppColors.primary),
                   ),
-                ],
+                  child: TabBar(
+                    indicator: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+
+                    onTap: (i){
+                      controller.setTabIndex(i);
+                    },
+                    labelStyle: const TextStyle(color: Colors.white),
+                    indicatorSize: TabBarIndicatorSize.tab,
+                    tabs: const [
+                      Tab(
+                        text: "In Progress",
+                      ),
+                      Tab(
+                        text: "Finalized",
+                      ),
+                      Tab(
+                        text: "Templates",
+                      ),
+                    ],
+                  ),
+                ),
               ),
               const Expanded(child: InProgress()),
             ],
