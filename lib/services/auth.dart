@@ -4,12 +4,13 @@ import 'package:fabioo/model/user.dart';
 import 'package:fabioo/pages/support/contacts.dart';
 import 'package:fabioo/services/apiCalls.dart';
 import 'package:fabioo/services/api_path.dart';
+import 'package:fabioo/services/auth_service.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
 class Auth {
   static String authToken =
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NWJhMGVjZDc5ODY3OTg5ODg0MWU1NmUiLCJ1c2VydHlwZSI6ImNsaWVudCIsImlhdCI6MTcwNzg5MzI5MCwiZXhwIjoxNzA4NDk4MDkwfQ.uI8C5M6oumgGVbPghwdcrW4CyonxlN6v6B1eZ6-LtRg';
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NWRkYjJiYWMwZWQ3Yjc2MTc5ODI3NzgiLCJ1c2VydHlwZSI6ImNsaWVudCIsImlhdCI6MTcxNDcyMTE4OSwiZXhwIjoxNzE1MzI1OTg5fQ.7ySxaJvSb54TScog9rmhDcdwJqH2WYeL4OkpjM19dsc';
   void registration(Map<String, dynamic> data) async {
     const endpoint = "http://192.168.29.87:8180/api/auth/registration";
 
@@ -136,11 +137,10 @@ class Auth {
     return user;
   }
 
-
   //-----------------------------------------------------------
 
-  Future<InspectionModels> getInspections() async{
-    APICalls apiCalls =APICalls(path: APIPath.  getInspections, body: {});
+  Future<InspectionModels> getInspections() async {
+    APICalls apiCalls = APICalls(path: APIPath.getInspections, body: {});
     dynamic response = await apiCalls.getData(withHeader: true);
     InspectionModels inspectionModels = InspectionModels.fromJson(response);
     return inspectionModels;

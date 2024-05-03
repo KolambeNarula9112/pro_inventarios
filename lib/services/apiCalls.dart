@@ -15,9 +15,11 @@ class APICalls {
   late final http.Response? response;
   late final http.StreamedResponse? streamedResponse;
 
-  APICalls({required this.path, this.body, this.file,this.listFile});
+  APICalls({required this.path, this.body, this.file, this.listFile});
 
   Future<dynamic> getData({bool withHeader = false}) async {
+    print(
+        "test_get ${Constants.proInventariosBaseAPI + path} ${Auth.authToken}");
     debugPrint(Auth.authToken);
     try {
       if (withHeader) {
@@ -29,9 +31,11 @@ class APICalls {
           },
         );
       } else {
-        response = await http.get(Uri.parse(Constants.proInventariosBaseAPI + path),
+        response = await http.get(
+            Uri.parse(Constants.proInventariosBaseAPI + path),
             headers: {'Content-Type': 'application/json'});
       }
+      print("response_response ${response.toString()}");
       return convert.jsonDecode((response!.body));
     } catch (e) {
       debugPrint(
@@ -52,7 +56,8 @@ class APICalls {
         },
       );
     } else {
-      response = await http.post(Uri.parse(Constants.proInventariosBaseAPI + path),
+      response = await http.post(
+          Uri.parse(Constants.proInventariosBaseAPI + path),
           body: convert.jsonEncode(body),
           headers: {'Content-Type': 'application/json'});
     }
@@ -60,7 +65,8 @@ class APICalls {
   }
 
   Future multipartPostData(
-      {bool withHeader = false, required Map<String, String> multipartBody}) async {
+      {bool withHeader = false,
+      required Map<String, String> multipartBody}) async {
     var request = http.MultipartRequest(
         'POST', Uri.parse(Constants.proInventariosBaseAPI + path));
 
@@ -89,7 +95,8 @@ class APICalls {
 // <<<<<<< HEAD
 
   Future multipartPutListData(
-      {bool withHeader = false, required Map<String, String> multipartBody}) async {
+      {bool withHeader = false,
+      required Map<String, String> multipartBody}) async {
     var request = http.MultipartRequest(
         'PUT', Uri.parse(Constants.proInventariosBaseAPI + path));
 
@@ -101,12 +108,12 @@ class APICalls {
     //     contentType: MediaType('image', 'jpeg'),
     //   )));
 
-    for(int i=0; i<listFile!.length; i++){
+    for (int i = 0; i < listFile!.length; i++) {
       request.files.add(http.MultipartFile(
         'file',
         listFile?[i].readAsBytes().asStream(),
         listFile?[i].lengthSync(),
-        filename:  listFile?[i].path,
+        filename: listFile?[i].path,
         contentType: MediaType('image', 'jpeg'),
       ));
     }
@@ -125,8 +132,12 @@ class APICalls {
     return convert.jsonDecode((response!.body));
   }
 
-  Future multipartPutData({bool withHeader = false, fileImage = 'file' , required Map<String, String> multipartBody}) async {
-    var request = http.MultipartRequest('PUT', Uri.parse(Constants.proInventariosBaseAPI + path));
+  Future multipartPutData(
+      {bool withHeader = false,
+      fileImage = 'file',
+      required Map<String, String> multipartBody}) async {
+    var request = http.MultipartRequest(
+        'PUT', Uri.parse(Constants.proInventariosBaseAPI + path));
 
     // listFile?.map((e) => request.files.add(http.MultipartFile(
     //     'file',
@@ -157,14 +168,17 @@ class APICalls {
     streamedResponse = await request.send();
     response = await http.Response.fromStream(streamedResponse!);
     // debugPrint('### ${response!.body}');
-    return convert.jsonDecode((response!.body));}
+    return convert.jsonDecode((response!.body));
+  }
+
 // =======
   Future multipartPatchData(
-      {bool withHeader = false, required Map<String, String> multipartBody}) async {
+      {bool withHeader = false,
+      required Map<String, String> multipartBody}) async {
     var request = http.MultipartRequest(
         'PATCH', Uri.parse(Constants.proInventariosBaseAPI + path));
     request.fields.addAll(multipartBody);
-    if(file != null) {
+    if (file != null) {
       request.files.add(http.MultipartFile(
         'file',
         file!.readAsBytes().asStream(),
@@ -188,13 +202,14 @@ class APICalls {
 
   Future<Map<String, dynamic>?> deleteData({bool withHeader = true}) async {
     try {
-      response = await http.delete(Uri.parse(Constants.proInventariosBaseAPI + path),
+      response = await http.delete(
+          Uri.parse(Constants.proInventariosBaseAPI + path),
           body: convert.jsonEncode(body),
           headers: withHeader
               ? {
-            'Authorization': 'Bearer ${Auth.authToken}',
-            'Content-Type': 'application/json'
-          }
+                  'Authorization': 'Bearer ${Auth.authToken}',
+                  'Content-Type': 'application/json'
+                }
               : {'Content-Type': 'application/json'});
 
       return convert.jsonDecode((response?.body)!);
@@ -220,7 +235,8 @@ class APICalls {
         );
         // debugPrint('after request');
       } else {
-        response = await http.put(Uri.parse(Constants.proInventariosBaseAPI + path),
+        response = await http.put(
+            Uri.parse(Constants.proInventariosBaseAPI + path),
             body: convert.jsonEncode(body),
             headers: {'Content-Type': 'application/json'});
       }
@@ -249,7 +265,8 @@ class APICalls {
         );
         debugPrint('after request');
       } else {
-        response = await http.patch(Uri.parse(Constants.proInventariosBaseAPI + path),
+        response = await http.patch(
+            Uri.parse(Constants.proInventariosBaseAPI + path),
             body: convert.jsonEncode(body),
             headers: {'Content-Type': 'application/json'});
       }
@@ -263,4 +280,3 @@ class APICalls {
     return null;
   }
 }
-
