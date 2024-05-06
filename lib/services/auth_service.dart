@@ -1,12 +1,23 @@
 // lib/services/auth_service.dart
 
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/services/storage_service.dart';
 import 'package:get/get.dart';
 
 class AuthService extends GetxService {
-  Future<AuthService> init() async => this;
+  @override
+  Future<AuthService> init() async {
+    String? token = StorageService.get().authToken;
+    if (token != null) {
+      setIsAuthenticated(true);
+      setAuthToken(token);
+    }
+    return this;
+  }
+
   final RxBool isAuthenticated = false.obs;
   final RxString authToken = ''.obs;
-  void setIsPremium(bool newValue) {
+  void setIsAuthenticated(bool newValue) {
     isAuthenticated.value = newValue;
   }
 
