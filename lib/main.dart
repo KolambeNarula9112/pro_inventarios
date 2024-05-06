@@ -16,7 +16,7 @@ void main() async {
   Hive.registerAdapter(UserAdapter());
   await Hive.initFlutter();
   var myLocalDB = await Hive.openBox('myLocalDB');
-  Debug.info('starting services');
+  Debug.info('Starting services');
   await Get.putAsync(() => StorageService().init());
   await Get.putAsync(() => AuthService().init());
   Debug.info("All services started");

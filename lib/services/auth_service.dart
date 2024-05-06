@@ -8,7 +8,7 @@ class AuthService extends GetxService {
   @override
   Future<AuthService> init() async {
     String? token = StorageService.get().authToken;
-    if (token != null) {
+    if (token != null && token.isNotEmpty) {
       setIsAuthenticated(true);
       setAuthToken(token);
     }
@@ -23,5 +23,6 @@ class AuthService extends GetxService {
 
   void setAuthToken(String token) {
     authToken.value = token;
+    StorageService.get().authToken = token;
   }
 }

@@ -9,7 +9,11 @@ class Debug {
   static const magenta = "\x1B[35m";
 
   Debug(String identifier, [Object? value = "~~~"]) {
-    if (devMode) print("$green$identifier~~~$value$green");
+    if (devMode) {
+      DateTime currentDate = DateTime.now();
+      Get.log("$green$identifier~~~$currentDate$green");
+      print("$green$identifier~~~$value$green");
+    }
   }
   static void info(String identifier) {
     DateTime currentDate = DateTime.now();

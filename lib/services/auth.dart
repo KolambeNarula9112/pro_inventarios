@@ -1,10 +1,13 @@
 import 'dart:convert';
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/core/utils/exception.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/model/user.dart';
 import 'package:fabioo/pages/support/contacts.dart';
 import 'package:fabioo/services/apiCalls.dart';
 import 'package:fabioo/services/api_path.dart';
 import 'package:fabioo/services/auth_service.dart';
+import 'package:fabioo/services/storage_service.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
@@ -29,17 +32,27 @@ class Auth {
 //--------------------------------------------------------------------
 
   Future<User> login(Map<String, dynamic> data) async {
-    const endpoint = "http://13.49.18.184:8000/api/auth/login";
-    final uri = Uri.parse(endpoint);
-    final response = await http.post(uri,
-        headers: <String, String>{"Content-Type": "application/json"},
-        body: jsonEncode(data));
-    print(response.body);
-    if (response.statusCode != 200 && response.statusCode != 201) {
-      throw Exception("Server error");
+    try {
+      const endpoint = "http://13.49.18.184:8000/api/auth/login";
+      final uri = Uri.parse(endpoint);
+      final response = await http.post(uri,
+          headers: <String, String>{"Content-Type": "application/json"},
+          body: jsonEncode(data));
+      if (response.statusCode != 200 && response.statusCode != 201) {
+        throw ApiException(
+            statusCode: response.statusCode, message: response.body);
+      }
+      final jsonData = jsonDecode(response.body);
+      final User user = User.fromJson(jsonData["user"]);
+      final authService = Get.find<AuthService>();
+      authService.setAuthToken(jsonData['accessToken']);
+      authService.setIsAuthenticated(true);
+      return user;
+    } on ApiException {
+      rethrow;
+    } catch (exception) {
+      throw ApiException(statusCode: 505, message: exception.toString());
     }
-    final User user = User.fromJson(jsonDecode(response.body)["user"]);
-    return user;
   }
 //--------------------------------------------------------------------
 
