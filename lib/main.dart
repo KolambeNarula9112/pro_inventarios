@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/utils/bindings/app_binding.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/routes.dart';
 import 'package:fabioo/services/auth_service.dart';
@@ -45,6 +46,7 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
       ),
       initialRoute: RoutesClass.getHomeRoute(),
+      initialBinding: AppBinding(),
       getPages: RoutesClass.routes,
     );
   }
