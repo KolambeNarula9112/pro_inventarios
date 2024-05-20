@@ -43,7 +43,6 @@ class _SummaryState extends State<Summary> {
      bathRoomController = TextEditingController();
     }
 
-    debugPrint('@5: ${terraceController.text}');
   }
   @override
   Widget build(BuildContext context) {
