@@ -1,15 +1,19 @@
 import 'dart:convert';
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/core/utils/exception.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/model/user.dart';
 import 'package:fabioo/pages/support/contacts.dart';
 import 'package:fabioo/services/apiCalls.dart';
 import 'package:fabioo/services/api_path.dart';
+import 'package:fabioo/services/auth_service.dart';
+import 'package:fabioo/services/storage_service.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
 class Auth {
   static String authToken =
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NWJhMGVjZDc5ODY3OTg5ODg0MWU1NmUiLCJ1c2VydHlwZSI6ImNsaWVudCIsImlhdCI6MTcwNzg5MzI5MCwiZXhwIjoxNzA4NDk4MDkwfQ.uI8C5M6oumgGVbPghwdcrW4CyonxlN6v6B1eZ6-LtRg';
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NWRkYjJiYWMwZWQ3Yjc2MTc5ODI3NzgiLCJ1c2VydHlwZSI6ImNsaWVudCIsImlhdCI6MTcxNDcyMTE4OSwiZXhwIjoxNzE1MzI1OTg5fQ.7ySxaJvSb54TScog9rmhDcdwJqH2WYeL4OkpjM19dsc';
   void registration(Map<String, dynamic> data) async {
     const endpoint = "http://192.168.29.87:8180/api/auth/registration";
 
@@ -28,17 +32,27 @@ class Auth {
 //--------------------------------------------------------------------
 
   Future<User> login(Map<String, dynamic> data) async {
-    const endpoint = "http://13.49.18.184:8000/api/auth/login";
-    final uri = Uri.parse(endpoint);
-    final response = await http.post(uri,
-        headers: <String, String>{"Content-Type": "application/json"},
-        body: jsonEncode(data));
-    print(response.body);
-    if (response.statusCode != 200 && response.statusCode != 201) {
-      throw Exception("Server error");
+    try {
+      const endpoint = "http://13.49.18.184:8000/api/auth/login";
+      final uri = Uri.parse(endpoint);
+      final response = await http.post(uri,
+          headers: <String, String>{"Content-Type": "application/json"},
+          body: jsonEncode(data));
+      if (response.statusCode != 200 && response.statusCode != 201) {
+        throw ApiException(
+            statusCode: response.statusCode, message: response.body);
+      }
+      final jsonData = jsonDecode(response.body);
+      final User user = User.fromJson(jsonData["user"]);
+      final authService = Get.find<AuthService>();
+      authService.setAuthToken(jsonData['accessToken']);
+      authService.setIsAuthenticated(true);
+      return user;
+    } on ApiException {
+      rethrow;
+    } catch (exception) {
+      throw ApiException(statusCode: 505, message: exception.toString());
     }
-    final User user = User.fromJson(jsonDecode(response.body)["user"]);
-    return user;
   }
 //--------------------------------------------------------------------
 
@@ -136,11 +150,10 @@ class Auth {
     return user;
   }
 
-
   //-----------------------------------------------------------
 
-  Future<InspectionModels> getInspections() async{
-    APICalls apiCalls =APICalls(path: APIPath.  getInspections, body: {});
+  Future<InspectionModels> getInspections() async {
+    APICalls apiCalls = APICalls(path: APIPath.getInspections, body: {});
     dynamic response = await apiCalls.getData(withHeader: true);
     InspectionModels inspectionModels = InspectionModels.fromJson(response);
     return inspectionModels;

@@ -42,9 +42,9 @@ class _InProgressState extends State<InProgress> {
                 final progressItem = controller.getInspections()![index];
                 return Padding(
                   padding: EdgeInsets.only(
-                    left: 0.095 * screenWidth,
+                    left: 0.088 * screenWidth,
                     top: 0.01 * screenWidth,
-                    right: 0.075 * screenWidth,
+                    right: 0.078 * screenWidth,
                     bottom: 0.01 * screenWidth,
                   ),
                   child: Container(

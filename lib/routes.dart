@@ -1,3 +1,4 @@
+import 'package:fabioo/middlewares/auth_guard.dart';
 import 'package:fabioo/pages/inspectorPage/inspector_page.dart';
 import 'package:fabioo/pages/login/login_page.dart';
 import 'package:fabioo/pages/notification/notifications.dart';
@@ -24,22 +25,28 @@ class RoutesClass {
   static String dependency = "/dependency";
   //static String createnew = "/createnew";
 
-  static String getHomeRoute() => home;
+  static String getHomeRoute() => inspectorpage;
 
   static List<GetPage> routes = [
     GetPage(name: home, page: () => LoginPage()),
     GetPage(name: otpPage, page: () => OtpPagState()),
     GetPage(name: forgetPage, page: () => ForgetPage()),
     GetPage(name: resetPage, page: () => ResetPage()),
-    GetPage(name: inspectorpage, page: () => Inspector()),
+    GetPage(
+      name: inspectorpage,
+      page: () => const Inspector(),
+      middlewares: [
+        AuthGuard(), // Add the middleware here
+      ],
+    ),
     //GetPage(name: editscreen, page: () => const EditScreen()),
     GetPage(name: notification, page: () => const Notifications()),
     GetPage(name: support, page: () => const Support()),
     GetPage(name: contact, page: () => const Contact()),
-   // GetPage(name: generalinformation, page: () => GeneralInformation()),
-   //  GetPage(name: fascade, page: () => const Fascade()),
+    // GetPage(name: generalinformation, page: () => GeneralInformation()),
+    //  GetPage(name: fascade, page: () => const Fascade()),
     //GetPage(name: keys, page: () => const Keys()),
-   // GetPage(name: dependency, page: () => const Dependencies()),
+    // GetPage(name: dependency, page: () => const Dependencies()),
     //GetPage(name: createnew, page: () => const CreateNew()),
   ];
 }

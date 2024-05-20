@@ -1,6 +1,7 @@
 import 'package:fabioo/pages/inspectorPage/inProgress/in_progress.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
+import 'package:fabioo/widgets/common_drawer.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,20 +20,23 @@ class _InspectorState extends State<Inspector> {
   final InspectorController controller = Get.put(InspectorController());
   final LocalStorage storage = LocalStorage('my_data');
 
-
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    controller.fetchInspections();
+    if (controller.getInspections() == null) {
+      print("test_init");
+      controller.fetchInspections();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
-    return  Scaffold(
-      drawer:  MyDrawer(),
+    return Scaffold(
+      // drawer:  MyDrawer(),
+      drawer: const CommonDrawer(),
       appBar: AppBar(
         title: Row(
           children: [
@@ -84,10 +88,9 @@ class _InspectorState extends State<Inspector> {
                     ),
                     border: InputBorder.none,
                     contentPadding: EdgeInsets.symmetric(
-                      horizontal:
-                          MediaQuery.of(context).size.shortestSide < 600
-                              ? 0.001 * screenWidth
-                              : 0.03 * screenWidth,
+                      horizontal: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.001 * screenWidth
+                          : 0.03 * screenWidth,
                       vertical: MediaQuery.of(context).size.shortestSide < 600
                           ? 0.011 * screenWidth
                           : 0.03 * screenWidth,
@@ -113,7 +116,7 @@ class _InspectorState extends State<Inspector> {
             SizedBox(width: 0.025 * screenWidth),
             GestureDetector(
               onTap: () {
-                controller.fetchInspections();
+                //controller.fetchInspections();
               },
               child: Container(
                 width: MediaQuery.of(context).size.shortestSide < 600
@@ -169,61 +172,55 @@ class _InspectorState extends State<Inspector> {
         ),
       ),
       body: DefaultTabController(
-          length: 3,
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(
-                      left: 0.02 * screenWidth,
-                      top: 0.02 * screenWidth,
-                      bottom: 0.01 * screenWidth,
-                    ),
-                    child: Container(
-                      width: MediaQuery.of(context).size.shortestSide < 600
-                          ? 0.83 * screenWidth
-                          : 0.05 * screenWidth,
-                      height: (MediaQuery.of(context).size.shortestSide < 600)
-                          ? 0.05 * screenWidth
-                          : 0.2 * screenWidth,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        color: AppColors.primary.withOpacity(0.2),
-                        border: Border.all(color: AppColors.primary),
-                      ),
-                      child: TabBar(
-                        indicator: BoxDecoration(
-                          color: AppColors.primary,
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-
-                        onTap: (i){
-                          controller.setTabIndex(i);
-                        },
-                        labelStyle: const TextStyle(color: Colors.white),
-                        indicatorSize: TabBarIndicatorSize.tab,
-                        tabs: const [
-                          Tab(
-                            text: "In Progress",
-                          ),
-                          Tab(
-                            text: "Finalized",
-                          ),
-                          Tab(
-                            text: "Templates",
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
+        length: 3,
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.only(
+                left: 0.01 * screenWidth,
+                top: 0.02 * screenWidth,
+                bottom: 0.01 * screenWidth,
               ),
-              const Expanded(child: InProgress()),
-            ],
-          ),
+              child: Container(
+                width: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.83 * screenWidth
+                    : 0.05 * screenWidth,
+                height: (MediaQuery.of(context).size.shortestSide < 600)
+                    ? 0.05 * screenWidth
+                    : 0.2 * screenWidth,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(5),
+                  color: AppColors.primary.withOpacity(0.2),
+                  border: Border.all(color: AppColors.primary),
+                ),
+                child: TabBar(
+                  indicator: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  onTap: (i) {
+                    controller.setTabIndex(i);
+                  },
+                  labelStyle: const TextStyle(color: Colors.white),
+                  indicatorSize: TabBarIndicatorSize.tab,
+                  tabs: const [
+                    Tab(
+                      text: "In Progress",
+                    ),
+                    Tab(
+                      text: "Finalized",
+                    ),
+                    Tab(
+                      text: "Templates",
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const Expanded(child: InProgress()),
+          ],
         ),
+      ),
     );
   }
 }

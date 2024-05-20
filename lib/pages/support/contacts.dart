@@ -51,7 +51,7 @@ class _ContactState extends State<Contact> {
             ),
             GestureDetector(
               onTap: () {
-                Get.toNamed(RoutesClass.support);
+              //  Get.toNamed(RoutesClass.support);
               },
               child: Container(
                 width: 70,

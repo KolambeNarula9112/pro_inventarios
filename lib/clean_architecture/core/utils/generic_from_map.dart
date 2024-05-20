@@ -1,0 +1,22 @@
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+
+class Generic {
+  static T fromMap<T>(dynamic json) {
+    try {
+      // if (T == WeightManagementModel) {
+      //   return WeightManagementModel.fromMap(json) as T;
+      // } else if (T == BloodsugarManagementModel) {
+      //   return BloodsugarManagementModel.fromMap(json) as T;
+      // }
+      if (false) {
+      } else {
+        throw Exception("Unknown class");
+      }
+    } catch (e) {
+      Debug("cast_error_fromMap", e);
+      print('Error parsing data: $e');
+      throw FormatException('Error parsing data for model $T: $e');
+      // throw Exception(e);
+    }
+  }
+}

@@ -40,367 +40,369 @@ class GeneralInformation extends StatelessWidget {
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.only(
-            left: screenWidth < 600 ? 40 : 85,
-            right: screenWidth < 600 ? 40 : 50,
+            left: MediaQuery.of(context).size.width * .09,
+            right: MediaQuery.of(context).size.width * .09,
           ),
           child: Row(
             children: [
-              Column(
-                children: [
-                  ///property id
-                  Container(
-                    width: 320,
-                    height: 60,
-                    //color: Colors.green,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(
-                            top: 5,
-                            left: 10,
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              const Expanded(
-                                flex: 1,
-                                child: Text(
-                                  "Property ID ",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w600, fontSize: 14),
+              Expanded(
+                flex: 11,
+                child: Column(
+                  children: [
+                    ///property id
+                    SizedBox(
+                      height: 60,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(
+                              top: 5,
+                              left: 10,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Expanded(
+                                  flex: 1,
+                                  child: Text(
+                                    "Property ID ",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(
-                                width: 50,
-                              ),
-                              Expanded(
-                                flex: 2,
-                                child: TextFormField(
-                                  textDirection: ui.TextDirection.rtl,
-                                  controller: inspectionController.propertyIdController,
-                                  decoration: const InputDecoration(
-                                  hintText: "Property Id",
-                                    hintStyle: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400,
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    controller: inspectionController.propertyIdController,
+                                    decoration: const InputDecoration(
+                                    hintText: "Property Id",
+                                      hintTextDirection: ui.TextDirection.rtl,
+                                      hintStyle: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      border: InputBorder.none,
                                     ),
-                                    border: InputBorder.none,
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                        const Divider(
-                          color: Colors.black,
-                          thickness: 1.0,
-                          height: 1,
-                        ),
-                      ],
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  //type
-                  SizedBox(
-                    width: 320,
-                    height: 60,
-                    //color: Colors.green,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 5, left: 10),
-                          child: Row(
-                            children: [
-                              const Expanded(
-                                flex: 1,
-                                child: Text(
-                                  "Type",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w600, fontSize: 14),
+                    //type
+                    SizedBox(
+                      height: 60,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            child: Row(
+                              children: [
+                                const Expanded(
+                                  flex: 1,
+                                  child: Text(
+                                    "Type",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(
-                                width: 50,
-                              ),
-                              Expanded(
-                                flex: 2,
-                                child: TextFormField(
-                                  textDirection: ui.TextDirection.rtl,
-                                  controller: inspectionController.typeController,
-                                  decoration: const InputDecoration(
-                                    hintText: "Type",
-                                    hintStyle: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400,
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    controller: inspectionController.typeController,
+                                    decoration: const InputDecoration(
+                                      hintText: "Type",
+                                      hintStyle: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      border: InputBorder.none,
                                     ),
-                                    border: InputBorder.none,
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                        const Divider(
-                          color: Colors.black,
-                          thickness: 1.0,
-                          height: 1,
-                        ),
-                      ],
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  //type
-                  Container(
-                    width: 320,
-                    height: 60,
-                    //color: Colors.green,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 5, left: 10),
-                          child: Row(
-                            children: [
-                              const Expanded(
-                                flex: 1,
-                                child: Text(
-                                  "Area",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w600, fontSize: 14),
+                    //type
+                    Container(
+                     // width: 320,
+                      height: 60,
+                      //color: Colors.green,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            child: Row(
+                              children: [
+                                const Expanded(
+                                  flex: 1,
+                                  child: Text(
+                                    "Area",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(
-                                width: 50,
-                              ),
-                              Expanded(
-                                flex: 2,
-                                child: TextFormField(
-                                  textDirection: ui.TextDirection.rtl,
-                                  controller: inspectionController.areaController,
-                                  decoration: const InputDecoration(
-                                    hintText: "Area",
-                                    hintStyle: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400,
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    controller: inspectionController.areaController,
+                                    decoration: const InputDecoration(
+                                      hintText: "Area",
+                                      hintStyle: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      border: InputBorder.none,
                                     ),
-                                    border: InputBorder.none,
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                        const Divider(
-                          color: Colors.black,
-                          thickness: 1.0,
-                          height: 1,
-                        ),
-                      ],
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  //date
-                  SizedBox(
-                    width: 320,
-                    height: 60,
-                    //color: Colors.green,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 5, left: 10),
-                          child: Row(
-                            children: [
-                              const Expanded(
-                                flex: 1,
-                                child: Text(
-                                  "Date",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w600, fontSize: 14),
+                    //date
+                    SizedBox(
+                    //  width: 320,
+                      height: 60,
+                      //color: Colors.green,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            child: Row(
+                              children: [
+                                const Expanded(
+                                  flex: 1,
+                                  child: Text(
+                                    "Date",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(
-                                width: 50,
-                              ),
-                              Expanded(
-                                flex: 2,
-                                child: TextFormField(
-                                  textDirection: ui.TextDirection.rtl,
-                                  controller: inspectionController.dateController,
-                                  decoration: const InputDecoration(
-                                    hintText: "Date",
-                                    hintStyle: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400,
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    controller: inspectionController.dateController,
+                                    decoration: const InputDecoration(
+                                      hintText: "Date",
+                                      hintStyle: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      border: InputBorder.none,
                                     ),
-                                    border: InputBorder.none,
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                        const Divider(
-                          color: Colors.black,
-                          thickness: 1.0,
-                          height: 1,
-                        ),
-                      ],
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  //cep
-                  SizedBox(
-                    width: 320,
-                    height: 60,
-                    //color: Colors.green,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 5, left: 10),
-                          child: Row(
-                            children: [
-                              const Expanded(
-                                flex: 1,
-                                child: Text(
-                                  "Cep",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w600, fontSize: 14),
+                    //cep
+                    SizedBox(
+                    //  width: 320,
+                      height: 60,
+                      //color: Colors.green,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            child: Row(
+                              children: [
+                                const Expanded(
+                                  flex: 1,
+                                  child: Text(
+                                    "Cep",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(
-                                width: 50,
-                              ),
-                              Expanded(
-                                flex: 2,
-                                child: TextFormField(
-                                  textDirection: ui.TextDirection.rtl,
-                                  decoration: const InputDecoration(
-                                    hintText: "",
-                                    hintStyle: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400,
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    decoration: const InputDecoration(
+                                      hintText: "",
+                                      hintStyle: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      border: InputBorder.none,
                                     ),
-                                    border: InputBorder.none,
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                        const Divider(
-                          color: Colors.black,
-                          thickness: 1.0,
-                          height: 1,
-                        ),
-                      ],
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  //street no
-                  SizedBox(
-                    width: 320,
-                    height: 60,
-                    //color: Colors.green,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 5, left: 10),
-                          child: Row(
-                            children: [
-                              const Expanded(
-                                flex: 2,
-                                child: Text(
-                                  "Street Number",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w600, fontSize: 14),
+                    //street no
+                    SizedBox(
+                   //   width: 320,
+                      height: 60,
+                      //color: Colors.green,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            child: Row(
+                              children: [
+                                const Expanded(
+                                  flex: 2,
+                                  child: Text(
+                                    "Street Number",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(
-                                width: 50,
-                              ),
-                              Expanded(
-                                flex: 2,
-                                child: TextFormField(
-                                  textDirection: ui.TextDirection.rtl,
-                                  controller: inspectionController.streetNumberController,
-                                  decoration: const InputDecoration(
-                                    hintText: "Type ",
-                                    hintStyle: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400,
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    controller: inspectionController.streetNumberController,
+                                    decoration: const InputDecoration(
+                                      hintText: "Type ",
+                                      hintStyle: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      border: InputBorder.none,
                                     ),
-                                    border: InputBorder.none,
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                        const Divider(
-                          color: Colors.black,
-                          thickness: 1.0,
-                          height: 1,
-                        ),
-                      ],
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  //neighbhood
-                  SizedBox(
-                    width: 320,
-                    height: 80,
-                    //color: Colors.green,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 5, left: 10),
-                          child: Row(
-                            children: [
-                              const Expanded(
-                                flex: 2,
-                                child: Text(
-                                  "Neighborhood",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 14,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 50,
-                              ),
-                              Expanded(
-                                flex: 2,
-                                child: TextFormField(
-                                  textDirection: ui.TextDirection.rtl,
-                                  controller: inspectionController.neighborhoodController,
-                                  decoration: const InputDecoration(
-                                    hintText: "Area",
-                                    hintStyle: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400,
+                    //neighbhood
+                    SizedBox(
+                   //   width: 320,
+                      height: 80,
+                      //color: Colors.green,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            child: Row(
+                              children: [
+                                const Expanded(
+                                  flex: 2,
+                                  child: Text(
+                                    "Neighborhood",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 14,
                                     ),
-                                    border: InputBorder.none,
                                   ),
                                 ),
-                              ),
-                            ],
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    controller: inspectionController.neighborhoodController,
+                                    decoration: const InputDecoration(
+                                      hintText: "Area",
+                                      hintStyle: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      border: InputBorder.none,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        const Divider(
-                          color: Colors.black,
-                          thickness: 1.0,
-                          height: 1,
-                        ),
-                      ],
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-              Row(
-                children: [
-                  SizedBox(
-                    width: 17,
+              Expanded(
+                flex: 1,
+                child: Align(
+                  alignment: Alignment.center,
+                  child: SizedBox(
+                  //  width: 17,
                     height: 445,
                     // color: Colors.blue,
                     child: Column(
@@ -535,386 +537,383 @@ class GeneralInformation extends StatelessWidget {
                       ],
                     ),
                   ),
-                ],
+                ),
               ),
-              Row(
-                children: [
-                  Column(
-                    children: [
-                      ///property id
-                      Container(
-                        width: 320,
-                        height: 60,
-                        //color: Colors.green,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 5, left: 10),
-                              child: Row(
-                                children: [
-                                  const Expanded(
-                                    flex: 1,
-                                    child: Text(
-                                      "Surveyor",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 14),
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 50,
-                                  ),
-                                  Expanded(
-                                    flex: 2,
-                                    child: TextFormField(
-                                      textDirection: ui.TextDirection.rtl,
-                                      controller: inspectionController.surveyorNameController,
-                                      decoration: const InputDecoration(
-                                        hintText: "Sao Paulo",
-                                        hintStyle: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                        border: InputBorder.none,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const Divider(
-                              color: Colors.black,
-                              thickness: 1.0,
-                              height: 1,
-                            ),
-                          ],
-                        ),
-                      ),
-                      //Purpose
-                      SizedBox(
-                        width: 320,
-                        height: 60,
-                        //color: Colors.green,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 5, left: 10),
-                              child: Row(
-                                children: [
-                                  const Expanded(
-                                    flex: 1,
-                                    child: Text(
-                                      "Purpose",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 14),
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 50,
-                                  ),
-                                  Expanded(
-                                    flex: 2,
-                                    child: TextFormField(
-                                      textDirection: ui.TextDirection.rtl,
-                                      controller: inspectionController.purposeController,
-                                      decoration: const InputDecoration(
-                                        hintText: "Residental",
-                                        hintStyle: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                        border: InputBorder.none,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const Divider(
-                              color: Colors.black,
-                              thickness: 1.0,
-                              height: 1,
-                            ),
-                          ],
-                        ),
-                      ),
-                      //Furnsihed
-                      SizedBox(
-                        width: 320,
-                        height: 60,
-                        //color: Colors.green,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 5, left: 10),
-                              child: Row(
-                                children: [
-                                  const Expanded(
-                                    flex: 1,
-                                    child: Text(
-                                      "Furnished",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 14),
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 50,
-                                  ),
-                                  Expanded(
-                                    flex: 2,
-                                    child: TextFormField(
-                                      textDirection: ui.TextDirection.rtl,
-                                      controller: inspectionController.furnishedController,
-                                      decoration: const InputDecoration(
-                                        hintText: "Sao Paulo",
-                                        hintStyle: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                        border: InputBorder.none,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const Divider(
-                              color: Colors.black,
-                              thickness: 1.0,
-                              height: 1,
-                            ),
-                          ],
-                        ),
-                      ),
-                      //date
-                      SizedBox(
-                        width: 320,
-                        height: 60,
-                        //color: Colors.green,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 5, left: 10),
-                              child: Row(
-                                children: [
-                                  const Expanded(
-                                    flex: 2,
-                                    child: Text(
-                                      "Real Time",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 14),
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 50,
-                                  ),
-                                  Expanded(
-                                    flex: 3,
-                                    child: TextFormField(
-                                      textDirection: ui.TextDirection.rtl,
-                                      decoration: const InputDecoration(
-                                        hintText: "08:30MP",
-                                        hintTextDirection: ui.TextDirection.rtl,
-                                        hintStyle: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                        border: InputBorder.none,
-                                      ),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    flex: 1,
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(top: 5),
-                                      child: Image.asset(
-                                        "assets/forwardbutton.png",
-                                        width: 16,
-                                        height: 16,
-                                      ),
-                                    ),
-                                  ),
-                                  // Expanded(
-                                  //   flex: 2,
-                                  //   child: Row(
-                                  //  //   mainAxisAlignment: MainAxisAlignment.end,
-                                  //     children: [
-                                  //
-                                  //     ],
-                                  //   ),
-                                  // ),
-                                ],
-                              ),
-                            ),
-                            const Divider(
-                              color: Colors.black,
-                              thickness: 1.0,
-                              height: 1,
-                            ),
-                          ],
-                        ),
-                      ),
-                      //City
-                      SizedBox(
-                        width: 320,
-                        height: 60,
-                        //color: Colors.green,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 5, left: 10),
-                              child: Row(
-                                children: [
-                                  const Expanded(
-                                    flex: 1,
-                                    child: Text(
-                                      "City",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 14),
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 50,
-                                  ),
-                                  Expanded(
-                                    flex: 2,
-                                    child: TextFormField(
-                                      textDirection: ui.TextDirection.rtl,
-                                      controller: inspectionController.cityController,
-                                      decoration: const InputDecoration(
-                                        hintText: "Sao Paulo",
-                                        hintStyle: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                        border: InputBorder.none,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const Divider(
-                              color: Colors.black,
-                              thickness: 1.0,
-                              height: 1,
-                            ),
-                          ],
-                        ),
-                      ),
-                      //street no
-                      SizedBox(
-                        width: 320,
-                        height: 60,
-                        //color: Colors.green,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 5, left: 10),
-                              child: Row(
-                                children: [
-                                  const Expanded(
-                                    flex: 1,
-                                    child: Text(
-                                      "State",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 14),
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 50,
-                                  ),
-                                  Expanded(
-                                    flex: 2,
-                                    child: TextFormField(
-                                      textDirection: ui.TextDirection.rtl,
-                                      controller: inspectionController.stateController,
-                                      decoration: const InputDecoration(
-                                        hintText: "Residental ",
-                                        hintStyle: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                        border: InputBorder.none,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const Divider(
-                              color: Colors.black,
-                              thickness: 1.0,
-                              height: 1,
-                            ),
-                          ],
-                        ),
-                      ),
-                      //Country
-                      SizedBox(
-                        width: 320,
-                        height: 80,
-                        //color: Colors.green,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 5, left: 10),
-                              child: Row(
-                                children: [
-                                  const Expanded(
-                                    flex: 1,
-                                    child: Text(
-                                      "Country",
-                                      style: TextStyle(
+              Expanded(
+                flex: 11,
+                child: Column(
+                  children: [
+                    ///property id
+                    SizedBox(
+                      height: 60,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            child: Row(
+                              children: [
+                                const Expanded(
+                                  flex: 1,
+                                  child: Text(
+                                    "Surveyor",
+                                    style: TextStyle(
                                         fontWeight: FontWeight.w600,
-                                        fontSize: 14,
+                                        fontSize: 14),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    controller: inspectionController.surveyorNameController,
+                                    decoration: const InputDecoration(
+                                      hintText: "Sao Paulo",
+                                      hintStyle: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
                                       ),
+                                      border: InputBorder.none,
                                     ),
                                   ),
-                                  const SizedBox(
-                                    width: 50,
-                                  ),
-                                  Expanded(
-                                    flex: 2,
-                                    child: TextFormField(
-                                      textDirection: ui.TextDirection.rtl,
-                                      decoration: const InputDecoration(
-                                        hintText: "",
-                                        hintTextDirection: ui.TextDirection.rtl,
-                                        hintStyle: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                        border: InputBorder.none,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                            const Divider(
-                              color: Colors.black,
-                              thickness: 1.0,
-                              height: 1,
-                            ),
-                          ],
-                        ),
+                          ),
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                ],
+                    ),
+                    //Purpose
+                    SizedBox(
+                   //   width: 320,
+                      height: 60,
+                      //color: Colors.green,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            child: Row(
+                              children: [
+                                const Expanded(
+                                  flex: 1,
+                                  child: Text(
+                                    "Purpose",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    controller: inspectionController.purposeController,
+                                    decoration: const InputDecoration(
+                                      hintText: "Residental",
+                                      hintStyle: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      border: InputBorder.none,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
+                      ),
+                    ),
+                    //Furnsihed
+                    SizedBox(
+                   //   width: 320,
+                      height: 60,
+                      //color: Colors.green,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            child: Row(
+                              children: [
+                                const Expanded(
+                                  flex: 1,
+                                  child: Text(
+                                    "Furnished",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    controller: inspectionController.furnishedController,
+                                    decoration: const InputDecoration(
+                                      hintText: "Sao Paulo",
+                                      hintStyle: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      border: InputBorder.none,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
+                      ),
+                    ),
+                    //date
+                    SizedBox(
+                                //        width: 320,
+                      height: 60,
+                      //color: Colors.green,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            child: Row(
+                              children: [
+                                const Expanded(
+                                  flex: 2,
+                                  child: Text(
+                                    "Real Time",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 3,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    decoration: const InputDecoration(
+                                      hintText: "08:30MP",
+                                      hintTextDirection: ui.TextDirection.rtl,
+                                      hintStyle: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      border: InputBorder.none,
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  flex: 1,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(top: 5),
+                                    child: Image.asset(
+                                      "assets/forwardbutton.png",
+                                      width: 16,
+                                      height: 16,
+                                    ),
+                                  ),
+                                ),
+                                // Expanded(
+                                //   flex: 2,
+                                //   child: Row(
+                                //  //   mainAxisAlignment: MainAxisAlignment.end,
+                                //     children: [
+                                //
+                                //     ],
+                                //   ),
+                                // ),
+                              ],
+                            ),
+                          ),
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
+                      ),
+                    ),
+                    //City
+                    SizedBox(
+                    //  width: 320,
+                      height: 60,
+                      //color: Colors.green,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            child: Row(
+                              children: [
+                                const Expanded(
+                                  flex: 1,
+                                  child: Text(
+                                    "City",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    controller: inspectionController.cityController,
+                                    decoration: const InputDecoration(
+                                      hintText: "Sao Paulo",
+                                      hintStyle: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      border: InputBorder.none,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
+                      ),
+                    ),
+                    //street no
+                    SizedBox(
+                    //  width: 320,
+                      height: 60,
+                      //color: Colors.green,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            child: Row(
+                              children: [
+                                const Expanded(
+                                  flex: 1,
+                                  child: Text(
+                                    "State",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    controller: inspectionController.stateController,
+                                    decoration: const InputDecoration(
+                                      hintText: "Residental ",
+                                      hintStyle: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      border: InputBorder.none,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
+                      ),
+                    ),
+                    //Country
+                    SizedBox(
+                    //  width: 320,
+                      height: 80,
+                      //color: Colors.green,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5, left: 10),
+                            child: Row(
+                              children: [
+                                const Expanded(
+                                  flex: 1,
+                                  child: Text(
+                                    "Country",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    decoration: const InputDecoration(
+                                      hintText: "",
+                                      hintTextDirection: ui.TextDirection.rtl,
+                                      hintStyle: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      border: InputBorder.none,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

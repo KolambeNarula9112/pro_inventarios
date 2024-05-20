@@ -12,7 +12,6 @@ class Constants {
   //     userId = 'USERID',
   //     accessTokenValue = '';
 
-
   // static singOut(context) async {
   //   SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
   //   sharedPreferences.setBool(Constants.userLoggedInKey, false);

@@ -168,7 +168,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
                   style: TextStyle(
                     fontSize: 0.02*screenWidth,
                     fontWeight: selectedTabIndex == index
-                        ? FontWeight.w700
+                        ? FontWeight.w500
                         : FontWeight.w400,
                     color: AppColors.text,
                   ),
