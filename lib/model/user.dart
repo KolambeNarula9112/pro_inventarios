@@ -14,28 +14,26 @@ class User {
   final String profilepic;
   final String fname;
 
-
-  User({
-    required this.id,
-    required this.name,
-    required this.email,
-    required this.password,
-    required this.userType,
-    required this.status,
-    required this.contacts,
-    required this.emails,
-    required this.entityId,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.v,
-    required  this.fname,
-    required this.profilepic
-  });
+  User(
+      {required this.id,
+      required this.name,
+      required this.email,
+      required this.password,
+      required this.userType,
+      required this.status,
+      required this.contacts,
+      required this.emails,
+      required this.entityId,
+      required this.createdAt,
+      required this.updatedAt,
+      required this.v,
+      required this.fname,
+      required this.profilepic});
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
       id: json['_id'],
-      name: json['name'],
+      name: json['name'] ?? '',
       email: json['email'],
       password: json['password'],
       userType: json['usertype'],
@@ -46,8 +44,8 @@ class User {
       createdAt: json['createdAt'] ?? '',
       updatedAt: json['updatedAt'] ?? '',
       v: json['__v'] ?? 0,
-      fname: json['fname']?? '',
-      profilepic: json['profile_pic']?? '',
+      fname: json['fname'] ?? '',
+      profilepic: json['profile_pic'] ?? '',
     );
   }
 
@@ -63,6 +61,6 @@ class User {
         "entityId": entityId,
         "createdAt": createdAt,
         "updatedAt": updatedAt,
-        "__v":v,
+        "__v": v,
       };
 }

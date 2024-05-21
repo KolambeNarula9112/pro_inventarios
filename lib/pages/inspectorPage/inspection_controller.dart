@@ -1,7 +1,9 @@
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/services/apiCalls.dart';
-import 'package:fabioo/services/api_path.dart';
+import 'package:fabioo/api_path.dart';
+import 'package:fabioo/services/auth_service.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 
 class InspectorController extends GetxController {
@@ -104,9 +106,11 @@ class InspectorController extends GetxController {
   }
 
   Future<void> fetchInspections() async {
+    final authService = Get.find<AuthService>();
     print("test_fetch");
-    APICalls apiCalls = APICalls(path: APIPath.getInspections, body: {});
-    print("test_fetch_2");
+    APICalls apiCalls = APICalls(
+        path: "${APIPath.getInspections}/${authService.authUserId}", body: {});
+    print("test_fetch_2 ${APIPath.getInspections}/${authService.authUserId}");
     inspectionModelLoading = true;
     update();
     dynamic response = await apiCalls.getData(withHeader: true);

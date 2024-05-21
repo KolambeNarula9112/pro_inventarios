@@ -1,8 +1,10 @@
 import 'dart:convert' as convert;
 import 'dart:io';
 import 'package:fabioo/services/auth.dart';
+import 'package:fabioo/services/auth_service.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 
@@ -11,7 +13,7 @@ class APICalls {
   final Map<String, dynamic>? body;
   List? listFile;
   File? file;
-
+  AuthService auth = Get.find();
   late final http.Response? response;
   late final http.StreamedResponse? streamedResponse;
 
@@ -19,14 +21,14 @@ class APICalls {
 
   Future<dynamic> getData({bool withHeader = false}) async {
     print(
-        "test_get ${Constants.proInventariosBaseAPI + path} ${Auth.authToken}");
+        "test_get ${Constants.proInventariosBaseAPI + path} ${auth.authToken}");
     debugPrint(Auth.authToken);
     try {
       if (withHeader) {
         response = await http.get(
           Uri.parse(Constants.proInventariosBaseAPI + path),
           headers: {
-            'Authorization': 'Bearer ${Auth.authToken}',
+            'Authorization': 'Bearer ${auth.authToken}',
             'Content-Type': 'application/json',
           },
         );
@@ -228,7 +230,7 @@ class APICalls {
         response = await http.put(
           Uri.parse(Constants.proInventariosBaseAPI + path),
           headers: {
-            'Authorization': 'Bearer ${Auth.authToken}',
+            'Authorization': 'Bearer ${auth.authToken}',
             'Content-Type': 'application/json'
           },
           body: convert.jsonEncode(body),

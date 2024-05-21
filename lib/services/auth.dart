@@ -5,9 +5,10 @@ import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/model/user.dart';
 import 'package:fabioo/pages/support/contacts.dart';
 import 'package:fabioo/services/apiCalls.dart';
-import 'package:fabioo/services/api_path.dart';
+import 'package:fabioo/api_path.dart';
 import 'package:fabioo/services/auth_service.dart';
 import 'package:fabioo/services/storage_service.dart';
+import 'package:fabioo/utility/constants.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
@@ -33,7 +34,7 @@ class Auth {
 
   Future<User> login(Map<String, dynamic> data) async {
     try {
-      const endpoint = "http://13.49.18.184:8000/api/auth/login";
+      const endpoint = "${Constants.proInventariosBaseAPI}auth/login";
       final uri = Uri.parse(endpoint);
       final response = await http.post(uri,
           headers: <String, String>{"Content-Type": "application/json"},
@@ -47,6 +48,7 @@ class Auth {
       final authService = Get.find<AuthService>();
       authService.setAuthToken(jsonData['accessToken']);
       authService.setIsAuthenticated(true);
+      authService.setAuthUserId(user.id);
       return user;
     } on ApiException {
       rethrow;
@@ -153,9 +155,13 @@ class Auth {
   //-----------------------------------------------------------
 
   Future<InspectionModels> getInspections() async {
-    APICalls apiCalls = APICalls(path: APIPath.getInspections, body: {});
+    final authService = Get.find<AuthService>();
+    Debug.info("get_Inspections");
+    APICalls apiCalls = APICalls(
+        path: "${APIPath.getInspections}/${authService.authUserId}", body: {});
     dynamic response = await apiCalls.getData(withHeader: true);
     InspectionModels inspectionModels = InspectionModels.fromJson(response);
+    Debug("get_inspection", inspectionModels);
     return inspectionModels;
   }
 }

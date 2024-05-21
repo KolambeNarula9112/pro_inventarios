@@ -2,7 +2,8 @@ import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:hive/hive.dart';
 
 class Constants {
-  static String proInventariosBaseAPI = 'http://13.49.18.184:8000/api/';
+  //static const String proInventariosBaseAPI = 'http://13.49.18.184:8000/api/';
+  static const String proInventariosBaseAPI = 'http://10.0.2.2:8180/api/';
   static String currentInspectionId = '';
   static Inspection inspection = Inspection();
   static var myLocalDB = Hive.box('myLocalDB');
