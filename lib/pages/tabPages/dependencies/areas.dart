@@ -1,3 +1,9 @@
+import 'dart:io';
+
+import 'package:fabioo/component/camera/imagepreview.dart';
+import 'package:fabioo/component/camera/videoplayback.dart';
+import 'package:fabioo/model/inspectionModel/dependencies.dart';
+import 'package:fabioo/pages/tabPages/view_gallery.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/dependencies/areas/add_characteristics.dart';
@@ -40,7 +46,18 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
     });
     dependencyCurrentIndex = widget.dependencyCurrentIndex;
     areaCurrentIndex = widget.areaCurrentIndex;
+    initializeAreaCondition();
     initializeControllers();
+  }
+
+  initializeAreaCondition() {
+    if(Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].condition != null) {
+      selectedItem = Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].condition;
+      selectedRadioValue = Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].condition;
+    } else {
+      selectedRadioValue = null;
+      selectedItem = null;
+    }
   }
 
   initializeControllers() {
@@ -102,6 +119,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                         GestureDetector(
                           onTap: () {
                             areaCurrentIndex = i;
+                            initializeAreaCondition();
                             initializeControllers();
                             setState(() {});
                           },
@@ -280,11 +298,15 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                                     ),
                                   ),
                                   const SizedBox(height: 10),
-                                  const SingleChildScrollView(
+                                  SingleChildScrollView(
                                     scrollDirection: Axis.horizontal,
                                     child: Row(
                                       children: <Widget>[
-                                        CameraModule(),
+                                        CameraModule(
+                                          tabName: 'AreaCamera',
+                                          dependencyCurrentIndex: dependencyCurrentIndex,
+                                          areaCurrentIndex: areaCurrentIndex,
+                                        ),
                                       ],
                                     ),
                                   ),
@@ -333,118 +355,216 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                                 const SizedBox(height: 10)
                               ],
                             ),
-                            false?
-                            Column(
-                              children: [
-                                Expanded(
-                                  child: Center(
-                                    child: Text(
-                                      'No Data Available',
-                                      style: TextConstants.headingTextStyle1.copyWith(
-                                          fontSize: 34,
-                                          color: const Color.fromRGBO(35, 35, 35, 0.2)
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                MaterialButton(
-                                  onPressed: () {
-                                    showDialog(
-                                      context: context,
-                                      builder: (context) {
-                                        return const AddNonConformities();
-                                      },
-                                    );
-                                  },
-                                  color: AppColors.primary,
-                                  elevation: 0,
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(5)
-                                  ),
-                                  padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 10),
-                                  child: Text(
-                                    'Add',
-                                    style: TextConstants.bodyTextStyle4.copyWith(
-                                        fontSize: 18
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 10)
-                              ],
-                            ):
                             Stack(
-                              alignment: Alignment.bottomCenter,
                               children: [
                                 SingleChildScrollView(
                                   child: Column(
                                     children: [
-                                      for(int i =0; i< 7; i++)
-                                        Container(
-                                          decoration: BoxDecoration(
-                                              color: const Color.fromRGBO(166, 166, 166, 0.1),
-                                              border: Border.all(
-                                                  color: Colors.transparent
-                                              )
+                                      if((Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].nonConformities ?? []).isEmpty)
+                                        Center(
+                                          child: Text(
+                                            'No Data Available',
+                                            style: TextConstants.headingTextStyle1.copyWith(
+                                                fontSize: 34,
+                                                color: const Color.fromRGBO(35, 35, 35, 0.2)
+                                            ),
                                           ),
-                                          padding: const EdgeInsets.all(5),
-                                          child: Row(
-                                            children: [
-                                              SizedBox(
-                                                width: 70,
-                                                height: 70,
-                                                child: Image.network(
-                                                  'https://media.istockphoto.com/id/1146517111/photo/taj-mahal-mausoleum-in-agra.jpg?s=612x612&w=0&k=20&c=vcIjhwUrNyjoKbGbAQ5sOcEzDUgOfCsm9ySmJ8gNeRk=',
-                                                  fit: BoxFit.cover,
-                                                ),
+                                        )
+                                      else
+                                        for(NonConformities item in Constants.inspection.dependencies![dependencyCurrentIndex].areas![areaCurrentIndex].nonConformities!)
+                                          Padding(
+                                            padding: const EdgeInsets.only(bottom: 10),
+                                            child: Container(
+                                              decoration: BoxDecoration(
+                                                  color: const Color.fromRGBO(166, 166, 166, 0.1),
+                                                  border: Border.all(
+                                                      color: Colors.transparent
+                                                  )
                                               ),
-                                              const SizedBox(width: 5),
-                                              Stack(
-                                                alignment: Alignment.center,
+                                              padding: const EdgeInsets.all(5),
+                                              child: Row(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
-                                                  SizedBox(
-                                                    width: 70,
-                                                    height: 70,
-                                                    child: Opacity(
-                                                      opacity: 0.3,
-                                                      child: Image.network(
-                                                        'https://media.istockphoto.com/id/1146517111/photo/taj-mahal-mausoleum-in-agra.jpg?s=612x612&w=0&k=20&c=vcIjhwUrNyjoKbGbAQ5sOcEzDUgOfCsm9ySmJ8gNeRk=',
-                                                        fit: BoxFit.cover,
+                                                  if((item.dependenciesConformitiesPhotos ?? []).isNotEmpty)
+                                                    Row(
+                                                      children: [
+                                                        SizedBox(
+                                                          width: 70,
+                                                          height: 70,
+                                                          child: item.dependenciesConformitiesPhotos![0].endsWith('.mp4')?
+                                                          GestureDetector(
+                                                            onTap: () {
+                                                              Navigator.push(
+                                                                context,
+                                                                MaterialPageRoute(
+                                                                  builder: (context) => VideoPlayerWidget(
+                                                                    videoPath: item.dependenciesConformitiesPhotos![0],
+                                                                  ),
+                                                                ),
+                                                              );
+                                                            },
+                                                            child: Stack(
+                                                              children: [
+                                                                VideoPlayerWidget(
+                                                                  videoPath: item.dependenciesConformitiesPhotos![0],
+                                                                  aspectRatio: 1.0,
+                                                                ),
+                                                                const Center(
+                                                                  child: Icon(
+                                                                    Icons.play_arrow,
+                                                                    size: 50,
+                                                                    color: Colors.white,
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ):
+                                                          GestureDetector(
+                                                            onTap: () {
+                                                              Navigator.push(
+                                                                context,
+                                                                MaterialPageRoute(
+                                                                  builder: (context) => ImagePreview(
+                                                                    imagePath: item.dependenciesConformitiesPhotos![0],
+                                                                  ),
+                                                                ),
+                                                              );
+                                                            },
+                                                            child: Image.file(
+                                                              File(item.dependenciesConformitiesPhotos![0]),
+                                                              fit: BoxFit.cover,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                        const SizedBox(width: 5),
+                                                      ],
+                                                    ),
+                                                  if((item.dependenciesConformitiesPhotos ?? []).length ==2)
+                                                    SizedBox(
+                                                      width: 70,
+                                                      height: 70,
+                                                      child: item.dependenciesConformitiesPhotos![1].endsWith('.mp4')?
+                                                      GestureDetector(
+                                                        onTap: () {
+                                                          Navigator.push(
+                                                            context,
+                                                            MaterialPageRoute(
+                                                              builder: (context) => VideoPlayerWidget(
+                                                                videoPath: item.dependenciesConformitiesPhotos![1],
+                                                              ),
+                                                            ),
+                                                          );
+                                                        },
+                                                        child: Stack(
+                                                          children: [
+                                                            VideoPlayerWidget(
+                                                              videoPath: item.dependenciesConformitiesPhotos![1],
+                                                              aspectRatio: 1.0,
+                                                            ),
+                                                            const Center(
+                                                              child: Icon(
+                                                                Icons.play_arrow,
+                                                                size: 50,
+                                                                color: Colors.white,
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ):
+                                                      GestureDetector(
+                                                        onTap: () {
+                                                          Navigator.push(
+                                                            context,
+                                                            MaterialPageRoute(
+                                                              builder: (context) => ImagePreview(
+                                                                imagePath: item.dependenciesConformitiesPhotos![1],
+                                                              ),
+                                                            ),
+                                                          );
+                                                        },
+                                                        child: Image.file(
+                                                          File(item.dependenciesConformitiesPhotos![1]),
+                                                          fit: BoxFit.cover,
+                                                        ),
+                                                      ),
+                                                    )
+                                                  else if((item.dependenciesConformitiesPhotos ?? []).length > 2)
+                                                    GestureDetector(
+                                                      onTap: () {
+                                                        nextScreen(context, ViewGallery(galleryPaths: item.dependenciesConformitiesPhotos!));
+                                                      },
+                                                      child: Stack(
+                                                        alignment: Alignment.center,
+                                                        children: [
+                                                          SizedBox(
+                                                            width: 70,
+                                                            height: 70,
+                                                            child: Opacity(
+                                                              opacity: 0.3,
+                                                              child: item.dependenciesConformitiesPhotos![1].endsWith('.mp4')?
+                                                              Stack(
+                                                                children: [
+                                                                  VideoPlayerWidget(
+                                                                    videoPath: item.dependenciesConformitiesPhotos![1],
+                                                                    aspectRatio: 1.0,
+                                                                  ),
+                                                                  const Center(
+                                                                    child: Icon(
+                                                                      Icons.play_arrow,
+                                                                      size: 50,
+                                                                      color: Colors.white,
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ):
+                                                              Image.file(
+                                                                File(item.dependenciesConformitiesPhotos![1]),
+                                                                fit: BoxFit.cover,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                          Text(
+                                                            '+ ${(item.dependenciesConformitiesPhotos ?? []).length-1}',
+                                                            style: setTextStyle(22, FontWeight.w700),
+                                                          )
+                                                        ],
                                                       ),
                                                     ),
-                                                  ),
-                                                  Text(
-                                                    '+ 4',
-                                                    style: setTextStyle(22, FontWeight.w700),
+                                                  Flexible(
+                                                    child: Padding(
+                                                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                                                      child: Text(
+                                                        item.description ?? '',
+                                                        style: setTextStyle(screenWidth * 0.018, FontWeight.w400),
+                                                        maxLines: 4,
+                                                        overflow: TextOverflow.ellipsis,
+                                                      ),
+                                                    ),
                                                   )
                                                 ],
                                               ),
-                                              Flexible(
-                                                child: Padding(
-                                                  padding: const EdgeInsets.symmetric(horizontal: 5),
-                                                  child: Text(
-                                                    'https://media.istockphoto.com/id/1146517111/photo/taj-mahal-mausoleum-in-agra.jpg?s=612x612&w=0&k=20&c=vcIjhwUrNyjoKbGbAQ5sOcEzDUgOfCsm9ySmJ8gNeRk=',
-                                                    style: setTextStyle(12, FontWeight.w400),
-                                                    maxLines: 4,
-                                                    overflow: TextOverflow.ellipsis,
-                                                  ),
-                                                ),
-                                              )
-                                            ],
+                                            ),
                                           ),
-                                        )
                                     ],
                                   ),
                                 ),
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 10),
+                                Positioned(
+                                  bottom: 10,
+                                  left: 125,
+                                  right: 125,
                                   child: MaterialButton(
                                     onPressed: () {
                                       showDialog(
-                                        context: context,
-                                        builder: (context) {
-                                          return const AddNonConformities();
-                                        },
-                                      );
+                                          context: context,
+                                          builder: (context) {
+                                            return AddNonConformities(
+                                              dependencyCurrentIndex: dependencyCurrentIndex,
+                                              areaCurrentIndex: areaCurrentIndex,
+                                            );
+                                          }
+                                      ).whenComplete(() {
+                                        setState(() {});
+                                      });
                                     },
                                     color: AppColors.primary,
                                     elevation: 0,
@@ -505,11 +625,6 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                       width: 32,
                     ),
                   ),
-                  const Divider(
-                    color: Colors.white,
-                    height: 0,
-                  ),
-                  buildItems('New'),
                   Divider(
                     color: Colors.white.withOpacity(0.5),
                     height: 0,
@@ -524,7 +639,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                     color: Colors.white.withOpacity(0.5),
                     height: 0,
                   ),
-                  buildItems("Bad Connection"),
+                  buildItems("Bad"),
                   Divider(
                     color: Colors.white.withOpacity(0.5),
                     height: 0,
@@ -557,16 +672,13 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
   Widget buildItems(String item) {
     Color radioButtonColor;
     switch (item) {
-      case 'New':
-        radioButtonColor = Colors.green;
-        break;
       case 'Good':
         radioButtonColor = Colors.blue;
         break;
       case 'Regular':
         radioButtonColor = Colors.orange;
         break;
-      case 'Bad Connection':
+      case 'Bad':
         radioButtonColor = Colors.red;
         break;
       default:
@@ -581,13 +693,11 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
           fillColor: MaterialStateColor.resolveWith((states) {
             if (states.contains(MaterialState.selected)) {
               return radioButtonColor; // Color when selected
-            } else if (item == 'New') {
-              return Colors.green; // Pink color for unselected "New" option
             } else if (item == 'Good') {
               return Colors.blue; // Pink color for unselected "New" option
             } else if (item == 'Regular') {
               return Colors.orange; // Pink color for unselected "New" option
-            } else if (item == 'Bad Connection') {
+            } else if (item == 'Bad') {
               return Colors.red; // Pink color for unselected "New" option
             }
             return Colors.white; // White color for other unselected options
@@ -599,6 +709,9 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
           setState(() {
             selectedRadioValue = item; // Update the selected radio value
             selectedItem = item; // Update the selected item
+            Constants.inspection.dependencies?[dependencyCurrentIndex]
+                .areas?[areaCurrentIndex].condition = item;
+            Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
           });
         },
         child: Container(
@@ -612,6 +725,9 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                   setState(() {
                     selectedRadioValue = value; // Update the selected radio value
                     selectedItem = value; // Update the selected item
+                    Constants.inspection.dependencies?[dependencyCurrentIndex]
+                        .areas?[areaCurrentIndex].condition = value;
+                    Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
                   });
                 },
                 activeColor: radioButtonColor, // Active color when selected

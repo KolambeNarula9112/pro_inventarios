@@ -118,7 +118,8 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
               nonConformities?.dependenciesConformitiesPhotos = capturedFilesForLocalDB;
             }
             if(nonConformities?.description != null || nonConformities?.dependenciesConformitiesPhotos != null) {
-              (Constants.inspection.dependencies?[widget.dependencyCurrentIndex].nonConformities ?? []).add(nonConformities!);
+              Constants.inspection.dependencies?[widget.dependencyCurrentIndex].nonConformities ??= [];
+              Constants.inspection.dependencies?[widget.dependencyCurrentIndex].nonConformities!.add(nonConformities!);
               Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
             }
             popScreen(context);

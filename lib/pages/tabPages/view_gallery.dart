@@ -41,7 +41,7 @@ class ViewGallery extends StatelessWidget {
                     children: [
                       VideoPlayerWidget(
                         videoPath: path,
-                        aspectRatio: 1.0,
+                        aspectRatio: 112/85,
                       ),
                       const Center(
                         child: Icon(

@@ -59,6 +59,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails> with TickerPr
   @override
   Widget build(BuildContext context) {
     debugPrint('inside dependency details: ${jsonEncode(Constants.inspection.dependencies?[currentIndex])}');
+    debugPrint('inside dependency details 2: ${(Constants.inspection.dependencies?[currentIndex].toJson())}');
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(

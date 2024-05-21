@@ -35,6 +35,7 @@ class CameraModuleState extends State<CameraModule> {
   void initState() {
     super.initState();
     dependencyCurrentIndex = widget.dependencyCurrentIndex;
+    areaCurrentIndex = widget.areaCurrentIndex;
     getPhotos();
   }
 
@@ -51,8 +52,12 @@ class CameraModuleState extends State<CameraModule> {
           capturedFiles.add(XFile(path));
         }
         break;
+      case 'AreaCamera':
+        for(var path in (Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].areasPhotos ?? [])) {
+          capturedFiles.add(XFile(path));
+        }
+        break;
       case 'Basics':
-
         for(BasicInformation basicInfo in Constants.inspection.basicInformation ?? []) {
           if(basicInfo.metertype == widget.sideTabName) {
             for(var path in basicInfo.basicPhotos ?? []) {
@@ -72,6 +77,7 @@ class CameraModuleState extends State<CameraModule> {
   void didUpdateWidget(covariant CameraModule oldWidget) {
     super.didUpdateWidget(oldWidget);
     dependencyCurrentIndex = widget.dependencyCurrentIndex;
+    areaCurrentIndex = widget.areaCurrentIndex;
     getPhotos();
   }
 
@@ -185,6 +191,11 @@ class CameraModuleState extends State<CameraModule> {
 
       case 'DependencyCamera':
         Constants.inspection.dependencies?[dependencyCurrentIndex].dependenciesPhotos = capturedFilesForLocalDB;
+        Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+        break;
+
+      case 'AreaCamera':
+        Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].areasPhotos = capturedFilesForLocalDB;
         Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
         break;
 
