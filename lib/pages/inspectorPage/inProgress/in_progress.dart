@@ -32,19 +32,32 @@ class _InProgressState extends State<InProgress> {
         // Print the key with appropriate indentation
         Debug.info('${' ' * indent}$key:');
 
-        if (key == "code") jsonObj.remove(key);
+        if (key == "dependencyphotos" && indent == 4 ||
+            key == "dependencyphotos" && indent == 0) {
+          //Debug("dep_dep_dep", [key, indent.toString()]);
 
+          jsonObj.remove('dependencyphotos');
+        }
         // Recursively traverse the value
         recursiveTraverse(value, indent: indent + 2);
       });
     }
     // Check if the current object is a List
     else if (jsonObj is List) {
+      List<int> emptyElementList = [];
       for (var i = 0; i < jsonObj.length; i++) {
+        if (jsonObj[i].length == 0) {
+          emptyElementList.add(i);
+          Debug('test_test', jsonObj[i]);
+        }
+
         // Print the index with appropriate indentation
         Debug.info('${' ' * indent}[$i]:');
         // Recursively traverse the item
         recursiveTraverse(jsonObj[i], indent: indent + 2);
+      }
+      for (var i = 0; i < emptyElementList.length; i++) {
+        jsonObj.removeAt(emptyElementList[i] - i);
       }
     } else {
       // Print the value with appropriate indentation
@@ -55,6 +68,11 @@ class _InProgressState extends State<InProgress> {
   Map<dynamic, dynamic> dataCopy = {};
   static const nestedJson = {
     'name': 'John',
+    'dependencyphotos': 'hghdgh',
+    'dependency': [
+      {'dependencyphotos': 'dep1'},
+      {'dependencyphotos': 'dep2'}
+    ],
     'age': 30,
     'address': {
       'street': '123 Main St',
@@ -66,7 +84,7 @@ class _InProgressState extends State<InProgress> {
       {'type': 'work', 'number': '555-555-5556'}
     ]
   };
-
+  bool syncStatus = false;
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -479,52 +497,121 @@ class _InProgressState extends State<InProgress> {
                                 Row(
                                   children: [
                                     const SizedBox(width: 10),
-                                    InkWell(
-                                      onTap: () {
-                                        // dataCopy = nestedJson.deepcopy();
-                                        // recursiveTraverse(dataCopy);
-                                        // Debug("new_map", dataCopy);
-                                        Workmanager().registerOneOffTask(
-                                            "task-identifier", "simpleTask");
-                                      },
-                                      child: Container(
-                                        width: MediaQuery.of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                600
-                                            ? 0.07 * screenWidth
-                                            : 0.05 * screenWidth,
-                                        height: (MediaQuery.of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                600)
-                                            ? 0.03 * screenWidth
-                                            : 0.2 * screenWidth,
-                                        // width: 50,
-                                        // height: 24,
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(5),
-                                          color:
-                                              AppColors.edit.withOpacity(0.2),
-                                        ),
-                                        child: Center(
-                                          child: Text(
-                                            "Sync",
-                                            style: TextConstants
-                                                .headingTextStyle5
-                                                .copyWith(
-                                              fontSize: MediaQuery.of(context)
+                                    syncStatus
+                                        ? const Center(
+                                            child: SizedBox(
+                                                height: 20,
+                                                width: 20,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                        color:
+                                                            AppColors.primary)))
+                                        : InkWell(
+                                            onTap: () {
+                                              dataCopy = nestedJson.deepcopy();
+                                              recursiveTraverse(dataCopy);
+                                              Debug.info(jsonEncode(dataCopy));
+                                              recursiveTraverse(dataCopy);
+                                              Debug.info(jsonEncode(dataCopy));
+                                              recursiveTraverse(dataCopy);
+                                              Debug.info(jsonEncode(dataCopy));
+
+                                              // setState(() {
+                                              //   syncStatus = true;
+                                              // });
+                                              // List<Future<dynamic>> loadTask = [
+                                              //   Workmanager()
+                                              //       .registerOneOffTask(
+                                              //           "task1Id", "task1Name",
+                                              //           inputData: {
+                                              //         'inspectionId':
+                                              //             '664ae92a4c770376074bf427',
+                                              //         'inspectionFieldKey':
+                                              //             'dependencyphotos',
+                                              //         // 'inspectionFieldValue':
+                                              //         //     '',
+                                              //         'isList': true,
+                                              //         'file':
+                                              //             '/data/user/0/com.example.fabioo/cache/CAP5809068874201212769.jpg'
+                                              //       }),
+                                              //   Workmanager()
+                                              //       .registerOneOffTask(
+                                              //           "task2Id", "task2Name",
+                                              //           inputData: {
+                                              //         'inspectionId':
+                                              //             '664ae92a4c770376074bf427',
+                                              //         'inspectionFieldKey':
+                                              //             'dependencyphotos',
+                                              //         // 'inspectionFieldValue':
+                                              //         //     '',
+                                              //         'isList': true,
+                                              //         'file':
+                                              //             '/data/user/0/com.example.fabioo/cache/CAP5809068874201212769.jpg'
+                                              //       })
+                                              // ];
+                                              // int total = loadTask.length;
+                                              // int completed = 0;
+                                              // Future.wait([
+                                              //   for (var future in loadTask)
+                                              //     future.whenComplete(() {
+                                              //       completed++;
+                                              //       Debug(
+                                              //           "data_loading_progress",
+                                              //           [completed, total]);
+                                              //       //progress(completed, total);
+                                              //     })
+                                              // ]).then((value) {
+                                              //   setState(() {
+                                              //     syncStatus = false;
+                                              //   });
+                                              //   Get.defaultDialog(
+                                              //       title: "Sync In-progress",
+                                              //       middleText: "");
+                                              //   Debug("sync_response", value);
+                                              // }).onError((error, stackTrace) {
+                                              //   Debug("sync_response",
+                                              //       [error, stackTrace]);
+                                              // });
+                                            },
+                                            child: Container(
+                                              width: MediaQuery.of(context)
                                                           .size
                                                           .shortestSide <
                                                       600
-                                                  ? 0.011 * screenWidth
+                                                  ? 0.07 * screenWidth
                                                   : 0.05 * screenWidth,
+                                              height: (MediaQuery.of(context)
+                                                          .size
+                                                          .shortestSide <
+                                                      600)
+                                                  ? 0.03 * screenWidth
+                                                  : 0.2 * screenWidth,
+                                              // width: 50,
+                                              // height: 24,
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(5),
+                                                color: AppColors.edit
+                                                    .withOpacity(0.2),
+                                              ),
+                                              child: Center(
+                                                child: Text(
+                                                  "Sync",
+                                                  style: TextConstants
+                                                      .headingTextStyle5
+                                                      .copyWith(
+                                                    fontSize: MediaQuery.of(
+                                                                    context)
+                                                                .size
+                                                                .shortestSide <
+                                                            600
+                                                        ? 0.011 * screenWidth
+                                                        : 0.05 * screenWidth,
+                                                  ),
+                                                ),
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                      ),
-                                    ),
                                     const SizedBox(width: 10),
                                     InkWell(
                                       onTap: () {

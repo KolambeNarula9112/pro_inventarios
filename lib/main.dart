@@ -1,7 +1,9 @@
+import 'package:dartz/dartz_unsafe.dart';
 import 'package:fabioo/api_path.dart';
 import 'package:fabioo/clean_architecture/core/utils/bindings/app_binding.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/generic_remote_datasource.dart';
+import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
 import 'package:fabioo/routes.dart';
 import 'package:fabioo/services/apiCalls.dart';
 import 'package:fabioo/services/auth_service.dart';
@@ -17,39 +19,53 @@ import 'package:http/http.dart' as http;
 
 @pragma('vm:entry-point')
 void callbackDispatcher() {
-  Workmanager().executeTask((task, inputData) async {
+  Workmanager().executeTask((task, inputData) {
     // Your background task logic goes here
     Debug.info("Background task is running");
-    Debug.info("beforeRegister");
-    Hive.registerAdapter(UserAdapter());
-    Debug.info("beforeInit");
-    await Hive.initFlutter();
-    Debug.info("initFlutter");
-    final myLocalDB = await Hive.openBox('myLocalDB');
-    Debug.info("openBox");
-    final data = myLocalDB.get('664ae92a4c770376074bf427');
-    debugPrint("material 12 ${data['dependencyphotos']}");
-    Debug.info("dataFetched");
+    // Debug.info("beforeRegister");
+    // Hive.registerAdapter(UserAdapter());
+    // Debug.info("beforeInit");
+    // await Hive.initFlutter();
+    // Debug.info("initFlutter");
+    // final myLocalDB = await Hive.openBox('myLocalDB');
+    // Debug.info("openBox");
+    // final data = myLocalDB.get('664ae92a4c770376074bf427');
+    // debugPrint("material 12 ${data['dependencyphotos']}");
+    // Debug.info("dataFetched");
 
-      try {
     http.Client client = http.Client();
     final dto = GenericRemoteDatasourceImplementation(client: client);
-    const endpointCreateReport = '${Constants.proInventariosBaseAPI}${APIPath.uploadInspectionMedia}';
-    // await dto.createRequestMultipart<SupportRequestModel>(
-    //     reportData, endpointCreateReport, _fileName);
-   
-  } catch (e) {
-   
-  } finally {
-  }
-    
+    const endpointUploadFile =
+        '${Constants.proInventariosBaseAPI}${APIPath.uploadInspectionMedia}';
+    final endpointUpdateInspection =
+        '${Constants.proInventariosBaseAPI}${APIPath.updateInspections}${inputData!["inspectionId"]}';
 
+    //List<String> mediaPath = data['dependencyphotos'];
 
+    //try {
+    String url = '';
+    bool success = false;
+
+    dto.createRequestMultipart<MediaUploadModel>(
+        {'file': inputData['file']}, endpointUploadFile).then((value) {
+      Debug("file_upload_response", value);
+      Map<String, dynamic> data = {
+        inputData['inspectionFieldKey']: inputData['inspectionFieldValue']
+      };
+
+      //dto.putRequest(data, endpoint, id)
+    });
+    // } catch (e) {
+    //   Debug("file_uplaod_error", e);
+    // } finally {
+    //   Debug.info("file_uplaod_final");
+    // }
 
     return Future.value(true);
   });
 }
 
+//background_task: "[{'taskId': '123', 'filePath': '/path/', 'taskStatus': true},{taskId: 234, filePath: '/path/', taskStatus: true}]"
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Workmanager().initialize(callbackDispatcher, isInDebugMode: true);

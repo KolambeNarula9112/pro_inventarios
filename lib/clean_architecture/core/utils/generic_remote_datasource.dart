@@ -10,8 +10,7 @@ abstract class GenericRemoteDatasource {
 
   Future<List<T>> getRequest<T>(String endpoint, String userId);
 
-  Future<T> createRequestMultipart<T>(
-      DataMapString data, String endpoint, String? filePath);
+  Future<T> createRequestMultipart<T>(DataMapString data, String endpoint);
 
   Future<T> createRequest<T>(DataMap data, String endpoint);
 
@@ -177,9 +176,9 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
 
   @override
   Future<T> createRequestMultipart<T>(
-      DataMapString data, String endpoint, String? filePath) async {
+      DataMapString data, String endpoint) async {
     try {
-      Debug("generic_data", [data, filePath]);
+      Debug("generic_data", data);
 
       final headers = {
         "Content-Type": "multipart/form-data",
@@ -188,23 +187,15 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
       var request = http.MultipartRequest('POST', Uri.parse(endpoint))
         ..fields.addAll(data);
 
-      if (data['profilePhotoPath'] != null &&
-          data['profilePhotoPath']!.isNotEmpty) {
-        if (data['profilePhotoPath']!.startsWith("http")) {
-          request.fields['profilePhotoPath'] = data['profilePhotoPath']!;
+      if (data['file'] != null && data['file']!.isNotEmpty) {
+        if (data['file']!.startsWith("http")) {
+          request.fields['file'] = data['file']!;
         } else {
-          request.files.add(await http.MultipartFile.fromPath(
-              "profilePicture", data['profilePhotoPath']!));
+          request.files
+              .add(await http.MultipartFile.fromPath("file", data['file']!));
         }
       }
-      if (data['attachment'] != null && data['attachment']!.isNotEmpty) {
-        if (data['attachment']!.startsWith("http")) {
-          request.fields['attachment'] = data['attachment']!;
-        } else {
-          request.files.add(await http.MultipartFile.fromPath(
-              "attachment", data['attachment']!));
-        }
-      }
+
       request.headers.addAll(headers);
       final streamedResponse = await request.send();
       final response = await http.Response.fromStream(streamedResponse);
@@ -212,9 +203,8 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
         throw ApiException(
             statusCode: response.statusCode, message: response.body);
       }
-
       final DataMap responseBody = jsonDecode(response.body);
-      final dynamic responseData = responseBody['data'];
+      final dynamic responseData = responseBody['file'];
       Debug("generic_api_response", responseData);
       Debug("classType", T);
       return Generic.fromMap<T>(responseData);
