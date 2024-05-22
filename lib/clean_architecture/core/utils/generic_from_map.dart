@@ -1,15 +1,16 @@
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
 
 class Generic {
   static T fromMap<T>(dynamic json) {
     try {
-      // if (T == WeightManagementModel) {
-      //   return WeightManagementModel.fromMap(json) as T;
-      // } else if (T == BloodsugarManagementModel) {
+      if (T == MediaUploadModel) {
+        return MediaUploadModel.fromMap(json) as T;
+      }
+      // else if (T == BloodsugarManagementModel) {
       //   return BloodsugarManagementModel.fromMap(json) as T;
       // }
-      if (false) {
-      } else {
+      else {
         throw Exception("Unknown class");
       }
     } catch (e) {
