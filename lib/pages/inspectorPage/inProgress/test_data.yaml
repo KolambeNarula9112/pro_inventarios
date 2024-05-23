@@ -38,3 +38,20 @@ dependencies_photos: [/data/user/0/com.example.fabioo/cache/CAP28756528283319877
       {'type': 'work', 'number': '555-555-5556'}
     ]
   };
+
+{fieldname: file, 
+originalname: CAP4464606031746846142.jpg, e
+ncoding: 7bit, 
+mimetype: application/octet-stream, 
+size: 4557, bucket: fabiobucketimages, 
+key: 1716471938203_file_CAP4464606031746846142.jpg, 
+acl: public-read, 
+contentType: application/octet-stream, 
+contentDisposition: null, c
+ontentEncoding: null, 
+storageClass: STANDARD, 
+serverSideEncryption: null, 
+metadata: {fieldname: file}, 
+location: https://fabiobucketimages.s3.eu-north-1.amazonaws.com/1716471938203_file_CAP4464606031746846142.jpg, 
+etag: "f61e8ff4be4a35c3d1f56c6737347d75"
+}

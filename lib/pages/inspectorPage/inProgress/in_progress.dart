@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'package:deepcopy/deepcopy.dart';
+import 'package:fabioo/api_path.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/core/utils/generic_remote_datasource.dart';
+import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
 import 'package:fabioo/component/popupmenu/popupmenu.dart';
 import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
@@ -14,6 +17,7 @@ import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 import 'package:uuid/uuid.dart';
 import 'package:workmanager/workmanager.dart';
+import 'package:http/http.dart' as http;
 
 class InProgress extends StatefulWidget {
   const InProgress({super.key});
@@ -449,6 +453,28 @@ class _InProgressState extends State<InProgress> {
                                                             AppColors.primary)))
                                         : InkWell(
                                             onTap: () {
+                                              // http.Client client =
+                                              //     http.Client();
+                                              // final dto =
+                                              //     GenericRemoteDatasourceImplementation(
+                                              //         client: client);
+                                              // const endpointUploadFile =
+                                              //     '${Constants.proInventariosBaseAPI}${APIPath.uploadInspectionMedia}';
+                                              // dto.createRequestMultipart<
+                                              //     MediaUploadModel>({
+                                              //   'file':
+                                              //       "/data/user/0/com.example.fabioo/cache/CAP4464606031746846142.jpg"
+                                              // }, endpointUploadFile).then(
+                                              //     (value) {
+                                              //   Debug("file_upload_response",
+                                              //       value);
+                                              //   // Map<String, dynamic> data = {
+                                              //   //   inputData['inspectionFieldKey']: inputData['inspectionFieldValue']
+                                              //   // };
+                                              // }).onError((error, stackTrace) {
+                                              //   Debug("upload_error",
+                                              //       [error, stackTrace]);
+                                              // });
                                               Constants.currentInspectionId =
                                                   progressItem.sId ?? '';
                                               Workmanager().registerOneOffTask(

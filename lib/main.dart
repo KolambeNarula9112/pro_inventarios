@@ -51,13 +51,13 @@ const testData = {
 
 @pragma('vm:entry-point')
 void callbackDispatcher() {
-  Workmanager().executeTask((task, inputData) {
+  Workmanager().executeTask((task, inputData) async {
     // Your background task logic goes here
     Debug.info("Background task is running");
-    Debug("inspectionInputData", jsonDecode(inputData!['inspectionData']));
-    Sync syncObj = Sync();
-    Map<dynamic, dynamic> dataCopy = testData.deepcopy();
-    syncObj.recursiveTraverse(dataCopy);
+    // Debug("inspectionInputData", jsonDecode(inputData!['inspectionData']));
+    // Sync syncObj = Sync();
+    // Map<dynamic, dynamic> dataCopy = testData.deepcopy();
+    // syncObj.recursiveTraverse(dataCopy);
 
     // Debug("data_keys", syncObj.datakeys);
     // Debug("data_copy", dataCopy);
@@ -91,34 +91,36 @@ void callbackDispatcher() {
       final testData2 = [
         {
           "media-id-62be9d20-1c32-1fe7-9bde-75a007f69e9f":
-              "/storage/emulated/0/Pictures/IMG_20240523_175244.jpg"
+              '/data/user/0/com.example.fabioo/cache/CAP4464606031746846142.jpg'
+        },
+        {
+          "media-id-659d2c00-1c32-1fe7-9bde-75a007f69e9f":
+              '/data/user/0/com.example.fabioo/cache/CAP5107202838084564066.jpg'
         }
-        // {
-        //   "media-id-62be9d20-1c32-1fe7-9bde-75a007f69e9f":
-        //       '/data/user/0/com.example.fabioo/cache/CAP4464606031746846142.jpg'
-        // },
-        // {
-        //   "media-id-659d2c00-1c32-1fe7-9bde-75a007f69e9f":
-        //       '/data/user/0/com.example.fabioo/cache/CAP5107202838084564066.jpg'
-        // }
       ];
 
-      //testData2.map((e) {
-      // Debug("loop_element", e[e.keys.first]);
+      List<Map<String, String>> newDataKeys = [];
 
-      dto.createRequestMultipart<MediaUploadModel>(
-          {'file': "/storage/emulated/0/Pictures/IMG_20240523_175244.jpg"},
-          endpointUploadFile).then((value) {
-        Debug("file_upload_response", value);
-        // Map<String, dynamic> data = {
-        //   inputData['inspectionFieldKey']: inputData['inspectionFieldValue']
-        // };
-      }).onError((error, stackTrace) {
-        Debug("upload_error", [error, stackTrace]);
-      });
+      await Future.wait(testData2.map((e) async {
+        // Debug("loop_element", e[e.keys.first]);
 
-      //dto.putRequest(data, endpoint, id)
-      //}).toList();
+        final response = await dto.createRequestMultipart<MediaUploadModel>(
+            {'file': e[e.keys.first]!}, endpointUploadFile);
+        newDataKeys.add({e.keys.first: response.url});
+        Debug("file_upload_response", response.url);
+
+        // .then((value) {
+        //   Debug("file_upload_response", value);
+        //   // Map<String, dynamic> data = {
+        //   //   inputData['inspectionFieldKey']: inputData['inspectionFieldValue']
+        //   // };
+        // }).onError((error, stackTrace) {
+        //   Debug("upload_error", [error, stackTrace]);
+        // });
+
+        //dto.putRequest(data, endpoint, id)
+      }).toList());
+      Debug("newDataKeys", newDataKeys);
     } catch (e) {
       Debug("file_uplaod_error", e);
     } finally {

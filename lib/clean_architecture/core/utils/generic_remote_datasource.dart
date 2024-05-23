@@ -178,7 +178,7 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
   Future<T> createRequestMultipart<T>(
       DataMapString data, String endpoint) async {
     try {
-      Debug("generic_data", data);
+      Debug("generic_data", [data, endpoint]);
 
       final headers = {
         "Content-Type": "multipart/form-data",
@@ -198,7 +198,9 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
 
       request.headers.addAll(headers);
       final streamedResponse = await request.send();
+      Debug("before_call", streamedResponse);
       final response = await http.Response.fromStream(streamedResponse);
+      Debug("after_call", response);
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw ApiException(
             statusCode: response.statusCode, message: response.body);
