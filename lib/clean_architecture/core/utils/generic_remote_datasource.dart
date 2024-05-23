@@ -3,6 +3,8 @@ import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/exception.dart';
 import 'package:fabioo/clean_architecture/core/utils/generic_from_map.dart';
 import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
+import 'package:fabioo/services/auth_service.dart';
+import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
 abstract class GenericRemoteDatasource {
@@ -91,15 +93,18 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
   // }
 
   @override
-  Future<dynamic> putRequest<T>(
-      DataMap data, String endpoint, String id) async {
-    Debug("patchRequestData", data);
+  Future<dynamic> putRequest<T>(DataMap data, String endpoint, String id,
+      {String? authToken}) async {
+    Debug("putRequestData", data);
+    String token = '';
     try {
+      token = authToken ?? '';
       final response = await http.put(
         Uri.parse('$endpoint/$id'),
         body: jsonEncode(data),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
+          'Authorization': 'Bearer $token',
         },
       );
 

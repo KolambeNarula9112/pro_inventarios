@@ -8,6 +8,7 @@ import 'package:fabioo/component/popupmenu/popupmenu.dart';
 import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/edit/edit_screen.dart';
+import 'package:fabioo/services/auth_service.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +29,7 @@ class InProgress extends StatefulWidget {
 
 class _InProgressState extends State<InProgress> {
   final InspectorController inspectionController = Get.find();
+  final AuthService authService = Get.find();
 
   bool syncStatus = false;
   @override
@@ -481,6 +483,8 @@ class _InProgressState extends State<InProgress> {
                                                   "proInventariosSync1",
                                                   "proInventariosSync",
                                                   inputData: {
+                                                    'authToken': authService
+                                                        .authToken.value,
                                                     'inspectionId': Constants
                                                         .currentInspectionId,
                                                     'inspectionData':

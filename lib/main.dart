@@ -79,53 +79,115 @@ void callbackDispatcher() {
     final dto = GenericRemoteDatasourceImplementation(client: client);
     const endpointUploadFile =
         '${Constants.proInventariosBaseAPI}${APIPath.uploadInspectionMedia}';
-    final endpointUpdateInspection =
-        '${Constants.proInventariosBaseAPI}${APIPath.updateInspections}${inputData!["inspectionId"]}';
+    const endpointUpdateInspection =
+        '${Constants.proInventariosBaseAPI}${APIPath.updateInspections}';
 
     //List<String> mediaPath = data['dependencyphotos'];
 
-    try {
-      String url = '';
-      bool success = false;
+    //try {
+    String url = '';
+    bool success = false;
 
-      final testData2 = [
+    final testData2 = [
+      {
+        "media-id-62be9d20-1c32-1fe7-9bde-75a007f69e9f":
+            '/data/user/0/com.example.fabioo/cache/CAP4464606031746846142.jpg'
+      },
+      {
+        "media-id-659d2c00-1c32-1fe7-9bde-75a007f69e9f":
+            '/data/user/0/com.example.fabioo/cache/CAP5107202838084564066.jpg'
+      }
+    ];
+
+    //   List<Map<String, String>> newDataKeys = [];
+
+    //   await Future.wait(testData2.map((e) async {
+    //     // Debug("loop_element", e[e.keys.first]);
+
+    //     final response = await dto.createRequestMultipart<MediaUploadModel>(
+    //         {'file': e[e.keys.first]!}, endpointUploadFile);
+    //     newDataKeys.add({e.keys.first: response.url});
+    //     Debug("file_upload_response", response.url);
+
+    //     // .then((value) {
+    //     //   Debug("file_upload_response", value);
+    //     //   // Map<String, dynamic> data = {
+    //     //   //   inputData['inspectionFieldKey']: inputData['inspectionFieldValue']
+    //     //   // };
+    //     // }).onError((error, stackTrace) {
+    //     //   Debug("upload_error", [error, stackTrace]);
+    //     // });
+
+    //     //dto.putRequest(data, endpoint, id)
+    //   }).toList());
+    //   Debug("newDataKeys", newDataKeys);
+    // } catch (e) {
+    //   Debug("file_uplaod_error", e);
+    // } finally {
+    //   Debug.info("file_uplaod_final");
+    // }
+
+    final testData3 = {
+      "surveyor": null,
+      "_id": null,
+      "type": null,
+      "approvalstatus": null,
+      "uniqueId": null,
+      "isdelete": null,
+      "status": null,
+      "entityId": null,
+      "basicinformation": [
         {
-          "media-id-62be9d20-1c32-1fe7-9bde-75a007f69e9f":
-              '/data/user/0/com.example.fabioo/cache/CAP4464606031746846142.jpg'
-        },
-        {
-          "media-id-659d2c00-1c32-1fe7-9bde-75a007f69e9f":
-              '/data/user/0/com.example.fabioo/cache/CAP5107202838084564066.jpg'
+          "metertype": "Fascade",
+          "reading1": null,
+          "reading2": null,
+          "notabletoaccess": null,
+          "description": null,
+          "basic_photos": [
+            "https://fabiobucketimages.s3.eu-north-1.amazonaws.com/1716471938203_file_CAP4464606031746846142.jpg",
+            "https://fabiobucketimages.s3.eu-north-1.amazonaws.com/1716471938203_file_CAP4464606031746846142.jpg"
+          ],
+          "_id": null
         }
-      ];
+      ],
+      "dependencydescription": "test dependency",
+      "dependencyphotos": [
+        "https://fabiobucketimages.s3.eu-north-1.amazonaws.com/1716471938203_file_CAP4464606031746846142.jpg",
+        "https://fabiobucketimages.s3.eu-north-1.amazonaws.com/1716471938203_file_CAP4464606031746846142.jpg"
+      ],
+      "dependencies": [
+        {
+          "name": "test item 1",
+          "priorityorder": null,
+          "description": "test item desc",
+          "dependencies_photos": [
+            "https://fabiobucketimages.s3.eu-north-1.amazonaws.com/1716471938203_file_CAP4464606031746846142.jpg"
+          ],
+          "nonconformities": [
+            {
+              "dependencies_conformities_photos": [
+                "https://fabiobucketimages.s3.eu-north-1.amazonaws.com/1716471938203_file_CAP4464606031746846142.jpg"
+              ],
+              "description": "test non conf"
+            }
+          ],
+          "areas": [
+            {
+              "name": "test non conf item 1",
+              "condition": null,
+              "description": null,
+              "areas_photos": []
+            }
+          ]
+        }
+      ]
+    };
 
-      List<Map<String, String>> newDataKeys = [];
+    final updateResponse = await dto.putRequest(
+        testData3, endpointUpdateInspection, inputData!["inspectionId"],
+        authToken: inputData['authToken']);
 
-      await Future.wait(testData2.map((e) async {
-        // Debug("loop_element", e[e.keys.first]);
-
-        final response = await dto.createRequestMultipart<MediaUploadModel>(
-            {'file': e[e.keys.first]!}, endpointUploadFile);
-        newDataKeys.add({e.keys.first: response.url});
-        Debug("file_upload_response", response.url);
-
-        // .then((value) {
-        //   Debug("file_upload_response", value);
-        //   // Map<String, dynamic> data = {
-        //   //   inputData['inspectionFieldKey']: inputData['inspectionFieldValue']
-        //   // };
-        // }).onError((error, stackTrace) {
-        //   Debug("upload_error", [error, stackTrace]);
-        // });
-
-        //dto.putRequest(data, endpoint, id)
-      }).toList());
-      Debug("newDataKeys", newDataKeys);
-    } catch (e) {
-      Debug("file_uplaod_error", e);
-    } finally {
-      Debug.info("file_uplaod_final");
-    }
+    Debug("updateResponse", updateResponse);
 
     return Future.value(true);
   });
