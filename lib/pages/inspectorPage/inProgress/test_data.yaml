@@ -16,7 +16,8 @@ notabletoaccess: null, description: test fasc test,
 basic_photos: null, _id: null}], 
 dependencydescription: test description, 
 dependencyphotos: [/data/user/0/com.example.fabioo/cache/CAP2259082323676972058.jpg, /data/user/0/com.example.fabioo/cache/CAP5809068874201212769.jpg], 
-dependencies: [{name: test dep 1, priorityorder: null, description: test dep 2, dependencies_photos: [/data/user/0/com.example.fabioo/cache/CAP2875652828331987766.jpg], nonconformities: [{dependencies_conformities_photos: null, description: test conf}], areas: [{name: test pic 2 1, condition: null, description: null, areas_photos: []}]}], summary: null, createdAt: null, updatedAt: null, __v: null, attachment: null, comment: null, propertyId: {_id: null, uniqueId: null, type: {_id: null, name: null, status: null}, purpose: {_id: nul
+dependencies: [{name: test dep 1, priorityorder: null, description: test dep 2, 
+dependencies_photos: [/data/user/0/com.example.fabioo/cache/CAP2875652828331987766.jpg], nonconformities: [{dependencies_conformities_photos: null, description: test conf}], areas: [{name: test pic 2 1, condition: null, description: null, areas_photos: []}]}], summary: null, createdAt: null, updatedAt: null, __v: null, attachment: null, comment: null, propertyId: {_id: null, uniqueId: null, type: {_id: null, name: null, status: null}, purpose: {_id: nul
 
 
   static const nestedJson = {

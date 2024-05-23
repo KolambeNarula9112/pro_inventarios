@@ -1,9 +1,12 @@
+import 'dart:convert';
+
 import 'package:dartz/dartz_unsafe.dart';
 import 'package:fabioo/api_path.dart';
 import 'package:fabioo/clean_architecture/core/utils/bindings/app_binding.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/generic_remote_datasource.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
+import 'package:fabioo/clean_architecture/features/media_upload/utils/sync.dart';
 import 'package:fabioo/routes.dart';
 import 'package:fabioo/services/apiCalls.dart';
 import 'package:fabioo/services/auth_service.dart';
@@ -15,13 +18,52 @@ import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:workmanager/workmanager.dart';
 import 'model/login.dart';
+import 'package:deepcopy/deepcopy.dart';
 import 'package:http/http.dart' as http;
+
+const testData = {
+  'name': 'John',
+  'dependencyphotos': [
+    '/data/user/0/com.example.fabioo/cache/CAP2259082323676972051.jpg',
+    '/data/user/0/com.example.fabioo/cache/CAP5809068874201212762.jpg'
+  ],
+  'dependency': [
+    {
+      'dependencyphotos':
+          '/data/user/0/com.example.fabioo/cache/CAP2259082323676972053.jpg'
+    },
+    {
+      'dependencyphotos':
+          '/data/user/0/com.example.fabioo/cache/CAP5809068874201212764.jpg'
+    }
+  ],
+  'age': 30,
+  'address': {
+    'street': '123 Main St',
+    'city': 'Anytown',
+    'country': {'name': 'USA', 'code': 'US'}
+  },
+  'phones': [
+    {'type': 'home', 'number': '555-555-5555'},
+    {'type': 'work', 'number': '555-555-5556'}
+  ]
+};
 
 @pragma('vm:entry-point')
 void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) {
     // Your background task logic goes here
     Debug.info("Background task is running");
+    Debug("inspectionInputData", jsonDecode(inputData!['inspectionData']));
+    Sync syncObj = Sync();
+    Map<dynamic, dynamic> dataCopy = testData.deepcopy();
+    syncObj.recursiveTraverse(dataCopy);
+
+    // Debug("data_keys", syncObj.datakeys);
+    // Debug("data_copy", dataCopy);
+    // syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
+    // Debug("data_copy_after_replace", dataCopy);
+
     // Debug.info("beforeRegister");
     // Hive.registerAdapter(UserAdapter());
     // Debug.info("beforeInit");
@@ -42,24 +84,46 @@ void callbackDispatcher() {
 
     //List<String> mediaPath = data['dependencyphotos'];
 
-    //try {
-    String url = '';
-    bool success = false;
+    try {
+      String url = '';
+      bool success = false;
 
-    dto.createRequestMultipart<MediaUploadModel>(
-        {'file': inputData['file']}, endpointUploadFile).then((value) {
-      Debug("file_upload_response", value);
-      Map<String, dynamic> data = {
-        inputData['inspectionFieldKey']: inputData['inspectionFieldValue']
-      };
+      final testData2 = [
+        {
+          "media-id-62be9d20-1c32-1fe7-9bde-75a007f69e9f":
+              "/storage/emulated/0/Pictures/IMG_20240523_175244.jpg"
+        }
+        // {
+        //   "media-id-62be9d20-1c32-1fe7-9bde-75a007f69e9f":
+        //       '/data/user/0/com.example.fabioo/cache/CAP4464606031746846142.jpg'
+        // },
+        // {
+        //   "media-id-659d2c00-1c32-1fe7-9bde-75a007f69e9f":
+        //       '/data/user/0/com.example.fabioo/cache/CAP5107202838084564066.jpg'
+        // }
+      ];
+
+      //testData2.map((e) {
+      // Debug("loop_element", e[e.keys.first]);
+
+      dto.createRequestMultipart<MediaUploadModel>(
+          {'file': "/storage/emulated/0/Pictures/IMG_20240523_175244.jpg"},
+          endpointUploadFile).then((value) {
+        Debug("file_upload_response", value);
+        // Map<String, dynamic> data = {
+        //   inputData['inspectionFieldKey']: inputData['inspectionFieldValue']
+        // };
+      }).onError((error, stackTrace) {
+        Debug("upload_error", [error, stackTrace]);
+      });
 
       //dto.putRequest(data, endpoint, id)
-    });
-    // } catch (e) {
-    //   Debug("file_uplaod_error", e);
-    // } finally {
-    //   Debug.info("file_uplaod_final");
-    // }
+      //}).toList();
+    } catch (e) {
+      Debug("file_uplaod_error", e);
+    } finally {
+      Debug.info("file_uplaod_final");
+    }
 
     return Future.value(true);
   });
@@ -77,7 +141,7 @@ void main() async {
   await Get.putAsync(() => AuthService().init());
   Debug.info("All services started");
   final data = myLocalDB.get('664ae92a4c770376074bf427');
-  debugPrint('material__ ${data['dependencyphotos']}');
+  //debugPrint('material__ ${data['dependencyphotos']}');
   runApp(const MyApp());
 }
 

@@ -24,154 +24,7 @@ class InProgress extends StatefulWidget {
 
 class _InProgressState extends State<InProgress> {
   final InspectorController inspectionController = Get.find();
-  void recursiveTraverse(dynamic jsonObj,
-      {int indent = 0, String keyId = '', String type = "createKey"}) {
-    // Check if the current object is a Map
 
-    if (jsonObj is Map) {
-      final jsonObjCopy = Map<String, dynamic>.from(jsonObj);
-      jsonObjCopy.forEach((key, value) {
-        // Print the key with appropriate indentation
-        Debug.info('${' ' * indent}$key:');
-
-        String newKeyId = '';
-        if (keyId.isNotEmpty) {
-          newKeyId = '$key.$keyId';
-        } else {
-          newKeyId = key;
-        }
-        Debug("key_key_obj", newKeyId);
-        // if (key == "dependencyphotos" && indent == 4 ||
-        //     key == "dependencyphotos" && indent == 0) {
-        //   //Debug("dep_dep_dep", [key, indent.toString()]);
-
-        //   jsonObj.remove('dependencyphotos');
-        // }
-        // Recursively traverse the value
-        if (type == 'createKey' &&
-            jsonObj[key] is String &&
-            jsonObj[key].toString().contains('cache')) {
-          final uid = 'media-id-${const Uuid().v1()}';
-          datakeys.add({uid: value});
-          jsonObj[key] = uid;
-          Debug("media_file_obj", jsonObj[key]);
-        }
-        // if (value is String && value.contains('cache'))
-        //   Debug("cache_cache", value);
-
-        // if (type == 'replaceUrl' &&
-        //     value is String &&
-        //     value.contains('media-id-') &&
-        //     datakeys
-        //         .where((element) => element.toString().contains(value))
-        //         .isNotEmpty) {
-        //   jsonObj[key] = datakeys[jsonObj[key]];
-        // }
-        if (type == 'replaceUrl' &&
-            jsonObj[key] is String &&
-            jsonObj[key].toString().contains('media-id-')) {
-          //jsonObj[key] = datakeys[jsonObj[key]];
-          final oneDataKey =
-              datakeys.where((element) => jsonObj[key] == element.keys.first);
-          //jsonObj["dependencyphotos"] = "one";
-          Debug(
-              "replaceUrl_obj", [jsonObj[key], oneDataKey.first[jsonObj[key]]]);
-          jsonObj[key] = oneDataKey.first[jsonObj[key]];
-          //Debug('replaceUrl', jsonObj[key]);
-        }
-        recursiveTraverse(value,
-            indent: indent + 2,
-            keyId: newKeyId,
-            type: type == "createKey" ? "createKey" : "replaceUrl");
-      });
-    }
-    // Check if the current object is a List
-    else if (jsonObj is List) {
-      // List<int> emptyElementList = [];
-      for (var i = 0; i < jsonObj.length; i++) {
-        // if (jsonObj[i].length == 0) {
-        //   emptyElementList.add(i);
-        //   Debug('test_test', jsonObj[i]);
-        // }
-        //Debug("key_key_loop", key);
-
-        // Print the index with appropriate indentation
-        Debug.info('${' ' * indent}[$i]:');
-        // if (jsonObj[i] is String && jsonObj[i].contains('cache'))
-        //   Debug("cache_cache", jsonObj[i]);
-
-        //Recursively traverse the item
-        if (type == 'createKey' &&
-            jsonObj[i] is String &&
-            jsonObj[i].toString().contains('cache')) {
-          final uid = 'media-id-${const Uuid().v1()}';
-          datakeys.add({uid: jsonObj[i]});
-          jsonObj[i] = uid;
-          Debug("media_file_loop", jsonObj[i]);
-        }
-        // if (type == 'replaceUrl' &&
-        //     jsonObj[i] is String &&
-        //     jsonObj[i].toString().contains('media-id-') &&
-        //     datakeys
-        //         .where((element) =>
-        //             element.toString().contains(jsonObj[i].toString()))
-        //         .isNotEmpty) {
-        //   jsonObj[i] = datakeys[jsonObj[i]];
-        // }
-
-        if (type == 'replaceUrl' &&
-            jsonObj[i] is String &&
-            jsonObj[i].toString().contains('media-id-')) {
-          //jsonObj[i] = datakeys[jsonObj[i]];
-          final oneDataKey =
-              datakeys.where((element) => jsonObj[i] == element.keys.first);
-
-          Debug("replaceUrl", [jsonObj[i], oneDataKey.first[jsonObj[i]]]);
-          jsonObj[i] = oneDataKey.first[jsonObj[i]];
-        }
-        recursiveTraverse(jsonObj[i],
-            indent: indent + 2,
-            keyId: keyId,
-            type: type == "createKey" ? "createKey" : "replaceUrl");
-      }
-      // for (var i = 0; i < emptyElementList.length; i++) {
-      //   jsonObj.removeAt(emptyElementList[i] - i);
-      // }
-    } else {
-      // Print the value with appropriate indentation
-      Debug.info('${' ' * indent}$jsonObj');
-    }
-  }
-
-  List<Map<String, String>> datakeys = [];
-  Map<dynamic, dynamic> dataCopy = {};
-  static const nestedJson = {
-    'name': 'John',
-    'dependencyphotos': [
-      '/data/user/0/com.example.fabioo/cache/CAP2259082323676972051.jpg',
-      '/data/user/0/com.example.fabioo/cache/CAP5809068874201212762.jpg'
-    ],
-    'dependency': [
-      {
-        'dependencyphotos':
-            '/data/user/0/com.example.fabioo/cache/CAP2259082323676972053.jpg'
-      },
-      {
-        'dependencyphotos':
-            '/data/user/0/com.example.fabioo/cache/CAP5809068874201212764.jpg'
-      }
-    ],
-    'age': 30,
-    'address': {
-      'street': '123 Main St',
-      'city': 'Anytown',
-      'country': {'name': 'USA', 'code': 'US'}
-    },
-    'phones': [
-      {'type': 'home', 'number': '555-555-5555'},
-      {'type': 'work', 'number': '555-555-5556'}
-    ]
-  };
   bool syncStatus = false;
   @override
   Widget build(BuildContext context) {
@@ -596,21 +449,36 @@ class _InProgressState extends State<InProgress> {
                                                             AppColors.primary)))
                                         : InkWell(
                                             onTap: () {
-                                              datakeys = [];
-                                              dataCopy = nestedJson.deepcopy();
-                                              recursiveTraverse(dataCopy);
-                                              Debug("after_key_replace",
-                                                  jsonEncode(dataCopy));
-                                              recursiveTraverse(dataCopy,
-                                                  type: "replaceUrl");
-                                              Debug("back_back",
-                                                  jsonEncode(dataCopy));
+                                              Constants.currentInspectionId =
+                                                  progressItem.sId ?? '';
+                                              Workmanager().registerOneOffTask(
+                                                  "proInventariosSync1",
+                                                  "proInventariosSync",
+                                                  inputData: {
+                                                    'inspectionId': Constants
+                                                        .currentInspectionId,
+                                                    'inspectionData':
+                                                        jsonEncode(Constants
+                                                            .myLocalDB
+                                                            .get(Constants
+                                                                .currentInspectionId))
+                                                  });
+
+                                              // datakeys = [];
+                                              // dataCopy = nestedJson.deepcopy();
+                                              // recursiveTraverse(dataCopy);
+                                              // Debug("after_key_replace",
+                                              //     jsonEncode(dataCopy));
+                                              // recursiveTraverse(dataCopy,
+                                              //     type: "replaceUrl");
+                                              // Debug("back_back",
+                                              //     jsonEncode(dataCopy));
                                               // recursiveTraverse(dataCopy);
                                               // Debug.info(jsonEncode(dataCopy));
                                               // recursiveTraverse(dataCopy);
                                               // Debug.info(jsonEncode(dataCopy));
 
-                                              Debug("data_keys", datakeys);
+                                              //Debug("data_keys", datakeys);
 
                                               final List<Map<String, String>>
                                                   test = [
