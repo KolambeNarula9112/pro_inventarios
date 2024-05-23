@@ -1,0 +1,39 @@
+attachment: /data/user/0/com.todquest.womb/cache/file_picker/1716354235740/1000000033.png
+
+background_task: [{taskId: 123,taskStatus: true},{taskId: 234,taskStatus: true}]
+
+
+{surveyor: null, 
+_id: null, type: null, 
+approvalstatus: null, 
+uniqueId: null, 
+isdelete: null, 
+status: null, 
+entityId: null, 
+basicinformation: [{metertype: Fascade, 
+reading1: null, reading2: null, 
+notabletoaccess: null, description: test fasc test, 
+basic_photos: null, _id: null}], 
+dependencydescription: test description, 
+dependencyphotos: [/data/user/0/com.example.fabioo/cache/CAP2259082323676972058.jpg, /data/user/0/com.example.fabioo/cache/CAP5809068874201212769.jpg], 
+dependencies: [{name: test dep 1, priorityorder: null, description: test dep 2, dependencies_photos: [/data/user/0/com.example.fabioo/cache/CAP2875652828331987766.jpg], nonconformities: [{dependencies_conformities_photos: null, description: test conf}], areas: [{name: test pic 2 1, condition: null, description: null, areas_photos: []}]}], summary: null, createdAt: null, updatedAt: null, __v: null, attachment: null, comment: null, propertyId: {_id: null, uniqueId: null, type: {_id: null, name: null, status: null}, purpose: {_id: nul
+
+
+  static const nestedJson = {
+    'name': 'John',
+    'dependencyphotos': 'hghdgh',
+    'dependency': [
+      {'dependencyphotos': 'dep1'},
+      {'dependencyphotos': 'dep2'}
+    ],
+    'age': 30,
+    'address': {
+      'street': '123 Main St',
+      'city': 'Anytown',
+      'country': {'name': 'USA', 'code': 'US'}
+    },
+    'phones': [
+      {'type': 'home', 'number': '555-555-5555'},
+      {'type': 'work', 'number': '555-555-5556'}
+    ]
+  };
