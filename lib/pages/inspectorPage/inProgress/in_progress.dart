@@ -1,14 +1,17 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:deepcopy/deepcopy.dart';
 import 'package:fabioo/api_path.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/generic_remote_datasource.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
+import 'package:fabioo/clean_architecture/features/media_upload/utils/sync.dart';
 import 'package:fabioo/component/popupmenu/popupmenu.dart';
 import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/edit/edit_screen.dart';
 import 'package:fabioo/services/auth_service.dart';
+import 'package:fabioo/services/storage_service.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +19,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 import 'package:workmanager/workmanager.dart';
 import 'package:http/http.dart' as http;
@@ -32,6 +36,25 @@ class _InProgressState extends State<InProgress> {
   final AuthService authService = Get.find();
 
   bool syncStatus = false;
+
+  Future<void> moveFileToUploadDirectory(
+      String sourcePath2, String fileName) async {
+    // Get the cache and upload directories
+    Directory cacheDir = await getTemporaryDirectory();
+    Directory uploadDir = await getApplicationDocumentsDirectory();
+
+    // Create file paths for the source and destination files
+    String sourcePath = '${cacheDir.path}/$fileName';
+    String destinationPath = '${uploadDir.path}/inspection_id/$fileName';
+
+    // Create a File objects for the source and destination files
+    File sourceFile = File(sourcePath2);
+    File destinationFile = File(destinationPath);
+
+    // Move the file from the cache directory to the upload directory
+    await sourceFile.rename(destinationFile.path);
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -455,6 +478,40 @@ class _InProgressState extends State<InProgress> {
                                                             AppColors.primary)))
                                         : InkWell(
                                             onTap: () {
+                                              
+                                              const desPath =
+                                                  '/data/user/0/com.example.fabioo/app_flutter/664ae92a4c770376074bf427/test_file.jpg';
+                                              File sourceFile = File(
+                                                  '/data/user/0/com.example.fabioo/cache/CAP2355727958435646232.jpg');
+                                              sourceFile.rename(desPath);
+                                              //print(destinationFile.path);
+                                              Constants.currentInspectionId =
+                                                  progressItem.sId ?? '';
+                                              if (Constants.currentInspectionId
+                                                  .isNotEmpty) {
+                                                Sync.createFolderInAppDocDir(
+                                                        Constants
+                                                            .currentInspectionId)
+                                                    .then((inspectionDirPath) =>
+                                                        Debug.bLog(
+                                                            inspectionDirPath));
+                                              } else {
+                                                Get.dialog(const AlertDialog(
+                                                  title: Text(
+                                                      "Inspection id not found"),
+                                                ));
+                                              }
+
+                                              return;
+                                              // const cachePath =
+                                              //     "/data/user/0/com.example.fabioo/cache/CAP2355727958435646232.jpg";
+                                              // moveFileToUploadDirectory(
+                                              //     cachePath, "test_file.jpg");
+                                              // return;
+                                              // print(
+                                              //     StorageService.get().getLog);
+                                              // return;
+
                                               // http.Client client =
                                               //     http.Client();
                                               // final dto =
@@ -479,20 +536,32 @@ class _InProgressState extends State<InProgress> {
                                               // });
                                               Constants.currentInspectionId =
                                                   progressItem.sId ?? '';
-                                              Workmanager().registerOneOffTask(
-                                                  "proInventariosSync1",
-                                                  "proInventariosSync",
-                                                  inputData: {
-                                                    'authToken': authService
-                                                        .authToken.value,
-                                                    'inspectionId': Constants
-                                                        .currentInspectionId,
-                                                    'inspectionData':
-                                                        jsonEncode(Constants
-                                                            .myLocalDB
-                                                            .get(Constants
-                                                                .currentInspectionId))
-                                                  });
+                                              if (Constants.currentInspectionId
+                                                  .isNotEmpty) {
+                                                Workmanager()
+                                                    .registerOneOffTask(
+                                                        "proInventariosSync1",
+                                                        "proInventariosSync",
+                                                        inputData: {
+                                                      'authToken': authService
+                                                          .authToken.value,
+                                                      'inspectionId': Constants
+                                                          .currentInspectionId,
+                                                      'inspectionData':
+                                                          jsonEncode(Constants
+                                                              .myLocalDB
+                                                              .get(Constants
+                                                                  .currentInspectionId))
+                                                    });
+                                              } else {
+                                                // Get.defaultDialog(
+                                                //     title: "Sync In-progress",
+                                                //     middleText: "");
+                                                Get.dialog(const AlertDialog(
+                                                  title: Text(
+                                                      "Inspection id not found"),
+                                                ));
+                                              }
 
                                               // datakeys = [];
                                               // dataCopy = nestedJson.deepcopy();

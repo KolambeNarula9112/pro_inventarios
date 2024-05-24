@@ -93,7 +93,8 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
   // }
 
   @override
-  Future<dynamic> putRequest<T>(DataMap data, String endpoint, String id,
+  Future<dynamic> putRequest<T>(
+      Map<dynamic, dynamic> data, String endpoint, String id,
       {String? authToken}) async {
     Debug("putRequestData", data);
     String token = '';

@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:dartz/dartz_unsafe.dart';
 import 'package:fabioo/api_path.dart';
 import 'package:fabioo/clean_architecture/core/utils/bindings/app_binding.dart';
@@ -54,15 +53,31 @@ void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
     // Your background task logic goes here
     Debug.info("Background task is running");
-    // Debug("inspectionInputData", jsonDecode(inputData!['inspectionData']));
-    // Sync syncObj = Sync();
-    // Map<dynamic, dynamic> dataCopy = testData.deepcopy();
-    // syncObj.recursiveTraverse(dataCopy);
+    await Get.putAsync(() => StorageService().init());
+    StorageService.get().resetLog();
+    StorageService.get().syncStatus = "sync_inprocess";
+    StorageService.get().syncCurrentStatus = "sync_inprocess";
+    StorageService.get().log("sync started successfully");
 
-    // Debug("data_keys", syncObj.datakeys);
-    // Debug("data_copy", dataCopy);
-    // syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
-    // Debug("data_copy_after_replace", dataCopy);
+    // StorageService.get().log = "log1";
+    // StorageService.get().log = "log2";
+    // StorageService.get().log = "log3";
+    // StorageService.get().log = "log4";
+    // print(StorageService.get().log);
+
+    Debug("inspectionInputData", jsonDecode(inputData!['inspectionData']));
+    Sync syncObj = Sync();
+    StorageService.get().syncCurrentStatus = "path_replace_started";
+    StorageService.get().log("path replace started successfully");
+    Map<dynamic, dynamic> dataCopy = testData.deepcopy();
+    syncObj.recursiveTraverse(dataCopy);
+    StorageService.get().syncCurrentStatus = "path_replace_done";
+    StorageService.get().log("path replace done successfully");
+    Debug("data_keys", syncObj.pathDataKeys);
+    Debug("data_copy", dataCopy);
+
+    //syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
+    //Debug("data_copy_after_replace", dataCopy);
 
     // Debug.info("beforeRegister");
     // Hive.registerAdapter(UserAdapter());
@@ -99,33 +114,42 @@ void callbackDispatcher() {
       }
     ];
 
-    //   List<Map<String, String>> newDataKeys = [];
+    //List<Map<String, String>> newDataKeys = [];
+    StorageService.get().syncCurrentStatus = "file_upload_started";
+    StorageService.get().log("file upload started successfully");
 
-    //   await Future.wait(testData2.map((e) async {
-    //     // Debug("loop_element", e[e.keys.first]);
+    await Future.wait(syncObj.pathDataKeys.map((e) async {
+      // Debug("loop_element", e[e.keys.first]);
 
-    //     final response = await dto.createRequestMultipart<MediaUploadModel>(
-    //         {'file': e[e.keys.first]!}, endpointUploadFile);
-    //     newDataKeys.add({e.keys.first: response.url});
-    //     Debug("file_upload_response", response.url);
+      final response = await dto.createRequestMultipart<MediaUploadModel>(
+          {'file': e[e.keys.first]!}, endpointUploadFile);
+      syncObj.urlDataKeys.add({e.keys.first: response.url});
+      Debug("file_upload_response", response.url);
 
-    //     // .then((value) {
-    //     //   Debug("file_upload_response", value);
-    //     //   // Map<String, dynamic> data = {
-    //     //   //   inputData['inspectionFieldKey']: inputData['inspectionFieldValue']
-    //     //   // };
-    //     // }).onError((error, stackTrace) {
-    //     //   Debug("upload_error", [error, stackTrace]);
-    //     // });
+      // .then((value) {
+      //   Debug("file_upload_response", value);
+      //   // Map<String, dynamic> data = {
+      //   //   inputData['inspectionFieldKey']: inputData['inspectionFieldValue']
+      //   // };
+      // }).onError((error, stackTrace) {
+      //   Debug("upload_error", [error, stackTrace]);
+      // });
 
-    //     //dto.putRequest(data, endpoint, id)
-    //   }).toList());
+      //dto.putRequest(data, endpoint, id)
+    }).toList());
     //   Debug("newDataKeys", newDataKeys);
     // } catch (e) {
     //   Debug("file_uplaod_error", e);
     // } finally {
     //   Debug.info("file_uplaod_final");
     // }
+    StorageService.get().syncCurrentStatus = "file_upload_successfull";
+    StorageService.get().log("file upload done successfully");
+    print(StorageService.get().syncCurrentStatus);
+    print(StorageService.get().getLog);
+/*
+    syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
+    Debug("data_copy_after_replace", dataCopy);
 
     final testData3 = {
       "surveyor": null,
@@ -184,11 +208,11 @@ void callbackDispatcher() {
     };
 
     final updateResponse = await dto.putRequest(
-        testData3, endpointUpdateInspection, inputData!["inspectionId"],
+        dataCopy, endpointUpdateInspection, inputData!["inspectionId"],
         authToken: inputData['authToken']);
 
     Debug("updateResponse", updateResponse);
-
+*/
     return Future.value(true);
   });
 }
@@ -204,7 +228,7 @@ void main() async {
   await Get.putAsync(() => StorageService().init());
   await Get.putAsync(() => AuthService().init());
   Debug.info("All services started");
-  final data = myLocalDB.get('664ae92a4c770376074bf427');
+  //final data = myLocalDB.get('664ae92a4c770376074bf427');
   //debugPrint('material__ ${data['dependencyphotos']}');
   runApp(const MyApp());
 }

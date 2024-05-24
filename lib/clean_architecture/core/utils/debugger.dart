@@ -7,6 +7,8 @@ class Debug {
   static const blue = "\x1B[34m";
   static const yellow = "\x1B[33m";
   static const magenta = "\x1B[35m";
+  static const cyan = "\x1B[46m";
+  static const white = "\x1B[47m";
 
   Debug(String identifier, [Object? value = "~~~"]) {
     if (devMode) {
@@ -18,6 +20,11 @@ class Debug {
   static void info(String identifier) {
     DateTime currentDate = DateTime.now();
     if (devMode) Get.log("$magenta$identifier~~~$currentDate$magenta");
+  }
+
+  static void bLog(String identifier) {
+    DateTime currentDate = DateTime.now();
+    if (devMode) Get.log("$white$identifier~~~$currentDate$white");
   }
 }
 // Black:   \x1B[30m

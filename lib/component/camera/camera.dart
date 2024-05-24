@@ -1,15 +1,18 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:camera/camera.dart';
+import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:video_player/video_player.dart';
 import 'dart:math';
 
 class CameraPage extends StatefulWidget {
-final Function(XFile? imageFile, XFile? videoFile) onCapture;
+  final Function(XFile? imageFile, XFile? videoFile) onCapture;
 
   const CameraPage({Key? key, required this.onCapture}) : super(key: key);
 
@@ -41,7 +44,7 @@ class _CameraPageState extends State<CameraPage>
   bool isFlashOn = false;
   List<String> texts = ['Floors', " Wall ", 'Ceiling'];
   int currentTextIndex = 0;
-
+  final InspectorController inspectionController = Get.find();
   void changeTextUpward() {
     setState(() {
       currentTextIndex = (currentTextIndex + 1) % texts.length;
@@ -148,6 +151,30 @@ class _CameraPageState extends State<CameraPage>
       cameraController.dispose();
     } else if (state == AppLifecycleState.resumed) {
       _initializeCameraController(cameraController.description);
+    }
+  }
+
+  Future<XFile?> moveFileToUploadDirectory(
+      String sourcePath, String destinationDirName) async {
+    try {
+      String destinationFileName = sourcePath.split('/').last;
+
+      Directory uploadDir = await getApplicationDocumentsDirectory();
+
+      // Create file paths for the source and destination files
+      String destinationPath =
+          '${uploadDir.path}/$destinationDirName/$destinationFileName';
+
+      // Create a File objects for the source and destination files
+      File sourceFile = File(sourcePath);
+      File destinationFile = File(destinationPath);
+
+      // Move the file from the cache directory to the upload directory
+      File? newFile = await sourceFile.rename(destinationFile.path);
+
+      return XFile(newFile.path);
+    } catch (error) {
+      throw Exception(error);
     }
   }
 
@@ -613,16 +640,22 @@ class _CameraPageState extends State<CameraPage>
     if (controller != null && controller!.value.isInitialized) {
       takePicture().then((XFile? file) {
         if (mounted) {
-          setState(() {
-            imageFile = file;
-            videoController?.dispose();
-            videoController = null;
-          });
-          if (file != null) {
-            showInSnackBar('Picture saved to ${file.path}');
+          if (inspectionController.selectedInspection != null) {
+            moveFileToUploadDirectory(
+                    file!.path, inspectionController.selectedInspection!)
+                .then((newFile) {
+              setState(() {
+                imageFile = newFile;
+                videoController?.dispose();
+                videoController = null;
+              });
+              if (newFile != null) {
+                showInSnackBar('Picture saved to ${newFile.path}');
+              }
+              widget.onCapture(imageFile, null);
+              setFlashMode(FlashMode.off);
+            });
           }
-           widget.onCapture(imageFile,null);
-          setFlashMode(FlashMode.off);
         }
       });
     } else {
@@ -872,7 +905,7 @@ class _CameraPageState extends State<CameraPage>
   Future<void> _startVideoPlayer() async {
     if (videoFile != null) {
       await setFlashMode(FlashMode.off);
-      widget.onCapture(videoFile,null);
+      widget.onCapture(videoFile, null);
       final VideoPlayerController vController = kIsWeb
           ? VideoPlayerController.networkUrl(Uri.parse(videoFile!.path))
           : VideoPlayerController.file(File(videoFile!.path));
@@ -921,9 +954,7 @@ class CameraApp extends StatelessWidget {
     );
     return MaterialApp(
       home: CameraPage(
-        onCapture:(imageFile, videoFile) {
-          
-        },
+        onCapture: (imageFile, videoFile) {},
       ),
     );
   }

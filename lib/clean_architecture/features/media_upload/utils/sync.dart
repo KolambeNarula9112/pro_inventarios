@@ -1,8 +1,12 @@
+import 'dart:io';
+
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 
 class Sync {
-  List<Map<String, String>> datakeys = [];
+  List<Map<String, String>> pathDataKeys = [];
+  List<Map<String, String>> urlDataKeys = [];
   void recursiveTraverse(dynamic jsonObj,
       {int indent = 0, String keyId = '', String type = "createKey"}) {
     // Check if the current object is a Map
@@ -31,7 +35,7 @@ class Sync {
             jsonObj[key] is String &&
             jsonObj[key].toString().contains('cache')) {
           final uid = 'media-id-${const Uuid().v1()}';
-          datakeys.add({uid: value});
+          pathDataKeys.add({uid: value});
           jsonObj[key] = uid;
           Debug("media_file_obj", jsonObj[key]);
         }
@@ -50,8 +54,8 @@ class Sync {
             jsonObj[key] is String &&
             jsonObj[key].toString().contains('media-id-')) {
           //jsonObj[key] = datakeys[jsonObj[key]];
-          final oneDataKey =
-              datakeys.where((element) => jsonObj[key] == element.keys.first);
+          final oneDataKey = urlDataKeys
+              .where((element) => jsonObj[key] == element.keys.first);
           //jsonObj["dependencyphotos"] = "one";
           Debug(
               "replaceUrl_obj", [jsonObj[key], oneDataKey.first[jsonObj[key]]]);
@@ -84,7 +88,7 @@ class Sync {
             jsonObj[i] is String &&
             jsonObj[i].toString().contains('cache')) {
           final uid = 'media-id-${const Uuid().v1()}';
-          datakeys.add({uid: jsonObj[i]});
+          pathDataKeys.add({uid: jsonObj[i]});
           jsonObj[i] = uid;
           Debug("media_file_loop", jsonObj[i]);
         }
@@ -103,7 +107,7 @@ class Sync {
             jsonObj[i].toString().contains('media-id-')) {
           //jsonObj[i] = datakeys[jsonObj[i]];
           final oneDataKey =
-              datakeys.where((element) => jsonObj[i] == element.keys.first);
+              urlDataKeys.where((element) => jsonObj[i] == element.keys.first);
 
           Debug("replaceUrl", [jsonObj[i], oneDataKey.first[jsonObj[i]]]);
           jsonObj[i] = oneDataKey.first[jsonObj[i]];
@@ -119,6 +123,24 @@ class Sync {
     } else {
       // Print the value with appropriate indentation
       Debug.info('${' ' * indent}$jsonObj');
+    }
+  }
+
+  static Future<String> createFolderInAppDocDir(String folderName) async {
+    //Get this App Document Directory
+    final Directory _appDocDir = await getApplicationDocumentsDirectory();
+    //App Document Directory + folder name
+    final Directory _appDocDirFolder =
+        Directory('${_appDocDir.path}/$folderName/');
+
+    if (await _appDocDirFolder.exists()) {
+      //if folder already exists return path
+      return _appDocDirFolder.path;
+    } else {
+      //if folder not exists create folder and then return its path
+      final Directory _appDocDirNewFolder =
+          await _appDocDirFolder.create(recursive: true);
+      return _appDocDirNewFolder.path;
     }
   }
 }

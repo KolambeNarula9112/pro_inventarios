@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 import 'package:camera/camera.dart';
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/component/camera/camera.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
@@ -8,19 +9,19 @@ import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
 import '../../../theme/color.dart';
 
 class CameraModule extends StatefulWidget {
   final String tabName, sideTabName;
   final int dependencyCurrentIndex, areaCurrentIndex;
 
-  const CameraModule({
-    super.key,
-    this.dependencyCurrentIndex = -1,
-    this.areaCurrentIndex = -1,
-    this.tabName = '',
-    this.sideTabName = ''
-  });
+  const CameraModule(
+      {super.key,
+      this.dependencyCurrentIndex = -1,
+      this.areaCurrentIndex = -1,
+      this.tabName = '',
+      this.sideTabName = ''});
 
   @override
   CameraModuleState createState() => CameraModuleState();
@@ -41,26 +42,34 @@ class CameraModuleState extends State<CameraModule> {
 
   getPhotos() {
     capturedFiles = [];
-    switch(widget.tabName) {
+    switch (widget.tabName) {
       case 'Dependencies':
-        for(var path in (Constants.inspection.dependencyPhotos ?? [])) {
+        for (var path in (Constants.inspection.dependencyPhotos ?? [])) {
           capturedFiles.add(XFile(path));
         }
         break;
       case 'DependencyCamera':
-        for(var path in (Constants.inspection.dependencies?[dependencyCurrentIndex].dependenciesPhotos ?? [])) {
+        for (var path in (Constants.inspection
+                .dependencies?[dependencyCurrentIndex].dependenciesPhotos ??
+            [])) {
           capturedFiles.add(XFile(path));
         }
         break;
       case 'AreaCamera':
-        for(var path in (Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].areasPhotos ?? [])) {
+        for (var path in (Constants
+                .inspection
+                .dependencies?[dependencyCurrentIndex]
+                .areas?[areaCurrentIndex]
+                .areasPhotos ??
+            [])) {
           capturedFiles.add(XFile(path));
         }
         break;
       case 'Basics':
-        for(BasicInformation basicInfo in Constants.inspection.basicInformation ?? []) {
-          if(basicInfo.metertype == widget.sideTabName) {
-            for(var path in basicInfo.basicPhotos ?? []) {
+        for (BasicInformation basicInfo
+            in Constants.inspection.basicInformation ?? []) {
+          if (basicInfo.metertype == widget.sideTabName) {
+            for (var path in basicInfo.basicPhotos ?? []) {
               capturedFiles.add(XFile(path));
             }
             break;
@@ -84,77 +93,78 @@ class CameraModuleState extends State<CameraModule> {
   @override
   Widget build(BuildContext context) {
     capturedFilesForLocalDB = [];
-    return dataFetched?
-    Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            GestureDetector(
-              onTap: () async {
-                await Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => CameraPage(
-                      onCapture: (XFile? capturedImage, XFile? capturedVideo) {
-                        setState(() {
-                          // Add the captured image file
-                          if (capturedImage != null) {
-                            capturedFiles.add(capturedImage);
-                          }
-                          // Add the captured video file
-                          if (capturedVideo != null) {
-                            capturedFiles.add(capturedVideo);
-                          }
-                        });
-                      },
-                    ),
-                  ),
-                );
-              },
-              child: Column(
+    return dataFetched
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 children: [
-                  const Text(
-                    "Photos",
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black,
+                  GestureDetector(
+                    onTap: () async {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => CameraPage(
+                            onCapture:
+                                (XFile? capturedImage, XFile? capturedVideo) {
+                              setState(() {
+                                // Add the captured image file
+                                if (capturedImage != null) {
+                                  capturedFiles.add(capturedImage);
+                                }
+                                // Add the captured video file
+                                if (capturedVideo != null) {
+                                  capturedFiles.add(capturedVideo);
+                                }
+                              });
+                            },
+                          ),
+                        ),
+                      );
+                    },
+                    child: Column(
+                      children: [
+                        const Text(
+                          "Photos",
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black,
+                          ),
+                        ),
+                        Container(
+                          height: 85,
+                          width: 112,
+                          decoration: BoxDecoration(
+                            color: AppColors.imagebox,
+                            borderRadius: BorderRadius.circular(3),
+                          ),
+                          child: Image.asset(
+                            "assets/camera.png",
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  Container(
-                    height: 85,
-                    width: 112,
-                    decoration: BoxDecoration(
-                      color: AppColors.imagebox,
-                      borderRadius: BorderRadius.circular(3),
-                    ),
-                    child: Image.asset(
-                      "assets/camera.png",
-                    ),
-                  ),
+                  //const SizedBox(width: 15),
+                  // Display up to 3 items in the first row
+                  for (int i = 0; i < min(3, capturedFiles.length); i++)
+                    _buildMediaWidget(i),
                 ],
               ),
-            ),
-            //const SizedBox(width: 15),
-            // Display up to 3 items in the first row
-            for (int i = 0; i < min(3, capturedFiles.length); i++)
-              _buildMediaWidget(i),
-          ],
-        ),
-        // Display subsequent rows with up to 4 items each
-        for (int i = 3; i < capturedFiles.length; i += 4)
-          Row(
-            children: [
-              for (int j = i; j < min(i + 4, capturedFiles.length); j++)
-                _buildMediaWidget(j),
+              // Display subsequent rows with up to 4 items each
+              for (int i = 3; i < capturedFiles.length; i += 4)
+                Row(
+                  children: [
+                    for (int j = i; j < min(i + 4, capturedFiles.length); j++)
+                      _buildMediaWidget(j),
+                  ],
+                ),
             ],
-          ),
-      ],
-    ):
-    const Center(
-      child: CircularProgressIndicator(),
-    );
+          )
+        : const Center(
+            child: CircularProgressIndicator(),
+          );
   }
 
   Widget _buildMediaWidget(int index) {
@@ -177,47 +187,55 @@ class CameraModuleState extends State<CameraModule> {
     double topPadding = index < 3 ? 14.0 : 10.0;
 
     // Determine the left and right padding based on the column index
-    double leftPadding = isFirstColumn ? 15.0 : (isSecondColumn ? 15.0 : (isThirdColumn ? 15.0 : 0.0));
+    double leftPadding = isFirstColumn
+        ? 15.0
+        : (isSecondColumn ? 15.0 : (isThirdColumn ? 15.0 : 0.0));
     double rightPadding = isFourthColumn ? 1.0 : 0.0;
 
     capturedFilesForLocalDB.add(capturedFiles[index]!.path);
 
-
-    switch(widget.tabName) {
+    switch (widget.tabName) {
       case 'Dependencies':
         Constants.inspection.dependencyPhotos = capturedFilesForLocalDB;
-        Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+        Constants.myLocalDB
+            .put(Constants.currentInspectionId, Constants.inspection.toJson());
         break;
 
       case 'DependencyCamera':
-        Constants.inspection.dependencies?[dependencyCurrentIndex].dependenciesPhotos = capturedFilesForLocalDB;
-        Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+        Constants.inspection.dependencies?[dependencyCurrentIndex]
+            .dependenciesPhotos = capturedFilesForLocalDB;
+        Constants.myLocalDB
+            .put(Constants.currentInspectionId, Constants.inspection.toJson());
         break;
 
       case 'AreaCamera':
-        Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].areasPhotos = capturedFilesForLocalDB;
-        Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+        Constants.inspection.dependencies?[dependencyCurrentIndex]
+            .areas?[areaCurrentIndex].areasPhotos = capturedFilesForLocalDB;
+        Constants.myLocalDB
+            .put(Constants.currentInspectionId, Constants.inspection.toJson());
         break;
 
       case 'Basics':
         BasicInformation info = BasicInformation();
         bool found = false;
-        for(BasicInformation basicInfo in Constants.inspection.basicInformation ?? []) {
-          if(basicInfo.metertype == widget.sideTabName) {
+        for (BasicInformation basicInfo
+            in Constants.inspection.basicInformation ?? []) {
+          if (basicInfo.metertype == widget.sideTabName) {
             basicInfo.basicPhotos = capturedFilesForLocalDB;
             found = true;
           }
           debugPrint('@@1 $basicInfo');
-
         }
-        if(!found) {
+        if (!found) {
           info.metertype = widget.sideTabName;
           info.basicPhotos = capturedFilesForLocalDB;
           (Constants.inspection.basicInformation ??= []).add(info);
           debugPrint('@@2 ${info.metertype}');
         }
-        Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-        debugPrint('%^&*&^(*^( ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+        Constants.myLocalDB.put(
+            Constants.currentInspectionId, (Constants.inspection.toJson()));
+        debugPrint(
+            '%^&*&^(*^( ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
 
         break;
       default:
@@ -236,47 +254,47 @@ class CameraModuleState extends State<CameraModule> {
             width: 112,
             child: capturedFiles[index] != null
                 ? capturedFiles[index]!.path.endsWith('.mp4')
-                ? GestureDetector(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => VideoPlayerWidget(
-                      videoPath: capturedFiles[index]!.path,
-                    ),
-                  ),
-                );
-              },
-              child: Stack(
-                children: [
-                  VideoPlayerWidget(
-                    videoPath: capturedFiles[index]!.path,
-                  ),
-                  const Center(
-                    child: Icon(
-                      Icons.play_arrow,
-                      size: 50,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
-            )
-                : GestureDetector(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ImagePreview(
-                      imagePath: capturedFiles[index]!.path,
-                    ),
-                  ),
-                );
-              },
-              child: Image.file(
-                File(capturedFiles[index]!.path),
-              ),
-            )
+                    ? GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => VideoPlayerWidget(
+                                videoPath: capturedFiles[index]!.path,
+                              ),
+                            ),
+                          );
+                        },
+                        child: Stack(
+                          children: [
+                            VideoPlayerWidget(
+                              videoPath: capturedFiles[index]!.path,
+                            ),
+                            const Center(
+                              child: Icon(
+                                Icons.play_arrow,
+                                size: 50,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    : GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ImagePreview(
+                                imagePath: capturedFiles[index]!.path,
+                              ),
+                            ),
+                          );
+                        },
+                        child: Image.file(
+                          File(capturedFiles[index]!.path),
+                        ),
+                      )
                 : Container(),
           ),
         ],
