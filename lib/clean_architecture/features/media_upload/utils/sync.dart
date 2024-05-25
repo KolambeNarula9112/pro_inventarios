@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/utility/constants.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 
@@ -33,7 +35,7 @@ class Sync {
         // Recursively traverse the value
         if (type == 'createKey' &&
             jsonObj[key] is String &&
-            jsonObj[key].toString().contains('cache')) {
+            jsonObj[key].toString().contains('/data/user/')) {
           final uid = 'media-id-${const Uuid().v1()}';
           pathDataKeys.add({uid: value});
           jsonObj[key] = uid;
@@ -86,7 +88,7 @@ class Sync {
         //Recursively traverse the item
         if (type == 'createKey' &&
             jsonObj[i] is String &&
-            jsonObj[i].toString().contains('cache')) {
+            jsonObj[i].toString().contains('/data/user/')) {
           final uid = 'media-id-${const Uuid().v1()}';
           pathDataKeys.add({uid: jsonObj[i]});
           jsonObj[i] = uid;
@@ -141,6 +143,44 @@ class Sync {
       final Directory _appDocDirNewFolder =
           await _appDocDirFolder.create(recursive: true);
       return _appDocDirNewFolder.path;
+    }
+  }
+
+  static Future<FileSystemEntity> clearInspection(String directoryName,
+      {bool data = false}) async {
+    try {
+      final Directory appDir = await getApplicationDocumentsDirectory();
+      final Directory mediaDir = Directory('${appDir.path}/$directoryName');
+      if (data) {
+        Constants.myLocalDB.delete(directoryName);
+      }
+      return await mediaDir.delete(recursive: true);
+    } catch (error) {
+      throw Exception(error);
+    }
+  }
+
+  static Future<XFile?> moveFileToUploadDirectory(
+      String sourcePath, String destinationDirName) async {
+    try {
+      String destinationFileName = sourcePath.split('/').last;
+
+      Directory uploadDir = await getApplicationDocumentsDirectory();
+
+      // Create file paths for the source and destination files
+      String destinationPath =
+          '${uploadDir.path}/$destinationDirName/$destinationFileName';
+
+      // Create a File objects for the source and destination files
+      File sourceFile = File(sourcePath);
+      File destinationFile = File(destinationPath);
+
+      // Move the file from the cache directory to the upload directory
+      File? newFile = await sourceFile.rename(destinationFile.path);
+
+      return XFile(newFile.path);
+    } catch (error) {
+      throw Exception(error);
     }
   }
 }

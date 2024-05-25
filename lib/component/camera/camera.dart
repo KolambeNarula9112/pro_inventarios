@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:camera/camera.dart';
+import 'package:fabioo/clean_architecture/features/media_upload/utils/sync.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -151,30 +152,6 @@ class _CameraPageState extends State<CameraPage>
       cameraController.dispose();
     } else if (state == AppLifecycleState.resumed) {
       _initializeCameraController(cameraController.description);
-    }
-  }
-
-  Future<XFile?> moveFileToUploadDirectory(
-      String sourcePath, String destinationDirName) async {
-    try {
-      String destinationFileName = sourcePath.split('/').last;
-
-      Directory uploadDir = await getApplicationDocumentsDirectory();
-
-      // Create file paths for the source and destination files
-      String destinationPath =
-          '${uploadDir.path}/$destinationDirName/$destinationFileName';
-
-      // Create a File objects for the source and destination files
-      File sourceFile = File(sourcePath);
-      File destinationFile = File(destinationPath);
-
-      // Move the file from the cache directory to the upload directory
-      File? newFile = await sourceFile.rename(destinationFile.path);
-
-      return XFile(newFile.path);
-    } catch (error) {
-      throw Exception(error);
     }
   }
 
@@ -641,7 +618,7 @@ class _CameraPageState extends State<CameraPage>
       takePicture().then((XFile? file) {
         if (mounted) {
           if (inspectionController.selectedInspection != null) {
-            moveFileToUploadDirectory(
+            Sync.moveFileToUploadDirectory(
                     file!.path, inspectionController.selectedInspection!)
                 .then((newFile) {
               setState(() {

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:deepcopy/deepcopy.dart';
 import 'package:fabioo/api_path.dart';
+import 'package:fabioo/clean_architecture/core/utils/bindings/string.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/generic_remote_datasource.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
@@ -36,24 +37,6 @@ class _InProgressState extends State<InProgress> {
   final AuthService authService = Get.find();
 
   bool syncStatus = false;
-
-  Future<void> moveFileToUploadDirectory(
-      String sourcePath2, String fileName) async {
-    // Get the cache and upload directories
-    Directory cacheDir = await getTemporaryDirectory();
-    Directory uploadDir = await getApplicationDocumentsDirectory();
-
-    // Create file paths for the source and destination files
-    String sourcePath = '${cacheDir.path}/$fileName';
-    String destinationPath = '${uploadDir.path}/inspection_id/$fileName';
-
-    // Create a File objects for the source and destination files
-    File sourceFile = File(sourcePath2);
-    File destinationFile = File(destinationPath);
-
-    // Move the file from the cache directory to the upload directory
-    await sourceFile.rename(destinationFile.path);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -466,6 +449,98 @@ class _InProgressState extends State<InProgress> {
                                   'Accepted') // Widgets for odd indices
                                 Row(
                                   children: [
+                                    InkWell(
+                                      onTap: () {
+                                        StorageService().initStorage().then(
+                                            (value) => print(
+                                                StorageService.get().gl(
+                                                    Constants
+                                                        .currentInspectionId)));
+                                        // Get.putAsync(() => StorageService()
+                                        //         .initStorage()
+                                        //         .then((value) {
+                                        // print(StorageService.get().gl(
+                                        //     Constants
+                                        //         .currentInspectionId));
+                                        // }));
+                                        //     .then((value) {
+                                        //   print(StorageService.get().gl(
+                                        //       Constants.currentInspectionId));
+                                        // });
+
+                                        return;
+                                        Constants.currentInspectionId =
+                                            progressItem.sId ?? '';
+                                        if (Constants
+                                            .currentInspectionId.isNotEmpty) {
+                                          StorageService syncStatusObj =
+                                              StorageService();
+                                          syncStatusObj
+                                              .initInspection(
+                                                  Constants.currentInspectionId)
+                                              .then((value) {
+                                            print(
+                                                Constants.currentInspectionId);
+                                            print(value.syncStatus);
+                                            print(value.syncCurrentStatus);
+                                            print(StorageService.get().gl(
+                                                Constants.currentInspectionId));
+                                          });
+
+                                          String syncStatus =
+                                              syncStatusObj.syncStatus ?? '';
+                                          if (syncStatus.isNotEmpty) {
+                                            String syncLog =
+                                                syncStatusObj.getLog ?? '';
+
+                                            Get.defaultDialog(
+                                                title: syncStatus
+                                                    .replaceAll('_', ' ')
+                                                    .toTitleCase(),
+                                                content: Text(syncLog));
+                                          } else {
+                                            Get.dialog(const AlertDialog(
+                                              title: Text("No Sync Running"),
+                                            ));
+                                          }
+                                        }
+                                      },
+                                      child: Container(
+                                        width: MediaQuery.of(context)
+                                                    .size
+                                                    .shortestSide <
+                                                600
+                                            ? 0.1 * screenWidth
+                                            : 0.05 * screenWidth,
+                                        height: (MediaQuery.of(context)
+                                                    .size
+                                                    .shortestSide <
+                                                600)
+                                            ? 0.03 * screenWidth
+                                            : 0.2 * screenWidth,
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          color: AppColors.primary
+                                              .withOpacity(0.1),
+                                        ),
+                                        child: Center(
+                                          child: Text(
+                                            "Log",
+                                            style: TextConstants
+                                                .headingTextStyle5
+                                                .copyWith(
+                                              fontSize: MediaQuery.of(context)
+                                                          .size
+                                                          .shortestSide <
+                                                      600
+                                                  ? 0.011 * screenWidth
+                                                  : 0.05 * screenWidth,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                     const SizedBox(width: 10),
                                     syncStatus
                                         ? const Center(
@@ -478,23 +553,101 @@ class _InProgressState extends State<InProgress> {
                                                             AppColors.primary)))
                                         : InkWell(
                                             onTap: () {
-                                              
-                                              const desPath =
-                                                  '/data/user/0/com.example.fabioo/app_flutter/664ae92a4c770376074bf427/test_file.jpg';
-                                              File sourceFile = File(
-                                                  '/data/user/0/com.example.fabioo/cache/CAP2355727958435646232.jpg');
-                                              sourceFile.rename(desPath);
+                                              // StorageService obj1 =
+                                              //     StorageService();
+                                              // obj1.initInspection('insp1');
+                                              // obj1.resetLog();
+                                              // obj1.log("log1");
+
+                                              // StorageService obj2 =
+                                              //     StorageService();
+                                              // obj2.initInspection('insp2');
+                                              // obj2.resetLog();
+                                              // obj2.log("log2");
+
+                                              // Debug.info(obj1.getLog ?? '');
+                                              // Debug.info(obj2.getLog ?? '');
+
+                                              // const desPath =
+                                              //     '/data/user/0/com.example.fabioo/app_flutter/664ae92a4c770376074bf427/test_file.jpg';
+                                              // File sourceFile = File(
+                                              //     '/data/user/0/com.example.fabioo/cache/CAP2355727958435646232.jpg');
+                                              // sourceFile.rename(desPath);
                                               //print(destinationFile.path);
+
+                                              // print(Constants.myLocalDB.get(
+                                              //     Constants
+                                              //         .currentInspectionId));
+                                              // return;
                                               Constants.currentInspectionId =
                                                   progressItem.sId ?? '';
+
                                               if (Constants.currentInspectionId
                                                   .isNotEmpty) {
+                                                StorageService ssInsp =
+                                                    StorageService();
+                                                ssInsp.initInspection(Constants
+                                                    .currentInspectionId);
+                                                /**************************/
+                                                // ssInsp.reset();
+                                                // Sync.clearInspection(
+                                                //     Constants
+                                                //         .currentInspectionId,
+                                                //     data: true);
+                                                // Sync.createFolderInAppDocDir(
+                                                //         Constants
+                                                //             .currentInspectionId)
+                                                //     .then((inspectionDirPath) {
+                                                //   Debug("media_directory_path",
+                                                //       inspectionDirPath);
+                                                // });
+                                                // return;
+                                                /**************************/
+                                                String syncStatus =
+                                                    ssInsp.syncStatus ?? '';
+                                                // if (syncStatus !=
+                                                //     'sync_inprocess') {
                                                 Sync.createFolderInAppDocDir(
                                                         Constants
                                                             .currentInspectionId)
-                                                    .then((inspectionDirPath) =>
-                                                        Debug.bLog(
-                                                            inspectionDirPath));
+                                                    .then((inspectionDirPath) {
+                                                  Debug("media_directory_path",
+                                                      inspectionDirPath);
+                                                  /* clear inspection data and media files from local */
+                                                  // Sync.clearInspection(
+                                                  //     Constants
+                                                  //         .currentInspectionId,
+                                                  //     data: true);
+
+                                                  Workmanager()
+                                                      .registerOneOffTask(
+                                                          "proInventariosSync4", // task id
+                                                          "proInventariosSync4", // task name
+                                                          inputData: {
+                                                        'authToken': authService
+                                                            .authToken.value,
+                                                        'inspectionId': Constants
+                                                            .currentInspectionId,
+                                                        'inspectionData':
+                                                            jsonEncode(Constants
+                                                                .myLocalDB
+                                                                .get(Constants
+                                                                    .currentInspectionId))
+                                                      }).onError((error,
+                                                              stackTrace) =>
+                                                          Debug(
+                                                              "work_manager_error",
+                                                              [
+                                                                error,
+                                                                stackTrace
+                                                              ]));
+                                                });
+                                                // } else {
+                                                //   Get.dialog(const AlertDialog(
+                                                //     title: Text(
+                                                //         "Sync in-progress"),
+                                                //   ));
+                                                // }
                                               } else {
                                                 Get.dialog(const AlertDialog(
                                                   title: Text(
@@ -502,7 +655,6 @@ class _InProgressState extends State<InProgress> {
                                                 ));
                                               }
 
-                                              return;
                                               // const cachePath =
                                               //     "/data/user/0/com.example.fabioo/cache/CAP2355727958435646232.jpg";
                                               // moveFileToUploadDirectory(
@@ -534,34 +686,6 @@ class _InProgressState extends State<InProgress> {
                                               //   Debug("upload_error",
                                               //       [error, stackTrace]);
                                               // });
-                                              Constants.currentInspectionId =
-                                                  progressItem.sId ?? '';
-                                              if (Constants.currentInspectionId
-                                                  .isNotEmpty) {
-                                                Workmanager()
-                                                    .registerOneOffTask(
-                                                        "proInventariosSync1",
-                                                        "proInventariosSync",
-                                                        inputData: {
-                                                      'authToken': authService
-                                                          .authToken.value,
-                                                      'inspectionId': Constants
-                                                          .currentInspectionId,
-                                                      'inspectionData':
-                                                          jsonEncode(Constants
-                                                              .myLocalDB
-                                                              .get(Constants
-                                                                  .currentInspectionId))
-                                                    });
-                                              } else {
-                                                // Get.defaultDialog(
-                                                //     title: "Sync In-progress",
-                                                //     middleText: "");
-                                                Get.dialog(const AlertDialog(
-                                                  title: Text(
-                                                      "Inspection id not found"),
-                                                ));
-                                              }
 
                                               // datakeys = [];
                                               // dataCopy = nestedJson.deepcopy();
@@ -697,51 +821,51 @@ class _InProgressState extends State<InProgress> {
                                             ),
                                           ),
                                     const SizedBox(width: 10),
-                                    InkWell(
-                                      onTap: () {
-                                        inspectionController
-                                            .inspectionStatusUpdate(
-                                                context,
-                                                progressItem.sId,
-                                                {"status": "Finalized"});
-                                      },
-                                      child: Container(
-                                        width: MediaQuery.of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                600
-                                            ? 0.1 * screenWidth
-                                            : 0.05 * screenWidth,
-                                        height: (MediaQuery.of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                600)
-                                            ? 0.03 * screenWidth
-                                            : 0.2 * screenWidth,
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(5),
-                                          color: AppColors.primary
-                                              .withOpacity(0.1),
-                                        ),
-                                        child: Center(
-                                          child: Text(
-                                            "Finalize",
-                                            style: TextConstants
-                                                .headingTextStyle5
-                                                .copyWith(
-                                              fontSize: MediaQuery.of(context)
-                                                          .size
-                                                          .shortestSide <
-                                                      600
-                                                  ? 0.011 * screenWidth
-                                                  : 0.05 * screenWidth,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 10),
+                                    // InkWell(
+                                    //   onTap: () {
+                                    //     inspectionController
+                                    //         .inspectionStatusUpdate(
+                                    //             context,
+                                    //             progressItem.sId,
+                                    //             {"status": "Finalized"});
+                                    //   },
+                                    //   child: Container(
+                                    //     width: MediaQuery.of(context)
+                                    //                 .size
+                                    //                 .shortestSide <
+                                    //             600
+                                    //         ? 0.1 * screenWidth
+                                    //         : 0.05 * screenWidth,
+                                    //     height: (MediaQuery.of(context)
+                                    //                 .size
+                                    //                 .shortestSide <
+                                    //             600)
+                                    //         ? 0.03 * screenWidth
+                                    //         : 0.2 * screenWidth,
+                                    //     decoration: BoxDecoration(
+                                    //       borderRadius:
+                                    //           BorderRadius.circular(5),
+                                    //       color: AppColors.primary
+                                    //           .withOpacity(0.1),
+                                    //     ),
+                                    //     child: Center(
+                                    //       child: Text(
+                                    //         "Finalize",
+                                    //         style: TextConstants
+                                    //             .headingTextStyle5
+                                    //             .copyWith(
+                                    //           fontSize: MediaQuery.of(context)
+                                    //                       .size
+                                    //                       .shortestSide <
+                                    //                   600
+                                    //               ? 0.011 * screenWidth
+                                    //               : 0.05 * screenWidth,
+                                    //         ),
+                                    //       ),
+                                    //     ),
+                                    //   ),
+                                    // ),
+                                    // const SizedBox(width: 10),
                                     GestureDetector(
                                       onTap: () {
                                         Constants.currentInspectionId =

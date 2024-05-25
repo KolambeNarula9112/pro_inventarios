@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
+const underscore = '_';
+
 /// storage keys.
 abstract class _Keys {
   static const String authToken = 'auth_token';
@@ -13,9 +15,19 @@ abstract class _Keys {
 class StorageService extends GetxService {
   static StorageService get() => Get.find();
 
-  late GetStorage _box;
+  String? inspectionId;
 
-  Future<StorageService> init() async {
+  late GetStorage _box;
+  // for individual inspection storage using inspection id
+  Future<StorageService> initInspection(String inspectionIdP) async {
+    inspectionId = inspectionIdP;
+    _box = GetStorage(inspectionIdP);
+    await _box.initStorage;
+    return this;
+  }
+
+  // for global static storage using static get()
+  Future<StorageService> initStorage() async {
     _box = GetStorage('pro_inventarios_storage');
     await _box.initStorage;
     return this;
@@ -43,12 +55,26 @@ class StorageService extends GetxService {
 
   //static void log(String value) {
   String? get getLog => _box.read(_Keys.bgLog);
-  void log(String? value) async {
+  Future<void> log(String? value) async {
     String? log = _box.read(_Keys.bgLog);
     if (log != null) {
-      await _box.write(_Keys.bgLog, '$log\n$value');
+      return await _box.write(_Keys.bgLog, '$log\n$value');
     } else {
-      await _box.write(_Keys.bgLog, value);
+      return await _box.write(_Keys.bgLog, value);
     }
+  }
+
+  Future<void> pl(String key, String? value) async {
+    String? log = _box.read('$key$underscore${_Keys.bgLog}');
+    if (log != null) {
+      //return await _box.write('$key$underscore${_Keys.bgLog}', '$log\n$value');
+      return await _box.write('$key$underscore${_Keys.bgLog}', value);
+    } else {
+      return await _box.write('$key$underscore${_Keys.bgLog}', value);
+    }
+  }
+
+  String? gl(String key) {
+    return _box.read('$key$underscore${_Keys.bgLog}');
   }
 }

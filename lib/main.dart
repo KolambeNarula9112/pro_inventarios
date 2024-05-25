@@ -51,105 +51,152 @@ const testData = {
 @pragma('vm:entry-point')
 void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
+    // StorageService ssInsp = StorageService();
+    String id = '664ae92a4c770376074bf427';
+    // final storeObj = await ssInsp.initInspection(inspectionId);
+    // storeObj.reset();
+    // storeObj.syncStatus = "sync_inprocess";
+    // storeObj.syncCurrentStatus = "sync_inprocess";
+    // storeObj.log("sync started successfully");
+    // print(storeObj.syncStatus);
+    // print(storeObj.syncCurrentStatus);
+    // print(storeObj.getLog);
+    await Get.putAsync(() => StorageService().initStorage());
+    StorageService.get().pl(id, "log1");
+    StorageService.get().pl(id, "log2");
+    print(StorageService.get().gl(id));
+
+    return Future.value(true);
+  });
+/*
+  Workmanager().executeTask((task, inputData) async {
     // Your background task logic goes here
     Debug.info("Background task is running");
-    await Get.putAsync(() => StorageService().init());
-    StorageService.get().resetLog();
-    StorageService.get().syncStatus = "sync_inprocess";
-    StorageService.get().syncCurrentStatus = "sync_inprocess";
-    StorageService.get().log("sync started successfully");
 
-    // StorageService.get().log = "log1";
-    // StorageService.get().log = "log2";
-    // StorageService.get().log = "log3";
-    // StorageService.get().log = "log4";
-    // print(StorageService.get().log);
-
-    Debug("inspectionInputData", jsonDecode(inputData!['inspectionData']));
-    Sync syncObj = Sync();
-    StorageService.get().syncCurrentStatus = "path_replace_started";
-    StorageService.get().log("path replace started successfully");
-    Map<dynamic, dynamic> dataCopy = testData.deepcopy();
-    syncObj.recursiveTraverse(dataCopy);
-    StorageService.get().syncCurrentStatus = "path_replace_done";
-    StorageService.get().log("path replace done successfully");
-    Debug("data_keys", syncObj.pathDataKeys);
-    Debug("data_copy", dataCopy);
-
-    //syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
-    //Debug("data_copy_after_replace", dataCopy);
-
-    // Debug.info("beforeRegister");
-    // Hive.registerAdapter(UserAdapter());
-    // Debug.info("beforeInit");
-    // await Hive.initFlutter();
-    // Debug.info("initFlutter");
-    // final myLocalDB = await Hive.openBox('myLocalDB');
-    // Debug.info("openBox");
-    // final data = myLocalDB.get('664ae92a4c770376074bf427');
-    // debugPrint("material 12 ${data['dependencyphotos']}");
-    // Debug.info("dataFetched");
-
-    http.Client client = http.Client();
-    final dto = GenericRemoteDatasourceImplementation(client: client);
-    const endpointUploadFile =
-        '${Constants.proInventariosBaseAPI}${APIPath.uploadInspectionMedia}';
-    const endpointUpdateInspection =
-        '${Constants.proInventariosBaseAPI}${APIPath.updateInspections}';
-
-    //List<String> mediaPath = data['dependencyphotos'];
-
-    //try {
-    String url = '';
-    bool success = false;
-
-    final testData2 = [
-      {
-        "media-id-62be9d20-1c32-1fe7-9bde-75a007f69e9f":
-            '/data/user/0/com.example.fabioo/cache/CAP4464606031746846142.jpg'
-      },
-      {
-        "media-id-659d2c00-1c32-1fe7-9bde-75a007f69e9f":
-            '/data/user/0/com.example.fabioo/cache/CAP5107202838084564066.jpg'
+    // StorageService ssInsp = StorageService();
+    // ssInsp.initInspection(inputData!['inspectionId']);
+    // Debug.info(ssInsp.syncStatus ?? '');
+    // Debug.info(ssInsp.syncCurrentStatus ?? '');
+    // Debug.info(ssInsp.getLog ?? '');
+    String inspectionId = inputData!['inspectionId'];
+    StorageService ssInsp = StorageService();
+    try {
+      ssInsp.initInspection(inspectionId);
+      ssInsp.reset();
+      ssInsp.syncStatus = "sync_inprocess";
+      ssInsp.syncCurrentStatus = "sync_inprocess";
+      ssInsp.log("sync started successfully1");
+      Debug("inspectionId", inspectionId);
+      if (inputData['inspectionData'] == 'null') {
+        ssInsp.syncStatus = "complete";
+        ssInsp.syncCurrentStatus = "inspection_data_empty";
+        ssInsp.log("no inspection data found");
+        Debug.info("no inspection data found");
+        return Future.value(true);
       }
-    ];
+      Debug("inspectionInputData", [
+        jsonDecode(inputData['inspectionData']),
+        inputData['inspectionData'].runtimeType
+      ]);
+      Map<dynamic, dynamic> inspectionData =
+          jsonDecode(inputData['inspectionData']);
+      Sync syncObj = Sync();
+      ssInsp.syncCurrentStatus = "path_replace_started";
+      ssInsp.log("path replace started successfully");
+      Map<dynamic, dynamic> dataCopy = inspectionData.deepcopy();
+      syncObj.recursiveTraverse(dataCopy);
+      ssInsp.syncCurrentStatus = "path_replace_done";
+      ssInsp.log("path replace done successfully");
+      Debug("data_keys", syncObj.pathDataKeys);
+      Debug("data_copy", dataCopy);
+      // } catch (error) {
+      //   ssInsp.syncCurrentStatus = "error";
+      //   ssInsp.log(error.toString());
+      //   Debug("sync_failure_error", error);
+      // }
 
-    //List<Map<String, String>> newDataKeys = [];
-    StorageService.get().syncCurrentStatus = "file_upload_started";
-    StorageService.get().log("file upload started successfully");
+      //syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
+      //Debug("data_copy_after_replace", dataCopy);
 
-    await Future.wait(syncObj.pathDataKeys.map((e) async {
-      // Debug("loop_element", e[e.keys.first]);
+      // Debug.info("beforeRegister");
+      // Hive.registerAdapter(UserAdapter());
+      // Debug.info("beforeInit");
+      // await Hive.initFlutter();
+      // Debug.info("initFlutter");
+      // final myLocalDB = await Hive.openBox('myLocalDB');
+      // Debug.info("openBox");
+      // final data = myLocalDB.get('664ae92a4c770376074bf427');
+      // debugPrint("material 12 ${data['dependencyphotos']}");
+      // Debug.info("dataFetched");
 
-      final response = await dto.createRequestMultipart<MediaUploadModel>(
-          {'file': e[e.keys.first]!}, endpointUploadFile);
-      syncObj.urlDataKeys.add({e.keys.first: response.url});
-      Debug("file_upload_response", response.url);
+      http.Client client = http.Client();
+      final dto = GenericRemoteDatasourceImplementation(client: client);
+      const endpointUploadFile =
+          '${Constants.proInventariosBaseAPI}${APIPath.uploadInspectionMedia}';
+      const endpointUpdateInspection =
+          '${Constants.proInventariosBaseAPI}${APIPath.updateInspections}';
 
-      // .then((value) {
-      //   Debug("file_upload_response", value);
-      //   // Map<String, dynamic> data = {
-      //   //   inputData['inspectionFieldKey']: inputData['inspectionFieldValue']
-      //   // };
-      // }).onError((error, stackTrace) {
-      //   Debug("upload_error", [error, stackTrace]);
-      // });
+      //List<String> mediaPath = data['dependencyphotos'];
 
-      //dto.putRequest(data, endpoint, id)
-    }).toList());
-    //   Debug("newDataKeys", newDataKeys);
-    // } catch (e) {
-    //   Debug("file_uplaod_error", e);
-    // } finally {
-    //   Debug.info("file_uplaod_final");
-    // }
-    StorageService.get().syncCurrentStatus = "file_upload_successfull";
-    StorageService.get().log("file upload done successfully");
-    print(StorageService.get().syncCurrentStatus);
-    print(StorageService.get().getLog);
-/*
-    syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
-    Debug("data_copy_after_replace", dataCopy);
+      //try {
+
+      final testData2 = [
+        {
+          "media-id-62be9d20-1c32-1fe7-9bde-75a007f69e9f":
+              '/data/user/0/com.example.fabioo/cache/CAP4464606031746846142.jpg'
+        },
+        {
+          "media-id-659d2c00-1c32-1fe7-9bde-75a007f69e9f":
+              '/data/user/0/com.example.fabioo/cache/CAP5107202838084564066.jpg'
+        }
+      ];
+
+      //List<Map<String, String>> newDataKeys = [];
+      ssInsp.syncCurrentStatus = "file_upload_started";
+      ssInsp.log("file upload started successfully");
+
+      await Future.wait(syncObj.pathDataKeys.map((e) async {
+        // Debug("loop_element", e[e.keys.first]);
+
+        final response = await dto.createRequestMultipart<MediaUploadModel>(
+            {'file': e[e.keys.first]!}, endpointUploadFile);
+        syncObj.urlDataKeys.add({e.keys.first: response.url});
+        Debug("file_upload_response", response.url);
+
+        // .then((value) {
+        //   Debug("file_upload_response", value);
+        //   // Map<String, dynamic> data = {
+        //   //   inputData['inspectionFieldKey']: inputData['inspectionFieldValue']
+        //   // };
+        // }).onError((error, stackTrace) {
+        //   Debug("upload_error", [error, stackTrace]);
+        // });
+
+        //dto.putRequest(data, endpoint, id)
+      }).toList());
+      //   Debug("newDataKeys", newDataKeys);
+      // } catch (e) {
+      //   Debug("file_uplaod_error", e);
+      // } finally {
+      //   Debug.info("file_uplaod_final");
+      // }
+      ssInsp.syncCurrentStatus = "file_upload_successfull";
+      ssInsp.log("file upload done successfully");
+      // print(StorageService.get().syncCurrentStatus);
+      //print(StorageService.get().getLog);
+
+      ssInsp.syncCurrentStatus = "url_replace_started";
+      ssInsp.log("url replace started successfully");
+
+      syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
+
+      ssInsp.syncCurrentStatus = "path_replace_done";
+      ssInsp.log("path replace done successfully");
+
+      ssInsp.syncCurrentStatus = "inspection_update_started";
+      ssInsp.log("inspection update started");
+
+      /*  Debug("data_copy_after_replace", dataCopy);
 
     final testData3 = {
       "surveyor": null,
@@ -206,15 +253,30 @@ void callbackDispatcher() {
         }
       ]
     };
-
-    final updateResponse = await dto.putRequest(
-        dataCopy, endpointUpdateInspection, inputData!["inspectionId"],
-        authToken: inputData['authToken']);
-
-    Debug("updateResponse", updateResponse);
 */
+      final updateResponse = await dto.putRequest(
+          dataCopy, endpointUpdateInspection, inspectionId,
+          authToken: inputData['authToken']);
+
+      ssInsp.syncStatus = "complete";
+      ssInsp.syncCurrentStatus = "inspection_update_done";
+      ssInsp.log("inspection update done successfully");
+
+      Debug("updateResponse", updateResponse);
+
+      //Sync.clearInspection(inspectionId, data: true);
+    } catch (error) {
+      ssInsp.syncCurrentStatus = "error";
+      ssInsp.log(error.toString());
+      Debug("sync_failure_error", error);
+      Future.delayed(Duration.zero, () {
+        Debug("sync_failure_error", error);
+      });
+      //return Future.value(false);
+    }
     return Future.value(true);
   });
+*/
 }
 
 //background_task: "[{'taskId': '123', 'filePath': '/path/', 'taskStatus': true},{taskId: 234, filePath: '/path/', taskStatus: true}]"
@@ -225,7 +287,7 @@ void main() async {
   await Hive.initFlutter();
   var myLocalDB = await Hive.openBox('myLocalDB');
   Debug.info('Starting services');
-  await Get.putAsync(() => StorageService().init());
+  await Get.putAsync(() => StorageService().initStorage());
   await Get.putAsync(() => AuthService().init());
   Debug.info("All services started");
   //final data = myLocalDB.get('664ae92a4c770376074bf427');
