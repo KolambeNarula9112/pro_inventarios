@@ -5,6 +5,7 @@ import 'package:fabioo/api_path.dart';
 import 'package:fabioo/clean_architecture/core/utils/bindings/string.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/generic_remote_datasource.dart';
+import 'package:fabioo/clean_architecture/core/utils/log.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/utils/sync.dart';
 import 'package:fabioo/component/popupmenu/popupmenu.dart';
@@ -451,11 +452,10 @@ class _InProgressState extends State<InProgress> {
                                   children: [
                                     InkWell(
                                       onTap: () {
-                                        StorageService().initStorage().then(
-                                            (value) => print(
-                                                StorageService.get().gl(
-                                                    Constants
-                                                        .currentInspectionId)));
+                                        print(Constants.currentInspectionId);
+
+                                        Log.rl(Constants.currentInspectionId)
+                                            .then((value) => print(value));
                                         // Get.putAsync(() => StorageService()
                                         //         .initStorage()
                                         //         .then((value) {

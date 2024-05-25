@@ -4,6 +4,7 @@ import 'package:fabioo/api_path.dart';
 import 'package:fabioo/clean_architecture/core/utils/bindings/app_binding.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/generic_remote_datasource.dart';
+import 'package:fabioo/clean_architecture/core/utils/log.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/utils/sync.dart';
 import 'package:fabioo/routes.dart';
@@ -61,10 +62,12 @@ void callbackDispatcher() {
     // print(storeObj.syncStatus);
     // print(storeObj.syncCurrentStatus);
     // print(storeObj.getLog);
-    await Get.putAsync(() => StorageService().initStorage());
-    StorageService.get().pl(id, "log1");
-    StorageService.get().pl(id, "log2");
-    print(StorageService.get().gl(id));
+    //await Get.putAsync(() => Log().init());
+    print(id);
+    await Log.wl(id, "log1");
+    await Log.wl(id, "log2");
+    //Log.get().pl(id, "log2");
+    print(await Log.rl(id));
 
     return Future.value(true);
   });
