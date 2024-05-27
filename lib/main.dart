@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:workmanager/workmanager.dart';
 import 'model/login.dart';
 import 'package:deepcopy/deepcopy.dart';
@@ -51,6 +52,28 @@ const testData = {
 
 @pragma('vm:entry-point')
 void callbackDispatcher() {
+  /*
+  Workmanager().executeTask((task, inputData) async {
+    try {
+      String inspectionId = inputData!['inspectionId'];
+      Debug.info("beforeRegister");
+      Hive.registerAdapter(UserAdapter());
+      Debug.info("beforeInit");
+      await Hive.initFlutter();
+      Debug.info("initFlutter");
+      final box = await Hive.openBox('myLocalDB');
+      Debug("hive_box", inspectionId);
+      Debug.info("openBox");
+      await box.delete(inspectionId);
+      await Sync.clearInspection(inspectionId);
+      return Future.value(true);
+    } catch (error) {
+      Debug.info(error.toString());
+      return Future.value(true);
+    }
+  });
+*/
+
   Workmanager().executeTask((task, inputData) async {
     // Your background task logic goes here
     Debug.info("Background task is running");
@@ -130,7 +153,15 @@ void callbackDispatcher() {
 
       Debug("updateResponse", updateResponse);
 
-      Sync.clearInspection(inspectionId, data: true);
+      // Debug.info("beforeRegister");
+      // Hive.registerAdapter(UserAdapter());
+      // Debug.info("beforeInit");
+      // await Hive.initFlutter();
+      // Debug.info("initFlutter");
+      // final box = await Hive.openBox('myLocalDB');
+      // Debug.info("openBox");
+      // await box.delete(inspectionId);
+      // await Sync.clearInspection(inspectionId);
     } catch (error) {
       Log.ws(inspectionId, "error");
       Log.wcs(inspectionId, "sync_failure");
@@ -151,6 +182,7 @@ void main() async {
   Hive.registerAdapter(UserAdapter());
   await Hive.initFlutter();
   var myLocalDB = await Hive.openBox('myLocalDB');
+  Debug("hive_box", myLocalDB);
   Debug.info('Starting services');
   await Get.putAsync(() => StorageService().initStorage());
   await Get.putAsync(() => AuthService().init());

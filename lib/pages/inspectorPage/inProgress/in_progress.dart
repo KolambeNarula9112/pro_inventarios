@@ -58,6 +58,7 @@ class _InProgressState extends State<InProgress> {
         itemCount: controller.getInspections()!.length,
         itemBuilder: (context, index) {
           final progressItem = controller.getInspections()![index];
+
           return Padding(
             padding: EdgeInsets.only(
               left: 0.088 * screenWidth,
@@ -540,7 +541,7 @@ class _InProgressState extends State<InProgress> {
                                                   .isNotEmpty) {
                                                 /**************************/
                                                 // Log.reset(Constants
-                                                //         .currentInspectionId);
+                                                //     .currentInspectionId);
                                                 // Sync.clearInspection(
                                                 //     Constants
                                                 //         .currentInspectionId,
@@ -552,55 +553,66 @@ class _InProgressState extends State<InProgress> {
                                                 //   Debug("media_directory_path",
                                                 //       inspectionDirPath);
                                                 // });
+                                                // Debug.info(
+                                                //     "data cleared successfully");
                                                 // return;
                                                 /**************************/
-                                                // String syncStatus =
-                                                //     ssInsp.syncStatus ?? '';
-                                                // if (syncStatus !=
-                                                //     'sync_inprocess') {
-                                                Sync.createFolderInAppDocDir(
-                                                        Constants
-                                                            .currentInspectionId)
-                                                    .then((inspectionDirPath) {
-                                                  Debug("media_directory_path",
-                                                      inspectionDirPath);
-                                                  /* clear inspection data and media files from local */
-                                                  // Sync.clearInspection(
-                                                  //     Constants
-                                                  //         .currentInspectionId,
-                                                  //     data: true);
+                                                Log.rs(Constants
+                                                        .currentInspectionId)
+                                                    .then((syncStatus) {
+                                                  if (syncStatus !=
+                                                          'sync_inprocess' &&
+                                                      syncStatus != 'error') {
+                                                    Sync.createFolderInAppDocDir(
+                                                            Constants
+                                                                .currentInspectionId)
+                                                        .then(
+                                                            (inspectionDirPath) {
+                                                      Debug(
+                                                          "media_directory_path",
+                                                          inspectionDirPath);
+                                                      /* clear inspection data and media files from local */
+                                                      // Sync.clearInspection(
+                                                      //     Constants
+                                                      //         .currentInspectionId,
+                                                      //     data: true);
 
-                                                  Workmanager()
-                                                      .registerOneOffTask(
-                                                          Constants
-                                                              .currentInspectionId, // task id
-                                                          Constants
-                                                              .currentInspectionId, // task name
-                                                          inputData: {
-                                                        'authToken': authService
-                                                            .authToken.value,
-                                                        'inspectionId': Constants
-                                                            .currentInspectionId,
-                                                        'inspectionData':
-                                                            jsonEncode(Constants
-                                                                .myLocalDB
-                                                                .get(Constants
-                                                                    .currentInspectionId))
-                                                      }).onError((error,
-                                                              stackTrace) =>
-                                                          Debug(
-                                                              "work_manager_error",
-                                                              [
-                                                                error,
-                                                                stackTrace
-                                                              ]));
+                                                      Workmanager()
+                                                          .registerOneOffTask(
+                                                              Constants
+                                                                  .currentInspectionId, // task id
+                                                              Constants
+                                                                  .currentInspectionId, // task name
+                                                              inputData: {
+                                                            'authToken':
+                                                                authService
+                                                                    .authToken
+                                                                    .value,
+                                                            'inspectionId':
+                                                                Constants
+                                                                    .currentInspectionId,
+                                                            'inspectionData':
+                                                                jsonEncode(Constants
+                                                                    .myLocalDB
+                                                                    .get(Constants
+                                                                        .currentInspectionId))
+                                                          }).onError((error,
+                                                                  stackTrace) =>
+                                                              Debug(
+                                                                  "work_manager_error",
+                                                                  [
+                                                                    error,
+                                                                    stackTrace
+                                                                  ]));
+                                                    });
+                                                  } else {
+                                                    Get.dialog(
+                                                        const AlertDialog(
+                                                      title: Text(
+                                                          "Sync in-progress"),
+                                                    ));
+                                                  }
                                                 });
-                                                // } else {
-                                                //   Get.dialog(const AlertDialog(
-                                                //     title: Text(
-                                                //         "Sync in-progress"),
-                                                //   ));
-                                                // }
                                               } else {
                                                 Get.dialog(const AlertDialog(
                                                   title: Text(
@@ -729,6 +741,7 @@ class _InProgressState extends State<InProgress> {
                                         // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
                                         controller.setCurrentInspection(
                                             progressItem.sId);
+
                                         Get.to(EditScreen());
                                       },
                                       child: Container(

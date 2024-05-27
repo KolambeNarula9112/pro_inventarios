@@ -127,7 +127,7 @@ class Sync {
       final Directory appDir = await getApplicationDocumentsDirectory();
       final Directory mediaDir = Directory('${appDir.path}/$directoryName');
       if (data) {
-        Constants.myLocalDB.delete(directoryName);
+        await Constants.myLocalDB.delete(directoryName);
       }
       return await mediaDir.delete(recursive: true);
     } catch (error) {
