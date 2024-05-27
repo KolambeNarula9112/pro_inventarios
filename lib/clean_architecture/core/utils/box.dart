@@ -1,11 +1,15 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class Hive {
+class Box {
   static SharedPreferences? prefs;
 
   static Future<SharedPreferences?> openBox(String boxName) async {
     prefs = await SharedPreferences.getInstance();
+    return prefs;
+  }
+
+  static SharedPreferences? box() {
     return prefs;
   }
 
