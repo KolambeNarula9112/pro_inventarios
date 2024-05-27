@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:deepcopy/deepcopy.dart';
 import 'package:fabioo/api_path.dart';
 import 'package:fabioo/clean_architecture/core/utils/bindings/string.dart';
+import 'package:fabioo/clean_architecture/core/utils/case.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/generic_remote_datasource.dart';
 import 'package:fabioo/clean_architecture/core/utils/log.dart';
@@ -45,6 +46,14 @@ class _InProgressState extends State<InProgress> {
   void dispose() {
     loadTimers.map((e) => e?.cancel()).toList();
     super.dispose();
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    final testCase = Hand.box();
+    Debug("hive_box", testCase.get("dhfkjh"));
+    super.initState();
   }
 
   @override
