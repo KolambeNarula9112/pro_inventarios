@@ -34,6 +34,14 @@ class Log {
     return read(key, _Keys.syncLog);
   }
 
+  static Future<bool> reset(String key) async {
+    SharedPreferences box = await SharedPreferences.getInstance();
+
+    await box.remove('$key$underscore${_Keys.syncStatus}');
+    await box.remove('$key$underscore${_Keys.syncCurrentStatus}');
+    return await box.remove('$key$underscore${_Keys.syncLog}');
+  }
+
   static Future<bool> write(String key, String type, String value) async {
     SharedPreferences box = await SharedPreferences.getInstance();
     //await box.clear();
