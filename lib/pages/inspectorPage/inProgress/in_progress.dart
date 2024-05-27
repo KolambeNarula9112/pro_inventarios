@@ -40,6 +40,13 @@ class _InProgressState extends State<InProgress> {
 
   bool syncStatus = false;
   List<String> syncButtonPress = [];
+  List<Timer?> loadTimers = [];
+  @override
+  void dispose() {
+    loadTimers.map((e) => e?.cancel()).toList();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -602,7 +609,7 @@ class _InProgressState extends State<InProgress> {
                                                                     .get(Constants
                                                                         .currentInspectionId))
                                                           }).then((value) {
-                                                        Timer(
+                                                        Timer t = Timer(
                                                             const Duration(
                                                                 seconds: 5),
                                                             () {
@@ -612,6 +619,7 @@ class _InProgressState extends State<InProgress> {
                                                                     .currentInspectionId);
                                                           });
                                                         });
+                                                        loadTimers.add(t);
                                                       }).onError((error,
                                                               stackTrace) {
                                                         Debug(
