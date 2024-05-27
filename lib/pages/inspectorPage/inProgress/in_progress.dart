@@ -452,57 +452,37 @@ class _InProgressState extends State<InProgress> {
                                   children: [
                                     InkWell(
                                       onTap: () {
-                                        print(Constants.currentInspectionId);
-
-                                        Log.rl(Constants.currentInspectionId)
-                                            .then((value) => print(value));
-                                        // Get.putAsync(() => StorageService()
-                                        //         .initStorage()
-                                        //         .then((value) {
-                                        // print(StorageService.get().gl(
-                                        //     Constants
-                                        //         .currentInspectionId));
-                                        // }));
-                                        //     .then((value) {
-                                        //   print(StorageService.get().gl(
-                                        //       Constants.currentInspectionId));
-                                        // });
-
-                                        return;
+                                        // print(Constants.currentInspectionId);
+                                        // Log.rl(Constants.currentInspectionId)
+                                        //     .then((value) => print(value));
+                                        //return;
                                         Constants.currentInspectionId =
                                             progressItem.sId ?? '';
                                         if (Constants
                                             .currentInspectionId.isNotEmpty) {
-                                          StorageService syncStatusObj =
-                                              StorageService();
-                                          syncStatusObj
-                                              .initInspection(
-                                                  Constants.currentInspectionId)
-                                              .then((value) {
-                                            print(
-                                                Constants.currentInspectionId);
-                                            print(value.syncStatus);
-                                            print(value.syncCurrentStatus);
-                                            print(StorageService.get().gl(
-                                                Constants.currentInspectionId));
+                                          Log.rl(Constants.currentInspectionId)
+                                              .then((log) {
+                                            String syncLog = log ?? '';
+
+                                            if (syncLog.isNotEmpty) {
+                                              // Get.defaultDialog(
+                                              //     title: syncStatus
+                                              //         .replaceAll('_', ' ')
+                                              //         .toTitleCase(),
+                                              //     content: Text(syncLog));
+                                              Get.dialog(AlertDialog(
+                                                title: Text(
+                                                  syncLog,
+                                                  style: const TextStyle(
+                                                      fontSize: 14),
+                                                ),
+                                              ));
+                                            } else {
+                                              Get.dialog(const AlertDialog(
+                                                title: Text("No Sync Running"),
+                                              ));
+                                            }
                                           });
-
-                                          String syncStatus =
-                                              syncStatusObj.syncStatus ?? '';
-                                          if (syncStatus.isNotEmpty) {
-                                            String syncLog =
-                                                syncStatusObj.getLog ?? '';
-
-                                            Get.defaultDialog(
-                                                title: syncStatus
-                                                    .replaceAll('_', ' ')
-                                                    .toTitleCase(),
-                                                content: Text(syncLog));
-                                          } else {
-                                            Get.dialog(const AlertDialog(
-                                              title: Text("No Sync Running"),
-                                            ));
-                                          }
                                         }
                                       },
                                       child: Container(
@@ -553,43 +533,14 @@ class _InProgressState extends State<InProgress> {
                                                             AppColors.primary)))
                                         : InkWell(
                                             onTap: () {
-                                              // StorageService obj1 =
-                                              //     StorageService();
-                                              // obj1.initInspection('insp1');
-                                              // obj1.resetLog();
-                                              // obj1.log("log1");
-
-                                              // StorageService obj2 =
-                                              //     StorageService();
-                                              // obj2.initInspection('insp2');
-                                              // obj2.resetLog();
-                                              // obj2.log("log2");
-
-                                              // Debug.info(obj1.getLog ?? '');
-                                              // Debug.info(obj2.getLog ?? '');
-
-                                              // const desPath =
-                                              //     '/data/user/0/com.example.fabioo/app_flutter/664ae92a4c770376074bf427/test_file.jpg';
-                                              // File sourceFile = File(
-                                              //     '/data/user/0/com.example.fabioo/cache/CAP2355727958435646232.jpg');
-                                              // sourceFile.rename(desPath);
-                                              //print(destinationFile.path);
-
-                                              // print(Constants.myLocalDB.get(
-                                              //     Constants
-                                              //         .currentInspectionId));
-                                              // return;
                                               Constants.currentInspectionId =
                                                   progressItem.sId ?? '';
 
                                               if (Constants.currentInspectionId
                                                   .isNotEmpty) {
-                                                StorageService ssInsp =
-                                                    StorageService();
-                                                ssInsp.initInspection(Constants
-                                                    .currentInspectionId);
                                                 /**************************/
-                                                // ssInsp.reset();
+                                                // Log.reset(Constants
+                                                //         .currentInspectionId);
                                                 // Sync.clearInspection(
                                                 //     Constants
                                                 //         .currentInspectionId,
@@ -603,8 +554,8 @@ class _InProgressState extends State<InProgress> {
                                                 // });
                                                 // return;
                                                 /**************************/
-                                                String syncStatus =
-                                                    ssInsp.syncStatus ?? '';
+                                                // String syncStatus =
+                                                //     ssInsp.syncStatus ?? '';
                                                 // if (syncStatus !=
                                                 //     'sync_inprocess') {
                                                 Sync.createFolderInAppDocDir(
@@ -621,8 +572,10 @@ class _InProgressState extends State<InProgress> {
 
                                                   Workmanager()
                                                       .registerOneOffTask(
-                                                          "proInventariosSync4", // task id
-                                                          "proInventariosSync4", // task name
+                                                          Constants
+                                                              .currentInspectionId, // task id
+                                                          Constants
+                                                              .currentInspectionId, // task name
                                                           inputData: {
                                                         'authToken': authService
                                                             .authToken.value,
@@ -654,132 +607,6 @@ class _InProgressState extends State<InProgress> {
                                                       "Inspection id not found"),
                                                 ));
                                               }
-
-                                              // const cachePath =
-                                              //     "/data/user/0/com.example.fabioo/cache/CAP2355727958435646232.jpg";
-                                              // moveFileToUploadDirectory(
-                                              //     cachePath, "test_file.jpg");
-                                              // return;
-                                              // print(
-                                              //     StorageService.get().getLog);
-                                              // return;
-
-                                              // http.Client client =
-                                              //     http.Client();
-                                              // final dto =
-                                              //     GenericRemoteDatasourceImplementation(
-                                              //         client: client);
-                                              // const endpointUploadFile =
-                                              //     '${Constants.proInventariosBaseAPI}${APIPath.uploadInspectionMedia}';
-                                              // dto.createRequestMultipart<
-                                              //     MediaUploadModel>({
-                                              //   'file':
-                                              //       "/data/user/0/com.example.fabioo/cache/CAP4464606031746846142.jpg"
-                                              // }, endpointUploadFile).then(
-                                              //     (value) {
-                                              //   Debug("file_upload_response",
-                                              //       value);
-                                              //   // Map<String, dynamic> data = {
-                                              //   //   inputData['inspectionFieldKey']: inputData['inspectionFieldValue']
-                                              //   // };
-                                              // }).onError((error, stackTrace) {
-                                              //   Debug("upload_error",
-                                              //       [error, stackTrace]);
-                                              // });
-
-                                              // datakeys = [];
-                                              // dataCopy = nestedJson.deepcopy();
-                                              // recursiveTraverse(dataCopy);
-                                              // Debug("after_key_replace",
-                                              //     jsonEncode(dataCopy));
-                                              // recursiveTraverse(dataCopy,
-                                              //     type: "replaceUrl");
-                                              // Debug("back_back",
-                                              //     jsonEncode(dataCopy));
-                                              // recursiveTraverse(dataCopy);
-                                              // Debug.info(jsonEncode(dataCopy));
-                                              // recursiveTraverse(dataCopy);
-                                              // Debug.info(jsonEncode(dataCopy));
-
-                                              //Debug("data_keys", datakeys);
-
-                                              final List<Map<String, String>>
-                                                  test = [
-                                                {
-                                                  'bcbe03b0-5afe-1fe6-8981-9932c2573503':
-                                                      '/data/user/0/com.example.fabioo/cache/CAP2259082323676972051.jpg'
-                                                },
-                                                {
-                                                  'be286920-5afe-1fe6-8981-9932c2573503':
-                                                      '/data/user/0/com.example.fabioo/cache/CAP5809068874201212762.jpg'
-                                                },
-                                                {
-                                                  'bf100a00-5afe-1fe6-8981-9932c2573503':
-                                                      '/data/user/0/com.example.fabioo/cache/CAP2259082323676972053.jpg'
-                                                },
-                                                {
-                                                  'bf7cd590-5afe-1fe6-8981-9932c2573503':
-                                                      '/data/user/0/com.example.fabioo/cache/CAP5809068874201212764.jpg'
-                                                }
-                                              ];
-                                              // print(test[0][
-                                              //     'bcbe03b0-5afe-1fe6-8981-9932c2573503']);
-                                              // setState(() {
-                                              //   syncStatus = true;
-                                              // });
-                                              // List<Future<dynamic>> loadTask = [
-                                              //   Workmanager()
-                                              //       .registerOneOffTask(
-                                              //           "task1Id", "task1Name",
-                                              //           inputData: {
-                                              //         'inspectionId':
-                                              //             '664ae92a4c770376074bf427',
-                                              //         'inspectionFieldKey':
-                                              //             'dependencyphotos',
-                                              //         // 'inspectionFieldValue':
-                                              //         //     '',
-                                              //         'isList': true,
-                                              //         'file':
-                                              //             '/data/user/0/com.example.fabioo/cache/CAP5809068874201212769.jpg'
-                                              //       }),
-                                              //   Workmanager()
-                                              //       .registerOneOffTask(
-                                              //           "task2Id", "task2Name",
-                                              //           inputData: {
-                                              //         'inspectionId':
-                                              //             '664ae92a4c770376074bf427',
-                                              //         'inspectionFieldKey':
-                                              //             'dependencyphotos',
-                                              //         // 'inspectionFieldValue':
-                                              //         //     '',
-                                              //         'isList': true,
-                                              //         'file':
-                                              //             '/data/user/0/com.example.fabioo/cache/CAP5809068874201212769.jpg'
-                                              //       })
-                                              // ];
-                                              // int total = loadTask.length;
-                                              // int completed = 0;
-                                              // Future.wait([
-                                              //   for (var future in loadTask)
-                                              //     future.whenComplete(() {
-                                              //       completed++;
-                                              //       Debug(
-                                              //           "data_loading_progress",
-                                              //           [completed, total]);
-                                              //       //progress(completed, total);
-                                              //     })
-                                              // ]).then((value) {
-                                              //   setState(() {
-                                              //     syncStatus = false;
-                                              //   });
-                                              //   Get.defaultDialog(
-                                              //       title: "Sync In-progress",
-                                              //       middleText: "");
-                                              //   Debug("sync_response", value);
-                                              // }).onError((error, stackTrace) {
-                                              //   Debug("sync_response",
-                                              //       [error, stackTrace]);
-                                              // });
                                             },
                                             child: Container(
                                               width: MediaQuery.of(context)

@@ -52,48 +52,22 @@ const testData = {
 @pragma('vm:entry-point')
 void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
-    // StorageService ssInsp = StorageService();
-    String id = '664ae92a4c770376074bf427';
-    // final storeObj = await ssInsp.initInspection(inspectionId);
-    // storeObj.reset();
-    // storeObj.syncStatus = "sync_inprocess";
-    // storeObj.syncCurrentStatus = "sync_inprocess";
-    // storeObj.log("sync started successfully");
-    // print(storeObj.syncStatus);
-    // print(storeObj.syncCurrentStatus);
-    // print(storeObj.getLog);
-    //await Get.putAsync(() => Log().init());
-    print(id);
-    await Log.wl(id, "log1");
-    await Log.wl(id, "log2");
-    //Log.get().pl(id, "log2");
-    print(await Log.rl(id));
-
-    return Future.value(true);
-  });
-/*
-  Workmanager().executeTask((task, inputData) async {
     // Your background task logic goes here
     Debug.info("Background task is running");
 
-    // StorageService ssInsp = StorageService();
-    // ssInsp.initInspection(inputData!['inspectionId']);
-    // Debug.info(ssInsp.syncStatus ?? '');
-    // Debug.info(ssInsp.syncCurrentStatus ?? '');
-    // Debug.info(ssInsp.getLog ?? '');
     String inspectionId = inputData!['inspectionId'];
-    StorageService ssInsp = StorageService();
+
     try {
-      ssInsp.initInspection(inspectionId);
-      ssInsp.reset();
-      ssInsp.syncStatus = "sync_inprocess";
-      ssInsp.syncCurrentStatus = "sync_inprocess";
-      ssInsp.log("sync started successfully1");
+      await Log.reset(inspectionId);
+      await Log.ws(inspectionId, "sync_inprocess");
+      await Log.wcs(inspectionId, "sync_inprocess");
+      await Log.wl(inspectionId, "sync started successfully");
+
       Debug("inspectionId", inspectionId);
       if (inputData['inspectionData'] == 'null') {
-        ssInsp.syncStatus = "complete";
-        ssInsp.syncCurrentStatus = "inspection_data_empty";
-        ssInsp.log("no inspection data found");
+        await Log.ws(inspectionId, "complete");
+        await Log.wcs(inspectionId, "inspection_data_empty");
+        await Log.wl(inspectionId, "no inspection data found");
         Debug.info("no inspection data found");
         return Future.value(true);
       }
@@ -104,33 +78,15 @@ void callbackDispatcher() {
       Map<dynamic, dynamic> inspectionData =
           jsonDecode(inputData['inspectionData']);
       Sync syncObj = Sync();
-      ssInsp.syncCurrentStatus = "path_replace_started";
-      ssInsp.log("path replace started successfully");
+
+      await Log.wcs(inspectionId, "path_replace_started");
+      await Log.wl(inspectionId, "path replace started successfully");
       Map<dynamic, dynamic> dataCopy = inspectionData.deepcopy();
       syncObj.recursiveTraverse(dataCopy);
-      ssInsp.syncCurrentStatus = "path_replace_done";
-      ssInsp.log("path replace done successfully");
+      await Log.wcs(inspectionId, "path_replace_done");
+      await Log.wl(inspectionId, "path replace done successfully");
       Debug("data_keys", syncObj.pathDataKeys);
       Debug("data_copy", dataCopy);
-      // } catch (error) {
-      //   ssInsp.syncCurrentStatus = "error";
-      //   ssInsp.log(error.toString());
-      //   Debug("sync_failure_error", error);
-      // }
-
-      //syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
-      //Debug("data_copy_after_replace", dataCopy);
-
-      // Debug.info("beforeRegister");
-      // Hive.registerAdapter(UserAdapter());
-      // Debug.info("beforeInit");
-      // await Hive.initFlutter();
-      // Debug.info("initFlutter");
-      // final myLocalDB = await Hive.openBox('myLocalDB');
-      // Debug.info("openBox");
-      // final data = myLocalDB.get('664ae92a4c770376074bf427');
-      // debugPrint("material 12 ${data['dependencyphotos']}");
-      // Debug.info("dataFetched");
 
       http.Client client = http.Client();
       final dto = GenericRemoteDatasourceImplementation(client: client);
@@ -139,138 +95,46 @@ void callbackDispatcher() {
       const endpointUpdateInspection =
           '${Constants.proInventariosBaseAPI}${APIPath.updateInspections}';
 
-      //List<String> mediaPath = data['dependencyphotos'];
-
-      //try {
-
-      final testData2 = [
-        {
-          "media-id-62be9d20-1c32-1fe7-9bde-75a007f69e9f":
-              '/data/user/0/com.example.fabioo/cache/CAP4464606031746846142.jpg'
-        },
-        {
-          "media-id-659d2c00-1c32-1fe7-9bde-75a007f69e9f":
-              '/data/user/0/com.example.fabioo/cache/CAP5107202838084564066.jpg'
-        }
-      ];
-
-      //List<Map<String, String>> newDataKeys = [];
-      ssInsp.syncCurrentStatus = "file_upload_started";
-      ssInsp.log("file upload started successfully");
+      Log.wcs(inspectionId, "file_upload_started");
+      Log.wl(inspectionId, "file upload started successfully");
 
       await Future.wait(syncObj.pathDataKeys.map((e) async {
-        // Debug("loop_element", e[e.keys.first]);
-
         final response = await dto.createRequestMultipart<MediaUploadModel>(
             {'file': e[e.keys.first]!}, endpointUploadFile);
         syncObj.urlDataKeys.add({e.keys.first: response.url});
         Debug("file_upload_response", response.url);
-
-        // .then((value) {
-        //   Debug("file_upload_response", value);
-        //   // Map<String, dynamic> data = {
-        //   //   inputData['inspectionFieldKey']: inputData['inspectionFieldValue']
-        //   // };
-        // }).onError((error, stackTrace) {
-        //   Debug("upload_error", [error, stackTrace]);
-        // });
-
-        //dto.putRequest(data, endpoint, id)
       }).toList());
-      //   Debug("newDataKeys", newDataKeys);
-      // } catch (e) {
-      //   Debug("file_uplaod_error", e);
-      // } finally {
-      //   Debug.info("file_uplaod_final");
-      // }
-      ssInsp.syncCurrentStatus = "file_upload_successfull";
-      ssInsp.log("file upload done successfully");
-      // print(StorageService.get().syncCurrentStatus);
-      //print(StorageService.get().getLog);
 
-      ssInsp.syncCurrentStatus = "url_replace_started";
-      ssInsp.log("url replace started successfully");
+      Log.wcs(inspectionId, "file_upload_successfull");
+      Log.wl(inspectionId, "file upload done successfully");
+
+      Log.wcs(inspectionId, "url_replace_started");
+      Log.wl(inspectionId, "url replace started successfully");
 
       syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
 
-      ssInsp.syncCurrentStatus = "path_replace_done";
-      ssInsp.log("path replace done successfully");
+      Log.wcs(inspectionId, "url_replace_done");
+      Log.wl(inspectionId, "url replace done successfully");
 
-      ssInsp.syncCurrentStatus = "inspection_update_started";
-      ssInsp.log("inspection update started");
+      Log.wcs(inspectionId, "inspection_update_started");
+      Log.wl(inspectionId, "inspection update started");
 
-      /*  Debug("data_copy_after_replace", dataCopy);
-
-    final testData3 = {
-      "surveyor": null,
-      "_id": null,
-      "type": null,
-      "approvalstatus": null,
-      "uniqueId": null,
-      "isdelete": null,
-      "status": null,
-      "entityId": null,
-      "basicinformation": [
-        {
-          "metertype": "Fascade",
-          "reading1": null,
-          "reading2": null,
-          "notabletoaccess": null,
-          "description": null,
-          "basic_photos": [
-            "https://fabiobucketimages.s3.eu-north-1.amazonaws.com/1716471938203_file_CAP4464606031746846142.jpg",
-            "https://fabiobucketimages.s3.eu-north-1.amazonaws.com/1716471938203_file_CAP4464606031746846142.jpg"
-          ],
-          "_id": null
-        }
-      ],
-      "dependencydescription": "test dependency",
-      "dependencyphotos": [
-        "https://fabiobucketimages.s3.eu-north-1.amazonaws.com/1716471938203_file_CAP4464606031746846142.jpg",
-        "https://fabiobucketimages.s3.eu-north-1.amazonaws.com/1716471938203_file_CAP4464606031746846142.jpg"
-      ],
-      "dependencies": [
-        {
-          "name": "test item 1",
-          "priorityorder": null,
-          "description": "test item desc",
-          "dependencies_photos": [
-            "https://fabiobucketimages.s3.eu-north-1.amazonaws.com/1716471938203_file_CAP4464606031746846142.jpg"
-          ],
-          "nonconformities": [
-            {
-              "dependencies_conformities_photos": [
-                "https://fabiobucketimages.s3.eu-north-1.amazonaws.com/1716471938203_file_CAP4464606031746846142.jpg"
-              ],
-              "description": "test non conf"
-            }
-          ],
-          "areas": [
-            {
-              "name": "test non conf item 1",
-              "condition": null,
-              "description": null,
-              "areas_photos": []
-            }
-          ]
-        }
-      ]
-    };
-*/
+      if (dataCopy['propertyId'].isEmpty) dataCopy.remove('propertyId');
       final updateResponse = await dto.putRequest(
           dataCopy, endpointUpdateInspection, inspectionId,
           authToken: inputData['authToken']);
 
-      ssInsp.syncStatus = "complete";
-      ssInsp.syncCurrentStatus = "inspection_update_done";
-      ssInsp.log("inspection update done successfully");
+      Log.ws(inspectionId, "complete");
+      Log.wcs(inspectionId, "inspection_update_done");
+      Log.wl(inspectionId, "inspection update done successfully");
 
       Debug("updateResponse", updateResponse);
 
-      //Sync.clearInspection(inspectionId, data: true);
+      Sync.clearInspection(inspectionId, data: true);
     } catch (error) {
-      ssInsp.syncCurrentStatus = "error";
-      ssInsp.log(error.toString());
+      Log.ws(inspectionId, "error");
+      Log.wcs(inspectionId, "sync_failure");
+      Log.wl(inspectionId, error.toString());
       Debug("sync_failure_error", error);
       Future.delayed(Duration.zero, () {
         Debug("sync_failure_error", error);
@@ -279,10 +143,8 @@ void callbackDispatcher() {
     }
     return Future.value(true);
   });
-*/
 }
 
-//background_task: "[{'taskId': '123', 'filePath': '/path/', 'taskStatus': true},{taskId: 234, filePath: '/path/', taskStatus: true}]"
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
