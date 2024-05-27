@@ -142,7 +142,9 @@ void callbackDispatcher() {
       Log.wcs(inspectionId, "inspection_update_started");
       Log.wl(inspectionId, "inspection update started");
 
-      if (dataCopy['propertyId'].isEmpty) dataCopy.remove('propertyId');
+      if (dataCopy['propertyId'] != null && dataCopy['propertyId'].isEmpty) {
+        dataCopy.remove('propertyId');
+      }
       final updateResponse = await dto.putRequest(
           dataCopy, endpointUpdateInspection, inspectionId,
           authToken: inputData['authToken']);

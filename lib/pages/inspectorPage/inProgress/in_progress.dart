@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:deepcopy/deepcopy.dart';
@@ -38,7 +39,7 @@ class _InProgressState extends State<InProgress> {
   final AuthService authService = Get.find();
 
   bool syncStatus = false;
-
+  List<String> syncButtonPress = [];
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -523,7 +524,7 @@ class _InProgressState extends State<InProgress> {
                                       ),
                                     ),
                                     const SizedBox(width: 10),
-                                    syncStatus
+                                    syncButtonPress.contains(progressItem.sId)
                                         ? const Center(
                                             child: SizedBox(
                                                 height: 20,
@@ -536,7 +537,10 @@ class _InProgressState extends State<InProgress> {
                                             onTap: () {
                                               Constants.currentInspectionId =
                                                   progressItem.sId ?? '';
-
+                                              setState(() {
+                                                syncButtonPress.add(Constants
+                                                    .currentInspectionId);
+                                              });
                                               if (Constants.currentInspectionId
                                                   .isNotEmpty) {
                                                 /**************************/
@@ -557,6 +561,7 @@ class _InProgressState extends State<InProgress> {
                                                 //     "data cleared successfully");
                                                 // return;
                                                 /**************************/
+
                                                 Log.rs(Constants
                                                         .currentInspectionId)
                                                     .then((syncStatus) {
@@ -596,14 +601,31 @@ class _InProgressState extends State<InProgress> {
                                                                     .myLocalDB
                                                                     .get(Constants
                                                                         .currentInspectionId))
-                                                          }).onError((error,
-                                                                  stackTrace) =>
-                                                              Debug(
-                                                                  "work_manager_error",
-                                                                  [
-                                                                    error,
-                                                                    stackTrace
-                                                                  ]));
+                                                          }).then((value) {
+                                                        Timer(
+                                                            const Duration(
+                                                                seconds: 5),
+                                                            () {
+                                                          setState(() {
+                                                            syncButtonPress
+                                                                .remove(Constants
+                                                                    .currentInspectionId);
+                                                          });
+                                                        });
+                                                      }).onError((error,
+                                                              stackTrace) {
+                                                        Debug(
+                                                            "work_manager_error",
+                                                            [
+                                                              error,
+                                                              stackTrace
+                                                            ]);
+                                                        setState(() {
+                                                          syncButtonPress
+                                                              .remove(Constants
+                                                                  .currentInspectionId);
+                                                        });
+                                                      });
                                                     });
                                                   } else {
                                                     Get.dialog(
