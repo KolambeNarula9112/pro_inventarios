@@ -33,6 +33,7 @@ class _InspectorState extends State<Inspector> {
       print("test_init");
       controller.fetchInspections();
     }
+    controller.fetchTemplate();
   }
 
   AlertDialog createTemplateDialog() {
@@ -77,7 +78,13 @@ class _InspectorState extends State<Inspector> {
                       child: const Text("Cancel", style: black14w500)),
                   const SizedBox(width: 50),
                   InkWell(
-                      onTap: () {}, child: Text("Save", style: purple14w500))
+                      onTap: () {
+                        if (templateNameController.text.isNotEmpty) {
+                          controller.createTemplate(
+                              templateNameController.text, DateTime.now());
+                        }
+                      },
+                      child: Text("Save", style: purple14w500))
                 ],
               )
             ])));

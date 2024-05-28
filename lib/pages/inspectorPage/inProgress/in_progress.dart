@@ -10,6 +10,7 @@ import 'package:fabioo/clean_architecture/core/utils/generic_remote_datasource.d
 import 'package:fabioo/clean_architecture/core/utils/log.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/utils/sync.dart';
+import 'package:fabioo/clean_architecture/features/template/data/model/template_model.dart';
 import 'package:fabioo/component/popupmenu/popupmenu.dart';
 import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
@@ -49,17 +50,27 @@ class _InProgressState extends State<InProgress> {
   }
 
   @override
-  void initState() {
-    // TODO: implement initState
-    final testCase = Hand.box();
-    Debug("hive_box", testCase.get("dhfkjh"));
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     return GetBuilder<InspectorController>(builder: (controller) {
+      if (controller.tabIndex == 2) {
+        if (controller.getTemplates == null ||
+            controller.getTemplates!.isEmpty) {
+          return const Center(
+            child: Text('No data available'),
+          );
+        }
+
+        return ListView.builder(
+            shrinkWrap: true,
+            itemCount: controller.getTemplates!.length,
+            itemBuilder: (context, index) {
+              TemplateModel template = controller.getTemplates![index];
+
+              return Text(template.name!);
+            });
+      }
+
       if (controller.inspectionModelLoading) {
         return const Center(
           child: CircularProgressIndicator(),

@@ -1,3 +1,9 @@
+import 'dart:convert';
+
+import 'package:fabioo/clean_architecture/core/utils/case.dart';
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
+import 'package:fabioo/clean_architecture/features/template/data/model/template_model.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/services/apiCalls.dart';
 import 'package:fabioo/api_path.dart';
@@ -95,15 +101,68 @@ class InspectorController extends GetxController {
     return _inspectionData?.inspection;
   }
 
+  List<TemplateModel>? templates = [];
+
   List<Inspection>? getInspections() {
     if (_tabIndex == 0) {
       return inProgressInspections;
     } else if (_tabIndex == 1) {
       return finalizedInspections;
+    } else if (_tabIndex == 2) {
+      return templates;
     } else {
       return allInspections;
     }
   }
+
+  /// *******************abhi********************
+
+  List<TemplateModel>? get getTemplates {
+    return templates;
+  }
+
+  List<TemplateModel> fetchTemplate() {
+    final caseHand = Hand.box();
+    dynamic templateListSource = caseHand.get("template_list");
+    Debug("template_list_json", templateListSource);
+    if (templateListSource != null) {
+      List<dynamic> templatesMap = jsonDecode(templateListSource);
+      List<TemplateModel> temp = [];
+      templatesMap
+          .map((e) => temp.add(TemplateModel.fromMap(
+              {'name': e['name'], 'addedAt': DateTime.parse(e['addedAt'])})))
+          .toList();
+      templates = temp;
+      return temp;
+    }
+    return ([] as List<TemplateModel>);
+  }
+
+  Future<bool> persistTemplate(DataMap map) async {
+    final caseHand = Hand.box();
+    dynamic templateListSource = caseHand.get("template_list");
+
+    List<dynamic> templates =
+        templateListSource == null ? [] : jsonDecode(templateListSource);
+
+    templates.add(map);
+    return await caseHand.put("template_list", jsonEncode(templates));
+  }
+
+  List<TemplateModel>? createTemplate(
+      String templateName, DateTime dateCreated) {
+    Map<String, dynamic> map = {'name': templateName, 'addedAt': dateCreated};
+    TemplateModel template = TemplateModel.fromMap(map);
+    map['addedAt'] = map['addedAt'].toString();
+    persistTemplate(map);
+
+    templates?.add(template);
+    Debug("template_list", templates);
+    update();
+    return templates;
+  }
+
+  /// *******************abhi********************
 
   Future<void> fetchInspections() async {
     final authService = Get.find<AuthService>();

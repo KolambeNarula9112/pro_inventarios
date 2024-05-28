@@ -22,7 +22,8 @@ class Case {
     if (str == null && defaultValue != null) {
       return defaultValue;
     } else {
-      return jsonDecode(str!);
+      if (str != null) return jsonDecode(str);
+      return null;
     }
   }
 }
