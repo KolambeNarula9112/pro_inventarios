@@ -24,7 +24,7 @@ class Inspector extends StatefulWidget {
 class _InspectorState extends State<Inspector> {
   final InspectorController controller = Get.put(InspectorController());
   final LocalStorage storage = LocalStorage('my_data');
-
+  TextEditingController templateNameController = TextEditingController();
   @override
   void initState() {
     // TODO: implement initState
@@ -35,7 +35,55 @@ class _InspectorState extends State<Inspector> {
     }
   }
 
-  AlertDialog alertDialog() {
+  AlertDialog createTemplateDialog() {
+    return AlertDialog(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(5))),
+        content: SizedBox(
+            width: 489,
+            height: 187,
+            child: Column(children: [
+              const Row(
+                children: [Text("Template", style: black17w600)],
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              TextField(
+                controller: templateNameController,
+                cursorColor: Colors.black,
+                decoration: InputDecoration(
+                  labelText: 'Name',
+                  labelStyle: black14w500,
+                  hintText: 'Enter template Name',
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+                  enabledBorder: OutlineInputBorder(
+                      borderSide:
+                          BorderSide(color: Colors.grey.withOpacity(.5))),
+                  focusedBorder: OutlineInputBorder(
+                      borderSide:
+                          BorderSide(color: Colors.grey.withOpacity(.5))),
+                ),
+                maxLines: 1,
+              ),
+              const Spacer(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  InkWell(
+                      onTap: () => Get.back(),
+                      child: const Text("Cancel", style: black14w500)),
+                  const SizedBox(width: 50),
+                  InkWell(
+                      onTap: () {}, child: Text("Save", style: purple14w500))
+                ],
+              )
+            ])));
+  }
+
+  AlertDialog chooseOptionDialog() {
     return AlertDialog(
       backgroundColor: Colors.white,
       surfaceTintColor: Colors.transparent,
@@ -76,7 +124,10 @@ class _InspectorState extends State<Inspector> {
                       child: Image.asset(
                           width: 70 * 1.3, "assets/inspection_button.png")),
                   InkWell(
-                      onTap: () {},
+                      onTap: () {
+                        Get.back();
+                        Get.dialog(createTemplateDialog());
+                      },
                       child: Image.asset(
                           width: 70 * 1.3, "assets/template_button.png"))
                 ],
@@ -190,7 +241,7 @@ class _InspectorState extends State<Inspector> {
                 ),
                 child: InkWell(
                     onTap: () {
-                      Get.dialog(alertDialog());
+                      Get.dialog(chooseOptionDialog());
                     },
                     child: Text(
                       "Create New",

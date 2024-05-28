@@ -396,11 +396,21 @@ const TextStyle black14w500 = TextStyle(
     fontFamily: 'OpenSans',
     fontWeight: FontWeight.w500,
     fontSize: 14);
+TextStyle purple14w500 = TextStyle(
+    color: appColorPurple,
+    fontFamily: 'OpenSans',
+    fontWeight: FontWeight.w500,
+    fontSize: 14);
 const TextStyle black17w600 = TextStyle(
     color: Colors.black,
     fontFamily: 'OpenSans',
     fontWeight: FontWeight.w600,
     fontSize: 17);
+const TextStyle black18w700 = TextStyle(
+    color: Colors.black,
+    fontFamily: 'OpenSans',
+    fontWeight: FontWeight.w700,
+    fontSize: 18);
 const TextStyle black16w700 = TextStyle(
     color: Colors.black,
     fontFamily: 'OpenSans',
