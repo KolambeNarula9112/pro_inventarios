@@ -1,9 +1,14 @@
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/pages/inspectorPage/inProgress/in_progress.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/widgets/common_drawer.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
+import 'package:fabioo/widgets/text_style.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:fabioo/routes.dart';
@@ -28,6 +33,59 @@ class _InspectorState extends State<Inspector> {
       print("test_init");
       controller.fetchInspections();
     }
+  }
+
+  AlertDialog alertDialog() {
+    return AlertDialog(
+      backgroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(5))),
+      content: SizedBox(
+        width: 354,
+        height: 149,
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                InkWell(
+                    onTap: () => Get.back(),
+                    child: const Icon(size: 15, Icons.close))
+              ],
+            ),
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Choose Option",
+                  style: black17w600,
+                )
+              ],
+            ),
+            Expanded(
+                child: Center(
+                    child: SizedBox(
+              width: 210 * 1.3,
+              height: 70 * 1.3,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  InkWell(
+                      onTap: () {},
+                      child: Image.asset(
+                          width: 70 * 1.3, "assets/inspection_button.png")),
+                  InkWell(
+                      onTap: () {},
+                      child: Image.asset(
+                          width: 70 * 1.3, "assets/template_button.png"))
+                ],
+              ),
+            )))
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -130,14 +188,18 @@ class _InspectorState extends State<Inspector> {
                   borderRadius: BorderRadius.circular(5),
                   color: AppColors.primary,
                 ),
-                child: Text(
-                  "Create New",
-                  style: TextConstants.headingTextStyle4.copyWith(
-                    fontSize: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.015 * screenWidth
-                        : 0.05 * screenWidth,
-                  ),
-                ),
+                child: InkWell(
+                    onTap: () {
+                      Get.dialog(alertDialog());
+                    },
+                    child: Text(
+                      "Create New",
+                      style: TextConstants.headingTextStyle4.copyWith(
+                        fontSize: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.015 * screenWidth
+                            : 0.05 * screenWidth,
+                      ),
+                    )),
               ),
             ),
             //Notifications
