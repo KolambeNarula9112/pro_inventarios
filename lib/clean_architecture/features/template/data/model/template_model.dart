@@ -4,11 +4,11 @@ import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 
 class TemplateModel extends Inspection {
-  final String id;
+  final String? id;
   final String? name;
   final DateTime? addedAt;
 
-  TemplateModel({required this.id, required this.name, required this.addedAt});
+  TemplateModel({this.id, this.name, this.addedAt});
 
   TemplateModel.fromMap(DataMap map)
       : this(

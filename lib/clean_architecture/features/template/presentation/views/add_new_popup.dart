@@ -1,0 +1,92 @@
+import 'dart:convert';
+import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
+import 'package:fabioo/theme/color.dart';
+import 'package:fabioo/utility/constants.dart';
+import 'package:fabioo/widgets/screen_navigation.dart';
+import 'package:fabioo/widgets/show_snackbar.dart';
+import 'package:flutter/material.dart';
+
+class MyPopupContent extends StatelessWidget {
+  final String title;
+  final Function initializeItemsCallback;
+
+  const MyPopupContent(
+      {Key? key, required this.title, required this.initializeItemsCallback})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final textController = TextEditingController();
+
+    return AlertDialog(
+      scrollable: true,
+      title: const Text(
+        "Add New",
+        style: TextStyle(
+          fontSize: 16,
+        ),
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextFormField(
+            controller: textController,
+            cursorColor: Colors.black,
+            decoration: const InputDecoration(
+              contentPadding: EdgeInsets.symmetric(horizontal: 14),
+              enabledBorder: OutlineInputBorder(),
+              focusedBorder: OutlineInputBorder(),
+            ),
+            maxLines: 1,
+          ),
+          const SizedBox(height: 10),
+          GestureDetector(
+            onTap: () {
+              // onAdd(textController.text);
+              bool found = false;
+              for (var item in DependenciesTypes().items) {
+                if (item.cardName?.toLowerCase() ==
+                        textController.text.toLowerCase() &&
+                    item.primaryName == title &&
+                    item.inspectionId == Constants.currentTemplateId) {
+                  found = true;
+                }
+              }
+              if (!found) {
+                var json = {
+                  "inspectionId": Constants.currentTemplateId,
+                  "primaryName": title,
+                  "cardName": textController.text,
+                  "count": 0
+                };
+                DependenciesTypes().items.add(DependenciesItems.fromJson(json));
+                Constants.myLocalDB.put(
+                    'dependenciesType', jsonEncode(DependenciesTypes().items));
+                initializeItemsCallback();
+                popScreen(context);
+              } else {
+                if (textController.text.isEmpty) {
+                  showSnackbar(context, 'Dependency name can not be empty!');
+                } else {
+                  showSnackbar(
+                      context, 'Dependency of same name already exists!');
+                }
+                popScreen(context);
+              }
+            },
+            child: Container(
+              width: 234,
+              height: 32,
+              color: AppColors.primary,
+              child: const Center(
+                child: Text(
+                  "Add",
+                ),
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}

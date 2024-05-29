@@ -44,7 +44,7 @@ PopupMenuItem buildPopupMenuItem(
     child: InkWell(
       onTap: () {
         callback(title);
-        Get.back();
+       
       },
       child: Column(
         children: [

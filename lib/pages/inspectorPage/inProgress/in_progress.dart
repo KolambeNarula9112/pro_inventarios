@@ -29,6 +29,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 import 'package:workmanager/workmanager.dart';
 import 'package:http/http.dart' as http;
+import 'package:fabioo/clean_architecture/features/template/presentation/views/dependencies.dart'
+    as dep;
 
 class InProgress extends StatefulWidget {
   const InProgress({super.key});
@@ -126,10 +128,20 @@ class _InProgressState extends State<InProgress> {
                             child: GestureDetector(
                               onTap: () {
                                 showPopupMenuTemplate(context, (String type) {
+                                  Get.back();
                                   switch (type) {
                                     case 'Delete':
-                                      controller.deleteTemplate(template.id);
+                                      controller.deleteTemplate(template.id!);
+
                                       break;
+                                    case 'Edit':
+                                      Debug.info("Edit");
+                                      Constants.template = TemplateModel(
+                                          id: template.id,
+                                          name: template.name,
+                                          addedAt: template.addedAt);
+                                      Get.to(() =>
+                                          dep.Dependencies(template: template));
                                     default:
                                   }
                                 });
@@ -439,6 +451,7 @@ class _InProgressState extends State<InProgress> {
                                       onTap: () {
                                         controller.setCurrentInspection(
                                             progressItem.sId);
+
                                         Get.to(EditScreen());
                                         // Get.toNamed(
                                         //     RoutesClass.editscreen);
@@ -905,7 +918,7 @@ class _InProgressState extends State<InProgress> {
                                         // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
                                         controller.setCurrentInspection(
                                             progressItem.sId);
-
+                                        Debug.info("edit_screen");
                                         Get.to(EditScreen());
                                       },
                                       child: Container(
