@@ -8,6 +8,6 @@ class AppBinding extends Bindings {
   }
 
   void injectService() {
-    Get.put(ConnectivityService());
+    //Get.put(ConnectivityService());
   }
 }

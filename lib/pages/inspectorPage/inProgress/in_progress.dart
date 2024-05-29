@@ -11,6 +11,7 @@ import 'package:fabioo/clean_architecture/core/utils/log.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/utils/sync.dart';
 import 'package:fabioo/clean_architecture/features/template/data/model/template_model.dart';
+import 'package:fabioo/component/popupmenu/popup_menu_template.dart';
 import 'package:fabioo/component/popupmenu/popupmenu.dart';
 import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
@@ -67,7 +68,210 @@ class _InProgressState extends State<InProgress> {
             itemBuilder: (context, index) {
               TemplateModel template = controller.getTemplates![index];
 
-              return Text(template.name!);
+              return Padding(
+                padding: EdgeInsets.only(
+                  left: 0.088 * screenWidth,
+                  top: 0.01 * screenWidth,
+                  right: 0.078 * screenWidth,
+                  bottom: 0.01 * screenWidth,
+                ),
+                child: Container(
+                  width: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.83 * screenWidth
+                      : 0.05 * screenWidth,
+                  height: (MediaQuery.of(context).size.shortestSide < 600)
+                      ? 0.12 * screenWidth
+                      : 0.2 * screenWidth,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(5),
+                    border: Border.all(
+                      color: AppColors.searchfield,
+                    ),
+                    color: AppColors.container,
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Padding(
+                                padding: EdgeInsets.only(
+                                  left: 0.01 * screenWidth,
+                                  top: 0.01 * screenWidth,
+                                ),
+                                child: Text(
+                                  // "${progressItem?.propertyId?.sId}",
+                                  "dummy text",
+                                  style:
+                                      TextConstants.headingTextStyle4.copyWith(
+                                    fontSize: MediaQuery.of(context)
+                                                .size
+                                                .shortestSide <
+                                            600
+                                        ? 0.014 * screenWidth
+                                        : 0.05 * screenWidth,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(
+                              left: 0.419 * screenWidth,
+                              right: 0.01 * screenWidth,
+                              top: 0.005 * screenWidth,
+                            ),
+                            child: GestureDetector(
+                              onTap: () {
+                                showPopupMenuTemplate(
+                                    context,
+                                    (String type) =>
+                                        Debug.info('$type ${template.id}'));
+                              },
+                              child: const Icon(
+                                Icons.more_vert,
+                                size: 20,
+                              ),
+                            ),
+
+                            //   ),
+                            // ),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.only(
+                              left: 0.025 * screenWidth,
+                              top: 0.01 * screenWidth,
+                            ),
+                            child: Image.asset(
+                              'assets/calendartick.png',
+                              width: 17,
+                              height: 17,
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(
+                              left: 0.01 * screenWidth,
+                              top: 0.01 * screenWidth,
+                            ),
+                            child: Text(
+                              'dummy text 2',
+                              style:
+                                  TextConstants.subheadingTextStyle1.copyWith(
+                                fontSize:
+                                    MediaQuery.of(context).size.shortestSide <
+                                            600
+                                        ? 0.014 * screenWidth
+                                        : 0.05 * screenWidth,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            flex: 5,
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                left: 0.025 * screenWidth,
+                                top: 0.001 * screenWidth,
+                              ),
+                              child: Row(
+                                children: [
+                                  Image.asset(
+                                    'assets/location.png',
+                                    width: 17,
+                                    height: 17,
+                                  ),
+                                  const SizedBox(
+                                    width: 10,
+                                  ),
+                                  RichText(
+                                    text: TextSpan(
+                                      children: [
+                                        TextSpan(
+                                            text: "dummy text 3 \n",
+                                            style: TextConstants
+                                                .headingTextStyle1
+                                                .copyWith(
+                                              fontSize: MediaQuery.of(context)
+                                                          .size
+                                                          .shortestSide <
+                                                      600
+                                                  ? 0.014 * screenWidth
+                                                  : 0.05 * screenWidth,
+                                            )),
+                                        TextSpan(
+                                            text: "dummy text 4 ",
+                                            style: TextConstants
+                                                .headingTextStyle1
+                                                .copyWith(
+                                              fontSize: MediaQuery.of(context)
+                                                          .size
+                                                          .shortestSide <
+                                                      600
+                                                  ? 0.014 * screenWidth
+                                                  : 0.05 * screenWidth,
+                                            )),
+                                        WidgetSpan(
+                                          child: Container(width: 10),
+                                        ),
+                                        TextSpan(
+                                            text: "View to Map",
+                                            style: TextConstants
+                                                .subheadingTextStyle3
+                                                .copyWith(
+                                              fontSize: MediaQuery.of(context)
+                                                          .size
+                                                          .shortestSide <
+                                                      600
+                                                  ? 0.01 * screenWidth
+                                                  : 0.05 * screenWidth,
+                                              color: AppColors.primary,
+                                            )),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            flex: 4,
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                right: 0.01 * screenWidth,
+                                top: 0.01 * screenWidth,
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  if (true)
+                                    Row(
+                                      children: [Text("fkgdjfgk")],
+                                    ),
+                                  if (true) // Widgets for odd indices
+                                    Row(
+                                      children: [Text("fkgdjfgk_jfghudfh")],
+                                    )
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              );
             });
       }
 

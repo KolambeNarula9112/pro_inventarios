@@ -13,6 +13,8 @@ class Case {
     return this;
   }
 
+  Future<bool> del(String key) async => await prefs.remove(key);
+
   Future<bool> put(String key, dynamic value) async {
     return await prefs.setString(key, jsonEncode(value));
   }

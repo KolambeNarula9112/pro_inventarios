@@ -11,6 +11,7 @@ import 'package:fabioo/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:uuid/uuid.dart';
 
 class InspectorController extends GetxController {
   // TextEditController
@@ -121,6 +122,27 @@ class InspectorController extends GetxController {
     return templates;
   }
 
+  Future<bool> deleteAllTemplate() {
+    final caseHand = Hand.box();
+    return caseHand.del("template_list");
+  }
+
+  Future<bool> deleteTemplate(String templateId) async {
+    final caseHand = Hand.box();
+    dynamic templateListSource = caseHand.get("template_list");
+    if (templateListSource != null) {
+      if (templateListSource is List && templateListSource.length == 1) {
+        update();
+        return deleteAllTemplate();
+      }
+      List<dynamic> templatesMap = jsonDecode(templateListSource);
+      templatesMap.removeWhere((item) => item['name'] == templateId);
+      update();
+      return await caseHand.put("template_list", jsonEncode(templatesMap));
+    }
+    return false;
+  }
+
   List<TemplateModel> fetchTemplate() {
     final caseHand = Hand.box();
     dynamic templateListSource = caseHand.get("template_list");
@@ -129,8 +151,11 @@ class InspectorController extends GetxController {
       List<dynamic> templatesMap = jsonDecode(templateListSource);
       List<TemplateModel> temp = [];
       templatesMap
-          .map((e) => temp.add(TemplateModel.fromMap(
-              {'name': e['name'], 'addedAt': DateTime.parse(e['addedAt'])})))
+          .map((e) => temp.add(TemplateModel.fromMap({
+                'id': e['id'],
+                'name': e['name'],
+                'addedAt': DateTime.parse(e['addedAt'])
+              })))
           .toList();
       templates = temp;
       return temp;
@@ -151,7 +176,11 @@ class InspectorController extends GetxController {
 
   List<TemplateModel>? createTemplate(
       String templateName, DateTime dateCreated) {
-    Map<String, dynamic> map = {'name': templateName, 'addedAt': dateCreated};
+    Map<String, dynamic> map = {
+      'id': const Uuid().v1(),
+      'name': templateName,
+      'addedAt': dateCreated
+    };
     TemplateModel template = TemplateModel.fromMap(map);
     map['addedAt'] = map['addedAt'].toString();
     persistTemplate(map);
@@ -163,6 +192,8 @@ class InspectorController extends GetxController {
   }
 
   /// *******************abhi********************
+  ///
+  ///
 
   Future<void> fetchInspections() async {
     final authService = Get.find<AuthService>();
