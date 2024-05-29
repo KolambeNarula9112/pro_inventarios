@@ -136,10 +136,25 @@ class _InProgressState extends State<InProgress> {
                                       break;
                                     case 'Edit':
                                       Debug.info("Edit");
-                                      Constants.template = TemplateModel(
-                                          id: template.id,
-                                          name: template.name,
-                                          addedAt: template.addedAt);
+                                      Constants.currentTemplateId =
+                                          template.id!;
+                                      if (Constants.myLocalDB.keys
+                                          .contains(template.id!)) {
+                                        Constants.inspection =
+                                            TemplateModel.fromJson(Constants
+                                                .myLocalDB
+                                                .get(template.id!));
+                                      }
+                                      DependenciesTypes().items = [];
+                                      if (Constants.myLocalDB.containsKey(
+                                          'dependenciesTypeTemplate')) {
+                                        for (var item in jsonDecode(
+                                            (Constants.myLocalDB.get(
+                                                'dependenciesTypeTemplate')))) {
+                                          DependenciesTypes().items.add(
+                                              DependenciesItems.fromJson(item));
+                                        }
+                                      }
                                       Get.to(() =>
                                           dep.Dependencies(template: template));
                                     default:
