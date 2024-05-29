@@ -124,6 +124,7 @@ class InspectorController extends GetxController {
 
   Future<bool> deleteAllTemplate() {
     final caseHand = Hand.box();
+    templates = [];
     return caseHand.del("template_list");
   }
 
@@ -136,7 +137,8 @@ class InspectorController extends GetxController {
         return deleteAllTemplate();
       }
       List<dynamic> templatesMap = jsonDecode(templateListSource);
-      templatesMap.removeWhere((item) => item['name'] == templateId);
+      templatesMap.removeWhere((item) => item['id'] == templateId);
+      templates?.removeWhere((element) => element.id == templateId);
       update();
       return await caseHand.put("template_list", jsonEncode(templatesMap));
     }

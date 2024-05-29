@@ -80,7 +80,7 @@ class _InProgressState extends State<InProgress> {
                       ? 0.83 * screenWidth
                       : 0.05 * screenWidth,
                   height: (MediaQuery.of(context).size.shortestSide < 600)
-                      ? 0.12 * screenWidth
+                      ? 0.09 * screenWidth
                       : 0.2 * screenWidth,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(5),
@@ -103,7 +103,7 @@ class _InProgressState extends State<InProgress> {
                                 ),
                                 child: Text(
                                   // "${progressItem?.propertyId?.sId}",
-                                  "dummy text",
+                                  template.name!,
                                   style:
                                       TextConstants.headingTextStyle4.copyWith(
                                     fontSize: MediaQuery.of(context)
@@ -125,10 +125,14 @@ class _InProgressState extends State<InProgress> {
                             ),
                             child: GestureDetector(
                               onTap: () {
-                                showPopupMenuTemplate(
-                                    context,
-                                    (String type) =>
-                                        Debug.info('$type ${template.id}'));
+                                showPopupMenuTemplate(context, (String type) {
+                                  switch (type) {
+                                    case 'Delete':
+                                      controller.deleteTemplate(template.id);
+                                      break;
+                                    default:
+                                  }
+                                });
                               },
                               child: const Icon(
                                 Icons.more_vert,
@@ -160,7 +164,8 @@ class _InProgressState extends State<InProgress> {
                               top: 0.01 * screenWidth,
                             ),
                             child: Text(
-                              'dummy text 2',
+                              DateFormat('dd, MMM, yyyy')
+                                  .format(template.addedAt!),
                               style:
                                   TextConstants.subheadingTextStyle1.copyWith(
                                 fontSize:
@@ -168,101 +173,6 @@ class _InProgressState extends State<InProgress> {
                                             600
                                         ? 0.014 * screenWidth
                                         : 0.05 * screenWidth,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            flex: 5,
-                            child: Padding(
-                              padding: EdgeInsets.only(
-                                left: 0.025 * screenWidth,
-                                top: 0.001 * screenWidth,
-                              ),
-                              child: Row(
-                                children: [
-                                  Image.asset(
-                                    'assets/location.png',
-                                    width: 17,
-                                    height: 17,
-                                  ),
-                                  const SizedBox(
-                                    width: 10,
-                                  ),
-                                  RichText(
-                                    text: TextSpan(
-                                      children: [
-                                        TextSpan(
-                                            text: "dummy text 3 \n",
-                                            style: TextConstants
-                                                .headingTextStyle1
-                                                .copyWith(
-                                              fontSize: MediaQuery.of(context)
-                                                          .size
-                                                          .shortestSide <
-                                                      600
-                                                  ? 0.014 * screenWidth
-                                                  : 0.05 * screenWidth,
-                                            )),
-                                        TextSpan(
-                                            text: "dummy text 4 ",
-                                            style: TextConstants
-                                                .headingTextStyle1
-                                                .copyWith(
-                                              fontSize: MediaQuery.of(context)
-                                                          .size
-                                                          .shortestSide <
-                                                      600
-                                                  ? 0.014 * screenWidth
-                                                  : 0.05 * screenWidth,
-                                            )),
-                                        WidgetSpan(
-                                          child: Container(width: 10),
-                                        ),
-                                        TextSpan(
-                                            text: "View to Map",
-                                            style: TextConstants
-                                                .subheadingTextStyle3
-                                                .copyWith(
-                                              fontSize: MediaQuery.of(context)
-                                                          .size
-                                                          .shortestSide <
-                                                      600
-                                                  ? 0.01 * screenWidth
-                                                  : 0.05 * screenWidth,
-                                              color: AppColors.primary,
-                                            )),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            flex: 4,
-                            child: Padding(
-                              padding: EdgeInsets.only(
-                                right: 0.01 * screenWidth,
-                                top: 0.01 * screenWidth,
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  if (true)
-                                    Row(
-                                      children: [Text("fkgdjfgk")],
-                                    ),
-                                  if (true) // Widgets for odd indices
-                                    Row(
-                                      children: [Text("fkgdjfgk_jfghudfh")],
-                                    )
-                                ],
                               ),
                             ),
                           ),

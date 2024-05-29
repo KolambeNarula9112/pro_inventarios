@@ -29,6 +29,8 @@ void showPopupMenuTemplate(BuildContext context, Function callback) async {
     ),
     items: [
       buildPopupMenuItem(
+          'Edit', Icons.exit_to_app, Options.delete.index, callback),
+      buildPopupMenuItem(
           'Delete', Icons.exit_to_app, Options.delete.index, callback),
     ],
   );
