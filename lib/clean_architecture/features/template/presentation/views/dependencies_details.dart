@@ -2,12 +2,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:fabioo/clean_architecture/features/template/presentation/views/add_new.dart';
+import 'package:fabioo/clean_architecture/features/template/presentation/views/areas_detail.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 
-import 'package:fabioo/pages/tabPages/dependencies/areas.dart' as areas;
 import 'package:fabioo/pages/tabPages/view_gallery.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
@@ -686,7 +686,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                           onTap: () {
                             nextScreen(
                                 context,
-                                areas.Areas(
+                                AreasDetail(
                                     dependencyCurrentIndex: currentIndex,
                                     areaCurrentIndex: i));
                           },
