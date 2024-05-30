@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
 import 'package:fabioo/model/dependenciesModel/characteristics_model.dart';
@@ -51,6 +52,9 @@ class _AreasState extends State<AreasDetail> with TickerProviderStateMixin {
     areaCurrentIndex = widget.areaCurrentIndex;
     initializeAreaCondition();
     initializeControllers();
+    characteristics = Constants.template.dependencies?[dependencyCurrentIndex]
+            .areas?[areaCurrentIndex].characteristics ??
+        [];
   }
 
   initializeAreaCondition() {
@@ -108,7 +112,7 @@ class _AreasState extends State<AreasDetail> with TickerProviderStateMixin {
                       padding: EdgeInsets.only(left: 30),
                       child: Center(
                         child: Text(
-                          'Items',
+                          'Areas',
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 16,
@@ -236,20 +240,20 @@ class _AreasState extends State<AreasDetail> with TickerProviderStateMixin {
                       unselectedLabelStyle: const TextStyle(
                           fontSize: 15, fontWeight: FontWeight.w400),
                       tabs: [
-                        const Tab(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            // mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.camera_alt,
-                                size: 25,
-                              ),
-                              SizedBox(width: 5),
-                              Text('Camera'),
-                            ],
-                          ),
-                        ),
+                        // const Tab(
+                        //   child: Row(
+                        //     mainAxisAlignment: MainAxisAlignment.center,
+                        //     // mainAxisSize: MainAxisSize.min,
+                        //     children: [
+                        //       Icon(
+                        //         Icons.camera_alt,
+                        //         size: 25,
+                        //       ),
+                        //       SizedBox(width: 5),
+                        //       Text('Camera'),
+                        //     ],
+                        //   ),
+                        // ),
                         Tab(
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -268,24 +272,24 @@ class _AreasState extends State<AreasDetail> with TickerProviderStateMixin {
                             ],
                           ),
                         ),
-                        Tab(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              tabIndex == 2
-                                  ? Image.asset(
-                                      "assets/non_conformities_selected.png",
-                                      scale: 2.2,
-                                    )
-                                  : Image.asset(
-                                      "assets/non_conformities_unselected.png",
-                                      scale: 2.2,
-                                    ),
-                              const SizedBox(width: 5),
-                              const Text('Non-Conformities'),
-                            ],
-                          ),
-                        ),
+                        // Tab(
+                        //   child: Row(
+                        //     mainAxisAlignment: MainAxisAlignment.center,
+                        //     children: [
+                        //       tabIndex == 2
+                        //           ? Image.asset(
+                        //               "assets/non_conformities_selected.png",
+                        //               scale: 2.2,
+                        //             )
+                        //           : Image.asset(
+                        //               "assets/non_conformities_unselected.png",
+                        //               scale: 2.2,
+                        //             ),
+                        //       const SizedBox(width: 5),
+                        //       const Text('Non-Conformities'),
+                        //     ],
+                        //   ),
+                        // ),
                       ],
                     ),
                     Flexible(
@@ -298,82 +302,86 @@ class _AreasState extends State<AreasDetail> with TickerProviderStateMixin {
                         child: TabBarView(
                           controller: tabController,
                           children: [
-                            SingleChildScrollView(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Description',
-                                    style: TextConstants.headingTextStyle1
-                                        .copyWith(
-                                      fontSize: 0.015 * screenWidth,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 10),
-                                  TextFormField(
-                                    controller: cameraDescriptionController,
-                                    cursorColor: Colors.black,
-                                    minLines: 4,
-                                    maxLines: 4,
-                                    onChanged: (val) {
-                                      Constants
-                                          .template
-                                          .dependencies?[dependencyCurrentIndex]
-                                          .areas?[areaCurrentIndex]
-                                          .description = val;
-                                      Constants.myLocalDB.put(
-                                          Constants.currentTemplateId,
-                                          Constants.template.toJson());
-                                    },
-                                    decoration: InputDecoration(
-                                      hintText: 'Write Description',
-                                      hintStyle: TextStyle(
-                                        fontSize: 0.015 * screenWidth,
-                                        fontWeight: FontWeight.w400,
-                                        color: Colors.black.withOpacity(0.3),
-                                      ),
-                                      contentPadding:
-                                          const EdgeInsets.symmetric(
-                                              horizontal: 10),
-                                      enabledBorder: OutlineInputBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(5),
-                                          borderSide: const BorderSide(
-                                              width: 0.5,
-                                              color: Color.fromRGBO(
-                                                  166, 166, 166, 1))),
-                                      focusedBorder: OutlineInputBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(5),
-                                          borderSide: const BorderSide(
-                                              width: 0.5,
-                                              color: Color.fromRGBO(
-                                                  166, 166, 166, 1))),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 10),
-                                  SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    child: Row(
-                                      children: <Widget>[
-                                        CameraModule(
-                                          tabName: 'AreaCamera',
-                                          dependencyCurrentIndex:
-                                              dependencyCurrentIndex,
-                                          areaCurrentIndex: areaCurrentIndex,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(height: 20),
-                                ],
-                              ),
-                            ),
+                            // SingleChildScrollView(
+                            //   child: Column(
+                            //     crossAxisAlignment: CrossAxisAlignment.start,
+                            //     children: [
+                            //       Text(
+                            //         'Description',
+                            //         style: TextConstants.headingTextStyle1
+                            //             .copyWith(
+                            //           fontSize: 0.015 * screenWidth,
+                            //         ),
+                            //       ),
+                            //       const SizedBox(height: 10),
+                            //       TextFormField(
+                            //         controller: cameraDescriptionController,
+                            //         cursorColor: Colors.black,
+                            //         minLines: 4,
+                            //         maxLines: 4,
+                            //         onChanged: (val) {
+                            //           Constants
+                            //               .template
+                            //               .dependencies?[dependencyCurrentIndex]
+                            //               .areas?[areaCurrentIndex]
+                            //               .description = val;
+                            //           Constants.myLocalDB.put(
+                            //               Constants.currentTemplateId,
+                            //               Constants.template.toJson());
+                            //         },
+                            //         decoration: InputDecoration(
+                            //           hintText: 'Write Description',
+                            //           hintStyle: TextStyle(
+                            //             fontSize: 0.015 * screenWidth,
+                            //             fontWeight: FontWeight.w400,
+                            //             color: Colors.black.withOpacity(0.3),
+                            //           ),
+                            //           contentPadding:
+                            //               const EdgeInsets.symmetric(
+                            //                   horizontal: 10),
+                            //           enabledBorder: OutlineInputBorder(
+                            //               borderRadius:
+                            //                   BorderRadius.circular(5),
+                            //               borderSide: const BorderSide(
+                            //                   width: 0.5,
+                            //                   color: Color.fromRGBO(
+                            //                       166, 166, 166, 1))),
+                            //           focusedBorder: OutlineInputBorder(
+                            //               borderRadius:
+                            //                   BorderRadius.circular(5),
+                            //               borderSide: const BorderSide(
+                            //                   width: 0.5,
+                            //                   color: Color.fromRGBO(
+                            //                       166, 166, 166, 1))),
+                            //         ),
+                            //       ),
+                            //       const SizedBox(height: 10),
+                            //       SingleChildScrollView(
+                            //         scrollDirection: Axis.horizontal,
+                            //         child: Row(
+                            //           children: <Widget>[
+                            //             CameraModule(
+                            //               tabName: 'AreaCamera',
+                            //               dependencyCurrentIndex:
+                            //                   dependencyCurrentIndex,
+                            //               areaCurrentIndex: areaCurrentIndex,
+                            //             ),
+                            //           ],
+                            //         ),
+                            //       ),
+                            //       const SizedBox(height: 20),
+                            //     ],
+                            //   ),
+                            // ),
+
                             Column(
                               children: [
                                 characteristics.isNotEmpty
                                     ? Flexible(
-                                        child: SizedBox(
+                                        child: Container(
+                                          // color: const Color.fromARGB(
+                                          //     37, 255, 235, 59),
+                                          width: screenHeight * 0.50,
                                           height: screenWidth * 0.22,
                                           child: ListView.builder(
                                               shrinkWrap: true,
@@ -383,13 +391,12 @@ class _AreasState extends State<AreasDetail> with TickerProviderStateMixin {
                                                       int index) {
                                                 Characteristics characteristic =
                                                     characteristics[index];
-                                                return ListTile(
-                                                    title: Text(
-                                                  characteristic.name!,
-                                                  style: const TextStyle(
-                                                      color: Colors.green,
-                                                      fontSize: 15),
-                                                ));
+                                                return Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            top: 10),
+                                                    child: Text(
+                                                        characteristic.name!));
                                               }),
                                         ),
                                       )
@@ -500,35 +507,31 @@ class _AreasState extends State<AreasDetail> with TickerProviderStateMixin {
                                                     child: GestureDetector(
                                                       onTap: () {
                                                         setState(() {
-                                                          characteristics.add(
+                                                          Characteristics
+                                                              newCharacteristic =
                                                               Characteristics
                                                                   .fromJson({
                                                             'name':
                                                                 nameController
                                                                     .text
-                                                          }));
+                                                          });
+                                                          characteristics.add(
+                                                              newCharacteristic);
+                                                          Constants
+                                                                  .template
+                                                                  .dependencies?[
+                                                                      dependencyCurrentIndex]
+                                                                  .areas?[
+                                                                      areaCurrentIndex]
+                                                                  .characteristics =
+                                                              characteristics;
+
+                                                          Constants.myLocalDB.put(
+                                                              Constants
+                                                                  .currentTemplateId,
+                                                              Constants.template
+                                                                  .toJson());
                                                         });
-                                                        // CharacteristicsModel()
-                                                        //     .characteristics
-                                                        //     .add(
-                                                        //         CharacteristicsItem
-                                                        //             .fromJson({
-                                                        //       'characteristicsName':
-                                                        //           nameController
-                                                        //               .text,
-                                                        //       'inspectionId':
-                                                        //           Constants
-                                                        //               .currentInspectionId,
-                                                        //       'dependencyName':
-                                                        //           dependencyName,
-                                                        //       'areaName':
-                                                        //           areaName,
-                                                        //       'characteristicsDetails':
-                                                        //           []
-                                                        //     }));
-                                                        // setState(() {});
-                                                        // debugPrint(
-                                                        //     'characteristics ${jsonEncode(CharacteristicsModel().characteristics)}');
 
                                                         popScreen(context);
                                                       },
@@ -562,321 +565,322 @@ class _AreasState extends State<AreasDetail> with TickerProviderStateMixin {
                                 const SizedBox(height: 10)
                               ],
                             ),
-                            Stack(
-                              children: [
-                                SingleChildScrollView(
-                                  child: Column(
-                                    children: [
-                                      if ((Constants
-                                                  .template
-                                                  .dependencies?[
-                                                      dependencyCurrentIndex]
-                                                  .areas?[areaCurrentIndex]
-                                                  .nonConformities ??
-                                              [])
-                                          .isEmpty)
-                                        Center(
-                                          child: Text(
-                                            'No Data Available',
-                                            style: TextConstants
-                                                .headingTextStyle1
-                                                .copyWith(
-                                                    fontSize: 34,
-                                                    color: const Color.fromRGBO(
-                                                        35, 35, 35, 0.2)),
-                                          ),
-                                        )
-                                      else
-                                        for (NonConformities item in Constants
-                                            .template
-                                            .dependencies![
-                                                dependencyCurrentIndex]
-                                            .areas![areaCurrentIndex]
-                                            .nonConformities!)
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                bottom: 10),
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                  color: const Color.fromRGBO(
-                                                      166, 166, 166, 0.1),
-                                                  border: Border.all(
-                                                      color:
-                                                          Colors.transparent)),
-                                              padding: const EdgeInsets.all(5),
-                                              child: Row(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  if ((item.dependenciesConformitiesPhotos ??
-                                                          [])
-                                                      .isNotEmpty)
-                                                    Row(
-                                                      children: [
-                                                        SizedBox(
-                                                          width: 70,
-                                                          height: 70,
-                                                          child: item
-                                                                  .dependenciesConformitiesPhotos![
-                                                                      0]
-                                                                  .endsWith(
-                                                                      '.mp4')
-                                                              ? GestureDetector(
-                                                                  onTap: () {
-                                                                    Navigator
-                                                                        .push(
-                                                                      context,
-                                                                      MaterialPageRoute(
-                                                                        builder:
-                                                                            (context) =>
-                                                                                VideoPlayerWidget(
-                                                                          videoPath:
-                                                                              item.dependenciesConformitiesPhotos![0],
-                                                                        ),
-                                                                      ),
-                                                                    );
-                                                                  },
-                                                                  child: Stack(
-                                                                    children: [
-                                                                      VideoPlayerWidget(
-                                                                        videoPath:
-                                                                            item.dependenciesConformitiesPhotos![0],
-                                                                        aspectRatio:
-                                                                            1.0,
-                                                                      ),
-                                                                      const Center(
-                                                                        child:
-                                                                            Icon(
-                                                                          Icons
-                                                                              .play_arrow,
-                                                                          size:
-                                                                              50,
-                                                                          color:
-                                                                              Colors.white,
-                                                                        ),
-                                                                      ),
-                                                                    ],
-                                                                  ),
-                                                                )
-                                                              : GestureDetector(
-                                                                  onTap: () {
-                                                                    Navigator
-                                                                        .push(
-                                                                      context,
-                                                                      MaterialPageRoute(
-                                                                        builder:
-                                                                            (context) =>
-                                                                                ImagePreview(
-                                                                          imagePath:
-                                                                              item.dependenciesConformitiesPhotos![0],
-                                                                        ),
-                                                                      ),
-                                                                    );
-                                                                  },
-                                                                  child: Image
-                                                                      .file(
-                                                                    File(item
-                                                                        .dependenciesConformitiesPhotos![0]),
-                                                                    fit: BoxFit
-                                                                        .cover,
-                                                                  ),
-                                                                ),
-                                                        ),
-                                                        const SizedBox(
-                                                            width: 5),
-                                                      ],
-                                                    ),
-                                                  if ((item.dependenciesConformitiesPhotos ??
-                                                              [])
-                                                          .length ==
-                                                      2)
-                                                    SizedBox(
-                                                      width: 70,
-                                                      height: 70,
-                                                      child: item
-                                                              .dependenciesConformitiesPhotos![
-                                                                  1]
-                                                              .endsWith('.mp4')
-                                                          ? GestureDetector(
-                                                              onTap: () {
-                                                                Navigator.push(
-                                                                  context,
-                                                                  MaterialPageRoute(
-                                                                    builder:
-                                                                        (context) =>
-                                                                            VideoPlayerWidget(
-                                                                      videoPath:
-                                                                          item.dependenciesConformitiesPhotos![
-                                                                              1],
-                                                                    ),
-                                                                  ),
-                                                                );
-                                                              },
-                                                              child: Stack(
-                                                                children: [
-                                                                  VideoPlayerWidget(
-                                                                    videoPath:
-                                                                        item.dependenciesConformitiesPhotos![
-                                                                            1],
-                                                                    aspectRatio:
-                                                                        1.0,
-                                                                  ),
-                                                                  const Center(
-                                                                    child: Icon(
-                                                                      Icons
-                                                                          .play_arrow,
-                                                                      size: 50,
-                                                                      color: Colors
-                                                                          .white,
-                                                                    ),
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                            )
-                                                          : GestureDetector(
-                                                              onTap: () {
-                                                                Navigator.push(
-                                                                  context,
-                                                                  MaterialPageRoute(
-                                                                    builder:
-                                                                        (context) =>
-                                                                            ImagePreview(
-                                                                      imagePath:
-                                                                          item.dependenciesConformitiesPhotos![
-                                                                              1],
-                                                                    ),
-                                                                  ),
-                                                                );
-                                                              },
-                                                              child: Image.file(
-                                                                File(item
-                                                                    .dependenciesConformitiesPhotos![1]),
-                                                                fit: BoxFit
-                                                                    .cover,
-                                                              ),
-                                                            ),
-                                                    )
-                                                  else if ((item.dependenciesConformitiesPhotos ??
-                                                              [])
-                                                          .length >
-                                                      2)
-                                                    GestureDetector(
-                                                      onTap: () {
-                                                        nextScreen(
-                                                            context,
-                                                            ViewGallery(
-                                                                galleryPaths: item
-                                                                    .dependenciesConformitiesPhotos!));
-                                                      },
-                                                      child: Stack(
-                                                        alignment:
-                                                            Alignment.center,
-                                                        children: [
-                                                          SizedBox(
-                                                            width: 70,
-                                                            height: 70,
-                                                            child: Opacity(
-                                                              opacity: 0.3,
-                                                              child: item
-                                                                      .dependenciesConformitiesPhotos![
-                                                                          1]
-                                                                      .endsWith(
-                                                                          '.mp4')
-                                                                  ? Stack(
-                                                                      children: [
-                                                                        VideoPlayerWidget(
-                                                                          videoPath:
-                                                                              item.dependenciesConformitiesPhotos![1],
-                                                                          aspectRatio:
-                                                                              1.0,
-                                                                        ),
-                                                                        const Center(
-                                                                          child:
-                                                                              Icon(
-                                                                            Icons.play_arrow,
-                                                                            size:
-                                                                                50,
-                                                                            color:
-                                                                                Colors.white,
-                                                                          ),
-                                                                        ),
-                                                                      ],
-                                                                    )
-                                                                  : Image.file(
-                                                                      File(item
-                                                                          .dependenciesConformitiesPhotos![1]),
-                                                                      fit: BoxFit
-                                                                          .cover,
-                                                                    ),
-                                                            ),
-                                                          ),
-                                                          Text(
-                                                            '+ ${(item.dependenciesConformitiesPhotos ?? []).length - 1}',
-                                                            style: setTextStyle(
-                                                                22,
-                                                                FontWeight
-                                                                    .w700),
-                                                          )
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  Flexible(
-                                                    child: Padding(
-                                                      padding: const EdgeInsets
-                                                          .symmetric(
-                                                          horizontal: 5),
-                                                      child: Text(
-                                                        item.description ?? '',
-                                                        style: setTextStyle(
-                                                            screenWidth * 0.018,
-                                                            FontWeight.w400),
-                                                        maxLines: 4,
-                                                        overflow: TextOverflow
-                                                            .ellipsis,
-                                                      ),
-                                                    ),
-                                                  )
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                    ],
-                                  ),
-                                ),
-                                Positioned(
-                                  bottom: 10,
-                                  left: 125,
-                                  right: 125,
-                                  child: MaterialButton(
-                                    onPressed: () {
-                                      showDialog(
-                                          context: context,
-                                          builder: (context) {
-                                            return AddNonConformities(
-                                              dependencyCurrentIndex:
-                                                  dependencyCurrentIndex,
-                                              areaCurrentIndex:
-                                                  areaCurrentIndex,
-                                            );
-                                          }).whenComplete(() {
-                                        setState(() {});
-                                      });
-                                    },
-                                    color: AppColors.primary,
-                                    elevation: 0,
-                                    shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(5)),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 60, vertical: 10),
-                                    child: Text(
-                                      'Add',
-                                      style: TextConstants.bodyTextStyle4
-                                          .copyWith(fontSize: 18),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
+
+                            // Stack(
+                            //   children: [
+                            //     SingleChildScrollView(
+                            //       child: Column(
+                            //         children: [
+                            //           if ((Constants
+                            //                       .template
+                            //                       .dependencies?[
+                            //                           dependencyCurrentIndex]
+                            //                       .areas?[areaCurrentIndex]
+                            //                       .nonConformities ??
+                            //                   [])
+                            //               .isEmpty)
+                            //             Center(
+                            //               child: Text(
+                            //                 'No Data Available',
+                            //                 style: TextConstants
+                            //                     .headingTextStyle1
+                            //                     .copyWith(
+                            //                         fontSize: 34,
+                            //                         color: const Color.fromRGBO(
+                            //                             35, 35, 35, 0.2)),
+                            //               ),
+                            //             )
+                            //           else
+                            //             for (NonConformities item in Constants
+                            //                 .template
+                            //                 .dependencies![
+                            //                     dependencyCurrentIndex]
+                            //                 .areas![areaCurrentIndex]
+                            //                 .nonConformities!)
+                            //               Padding(
+                            //                 padding: const EdgeInsets.only(
+                            //                     bottom: 10),
+                            //                 child: Container(
+                            //                   decoration: BoxDecoration(
+                            //                       color: const Color.fromRGBO(
+                            //                           166, 166, 166, 0.1),
+                            //                       border: Border.all(
+                            //                           color:
+                            //                               Colors.transparent)),
+                            //                   padding: const EdgeInsets.all(5),
+                            //                   child: Row(
+                            //                     crossAxisAlignment:
+                            //                         CrossAxisAlignment.start,
+                            //                     children: [
+                            //                       if ((item.dependenciesConformitiesPhotos ??
+                            //                               [])
+                            //                           .isNotEmpty)
+                            //                         Row(
+                            //                           children: [
+                            //                             SizedBox(
+                            //                               width: 70,
+                            //                               height: 70,
+                            //                               child: item
+                            //                                       .dependenciesConformitiesPhotos![
+                            //                                           0]
+                            //                                       .endsWith(
+                            //                                           '.mp4')
+                            //                                   ? GestureDetector(
+                            //                                       onTap: () {
+                            //                                         Navigator
+                            //                                             .push(
+                            //                                           context,
+                            //                                           MaterialPageRoute(
+                            //                                             builder:
+                            //                                                 (context) =>
+                            //                                                     VideoPlayerWidget(
+                            //                                               videoPath:
+                            //                                                   item.dependenciesConformitiesPhotos![0],
+                            //                                             ),
+                            //                                           ),
+                            //                                         );
+                            //                                       },
+                            //                                       child: Stack(
+                            //                                         children: [
+                            //                                           VideoPlayerWidget(
+                            //                                             videoPath:
+                            //                                                 item.dependenciesConformitiesPhotos![0],
+                            //                                             aspectRatio:
+                            //                                                 1.0,
+                            //                                           ),
+                            //                                           const Center(
+                            //                                             child:
+                            //                                                 Icon(
+                            //                                               Icons
+                            //                                                   .play_arrow,
+                            //                                               size:
+                            //                                                   50,
+                            //                                               color:
+                            //                                                   Colors.white,
+                            //                                             ),
+                            //                                           ),
+                            //                                         ],
+                            //                                       ),
+                            //                                     )
+                            //                                   : GestureDetector(
+                            //                                       onTap: () {
+                            //                                         Navigator
+                            //                                             .push(
+                            //                                           context,
+                            //                                           MaterialPageRoute(
+                            //                                             builder:
+                            //                                                 (context) =>
+                            //                                                     ImagePreview(
+                            //                                               imagePath:
+                            //                                                   item.dependenciesConformitiesPhotos![0],
+                            //                                             ),
+                            //                                           ),
+                            //                                         );
+                            //                                       },
+                            //                                       child: Image
+                            //                                           .file(
+                            //                                         File(item
+                            //                                             .dependenciesConformitiesPhotos![0]),
+                            //                                         fit: BoxFit
+                            //                                             .cover,
+                            //                                       ),
+                            //                                     ),
+                            //                             ),
+                            //                             const SizedBox(
+                            //                                 width: 5),
+                            //                           ],
+                            //                         ),
+                            //                       if ((item.dependenciesConformitiesPhotos ??
+                            //                                   [])
+                            //                               .length ==
+                            //                           2)
+                            //                         SizedBox(
+                            //                           width: 70,
+                            //                           height: 70,
+                            //                           child: item
+                            //                                   .dependenciesConformitiesPhotos![
+                            //                                       1]
+                            //                                   .endsWith('.mp4')
+                            //                               ? GestureDetector(
+                            //                                   onTap: () {
+                            //                                     Navigator.push(
+                            //                                       context,
+                            //                                       MaterialPageRoute(
+                            //                                         builder:
+                            //                                             (context) =>
+                            //                                                 VideoPlayerWidget(
+                            //                                           videoPath:
+                            //                                               item.dependenciesConformitiesPhotos![
+                            //                                                   1],
+                            //                                         ),
+                            //                                       ),
+                            //                                     );
+                            //                                   },
+                            //                                   child: Stack(
+                            //                                     children: [
+                            //                                       VideoPlayerWidget(
+                            //                                         videoPath:
+                            //                                             item.dependenciesConformitiesPhotos![
+                            //                                                 1],
+                            //                                         aspectRatio:
+                            //                                             1.0,
+                            //                                       ),
+                            //                                       const Center(
+                            //                                         child: Icon(
+                            //                                           Icons
+                            //                                               .play_arrow,
+                            //                                           size: 50,
+                            //                                           color: Colors
+                            //                                               .white,
+                            //                                         ),
+                            //                                       ),
+                            //                                     ],
+                            //                                   ),
+                            //                                 )
+                            //                               : GestureDetector(
+                            //                                   onTap: () {
+                            //                                     Navigator.push(
+                            //                                       context,
+                            //                                       MaterialPageRoute(
+                            //                                         builder:
+                            //                                             (context) =>
+                            //                                                 ImagePreview(
+                            //                                           imagePath:
+                            //                                               item.dependenciesConformitiesPhotos![
+                            //                                                   1],
+                            //                                         ),
+                            //                                       ),
+                            //                                     );
+                            //                                   },
+                            //                                   child: Image.file(
+                            //                                     File(item
+                            //                                         .dependenciesConformitiesPhotos![1]),
+                            //                                     fit: BoxFit
+                            //                                         .cover,
+                            //                                   ),
+                            //                                 ),
+                            //                         )
+                            //                       else if ((item.dependenciesConformitiesPhotos ??
+                            //                                   [])
+                            //                               .length >
+                            //                           2)
+                            //                         GestureDetector(
+                            //                           onTap: () {
+                            //                             nextScreen(
+                            //                                 context,
+                            //                                 ViewGallery(
+                            //                                     galleryPaths: item
+                            //                                         .dependenciesConformitiesPhotos!));
+                            //                           },
+                            //                           child: Stack(
+                            //                             alignment:
+                            //                                 Alignment.center,
+                            //                             children: [
+                            //                               SizedBox(
+                            //                                 width: 70,
+                            //                                 height: 70,
+                            //                                 child: Opacity(
+                            //                                   opacity: 0.3,
+                            //                                   child: item
+                            //                                           .dependenciesConformitiesPhotos![
+                            //                                               1]
+                            //                                           .endsWith(
+                            //                                               '.mp4')
+                            //                                       ? Stack(
+                            //                                           children: [
+                            //                                             VideoPlayerWidget(
+                            //                                               videoPath:
+                            //                                                   item.dependenciesConformitiesPhotos![1],
+                            //                                               aspectRatio:
+                            //                                                   1.0,
+                            //                                             ),
+                            //                                             const Center(
+                            //                                               child:
+                            //                                                   Icon(
+                            //                                                 Icons.play_arrow,
+                            //                                                 size:
+                            //                                                     50,
+                            //                                                 color:
+                            //                                                     Colors.white,
+                            //                                               ),
+                            //                                             ),
+                            //                                           ],
+                            //                                         )
+                            //                                       : Image.file(
+                            //                                           File(item
+                            //                                               .dependenciesConformitiesPhotos![1]),
+                            //                                           fit: BoxFit
+                            //                                               .cover,
+                            //                                         ),
+                            //                                 ),
+                            //                               ),
+                            //                               Text(
+                            //                                 '+ ${(item.dependenciesConformitiesPhotos ?? []).length - 1}',
+                            //                                 style: setTextStyle(
+                            //                                     22,
+                            //                                     FontWeight
+                            //                                         .w700),
+                            //                               )
+                            //                             ],
+                            //                           ),
+                            //                         ),
+                            //                       Flexible(
+                            //                         child: Padding(
+                            //                           padding: const EdgeInsets
+                            //                               .symmetric(
+                            //                               horizontal: 5),
+                            //                           child: Text(
+                            //                             item.description ?? '',
+                            //                             style: setTextStyle(
+                            //                                 screenWidth * 0.018,
+                            //                                 FontWeight.w400),
+                            //                             maxLines: 4,
+                            //                             overflow: TextOverflow
+                            //                                 .ellipsis,
+                            //                           ),
+                            //                         ),
+                            //                       )
+                            //                     ],
+                            //                   ),
+                            //                 ),
+                            //               ),
+                            //         ],
+                            //       ),
+                            //     ),
+                            //     Positioned(
+                            //       bottom: 10,
+                            //       left: 125,
+                            //       right: 125,
+                            //       child: MaterialButton(
+                            //         onPressed: () {
+                            //           showDialog(
+                            //               context: context,
+                            //               builder: (context) {
+                            //                 return AddNonConformities(
+                            //                   dependencyCurrentIndex:
+                            //                       dependencyCurrentIndex,
+                            //                   areaCurrentIndex:
+                            //                       areaCurrentIndex,
+                            //                 );
+                            //               }).whenComplete(() {
+                            //             setState(() {});
+                            //           });
+                            //         },
+                            //         color: AppColors.primary,
+                            //         elevation: 0,
+                            //         shape: RoundedRectangleBorder(
+                            //             borderRadius: BorderRadius.circular(5)),
+                            //         padding: const EdgeInsets.symmetric(
+                            //             horizontal: 60, vertical: 10),
+                            //         child: Text(
+                            //           'Add',
+                            //           style: TextConstants.bodyTextStyle4
+                            //               .copyWith(fontSize: 18),
+                            //         ),
+                            //       ),
+                            //     ),
+                            //   ],
+                            // ),
                           ],
                         ),
                       ),
@@ -885,62 +889,63 @@ class _AreasState extends State<AreasDetail> with TickerProviderStateMixin {
                 ),
               ),
             ),
-            Container(
-              color: AppColors.dependency,
-              width: 193,
-              height: 410,
-              child: ListView(
-                children: [
-                  ListTile(
-                    contentPadding: const EdgeInsetsDirectional.symmetric(
-                      horizontal: 12,
-                      vertical: -10,
-                    ),
-                    visualDensity: const VisualDensity(
-                      horizontal: 0,
-                      vertical: -4,
-                    ),
-                    title: const Padding(
-                      padding: EdgeInsets.only(left: 30),
-                      child: Center(
-                        child: Text(
-                          'House ',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ),
-                    trailing: Image.asset(
-                      "assets/navigation.png",
-                      height: 32,
-                      width: 32,
-                    ),
-                  ),
-                  Divider(
-                    color: Colors.white.withOpacity(0.5),
-                    height: 0,
-                  ),
-                  buildItems('Good'),
-                  Divider(
-                    color: Colors.white.withOpacity(0.5),
-                    height: 0,
-                  ),
-                  buildItems('Regular'),
-                  Divider(
-                    color: Colors.white.withOpacity(0.5),
-                    height: 0,
-                  ),
-                  buildItems("Bad"),
-                  Divider(
-                    color: Colors.white.withOpacity(0.5),
-                    height: 0,
-                  ),
-                ],
-              ),
-            ),
+
+            // Container(
+            //   color: AppColors.dependency,
+            //   width: 193,
+            //   height: 410,
+            //   child: ListView(
+            //     children: [
+            //       ListTile(
+            //         contentPadding: const EdgeInsetsDirectional.symmetric(
+            //           horizontal: 12,
+            //           vertical: -10,
+            //         ),
+            //         visualDensity: const VisualDensity(
+            //           horizontal: 0,
+            //           vertical: -4,
+            //         ),
+            //         title: const Padding(
+            //           padding: EdgeInsets.only(left: 30),
+            //           child: Center(
+            //             child: Text(
+            //               'House ',
+            //               style: TextStyle(
+            //                 color: Colors.white,
+            //                 fontSize: 16,
+            //                 fontWeight: FontWeight.w700,
+            //               ),
+            //             ),
+            //           ),
+            //         ),
+            //         trailing: Image.asset(
+            //           "assets/navigation.png",
+            //           height: 32,
+            //           width: 32,
+            //         ),
+            //       ),
+            //       Divider(
+            //         color: Colors.white.withOpacity(0.5),
+            //         height: 0,
+            //       ),
+            //       buildItems('Good'),
+            //       Divider(
+            //         color: Colors.white.withOpacity(0.5),
+            //         height: 0,
+            //       ),
+            //       buildItems('Regular'),
+            //       Divider(
+            //         color: Colors.white.withOpacity(0.5),
+            //         height: 0,
+            //       ),
+            //       buildItems("Bad"),
+            //       Divider(
+            //         color: Colors.white.withOpacity(0.5),
+            //         height: 0,
+            //       ),
+            //     ],
+            //   ),
+            // ),
           ],
         ),
       ),
@@ -1023,9 +1028,9 @@ class _AreasState extends State<AreasDetail> with TickerProviderStateMixin {
                     selectedItem = value; // Update the selected item
                     Constants.template.dependencies?[dependencyCurrentIndex]
                         .areas?[areaCurrentIndex].condition = value;
-                    Constants.myLocalDB.put(Constants.currentTemplateId,
-                        Constants.template.toJson());
                   });
+                  Constants.myLocalDB.put(
+                      Constants.currentTemplateId, Constants.template.toJson());
                 },
                 activeColor: radioButtonColor, // Active color when selected
               ),
