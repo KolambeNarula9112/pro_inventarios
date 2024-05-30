@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/features/template/presentation/views/add_new_popup.dart';
 import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/addnew_appbar.dart';
 import 'package:flutter/material.dart';
-import 'package:fabioo/component/popupmenu/add_new_popup.dart';
 
 class AddNew extends StatefulWidget {
   final Function callback;
@@ -127,7 +127,8 @@ class _AddNewState extends State<AddNew> {
                                         items[i].count;
                                   }
                                 }
-                                Constants.myLocalDB.put('dependenciesType',
+                                Constants.myLocalDB.put(
+                                    'dependenciesTypeTemplate',
                                     jsonEncode(DependenciesTypes().items));
                                 switch (widget.title.toLowerCase()) {
                                   case 'dependencies':
@@ -139,28 +140,32 @@ class _AddNewState extends State<AddNew> {
                                         ?.add(dependency);
                                     Constants.myLocalDB.put(
                                         Constants.currentTemplateId,
-                                        Constants.inspection.toJson());
+                                        Constants.template.toJson());
+                                    Debug("test_temp_2", [
+                                      Constants.currentTemplateId,
+                                      Constants.template.toJson()
+                                    ]);
                                     break;
                                   default:
                                     Areas area = Areas();
                                     area.name =
                                         '${items[i].cardName} ${items[i].count}';
                                     Constants
-                                        .inspection
+                                        .template
                                         .dependencies?[widget.currentIndex]
                                         .areas ??= [];
                                     (Constants
-                                        .inspection
+                                        .template
                                         .dependencies?[widget.currentIndex]
                                         .areas
                                         ?.add(area));
                                     Constants.myLocalDB.put(
                                         Constants.currentTemplateId,
-                                        Constants.inspection.toJson());
+                                        Constants.template.toJson());
                                 }
                                 Constants.myLocalDB.put(
                                     Constants.currentTemplateId,
-                                    Constants.inspection.toJson());
+                                    Constants.template.toJson());
                                 widget.callback();
                               });
                             },

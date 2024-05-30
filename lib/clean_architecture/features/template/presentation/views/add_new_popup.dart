@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/utility/constants.dart';
@@ -52,6 +53,7 @@ class MyPopupContent extends StatelessWidget {
                   found = true;
                 }
               }
+
               if (!found) {
                 var json = {
                   "inspectionId": Constants.currentTemplateId,
@@ -59,9 +61,10 @@ class MyPopupContent extends StatelessWidget {
                   "cardName": textController.text,
                   "count": 0
                 };
+
                 DependenciesTypes().items.add(DependenciesItems.fromJson(json));
-                Constants.myLocalDB.put(
-                    'dependenciesType', jsonEncode(DependenciesTypes().items));
+                Constants.myLocalDB.put('dependenciesTypeTemplate',
+                    jsonEncode(DependenciesTypes().items));
                 initializeItemsCallback();
                 popScreen(context);
               } else {

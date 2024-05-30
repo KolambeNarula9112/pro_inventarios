@@ -5,6 +5,8 @@ import 'package:fabioo/clean_architecture/core/utils/failure.dart';
 
 typedef DataMap = Map<String, dynamic>;
 
+typedef DaynamicMap = Map<dynamic, dynamic>;
+
 typedef DataMapString = Map<String, String>;
 
 typedef ResultFuture<T> = Future<Either<Failure, T>>;

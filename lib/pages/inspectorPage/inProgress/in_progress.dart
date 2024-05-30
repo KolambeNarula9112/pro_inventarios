@@ -53,6 +53,11 @@ class _InProgressState extends State<InProgress> {
   }
 
   @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     return GetBuilder<InspectorController>(builder: (controller) {
@@ -129,6 +134,14 @@ class _InProgressState extends State<InProgress> {
                               onTap: () {
                                 showPopupMenuTemplate(context, (String type) {
                                   Get.back();
+                                  // Debug("temp",
+                                  //     Constants.myLocalDB.get(template.id!));
+                                  // Constants.myLocalDB.delete(template.id!);
+                                  //return;
+                                  Debug("tempi", [
+                                    Constants.myLocalDB
+                                        .get(Constants.currentTemplateId)
+                                  ]);
                                   switch (type) {
                                     case 'Delete':
                                       controller.deleteTemplate(template.id!);
@@ -140,10 +153,16 @@ class _InProgressState extends State<InProgress> {
                                           template.id!;
                                       if (Constants.myLocalDB.keys
                                           .contains(template.id!)) {
-                                        Constants.inspection =
-                                            TemplateModel.fromJson(Constants
-                                                .myLocalDB
-                                                .get(template.id!));
+                                        dynamic temp = Constants.myLocalDB
+                                            .get(template.id!);
+
+                                        temp['id'] = template.id!;
+                                        temp['name'] = template.name!;
+                                        temp['addedAt'] = template.addedAt!;
+                                        Constants.template =
+                                            TemplateModel.fromMap(temp);
+                                        Debug("saved_template",
+                                            [temp, template.dependencies]);
                                       }
                                       DependenciesTypes().items = [];
                                       if (Constants.myLocalDB.containsKey(
@@ -155,6 +174,18 @@ class _InProgressState extends State<InProgress> {
                                               DependenciesItems.fromJson(item));
                                         }
                                       }
+                                      Debug(
+                                          "test_temp_2",
+                                          Constants.myLocalDB.get(
+                                              '7be91e60-da30-1ff8-9938-5dc43656e022'));
+                                      Debug("identifieridentifier", [
+                                        Constants.currentTemplateId,
+                                        template.id!,
+                                        Constants.template,
+                                        Constants.template.dependencies,
+                                        Constants.myLocalDB
+                                            .get('dependenciesTypeTemplate')
+                                      ]);
                                       Get.to(() =>
                                           dep.Dependencies(template: template));
                                     default:
@@ -928,6 +959,8 @@ class _InProgressState extends State<InProgress> {
                                             'material 123 ${Constants.myLocalDB.get('dependenciesType')}');
                                         debugPrint(
                                             'material 12 ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                        Debug("test_inspection",
+                                            Constants.inspection);
                                         // Constants.inspection.dependencyPhotos = [];
                                         // Constants.inspection.dependencies?[1].nonConformities?.removeAt(5);
                                         // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());

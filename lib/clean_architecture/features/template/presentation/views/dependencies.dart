@@ -1,11 +1,12 @@
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/features/template/data/model/template_model.dart';
 import 'package:fabioo/clean_architecture/features/template/presentation/views/add_new.dart';
+import 'package:fabioo/clean_architecture/features/template/presentation/views/dependencies_details.dart';
 import 'package:fabioo/clean_architecture/presentation/appbar.dart';
 import 'package:fabioo/component/popupmenu/popup_dependency.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 
-import 'package:fabioo/pages/tabpages/Dependencies/dependencies_details.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
