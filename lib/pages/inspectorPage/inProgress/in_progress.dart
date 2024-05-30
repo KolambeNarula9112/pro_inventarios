@@ -362,7 +362,20 @@ class _InProgressState extends State<InProgress> {
                         ),
                         child: GestureDetector(
                           onTap: () {
-                            showPopupMenu(context);
+                            showPopupMenu(context, (String type) {
+                              Get.back();
+                              switch (type) {
+                                case 'Assign Template':
+                                  Debug.info("assign_template");
+                                  // get all template
+                                  // show in pop up with multi select CharacteristicsAdditionalDetails
+                                  // get inspection with id
+                                  // add dependencies of template to inspection
+                                  // show success message
+                                  break;
+                                default:
+                              }
+                            });
                           },
                           child: const Icon(
                             Icons.more_vert,

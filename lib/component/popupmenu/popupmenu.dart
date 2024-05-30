@@ -11,7 +11,7 @@ enum Options {
   delete
 }
 
-void showPopupMenu(BuildContext context) async {
+void showPopupMenu(BuildContext context, Function callback) async {
   final RenderBox overlay =
       Overlay.of(context).context.findRenderObject() as RenderBox;
 
@@ -26,65 +26,48 @@ void showPopupMenu(BuildContext context) async {
       overlay.size.height * 2, // adjust this value to change vertical position
     ),
     items: [
+      buildPopupMenuItem('Copy', Icons.search, Options.copy.index, callback),
       buildPopupMenuItem(
-        'Copy',
-        Icons.search,
-        Options.copy.index,
-      ),
+          'Copy All', Icons.upload, Options.copyall.index, callback),
+      buildPopupMenuItem('Create Template', Icons.copy,
+          Options.createtemplate.index, callback),
+      buildPopupMenuItem('Assign Template', Icons.exit_to_app,
+          Options.assigntemplate.index, callback),
+      buildPopupMenuItem('See report in pdf', Icons.exit_to_app,
+          Options.seereport.index, callback),
       buildPopupMenuItem(
-        'Copy All',
-        Icons.upload,
-        Options.copyall.index,
-      ),
+          'Send', Icons.exit_to_app, Options.send.index, callback),
       buildPopupMenuItem(
-        'Create Template',
-        Icons.copy,
-        Options.createtemplate.index,
-      ),
-      buildPopupMenuItem(
-        'Assign Template',
-        Icons.exit_to_app,
-        Options.assigntemplate.index,
-      ),
-      buildPopupMenuItem(
-        'See report in pdf',
-        Icons.exit_to_app,
-        Options.seereport.index,
-      ),
-      buildPopupMenuItem(
-        'Send',
-        Icons.exit_to_app,
-        Options.send.index,
-      ),
-      buildPopupMenuItem(
-        'Delete',
-        Icons.exit_to_app,
-        Options.delete.index,
-      ),
+          'Delete', Icons.exit_to_app, Options.delete.index, callback),
     ],
   );
 }
 
 PopupMenuItem buildPopupMenuItem(
-    String title, IconData iconData, int position) {
+    String title, IconData iconData, int position, Function callback) {
   return PopupMenuItem(
     value: position,
     height: 25,
-    child: Column(
-      children: [
-        Row(
-          children: [
-            Text(
-              title,
-            ),
-          ],
-        ),
-        if (position != Options.delete.index)
-          Divider(
-            color: AppColors.text.withOpacity(0.5),
-            height: 10,
+    child: InkWell(
+      onTap: () {
+        callback(title);
+      },
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Text(
+                title,
+              ),
+            ],
           ),
-      ],
+          if (position != Options.delete.index)
+            Divider(
+              color: AppColors.text.withOpacity(0.5),
+              height: 10,
+            ),
+        ],
+      ),
     ),
   );
 }
