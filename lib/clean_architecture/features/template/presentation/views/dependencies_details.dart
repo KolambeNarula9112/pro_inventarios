@@ -179,20 +179,21 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                             )),
                         const Expanded(child: SizedBox()),
                         Text(
-                          'Photos',
+                          '',
                           style: TextConstants.bodyTextStyle4.copyWith(
                             fontSize: 0.02 * screenWidth,
                           ),
                         ),
                         const Expanded(child: SizedBox()),
-                        IconButton(
+                        /*IconButton(
                             onPressed: () {},
                             icon: Image.asset(
                               "assets/attachment.png",
                               height: 0.045 * screenHeight,
-                            ))
+                            ))*/
                       ],
                     ),
+                    /*
                     const Divider(height: 1),
                     TabBar(
                       controller: tabController,
@@ -629,6 +630,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                         ),
                       ),
                     )
+                  */
                   ],
                 ),
               ),
@@ -652,7 +654,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                       padding: EdgeInsets.only(left: 30),
                       child: Center(
                         child: Text(
-                          'Items',
+                          'Areas',
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 16,
