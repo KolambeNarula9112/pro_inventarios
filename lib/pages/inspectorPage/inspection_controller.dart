@@ -149,9 +149,10 @@ class InspectorController extends GetxController {
     final caseHand = Hand.box();
     dynamic templateListSource = caseHand.get("template_list");
     Debug("template_list_json", templateListSource);
+    List<TemplateModel> temp = [];
     if (templateListSource != null) {
       List<dynamic> templatesMap = jsonDecode(templateListSource);
-      List<TemplateModel> temp = [];
+
       templatesMap
           .map((e) => temp.add(TemplateModel.fromMap({
                 'id': e['id'],
@@ -162,7 +163,7 @@ class InspectorController extends GetxController {
       templates = temp;
       return temp;
     }
-    return ([] as List<TemplateModel>);
+    return temp;
   }
 
   Future<bool> persistTemplate(DataMap map) async {

@@ -300,7 +300,7 @@ class _InProgressState extends State<InProgress> {
                   ? 0.83 * screenWidth
                   : 0.05 * screenWidth,
               height: (MediaQuery.of(context).size.shortestSide < 600)
-                  ? 0.12 * screenWidth
+                  ? 0.13 * screenWidth
                   : 0.2 * screenWidth,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(5),
@@ -394,6 +394,31 @@ class _InProgressState extends State<InProgress> {
                             showPopupMenu(context, (String type) {
                               Get.back();
                               switch (type) {
+                                case 'Sync Log':
+                                  Constants.currentInspectionId =
+                                      progressItem.sId ?? '';
+                                  if (Constants
+                                      .currentInspectionId.isNotEmpty) {
+                                    Log.rl(Constants.currentInspectionId)
+                                        .then((log) {
+                                      String syncLog = log ?? '';
+
+                                      if (syncLog.isNotEmpty) {
+                                        Get.dialog(AlertDialog(
+                                          title: Text(
+                                            syncLog,
+                                            style:
+                                                const TextStyle(fontSize: 14),
+                                          ),
+                                        ));
+                                      } else {
+                                        Get.dialog(const AlertDialog(
+                                          title: Text("No Sync Running"),
+                                        ));
+                                      }
+                                    });
+                                  }
+                                  break;
                                 case 'Assign Template':
                                   Debug.info("assign_template");
                                   showDialog(
@@ -723,77 +748,78 @@ class _InProgressState extends State<InProgress> {
                                   'Accepted') // Widgets for odd indices
                                 Row(
                                   children: [
-                                    InkWell(
-                                      onTap: () {
-                                        // print(Constants.currentInspectionId);
-                                        // Log.rl(Constants.currentInspectionId)
-                                        //     .then((value) => print(value));
-                                        //return;
-                                        Constants.currentInspectionId =
-                                            progressItem.sId ?? '';
-                                        if (Constants
-                                            .currentInspectionId.isNotEmpty) {
-                                          Log.rl(Constants.currentInspectionId)
-                                              .then((log) {
-                                            String syncLog = log ?? '';
+                                    // InkWell(
+                                    //   onTap: () {
+                                    //     // print(Constants.currentInspectionId);
+                                    //     // Log.rl(Constants.currentInspectionId)
+                                    //     //     .then((value) => print(value));
+                                    //     //return;
+                                    //     Constants.currentInspectionId =
+                                    //         progressItem.sId ?? '';
+                                    //     if (Constants
+                                    //         .currentInspectionId.isNotEmpty) {
+                                    //       Log.rl(Constants.currentInspectionId)
+                                    //           .then((log) {
+                                    //         String syncLog = log ?? '';
 
-                                            if (syncLog.isNotEmpty) {
-                                              // Get.defaultDialog(
-                                              //     title: syncStatus
-                                              //         .replaceAll('_', ' ')
-                                              //         .toTitleCase(),
-                                              //     content: Text(syncLog));
-                                              Get.dialog(AlertDialog(
-                                                title: Text(
-                                                  syncLog,
-                                                  style: const TextStyle(
-                                                      fontSize: 14),
-                                                ),
-                                              ));
-                                            } else {
-                                              Get.dialog(const AlertDialog(
-                                                title: Text("No Sync Running"),
-                                              ));
-                                            }
-                                          });
-                                        }
-                                      },
-                                      child: Container(
-                                        width: MediaQuery.of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                600
-                                            ? 0.1 * screenWidth
-                                            : 0.05 * screenWidth,
-                                        height: (MediaQuery.of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                600)
-                                            ? 0.03 * screenWidth
-                                            : 0.2 * screenWidth,
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(5),
-                                          color: AppColors.primary
-                                              .withOpacity(0.1),
-                                        ),
-                                        child: Center(
-                                          child: Text(
-                                            "Log",
-                                            style: TextConstants
-                                                .headingTextStyle5
-                                                .copyWith(
-                                              fontSize: MediaQuery.of(context)
-                                                          .size
-                                                          .shortestSide <
-                                                      600
-                                                  ? 0.011 * screenWidth
-                                                  : 0.05 * screenWidth,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
+                                    //         if (syncLog.isNotEmpty) {
+                                    //           // Get.defaultDialog(
+                                    //           //     title: syncStatus
+                                    //           //         .replaceAll('_', ' ')
+                                    //           //         .toTitleCase(),
+                                    //           //     content: Text(syncLog));
+                                    //           Get.dialog(AlertDialog(
+                                    //             title: Text(
+                                    //               syncLog,
+                                    //               style: const TextStyle(
+                                    //                   fontSize: 14),
+                                    //             ),
+                                    //           ));
+                                    //         } else {
+                                    //           Get.dialog(const AlertDialog(
+                                    //             title: Text("No Sync Running"),
+                                    //           ));
+                                    //         }
+                                    //       });
+                                    //     }
+                                    //   },
+                                    //   child: Container(
+                                    //     width: MediaQuery.of(context)
+                                    //                 .size
+                                    //                 .shortestSide <
+                                    //             600
+                                    //         ? 0.1 * screenWidth
+                                    //         : 0.05 * screenWidth,
+                                    //     height: (MediaQuery.of(context)
+                                    //                 .size
+                                    //                 .shortestSide <
+                                    //             600)
+                                    //         ? 0.03 * screenWidth
+                                    //         : 0.2 * screenWidth,
+                                    //     decoration: BoxDecoration(
+                                    //       borderRadius:
+                                    //           BorderRadius.circular(5),
+                                    //       color: AppColors.primary
+                                    //           .withOpacity(0.1),
+                                    //     ),
+                                    //     child: Center(
+                                    //       child: Text(
+                                    //         "Log",
+                                    //         style: TextConstants
+                                    //             .headingTextStyle5
+                                    //             .copyWith(
+                                    //           fontSize: MediaQuery.of(context)
+                                    //                       .size
+                                    //                       .shortestSide <
+                                    //                   600
+                                    //               ? 0.011 * screenWidth
+                                    //               : 0.05 * screenWidth,
+                                    //         ),
+                                    //       ),
+                                    //     ),
+                                    //   ),
+                                    // ),
+
                                     const SizedBox(width: 10),
                                     syncButtonPress.contains(progressItem.sId)
                                         ? const Center(
@@ -954,51 +980,51 @@ class _InProgressState extends State<InProgress> {
                                             ),
                                           ),
                                     const SizedBox(width: 10),
-                                    // InkWell(
-                                    //   onTap: () {
-                                    //     inspectionController
-                                    //         .inspectionStatusUpdate(
-                                    //             context,
-                                    //             progressItem.sId,
-                                    //             {"status": "Finalized"});
-                                    //   },
-                                    //   child: Container(
-                                    //     width: MediaQuery.of(context)
-                                    //                 .size
-                                    //                 .shortestSide <
-                                    //             600
-                                    //         ? 0.1 * screenWidth
-                                    //         : 0.05 * screenWidth,
-                                    //     height: (MediaQuery.of(context)
-                                    //                 .size
-                                    //                 .shortestSide <
-                                    //             600)
-                                    //         ? 0.03 * screenWidth
-                                    //         : 0.2 * screenWidth,
-                                    //     decoration: BoxDecoration(
-                                    //       borderRadius:
-                                    //           BorderRadius.circular(5),
-                                    //       color: AppColors.primary
-                                    //           .withOpacity(0.1),
-                                    //     ),
-                                    //     child: Center(
-                                    //       child: Text(
-                                    //         "Finalize",
-                                    //         style: TextConstants
-                                    //             .headingTextStyle5
-                                    //             .copyWith(
-                                    //           fontSize: MediaQuery.of(context)
-                                    //                       .size
-                                    //                       .shortestSide <
-                                    //                   600
-                                    //               ? 0.011 * screenWidth
-                                    //               : 0.05 * screenWidth,
-                                    //         ),
-                                    //       ),
-                                    //     ),
-                                    //   ),
-                                    // ),
-                                    // const SizedBox(width: 10),
+                                    InkWell(
+                                      onTap: () {
+                                        inspectionController
+                                            .inspectionStatusUpdate(
+                                                context,
+                                                progressItem.sId,
+                                                {"status": "Finalized"});
+                                      },
+                                      child: Container(
+                                        width: MediaQuery.of(context)
+                                                    .size
+                                                    .shortestSide <
+                                                600
+                                            ? 0.1 * screenWidth
+                                            : 0.05 * screenWidth,
+                                        height: (MediaQuery.of(context)
+                                                    .size
+                                                    .shortestSide <
+                                                600)
+                                            ? 0.03 * screenWidth
+                                            : 0.2 * screenWidth,
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          color: AppColors.primary
+                                              .withOpacity(0.1),
+                                        ),
+                                        child: Center(
+                                          child: Text(
+                                            "Finalize",
+                                            style: TextConstants
+                                                .headingTextStyle5
+                                                .copyWith(
+                                              fontSize: MediaQuery.of(context)
+                                                          .size
+                                                          .shortestSide <
+                                                      600
+                                                  ? 0.011 * screenWidth
+                                                  : 0.05 * screenWidth,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 10),
                                     GestureDetector(
                                       onTap: () {
                                         Constants.currentInspectionId =

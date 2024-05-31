@@ -36,6 +36,8 @@ void showPopupMenu(BuildContext context, Function callback) async {
       buildPopupMenuItem('See report in pdf', Icons.exit_to_app,
           Options.seereport.index, callback),
       buildPopupMenuItem(
+          'Sync Log', Icons.exit_to_app, Options.send.index, callback),
+      buildPopupMenuItem(
           'Send', Icons.exit_to_app, Options.send.index, callback),
       buildPopupMenuItem(
           'Delete', Icons.exit_to_app, Options.delete.index, callback),
