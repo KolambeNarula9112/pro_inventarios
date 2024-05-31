@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:dartz/dartz_unsafe.dart';
 import 'package:fabioo/api_path.dart';
 import 'package:fabioo/clean_architecture/core/utils/bindings/app_binding.dart';
 import 'package:fabioo/clean_architecture/core/utils/case.dart';
@@ -9,8 +8,9 @@ import 'package:fabioo/clean_architecture/core/utils/generic_remote_datasource.d
 import 'package:fabioo/clean_architecture/core/utils/log.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/utils/sync.dart';
+import 'package:fabioo/clean_architecture/features/translation/app_translations.dart';
+import 'package:fabioo/clean_architecture/features/translation/translation_provider.dart';
 import 'package:fabioo/routes.dart';
-import 'package:fabioo/services/apiCalls.dart';
 import 'package:fabioo/services/auth_service.dart';
 import 'package:fabioo/services/storage_service.dart';
 import 'package:fabioo/utility/constants.dart';
@@ -186,20 +186,21 @@ void main() async {
   await Hive.initFlutter();
   var myLocalDB = await Hive.openBox('myLocalDB');
   await Hand.openBox('myLocalDB');
-  final testCase = Hand.box();
-  testCase!.put("dhfkjh", "jdshfsdh");
-  Debug("hive_box", testCase.get("dhfkjh"));
   Debug.info('Starting services');
   await Get.putAsync(() => StorageService().initStorage());
   await Get.putAsync(() => AuthService().init());
   Debug.info("All services started");
+  final translationProvider = TranslationProvider();
+  final translations = await translationProvider.getTranslations();
+  Debug.info("Translation Fetched");
   //final data = myLocalDB.get('664ae92a4c770376074bf427');
   //debugPrint('material__ ${data['dependencyphotos']}');
-  runApp(const MyApp());
+  runApp(MyApp(translations: translations!));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final AppTranslations translations;
+  const MyApp({super.key, required this.translations});
 
   // This widget is the root of your application.
   @override
@@ -211,6 +212,8 @@ class MyApp extends StatelessWidget {
       ],
     );
     return GetMaterialApp(
+      translations: translations,
+      locale: const Locale("en_US"),
       title: 'fABIO',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(

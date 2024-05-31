@@ -963,7 +963,7 @@ class _InProgressState extends State<InProgress> {
                                               ),
                                               child: Center(
                                                 child: Text(
-                                                  "Sync",
+                                                  'ADD_NEW'.tr,
                                                   style: TextConstants
                                                       .headingTextStyle5
                                                       .copyWith(

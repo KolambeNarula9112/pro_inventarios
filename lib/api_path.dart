@@ -4,4 +4,5 @@ class APIPath {
   static const String updateInspections = 'inspection/update';
   static const String updateInspectionsDetails = 'inspection/updateappdetail';
   static const String uploadInspectionMedia = 'upload-file';
+  static const String getTranslation = 'translation/get';
 }
