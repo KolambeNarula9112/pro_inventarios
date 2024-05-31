@@ -11,6 +11,7 @@ import 'package:fabioo/clean_architecture/core/utils/log.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/utils/sync.dart';
 import 'package:fabioo/clean_architecture/features/template/data/model/template_model.dart';
+import 'package:fabioo/clean_architecture/features/template/presentation/views/select_template.dart';
 import 'package:fabioo/component/popupmenu/popup_menu_template.dart';
 import 'package:fabioo/component/popupmenu/popupmenu.dart';
 import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
@@ -367,6 +368,35 @@ class _InProgressState extends State<InProgress> {
                               switch (type) {
                                 case 'Assign Template':
                                   Debug.info("assign_template");
+                                  showDialog(
+                                      context: context,
+                                      builder: (context) {
+                                        List<TemplateModel>? templateList =
+                                            controller.getTemplates;
+                                        if (controller.getTemplates == null ||
+                                            controller.getTemplates!.isEmpty) {
+                                          return const AlertDialog(
+                                              content: SizedBox(
+                                                  width: 100,
+                                                  height: 50,
+                                                  child: Center(
+                                                      child: Text(
+                                                          "No Template Available"))));
+                                        } else {
+                                          Constants.currentInspectionId =
+                                              progressItem.sId ?? '';
+                                          Constants.inspection = Inspection();
+                                          if (Constants.myLocalDB.keys
+                                              .contains(progressItem.sId)) {
+                                            Constants.inspection =
+                                                Inspection.fromJson(Constants
+                                                    .myLocalDB
+                                                    .get(progressItem.sId));
+                                          }
+                                          return SelectTemplate(
+                                              templateList: templateList!);
+                                        }
+                                      });
                                   // get all template
                                   // show in pop up with multi select CharacteristicsAdditionalDetails
                                   // get inspection with id
