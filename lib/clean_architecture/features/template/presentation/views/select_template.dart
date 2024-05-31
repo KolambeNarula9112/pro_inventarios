@@ -77,17 +77,23 @@ class _CharacteristicsAdditionalDetailsState extends State<SelectTemplate> {
               if (e['status']) {
                 dynamic temp = Constants.myLocalDB.get(e['templateId']);
                 if (temp != null) {
+                  temp['id'] = e['id'];
+                  temp['name'] = e['name'];
+                  temp['addedAt'] = DateTime
+                      .now(); // dummy date just for null hack not in use
                   Constants.template = TemplateModel.fromMap(temp);
-
                   if (Constants.template.dependencies != null ||
                       Constants.template.dependencies!.isNotEmpty) {
                     List<Dependencies> dependencyList = [];
                     Constants.template.dependencies!
                         .map((e) => dependencyList.add(e))
                         .toList();
-                    Constants.inspection.dependencies = dependencyList;
+                    Constants.template.dependencies ??= [];
+                    Constants.inspection.dependencies!.addAll(dependencyList);
                     Constants.myLocalDB.put(Constants.currentInspectionId,
                         Constants.inspection.toJson());
+                    Debug("assigned_template",
+                        [Constants.inspection, dependencyList]);
                   }
                 }
               }
