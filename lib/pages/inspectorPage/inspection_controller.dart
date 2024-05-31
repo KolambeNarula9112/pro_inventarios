@@ -10,7 +10,6 @@ import 'package:fabioo/api_path.dart';
 import 'package:fabioo/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:uuid/uuid.dart';
 
 class InspectorController extends GetxController {
@@ -117,6 +116,14 @@ class InspectorController extends GetxController {
   }
 
   /// *******************abhi********************
+
+  var selectedLanguage = Get.locale?.languageCode.obs;
+
+  set changeLanguage(String lang) {
+    Locale locale = Locale(lang);
+    Get.updateLocale(locale);
+    selectedLanguage?.value = lang;
+  }
 
   List<TemplateModel>? get getTemplates {
     return templates;
