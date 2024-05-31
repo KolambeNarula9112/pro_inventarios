@@ -1,7 +1,5 @@
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/features/template/data/model/template_model.dart';
-
-import 'package:fabioo/model/dependenciesModel/characteristics_model.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';

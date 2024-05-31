@@ -145,7 +145,35 @@ class _InProgressState extends State<InProgress> {
                                   ]);
                                   switch (type) {
                                     case 'Delete':
-                                      controller.deleteTemplate(template.id!);
+                                      showDialog(
+                                          context: context,
+                                          builder: (context) {
+                                            Widget cancelButton = TextButton(
+                                              child: const Text("Cancel",
+                                                  style: TextStyle(
+                                                      color: Colors.amber)),
+                                              onPressed: () {},
+                                            );
+                                            Widget continueButton = TextButton(
+                                              child: const Text("Continue",
+                                                  style: TextStyle(
+                                                      color: Colors.amber)),
+                                              onPressed: () => controller
+                                                  .deleteTemplate(template.id!),
+                                            );
+                                            // set up the AlertDialog
+                                            AlertDialog alert = AlertDialog(
+                                              title: const Text("Delete"),
+                                              content: const Text(
+                                                  "Are you sure you want to delete this template?"),
+                                              actions: [
+                                                cancelButton,
+                                                continueButton,
+                                              ],
+                                            );
+
+                                            return alert;
+                                          });
 
                                       break;
                                     case 'Edit':
