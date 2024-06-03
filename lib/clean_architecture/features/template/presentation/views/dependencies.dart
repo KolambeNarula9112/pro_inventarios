@@ -4,6 +4,7 @@ import 'package:fabioo/clean_architecture/features/template/presentation/views/a
 import 'package:fabioo/clean_architecture/features/template/presentation/views/dependencies_details.dart';
 import 'package:fabioo/clean_architecture/presentation/appbar.dart';
 import 'package:fabioo/component/popupmenu/popup_dependency.dart';
+import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 
@@ -15,6 +16,7 @@ import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
+import 'package:flutter/widgets.dart';
 
 class Dependencies extends StatefulWidget {
   final TemplateModel template;
@@ -30,6 +32,9 @@ class _DependenciesState extends State<Dependencies> {
   @override
   void initState() {
     super.initState();
+    characteristics = Constants.template.dependencies?[currentIndex]
+            .areas?[areaCurrentIndex].characteristics ??
+        [];
     // inspectorController.dependencyDescriptionController.text =
     //     Constants.template.dependencyDescription ?? '';
   }
@@ -38,6 +43,7 @@ class _DependenciesState extends State<Dependencies> {
     setState(() {});
   }
 
+  List<Characteristics> characteristics = [];
   int currentIndex = 0; // dependency current index
   int areaCurrentIndex = 0; // area current index
   @override
@@ -103,7 +109,8 @@ class _DependenciesState extends State<Dependencies> {
                           onTap: () {
                             // currentIndex = i;
                             // setState(() {});
-                            // debugPrint('!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
+                            // debugPrint(
+                            //     '!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
                             nextScreen(
                                 context, DependenciesDetails(currentIndex: i));
                           },
@@ -184,6 +191,14 @@ class _DependenciesState extends State<Dependencies> {
                       children: [
                         GestureDetector(
                           onTap: () {
+                            areaCurrentIndex = i;
+                            setState(() {});
+                            characteristics = Constants
+                                    .template
+                                    .dependencies?[currentIndex]
+                                    .areas?[areaCurrentIndex]
+                                    .characteristics ??
+                                [];
                             // nextScreen(
                             //     context,
                             //     AreasDetail(
@@ -201,7 +216,9 @@ class _DependenciesState extends State<Dependencies> {
                                   '',
                               style: TextConstants.subheadingTextStyle1
                                   .copyWith(
-                                      color: AppColors.white,
+                                      color: i == areaCurrentIndex
+                                          ? AppColors.primary
+                                          : AppColors.white,
                                       fontSize: 0.015 * screenWidth),
                             ),
                             trailing: Icon(
@@ -248,7 +265,10 @@ class _DependenciesState extends State<Dependencies> {
                             : 0.05 * screenHeight,
                         color: AppColors.line,
                       ),
-                      Padding(
+                      Container(
+                        width: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.555 * screenWidth
+                            : 0.555 * screenWidth,
                         padding: const EdgeInsets.only(left: 20, top: 15),
                         child: Wrap(
                           alignment: WrapAlignment.start,
@@ -288,7 +308,7 @@ class _DependenciesState extends State<Dependencies> {
                                 ),
                               ),
                             ),
-                            for (int i = 0; i < 0; i++)
+                            for (int i = 0; i < characteristics.length; i++)
                               Stack(
                                 children: [
                                   GestureDetector(
@@ -300,30 +320,12 @@ class _DependenciesState extends State<Dependencies> {
                                         border: Border.all(color: Colors.grey),
                                       ),
                                       child: Center(
-                                          child: Text("items[i].cardName!")),
+                                          child: Text(
+                                        characteristics[i].name!,
+                                        style: black12w500,
+                                      )),
                                     ),
                                   ),
-                                  if (false)
-                                    Positioned(
-                                      top: 0,
-                                      left: 0,
-                                      child: Container(
-                                        height: 25,
-                                        width: 30,
-                                        decoration: const BoxDecoration(
-                                          color:
-                                              Color.fromRGBO(35, 35, 35, 0.15),
-                                          border: Border(
-                                              top: BorderSide(
-                                                  color: Colors.grey),
-                                              left: BorderSide(
-                                                  color: Colors.grey)),
-                                        ),
-                                        child: Center(
-                                            child: Text(
-                                                "items[i].count!.toString()")),
-                                      ),
-                                    ),
                                 ],
                               )
                           ],
@@ -347,6 +349,7 @@ class _DependenciesState extends State<Dependencies> {
                   height: 0.09 * screenHeight,
                   width: 0.045 * screenWidth,
                   child: FloatingActionButton(
+                    heroTag: "dependencies",
                     onPressed: () {
                       nextScreen(
                           context,
@@ -374,13 +377,16 @@ class _DependenciesState extends State<Dependencies> {
                   height: 0.09 * screenHeight,
                   width: 0.045 * screenWidth,
                   child: FloatingActionButton(
+                    heroTag: "areas",
                     onPressed: () {
                       nextScreen(
                           context,
                           AddNew(
-                            title: 'Dependencies',
-                            callback: callbackFunction,
-                          ));
+                              callback: callbackFunction,
+                              title: Constants.template
+                                      .dependencies?[currentIndex].name ??
+                                  '',
+                              currentIndex: currentIndex));
                     },
                     backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
