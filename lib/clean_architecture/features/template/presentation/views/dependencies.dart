@@ -7,17 +7,14 @@ import 'package:fabioo/component/popupmenu/popup_dependency.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
-
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
-import 'package:flutter/widgets.dart';
 
 class Dependencies extends StatefulWidget {
   final TemplateModel template;
@@ -32,12 +29,16 @@ class _DependenciesState extends State<Dependencies> {
 
   @override
   void initState() {
+    characteristics = Constants.template.dependencies != null &&
+            Constants.template.dependencies!.isNotEmpty
+        ? Constants.template.dependencies![currentIndex].areas != null &&
+                Constants.template.dependencies![currentIndex].areas!.isNotEmpty
+            ? Constants.template.dependencies![currentIndex]
+                    .areas![areaCurrentIndex].characteristics ??
+                []
+            : []
+        : [];
     super.initState();
-    characteristics = Constants.template.dependencies?[currentIndex]
-            .areas?[areaCurrentIndex].characteristics ??
-        [];
-    // inspectorController.dependencyDescriptionController.text =
-    //     Constants.template.dependencyDescription ?? '';
   }
 
   callbackFunction() {
@@ -73,7 +74,7 @@ class _DependenciesState extends State<Dependencies> {
                 children: [
                   GestureDetector(
                     onTap: () {
-                      PopupMenuWidget.showPopupMenu(context);
+                      // PopupMenuWidget.showPopupMenu(context);
                     },
                     child: ListTile(
                       contentPadding: EdgeInsetsDirectional.symmetric(
@@ -110,6 +111,29 @@ class _DependenciesState extends State<Dependencies> {
                         GestureDetector(
                           onTap: () {
                             currentIndex = i;
+                            characteristics = Constants.template.dependencies !=
+                                        null &&
+                                    Constants.template.dependencies!.isNotEmpty
+                                ? Constants.template.dependencies![currentIndex]
+                                                .areas !=
+                                            null &&
+                                        Constants
+                                            .template
+                                            .dependencies![currentIndex]
+                                            .areas!
+                                            .isNotEmpty
+                                    ? Constants
+                                            .template
+                                            .dependencies![currentIndex]
+                                            .areas![areaCurrentIndex]
+                                            .characteristics ??
+                                        []
+                                    : []
+                                : [];
+                            Debug(
+                                "area_area",
+                                Constants.template.dependencies?[currentIndex]
+                                    .areas);
                             setState(() {});
                             // debugPrint(
                             //     '!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
