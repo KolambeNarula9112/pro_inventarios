@@ -11,6 +11,7 @@ import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
+import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
@@ -37,248 +38,362 @@ class _DependenciesState extends State<Dependencies> {
     setState(() {});
   }
 
+  int currentIndex = 0; // dependency current index
+  int areaCurrentIndex = 0; // area current index
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
-      appBar: MyAppBar(
-        title: widget.template.name!,
-        inspection: widget.template,
-      ),
-      drawer: MyDrawer(),
-      body: SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
+        appBar: MyAppBar(
+          title: widget.template.name!,
+          inspection: widget.template,
+        ),
+        drawer: MyDrawer(),
+        body: SafeArea(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
-              width: MediaQuery.of(context).size.width,
-              height: MediaQuery.of(context).size.shortestSide < 600
-                  ? 0.001 * MediaQuery.of(context).size.height
-                  : 0.05 * MediaQuery.of(context).size.height,
-              color: AppColors.line,
-            ),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Expanded(child: SizedBox()),
-                    /*   Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(
-                            left: 0.09 * screenWidth,
-                          ),
-                          child: SizedBox(
-                            width:
-                                MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.6 * screenWidth
-                                    : 0.05 * screenWidth,
-                            height:
-                                MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.075 * screenHeight
-                                    : 0.05 * screenHeight,
-                            // color: Colors.green,
-                            child: Text(
-                              "Description",
-                              style: TextConstants.headingTextStyle3.copyWith(
-                                  fontSize: 0.015 * screenWidth,
-                                  color: AppColors.text),
-                            ),
-                          ),
-                        ),                       
-                        Padding(
-                          padding: EdgeInsets.only(
-                            left: 0.09 * screenWidth,
-                          ),
-                          child: Container(
-                            width:
-                                MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.6 * screenWidth
-                                    : 0.05 * screenWidth,
-                            height:
-                                MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.18 * screenHeight
-                                    : 0.05 * screenHeight,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(3),
-                              border: Border.all(
-                                color: AppColors.divider.withOpacity(0.5),
-                              ),
-                            ),
-                            child: TextField(
-                              maxLines: 4,
-                              minLines: 3,
-                              controller: inspectorController
-                                  .dependencyDescriptionController,
-                              decoration: InputDecoration(
-                                  hintText: 'Write Description',
-                                  hintStyle: TextConstants.subheadingTextStyle1
-                                      .copyWith(
-                                    fontSize: 0.012 * screenWidth,
-                                    color: AppColors.text.withOpacity(0.3),
-                                  ),
-                                  border: InputBorder.none,
-                                  contentPadding: const EdgeInsets.symmetric(
-                                      horizontal: 10, vertical: 5)),
-                              onChanged: (val) {
-                                // Constants.template.dependencyDescription = val;
-                                // debugPrint('template: ${Constants.template.dependencyDescription}');
-                                // Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.template.toJson()));
-                                // debugPrint('template 12: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                // Constants.myLocalDB.put('dependencydescription', val);
-                                // inspectorController.dependencyDescriptionController.text = Constants.myLocalDB.get('dependencydescription');
-                              },
-                            ),
-                          ),
+              color: AppColors.dependency,
+              // width: 180,
+              width: MediaQuery.of(context).size.shortestSide < 600
+                  ? 0.235 * screenWidth
+                  : 0.05 * screenWidth,
+              child: ListView(
+                physics: const NeverScrollableScrollPhysics(),
+                //shrinkWrap: true,
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      PopupMenuWidget.showPopupMenu(context);
+                    },
+                    child: ListTile(
+                      contentPadding: EdgeInsetsDirectional.symmetric(
+                        horizontal: 0.02 * screenWidth,
+                        vertical: -0.2 * screenHeight,
+                      ),
+                      visualDensity: const VisualDensity(
+                        horizontal: 0,
+                        vertical: -4,
+                      ),
+                      title: Text(
+                        'Dependencies',
+                        style: TextConstants.headingTextStyle3.copyWith(
+                          fontSize: 0.018 * screenWidth,
+                          color: AppColors.white,
                         ),
-                        Padding(
-                          padding: EdgeInsets.only(
-                            left: 0.09 * screenWidth,
-                            top: 0.005 * screenHeight,
-                          ),
-                          child: SizedBox(
-                            width:
-                                MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.625 * screenWidth
-                                    : 0.05 * screenWidth,
-                            child: CameraModule(tabName: 'Dependencies'),
-                          ),
-                        ),
-                      ],
-                    ),*/
-                    SizedBox(
-                      width: 0.05 * screenWidth,
+                      ),
+                      trailing: Image.asset(
+                        "assets/navigation.png",
+                        height: 0.1 * screenHeight,
+                        width: 0.02 * screenWidth,
+                      ),
                     ),
+                  ),
+                  const Divider(
+                    color: AppColors.white,
+                    height: 0,
+                  ),
+                  for (int i = 0;
+                      i < (Constants.template.dependencies ?? []).length;
+                      i++)
                     Column(
                       children: [
-                        Container(
-                          color: AppColors.dependency,
-                          // width: 180,
-                          width: MediaQuery.of(context).size.shortestSide < 600
-                              ? 0.235 * screenWidth
-                              : 0.05 * screenWidth,
-                          child: ListView(
-                            physics: const NeverScrollableScrollPhysics(),
-                            shrinkWrap: true,
-                            children: [
-                              GestureDetector(
-                                onTap: () {
-                                  PopupMenuWidget.showPopupMenu(context);
-                                },
-                                child: ListTile(
-                                  contentPadding:
-                                      EdgeInsetsDirectional.symmetric(
-                                    horizontal: 0.02 * screenWidth,
-                                    vertical: -0.2 * screenHeight,
-                                  ),
-                                  visualDensity: const VisualDensity(
-                                    horizontal: 0,
-                                    vertical: -4,
-                                  ),
-                                  title: Text(
-                                    'Dependencies',
-                                    style: TextConstants.headingTextStyle3
-                                        .copyWith(
-                                      fontSize: 0.018 * screenWidth,
-                                      color: AppColors.white,
-                                    ),
-                                  ),
-                                  trailing: Image.asset(
-                                    "assets/navigation.png",
-                                    height: 0.1 * screenHeight,
-                                    width: 0.02 * screenWidth,
-                                  ),
-                                ),
-                              ),
-                              const Divider(
-                                color: AppColors.white,
-                                height: 0,
-                              ),
-                              for (int i = 0;
-                                  i <
-                                      (Constants.template.dependencies ?? [])
-                                          .length;
-                                  i++)
-                                Column(
-                                  children: [
-                                    GestureDetector(
-                                      onTap: () {
-                                        // debugPrint('!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
-                                        nextScreen(
-                                            context,
-                                            DependenciesDetails(
-                                                currentIndex: i));
-                                      },
-                                      child: ListTile(
-                                        visualDensity: const VisualDensity(
-                                          horizontal: 0,
-                                          vertical: -4,
-                                        ),
-                                        title: Text(
-                                          Constants.template.dependencies?[i]
-                                                  .name ??
-                                              '',
-                                          style: TextConstants
-                                              .subheadingTextStyle1
-                                              .copyWith(
-                                                  color: AppColors.white,
-                                                  fontSize:
-                                                      0.015 * screenWidth),
-                                        ),
-                                        trailing: Icon(
-                                          Icons.arrow_forward_ios,
-                                          size: 0.015 * screenWidth,
-                                          color: AppColors.white,
-                                        ),
-                                      ),
-                                    ),
-                                    if (i + 1 !=
-                                        (Constants.template.dependencies ?? [])
-                                            .length)
-                                      const Divider(
-                                        color: AppColors.white,
-                                        height: 0,
-                                      )
-                                  ],
-                                ),
-                            ],
+                        GestureDetector(
+                          onTap: () {
+                            // currentIndex = i;
+                            // setState(() {});
+                            // debugPrint('!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
+                            nextScreen(
+                                context, DependenciesDetails(currentIndex: i));
+                          },
+                          child: ListTile(
+                            visualDensity: const VisualDensity(
+                              horizontal: 0,
+                              vertical: -4,
+                            ),
+                            title: Text(
+                              Constants.template.dependencies?[i].name ?? '',
+                              style: TextConstants.subheadingTextStyle1
+                                  .copyWith(
+                                      color: i == currentIndex
+                                          ? AppColors.primary
+                                          : AppColors.white,
+                                      fontSize: 0.015 * screenWidth),
+                            ),
+                            trailing: Icon(
+                              Icons.arrow_forward_ios,
+                              size: 0.015 * screenWidth,
+                              color: AppColors.white,
+                            ),
                           ),
                         ),
+                        if (i + 1 !=
+                            (Constants.template.dependencies ?? []).length)
+                          const Divider(
+                            color: AppColors.white,
+                            height: 0,
+                          )
                       ],
                     ),
-                  ],
+                ],
+              ),
+            ),
+            const SizedBox(width: 3),
+            Container(
+              color: AppColors.dependency,
+              width: 163,
+              height: 410,
+              child: ListView(
+                children: [
+                  ListTile(
+                    contentPadding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: 12,
+                      vertical: -10,
+                    ),
+                    visualDensity: const VisualDensity(
+                      horizontal: 0,
+                      vertical: -4,
+                    ),
+                    title: Text(
+                      'Areas',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 0.018 * screenWidth,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    trailing: Image.asset(
+                      "assets/navigation.png",
+                      height: 0.1 * screenHeight,
+                      width: 0.02 * screenWidth,
+                    ),
+                  ),
+                  const Divider(
+                    color: Colors.white,
+                    height: 0,
+                  ),
+                  for (int i = 0;
+                      i <
+                          (Constants.template.dependencies?[currentIndex]
+                                      .areas ??
+                                  [])
+                              .length;
+                      i++)
+                    Column(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            // nextScreen(
+                            //     context,
+                            //     AreasDetail(
+                            //         dependencyCurrentIndex: currentIndex,
+                            //         areaCurrentIndex: i));
+                          },
+                          child: ListTile(
+                            visualDensity: const VisualDensity(
+                              horizontal: 0,
+                              vertical: -4,
+                            ),
+                            title: Text(
+                              Constants.template.dependencies?[currentIndex]
+                                      .areas?[i].name ??
+                                  '',
+                              style: TextConstants.subheadingTextStyle1
+                                  .copyWith(
+                                      color: AppColors.white,
+                                      fontSize: 0.015 * screenWidth),
+                            ),
+                            trailing: Icon(
+                              Icons.arrow_forward_ios,
+                              size: 0.015 * screenWidth,
+                              color: AppColors.white,
+                            ),
+                          ),
+                        ),
+                        if (i + 1 !=
+                            (Constants.template.dependencies?[currentIndex]
+                                        .areas ??
+                                    [])
+                                .length)
+                          Divider(
+                            color: Colors.white.withOpacity(0.5),
+                            height: 0,
+                          ),
+                      ],
+                    ),
+                ],
+              ),
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(left: 20),
+                  child: Text(
+                    "Characteristics",
+                    style: black12w500,
+                  ),
+                ),
+                SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.5 * screenWidth
+                            : 0.5 * screenWidth,
+                        height: MediaQuery.of(context).size.shortestSide < 600
+                            ? 0.001 * screenHeight
+                            : 0.05 * screenHeight,
+                        color: AppColors.line,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20, top: 15),
+                        child: Wrap(
+                          alignment: WrapAlignment.start,
+                          spacing: 10,
+                          runSpacing: 15,
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                // showDialog(
+                                //   context: context,
+                                //   builder: (BuildContext context) {
+                                //     return MyPopupContent(
+                                //       title: widget.title,
+                                //       initializeItemsCallback: initializeItems,
+                                //     );
+                                //   },
+                                // );
+                              },
+                              child: Container(
+                                width: 100,
+                                height: 80,
+                                color: Colors.black,
+                                child: Center(
+                                  child: Container(
+                                    height: 40,
+                                    width: 40,
+                                    decoration: const BoxDecoration(
+                                      color:
+                                          Colors.blue, // Change color as needed
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const Icon(
+                                      Icons.add,
+                                      size: 25,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            for (int i = 0; i < 0; i++)
+                              Stack(
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {},
+                                    child: Container(
+                                      width: 100,
+                                      height: 80,
+                                      decoration: BoxDecoration(
+                                        border: Border.all(color: Colors.grey),
+                                      ),
+                                      child: Center(
+                                          child: Text("items[i].cardName!")),
+                                    ),
+                                  ),
+                                  if (false)
+                                    Positioned(
+                                      top: 0,
+                                      left: 0,
+                                      child: Container(
+                                        height: 25,
+                                        width: 30,
+                                        decoration: const BoxDecoration(
+                                          color:
+                                              Color.fromRGBO(35, 35, 35, 0.15),
+                                          border: Border(
+                                              top: BorderSide(
+                                                  color: Colors.grey),
+                                              left: BorderSide(
+                                                  color: Colors.grey)),
+                                        ),
+                                        child: Center(
+                                            child: Text(
+                                                "items[i].count!.toString()")),
+                                      ),
+                                    ),
+                                ],
+                              )
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 15)
+                    ],
+                  ),
+                ),
+              ],
+            )
+          ]),
+        ),
+        floatingActionButton: Stack(
+          children: <Widget>[
+            Padding(
+              padding: EdgeInsets.only(left: 0.40 * screenHeight),
+              child: Align(
+                alignment: Alignment.bottomLeft,
+                child: SizedBox(
+                  height: 0.09 * screenHeight,
+                  width: 0.045 * screenWidth,
+                  child: FloatingActionButton(
+                    onPressed: () {
+                      nextScreen(
+                          context,
+                          AddNew(
+                            title: 'Dependencies',
+                            callback: callbackFunction,
+                          ));
+                    },
+                    backgroundColor: AppColors.primary,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(100.0),
+                    ),
+                    child: const Icon(
+                      Icons.add,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.only(left: 0.85 * screenHeight),
+              child: Align(
+                alignment: Alignment.bottomLeft,
+                child: SizedBox(
+                  height: 0.09 * screenHeight,
+                  width: 0.045 * screenWidth,
+                  child: FloatingActionButton(
+                    onPressed: () {
+                      nextScreen(
+                          context,
+                          AddNew(
+                            title: 'Dependencies',
+                            callback: callbackFunction,
+                          ));
+                    },
+                    backgroundColor: AppColors.primary,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(100.0),
+                    ),
+                    child: const Icon(
+                      Icons.add,
+                    ),
+                  ),
                 ),
               ),
             ),
           ],
-        ),
-      ),
-      floatingActionButton: SizedBox(
-        height: 0.09 * screenHeight,
-        width: 0.045 * screenWidth,
-        child: FloatingActionButton(
-          onPressed: () {
-            nextScreen(
-                context,
-                AddNew(
-                  title: 'Dependencies',
-                  callback: callbackFunction,
-                ));
-          },
-          backgroundColor: AppColors.primary,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(100.0),
-          ),
-          child: const Icon(
-            Icons.add,
-          ),
-        ),
-      ),
-    );
+        ));
   }
 }
