@@ -129,7 +129,7 @@ void callbackDispatcher() {
         Debug("file_upload_response", response.url);
       }).toList());
 
-      Log.wcs(inspectionId, "file_upload_successfull");
+      Log.wcs(inspectionId, "file_upload_successfully");
       Log.wl(inspectionId, "file upload done successfully");
 
       Log.wcs(inspectionId, "url_replace_started");

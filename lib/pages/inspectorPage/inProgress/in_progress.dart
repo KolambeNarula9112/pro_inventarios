@@ -1025,6 +1025,7 @@ class _InProgressState extends State<InProgress> {
                                       ),
                                     ),
                                     const SizedBox(width: 10),
+
                                     GestureDetector(
                                       onTap: () {
                                         Constants.currentInspectionId =
@@ -1109,7 +1110,91 @@ class _InProgressState extends State<InProgress> {
                                       ),
                                     ),
                                   ],
-                                )
+                                ),
+                              if (progressItem.status == 'Finalized')
+                                Row(children: [
+                                  GestureDetector(
+                                    onTap: () {
+                                      Constants.currentInspectionId =
+                                          progressItem.sId ?? '';
+                                      Constants.inspection = Inspection();
+                                      if (Constants.myLocalDB.keys
+                                          .contains(progressItem.sId)) {
+                                        Constants.inspection =
+                                            Inspection.fromJson(Constants
+                                                .myLocalDB
+                                                .get(progressItem.sId));
+                                      }
+                                      DependenciesTypes().items = [];
+                                      if (Constants.myLocalDB
+                                          .containsKey('dependenciesType')) {
+                                        for (var item in jsonDecode((Constants
+                                            .myLocalDB
+                                            .get('dependenciesType')))) {
+                                          DependenciesTypes().items.add(
+                                              DependenciesItems.fromJson(item));
+                                        }
+                                      }
+                                      debugPrint(
+                                          'material 12 ! ${(Constants.currentInspectionId)}');
+                                      debugPrint(
+                                          'material 12 ! ${(Constants.myLocalDB.keys)}');
+                                      debugPrint(
+                                          'material 123 ${Constants.myLocalDB.get('dependenciesType')}');
+                                      debugPrint(
+                                          'material 12 ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                      Debug("test_inspection",
+                                          Constants.inspection);
+                                      // Constants.inspection.dependencyPhotos = [];
+                                      // Constants.inspection.dependencies?[1].nonConformities?.removeAt(5);
+                                      // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+                                      controller.setCurrentInspection(
+                                          progressItem.sId);
+                                      Debug.info("edit_screen");
+                                      Get.to(EditScreen());
+                                    },
+                                    child: Container(
+                                      width: MediaQuery.of(context)
+                                                  .size
+                                                  .shortestSide <
+                                              600
+                                          ? 0.07 * screenWidth
+                                          : 0.05 * screenWidth,
+                                      height: (MediaQuery.of(context)
+                                                  .size
+                                                  .shortestSide <
+                                              600)
+                                          ? 0.03 * screenWidth
+                                          : 0.2 * screenWidth,
+                                      // width: 50,
+                                      // height: 24,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(5),
+                                        color: AppColors.edit.withOpacity(0.2),
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            "Edit",
+                                            style: TextConstants
+                                                .headingTextStyle5
+                                                .copyWith(
+                                              fontSize: MediaQuery.of(context)
+                                                          .size
+                                                          .shortestSide <
+                                                      600
+                                                  ? 0.01 * screenWidth
+                                                  : 0.05 * screenWidth,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                ])
                             ],
                           ),
                         ),
