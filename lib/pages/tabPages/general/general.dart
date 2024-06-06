@@ -11,7 +11,6 @@ class GeneralInformation extends StatelessWidget {
 
   final InspectorController inspectionController = InspectorController();
 
-
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -20,21 +19,43 @@ class GeneralInformation extends StatelessWidget {
         screenWidth < 600 ? 500 : 360; // Adjust the width as needed
 
     // textField controller
-    inspectionController.propertyIdController.text = inspection.propertyId!.uniqueId.toString();
-    inspectionController.surveyorNameController.text = inspection.surveyor!.userId!.name.toString();
-    inspectionController.typeController.text = (inspection.propertyId!.type !=null) ? inspection.propertyId!.type!.name.toString()  : 'null';
-    inspectionController.purposeController.text = (inspection.propertyId!.purpose !=null) ? inspection.propertyId!.purpose!.name.toString()  : 'null';
-    inspectionController.areaController.text = inspection.propertyId!.area.toString();
-    inspectionController.furnishedController.text = inspection.propertyId!.furnished.toString();
-    inspectionController.dateController.text =  (inspection.surveyor!.surveyorDate != null)  ? DateFormat('yyyy-MMM-dd').format(DateTime.parse('${inspection.surveyor!.surveyorDate}')) : 'null';
+    inspectionController.propertyIdController.text =
+        inspection.propertyId!.uniqueId != 'null'
+            ? inspection.propertyId!.uniqueId
+            : '';
+    inspectionController.surveyorNameController.text =
+        inspection.surveyor!.userId!.name != null
+            ? inspection.surveyor!.userId!.name!
+            : '';
+    inspectionController.typeController.text =
+        (inspection.propertyId!.type != null)
+            ? inspection.propertyId!.type!.name.toString()
+            : 'null';
+    inspectionController.purposeController.text =
+        (inspection.propertyId!.purpose != null)
+            ? inspection.propertyId!.purpose!.name.toString()
+            : 'null';
+    inspectionController.areaController.text =
+        inspection.propertyId!.area.toString();
+    inspectionController.furnishedController.text =
+        inspection.propertyId!.furnished.toString();
+    inspectionController.dateController.text =
+        (inspection.surveyor!.surveyorDate != null)
+            ? DateFormat('yyyy-MMM-dd')
+                .format(DateTime.parse('${inspection.surveyor!.surveyorDate}'))
+            : 'null';
     inspectionController.realTimeController = TextEditingController();
     inspectionController.cepController = TextEditingController();
-    inspectionController.cityController.text = (inspection.propertyId?.city).toString();
-    inspectionController.streetNumberController.text = (inspection.propertyId?.roadno).toString();
-    inspectionController.stateController.text = (inspection.propertyId?.state).toString();
-    inspectionController.neighborhoodController.text = (inspection.propertyId?.neighborhood).toString();
-   inspectionController.countryController.text = (inspection.surveyor?.userId?.email) ?? '' ;
-
+    inspectionController.cityController.text =
+        (inspection.propertyId?.city).toString();
+    inspectionController.streetNumberController.text =
+        (inspection.propertyId?.roadno).toString();
+    inspectionController.stateController.text =
+        (inspection.propertyId?.state).toString();
+    inspectionController.neighborhoodController.text =
+        (inspection.propertyId?.neighborhood).toString();
+    inspectionController.countryController.text =
+        (inspection.surveyor?.userId?.email) ?? '';
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -68,7 +89,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: Text(
                                     "Property ID ",
                                     style: TextStyle(
-                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
                                   ),
                                 ),
                                 const SizedBox(
@@ -79,9 +101,10 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
-                                    controller: inspectionController.propertyIdController,
+                                    controller: inspectionController
+                                        .propertyIdController,
                                     decoration: const InputDecoration(
-                                    hintText: "Property Id",
+                                      hintText: "Property Id",
                                       hintTextDirection: ui.TextDirection.rtl,
                                       hintStyle: TextStyle(
                                         fontSize: 12,
@@ -117,7 +140,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: Text(
                                     "Type",
                                     style: TextStyle(
-                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
                                   ),
                                 ),
                                 const SizedBox(
@@ -128,7 +152,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
-                                    controller: inspectionController.typeController,
+                                    controller:
+                                        inspectionController.typeController,
                                     decoration: const InputDecoration(
                                       hintText: "Type",
                                       hintStyle: TextStyle(
@@ -152,7 +177,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                     //type
                     Container(
-                     // width: 320,
+                      // width: 320,
                       height: 60,
                       //color: Colors.green,
                       child: Column(
@@ -167,7 +192,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: Text(
                                     "Area",
                                     style: TextStyle(
-                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
                                   ),
                                 ),
                                 const SizedBox(
@@ -178,7 +204,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
-                                    controller: inspectionController.areaController,
+                                    controller:
+                                        inspectionController.areaController,
                                     decoration: const InputDecoration(
                                       hintText: "Area",
                                       hintStyle: TextStyle(
@@ -202,7 +229,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                     //date
                     SizedBox(
-                    //  width: 320,
+                      //  width: 320,
                       height: 60,
                       //color: Colors.green,
                       child: Column(
@@ -217,7 +244,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: Text(
                                     "Date",
                                     style: TextStyle(
-                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
                                   ),
                                 ),
                                 const SizedBox(
@@ -228,7 +256,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
-                                    controller: inspectionController.dateController,
+                                    controller:
+                                        inspectionController.dateController,
                                     decoration: const InputDecoration(
                                       hintText: "Date",
                                       hintStyle: TextStyle(
@@ -252,7 +281,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                     //cep
                     SizedBox(
-                    //  width: 320,
+                      //  width: 320,
                       height: 60,
                       //color: Colors.green,
                       child: Column(
@@ -267,7 +296,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: Text(
                                     "Cep",
                                     style: TextStyle(
-                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
                                   ),
                                 ),
                                 const SizedBox(
@@ -301,7 +331,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                     //street no
                     SizedBox(
-                   //   width: 320,
+                      //   width: 320,
                       height: 60,
                       //color: Colors.green,
                       child: Column(
@@ -316,7 +346,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: Text(
                                     "Street Number",
                                     style: TextStyle(
-                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
                                   ),
                                 ),
                                 const SizedBox(
@@ -327,7 +358,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
-                                    controller: inspectionController.streetNumberController,
+                                    controller: inspectionController
+                                        .streetNumberController,
                                     decoration: const InputDecoration(
                                       hintText: "Type ",
                                       hintStyle: TextStyle(
@@ -351,7 +383,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                     //neighbhood
                     SizedBox(
-                   //   width: 320,
+                      //   width: 320,
                       height: 80,
                       //color: Colors.green,
                       child: Column(
@@ -379,7 +411,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
-                                    controller: inspectionController.neighborhoodController,
+                                    controller: inspectionController
+                                        .neighborhoodController,
                                     decoration: const InputDecoration(
                                       hintText: "Area",
                                       hintStyle: TextStyle(
@@ -409,7 +442,7 @@ class GeneralInformation extends StatelessWidget {
                 child: Align(
                   alignment: Alignment.center,
                   child: SizedBox(
-                  //  width: 17,
+                    //  width: 17,
                     height: 445,
                     // color: Colors.blue,
                     child: Column(
@@ -576,9 +609,12 @@ class GeneralInformation extends StatelessWidget {
                                   flex: 2,
                                   child: TextFormField(
                                     readOnly: true,
+                                    //textAlign: TextAlign.right,
                                     textDirection: ui.TextDirection.rtl,
-                                    controller: inspectionController.surveyorNameController,
+                                    controller: inspectionController
+                                        .surveyorNameController,
                                     decoration: const InputDecoration(
+                                      hintTextDirection: ui.TextDirection.rtl,
                                       hintText: "Sao Paulo",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
@@ -601,7 +637,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                     //Purpose
                     SizedBox(
-                   //   width: 320,
+                      //   width: 320,
                       height: 60,
                       //color: Colors.green,
                       child: Column(
@@ -628,7 +664,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
-                                    controller: inspectionController.purposeController,
+                                    controller:
+                                        inspectionController.purposeController,
                                     decoration: const InputDecoration(
                                       hintText: "Residental",
                                       hintStyle: TextStyle(
@@ -652,7 +689,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                     //Furnsihed
                     SizedBox(
-                   //   width: 320,
+                      //   width: 320,
                       height: 60,
                       //color: Colors.green,
                       child: Column(
@@ -679,7 +716,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
-                                    controller: inspectionController.furnishedController,
+                                    controller: inspectionController
+                                        .furnishedController,
                                     decoration: const InputDecoration(
                                       hintText: "Sao Paulo",
                                       hintStyle: TextStyle(
@@ -703,7 +741,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                     //date
                     SizedBox(
-                                //        width: 320,
+                      //        width: 320,
                       height: 60,
                       //color: Colors.green,
                       child: Column(
@@ -774,7 +812,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                     //City
                     SizedBox(
-                    //  width: 320,
+                      //  width: 320,
                       height: 60,
                       //color: Colors.green,
                       child: Column(
@@ -801,7 +839,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
-                                    controller: inspectionController.cityController,
+                                    controller:
+                                        inspectionController.cityController,
                                     decoration: const InputDecoration(
                                       hintText: "Sao Paulo",
                                       hintStyle: TextStyle(
@@ -825,7 +864,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                     //street no
                     SizedBox(
-                    //  width: 320,
+                      //  width: 320,
                       height: 60,
                       //color: Colors.green,
                       child: Column(
@@ -852,7 +891,8 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
-                                    controller: inspectionController.stateController,
+                                    controller:
+                                        inspectionController.stateController,
                                     decoration: const InputDecoration(
                                       hintText: "Residental ",
                                       hintStyle: TextStyle(
@@ -876,7 +916,7 @@ class GeneralInformation extends StatelessWidget {
                     ),
                     //Country
                     SizedBox(
-                    //  width: 320,
+                      //  width: 320,
                       height: 80,
                       //color: Colors.green,
                       child: Column(
