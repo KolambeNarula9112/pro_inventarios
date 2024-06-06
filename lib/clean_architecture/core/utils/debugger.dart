@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
+import 'package:logging/logging.dart';
 
 class Debug {
+  static bool isAndroidStudio = true;
   static bool devMode = true;
   static const bool useColor = true;
   static const red = useColor ? "\x1B[31m" : '';
@@ -15,18 +17,35 @@ class Debug {
   Debug(String identifier, [Object? value = "~~~"]) {
     if (devMode) {
       DateTime currentDate = DateTime.now();
-      Get.log("$green$identifier~~~$currentDate$ending");
-      print("$green$identifier~~~$value$ending");
+      if (isAndroidStudio) {
+        Logger log = Logger("pro_logger");
+        log.info("$identifier~~~$currentDate");
+      } else {
+        Get.log("$green$identifier~~~$currentDate$ending");
+        print("$green$identifier~~~$value$ending");
+      }
     }
   }
   static void info(String identifier) {
-    DateTime currentDate = DateTime.now();
-    if (devMode) Get.log("$magenta$identifier~~~$currentDate$ending");
+    if (devMode) {
+      DateTime currentDate = DateTime.now();
+      if (isAndroidStudio) {
+        Logger log = Logger("pro_logger");
+        log.severe("$identifier~~~$currentDate");
+      } else {
+        Get.log("$magenta$identifier~~~$currentDate$ending");
+      }
+    }
   }
 
   static void bLog(String identifier) {
     DateTime currentDate = DateTime.now();
-    if (devMode) Get.log("$white$identifier~~~$currentDate$ending");
+    if (devMode) {
+      if (isAndroidStudio) {
+      } else {
+        Get.log("$white$identifier~~~$currentDate$ending");
+      }
+    }
   }
 }
 // Black:   \x1B[30m

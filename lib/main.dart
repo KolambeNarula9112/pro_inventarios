@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:fabioo/api_path.dart';
 import 'package:fabioo/clean_architecture/core/utils/bindings/app_binding.dart';
 import 'package:fabioo/clean_architecture/core/utils/case.dart';
@@ -18,10 +19,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:logging/logging.dart';
 import 'package:workmanager/workmanager.dart';
 import 'model/login.dart';
 import 'package:deepcopy/deepcopy.dart';
 import 'package:http/http.dart' as http;
+import 'package:logging_to_logcat/logging_to_logcat.dart';
 
 const testData = {
   'name': 'John',
@@ -179,7 +182,13 @@ void callbackDispatcher() {
   });
 }
 
+Future initLogging() async {
+  Logger.root.activateLogcat();
+  Logger.root.level = Level.ALL;
+}
+
 void main() async {
+  initLogging();
   WidgetsFlutterBinding.ensureInitialized();
   Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
   Hive.registerAdapter(UserAdapter());
