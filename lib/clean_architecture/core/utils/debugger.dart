@@ -2,29 +2,31 @@ import 'package:get/get.dart';
 
 class Debug {
   static bool devMode = true;
-  static const red = "\x1B[31m";
-  static const green = "\x1B[32m";
-  static const blue = "\x1B[34m";
-  static const yellow = "\x1B[33m";
-  static const magenta = "\x1B[35m";
-  static const cyan = "\x1B[46m";
-  static const white = "\x1B[47m";
+  static const bool useColor = true;
+  static const red = useColor ? "\x1B[31m" : '';
+  static const green = useColor ? "\x1B[32m" : '';
+  static const blue = useColor ? "\x1B[34m" : '';
+  static const yellow = useColor ? "\x1B[33m" : '';
+  static const magenta = useColor ? "\x1B[35m" : '';
+  static const cyan = useColor ? "\x1B[46m" : '';
+  static const white = useColor ? "\x1B[47m" : '';
+  static const ending = useColor ? "\x1B[0m" : '';
 
   Debug(String identifier, [Object? value = "~~~"]) {
     if (devMode) {
       DateTime currentDate = DateTime.now();
-      Get.log("$green$identifier~~~$currentDate$green");
-      print("$green$identifier~~~$value$green");
+      Get.log("$green$identifier~~~$currentDate$ending");
+      print("$green$identifier~~~$value$ending");
     }
   }
   static void info(String identifier) {
     DateTime currentDate = DateTime.now();
-    if (devMode) Get.log("$magenta$identifier~~~$currentDate$magenta");
+    if (devMode) Get.log("$magenta$identifier~~~$currentDate$ending");
   }
 
   static void bLog(String identifier) {
     DateTime currentDate = DateTime.now();
-    if (devMode) Get.log("$white$identifier~~~$currentDate$white");
+    if (devMode) Get.log("$white$identifier~~~$currentDate$ending");
   }
 }
 // Black:   \x1B[30m
