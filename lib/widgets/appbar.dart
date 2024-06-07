@@ -7,7 +7,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final Inspection inspection;
 
-  const MyAppBar({super.key, required this.title,required this.inspection});
+  const MyAppBar({super.key, required this.title, required this.inspection});
 
   @override
   Size get preferredSize =>
@@ -81,17 +81,20 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                       ? 0.015 * screenWidth
                       : 0.05 * screenWidth,
                 ),
-                Text(
-                  // '${inspection.uniqueId} '
-                  '${inspection.uniqueId} '
-                  '${inspection.propertyId?.uniqueId} ',
-                  style: TextStyle(
-                    fontSize: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.0155 * screenWidth
-                        : 0.05 * screenWidth,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+                inspection.propertyId != null &&
+                        inspection.propertyId?.uniqueId != 'null'
+                    ? Text('${inspection.uniqueId} '
+                        '${inspection.propertyId?.uniqueId}')
+                    : Text(
+                        '${inspection.uniqueId} ',
+                        style: TextStyle(
+                          fontSize:
+                              MediaQuery.of(context).size.shortestSide < 600
+                                  ? 0.0155 * screenWidth
+                                  : 0.05 * screenWidth,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
               ],
             ),
           ),
