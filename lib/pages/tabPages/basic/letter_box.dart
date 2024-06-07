@@ -17,34 +17,34 @@ class LetterBox extends StatefulWidget {
 }
 
 class _LetterBoxState extends State<LetterBox> {
-  final BasicInformationController basicInfo = Get.find<BasicInformationController>();
+  final BasicInformationController basicInfo =
+      Get.find<BasicInformationController>();
   TextEditingController descriptionsController = TextEditingController();
   Map basicInfooo = {};
 
   BasicInformation basicInformation = BasicInformation();
-  bool found  = false;
-
+  bool found = false;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    debugPrint('changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-    if(Constants.inspection.basicInformation != null) {
-      for(BasicInformation ele in (Constants.inspection.basicInformation ?? [])) {
-        if(ele.metertype == 'LetterBox') {
+    debugPrint(
+        'changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+    if (Constants.inspection.basicInformation != null) {
+      for (BasicInformation ele
+          in (Constants.inspection.basicInformation ?? [])) {
+        if (ele.metertype == 'LetterBox') {
           descriptionsController.text = ele.description ?? '';
           basicInformation = ele;
           found = true;
           break;
         }
-
       }
     }
-    if(!found){
+    if (!found) {
       basicInformation.metertype = 'LetterBox';
     }
-
 
     // basicInfooo.addAll({'metertype': 'LetterBox'});
     // debugPrint('123 ${Constants.myLocalDB.get('basicinformation')}');
@@ -68,9 +68,8 @@ class _LetterBoxState extends State<LetterBox> {
     // }
 
     basicInfo.fatchToLocalStorage('${basicInfo.updatedLetterBox?.sId}');
-   // print('@@savedata${basicInfo.fatchToLocalStorage('${basicInfo.updatedLetterBox?.sId}')}');
-  //  basicInfo.upd();
-
+    // print('@@savedata${basicInfo.fatchToLocalStorage('${basicInfo.updatedLetterBox?.sId}')}');
+    //  basicInfo.upd();
   }
 
   @override
@@ -79,10 +78,8 @@ class _LetterBoxState extends State<LetterBox> {
     super.dispose();
     basicInfo.saveToLocalStorage('${basicInfo.updatedLetterBox?.sId}');
     descriptionsController.dispose();
-   // basicInfo.upd();
+    // basicInfo.upd();
   }
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -93,12 +90,16 @@ class _LetterBoxState extends State<LetterBox> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.only(left: 15),
+              padding: EdgeInsets.only(left: 0.01 * screenWidth),
               child: Row(
                 children: [
-                  Container(
-                    width: 477,
-                    height: 25,
+                  SizedBox(
+                    width: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.3 * screenWidth
+                        : 0.05 * screenWidth,
+                    height: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.06 * screenHeight
+                        : 0.05 * screenHeight,
                     child: const Text(
                       "Description",
                       style: TextStyle(
@@ -119,7 +120,6 @@ class _LetterBoxState extends State<LetterBox> {
                     width: MediaQuery.of(context).size.shortestSide < 600
                         ? 0.59 * screenWidth
                         : 0.05 * screenWidth,
-
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(
                         3,
@@ -132,21 +132,25 @@ class _LetterBoxState extends State<LetterBox> {
                       maxLines: 4,
                       minLines: 3,
                       controller: descriptionsController,
-                      onChanged: (s){
+                      onChanged: (s) {
                         basicInformation.description = s;
                         Constants.inspection.basicInformation ?? [];
                         bool found = false;
-                        for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
-                          if(item.metertype == 'LetterBox') {
+                        for (BasicInformation item
+                            in Constants.inspection.basicInformation ?? []) {
+                          if (item.metertype == 'LetterBox') {
                             item.description = s;
                             found = true;
                           }
                         }
-                        if(!found) {
-                          Constants.inspection.basicInformation?.add(basicInformation);
+                        if (!found) {
+                          Constants.inspection.basicInformation
+                              ?.add(basicInformation);
                         }
-                        Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                        debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                        Constants.myLocalDB.put(Constants.currentInspectionId,
+                            (Constants.inspection.toJson()));
+                        debugPrint(
+                            '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
                       },
 
                       // onChanged: (s){
@@ -178,12 +182,17 @@ class _LetterBoxState extends State<LetterBox> {
                       // },
                       decoration: InputDecoration(
                         hintText: 'Write Your Text',
-                        hintStyle: TextConstants.subheadingTextStyle1.copyWith(
+                        hintStyle: TextStyle(
                           fontSize: 10,
-                          color: AppColors.text.withOpacity(0.3,),
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.text.withOpacity(
+                            0.3,
+                          ),
                         ),
                         border: InputBorder.none,
-                        contentPadding:  EdgeInsets.only(left: 0.01 *screenWidth,),
+                        contentPadding: EdgeInsets.only(
+                          left: 0.01 * screenWidth,
+                        ),
                       ),
                       validator: (value) {
                         if (value!.isEmpty) {
@@ -192,7 +201,6 @@ class _LetterBoxState extends State<LetterBox> {
                         return null;
                       },
                     ),
-
                   ),
                 ],
               ),
@@ -212,7 +220,6 @@ class _LetterBoxState extends State<LetterBox> {
                 ),
               ),
             ),
-
 
             // GetBuilder<BasicInformationController>(
             //     builder: (bic) {
@@ -434,7 +441,6 @@ class _LetterBoxState extends State<LetterBox> {
             //         );
             //     }
             // ),
-
           ],
         ),
       ),

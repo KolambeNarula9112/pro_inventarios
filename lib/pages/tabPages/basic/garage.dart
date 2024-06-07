@@ -9,40 +9,41 @@ import 'package:fabioo/theme/color.dart';
 class Garage extends StatefulWidget {
   // Basicinformation? garageList;
   final String id;
-  Garage({super.key,  required this.id});
+  Garage({super.key, required this.id});
 
   @override
   State<Garage> createState() => _GarageState();
 }
 
 class _GarageState extends State<Garage> {
-  final BasicInformationController basicInfo = Get.find<BasicInformationController>();
+  final BasicInformationController basicInfo =
+      Get.find<BasicInformationController>();
   TextEditingController descriptionsController = TextEditingController();
 
   // store data in hive
   Map basicInfooo = {};
   BasicInformation basicInformation = BasicInformation();
-  bool found  = false;
-
+  bool found = false;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
 
-    debugPrint('changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-    if(Constants.inspection.basicInformation != null) {
-      for(BasicInformation ele in (Constants.inspection.basicInformation ?? [])) {
-        if(ele.metertype == 'Garage') {
+    debugPrint(
+        'changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+    if (Constants.inspection.basicInformation != null) {
+      for (BasicInformation ele
+          in (Constants.inspection.basicInformation ?? [])) {
+        if (ele.metertype == 'Garage') {
           descriptionsController.text = ele.description ?? '';
           basicInformation = ele;
           found = true;
           break;
         }
-
       }
     }
-    if(!found){
+    if (!found) {
       basicInformation.metertype = 'Garage';
     }
 
@@ -69,8 +70,7 @@ class _GarageState extends State<Garage> {
 
     basicInfo.fatchToLocalStorage('${basicInfo.updatedGarage?.sId}');
     // print('@@savedata${basicInfo.fatchToLocalStorage('${basicInfo.updatedGarage?.sId}')}');
-  //  basicInfo.upd();
-
+    //  basicInfo.upd();
   }
 
   @override
@@ -91,12 +91,16 @@ class _GarageState extends State<Garage> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.only(left: 15),
+              padding: EdgeInsets.only(left: 0.01 * screenWidth),
               child: Row(
                 children: [
-                  Container(
-                    width: 477,
-                    height: 25,
+                  SizedBox(
+                    width: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.3 * screenWidth
+                        : 0.05 * screenWidth,
+                    height: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.06 * screenHeight
+                        : 0.05 * screenHeight,
                     child: const Text(
                       "Description",
                       style: TextStyle(
@@ -129,21 +133,25 @@ class _GarageState extends State<Garage> {
                       maxLines: 4,
                       minLines: 3,
                       controller: descriptionsController,
-                      onChanged: (s){
+                      onChanged: (s) {
                         basicInformation.description = s;
                         Constants.inspection.basicInformation ?? [];
                         bool found = false;
-                        for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
-                          if(item.metertype == 'Garage') {
+                        for (BasicInformation item
+                            in Constants.inspection.basicInformation ?? []) {
+                          if (item.metertype == 'Garage') {
                             item.description = s;
                             found = true;
                           }
                         }
-                        if(!found) {
-                          Constants.inspection.basicInformation?.add(basicInformation);
+                        if (!found) {
+                          Constants.inspection.basicInformation
+                              ?.add(basicInformation);
                         }
-                        Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                        debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                        Constants.myLocalDB.put(Constants.currentInspectionId,
+                            (Constants.inspection.toJson()));
+                        debugPrint(
+                            '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
                       },
                       // onChanged: (s){
                       //   basicinformation.description = s;
@@ -182,8 +190,8 @@ class _GarageState extends State<Garage> {
                           ),
                         ),
                         border: InputBorder.none,
-                        contentPadding: const EdgeInsets.only(
-                          left: 10,
+                        contentPadding: EdgeInsets.only(
+                          left: 0.01 * screenWidth,
                         ),
                       ),
                     ),
@@ -206,7 +214,6 @@ class _GarageState extends State<Garage> {
                 ),
               ),
             ),
-
 
             // GetBuilder<BasicInformationController>(
             //     builder: (bic) {
@@ -428,10 +435,6 @@ class _GarageState extends State<Garage> {
             //     }
             // ),
 
-
-
-
-
             // GridView.builder(
             //   itemCount: updatedGarageData['basic_photos'].length + 1,
             //   shrinkWrap: true,
@@ -537,11 +540,6 @@ class _GarageState extends State<Garage> {
             //
             //   },
             // ),
-
-
-
-
-
 
             // Padding(
             //   padding: const EdgeInsets.only(left: 15),

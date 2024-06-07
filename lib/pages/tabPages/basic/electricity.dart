@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
@@ -6,8 +7,7 @@ import 'package:fabioo/theme/color.dart';
 
 class Electricity extends StatefulWidget {
   final String id;
-  const Electricity({super.key,required this.id});
-
+  const Electricity({super.key, required this.id});
 
   @override
   State<Electricity> createState() => _ElectricityState();
@@ -18,7 +18,8 @@ class _ElectricityState extends State<Electricity> {
   TextEditingController reading2Controller = TextEditingController();
   TextEditingController descriptionsController = TextEditingController();
 
-  bool found  = false;
+  bool notAbleToAccess = false;
+  bool found = false;
   BasicInformation info = BasicInformation();
   @override
   void initState() {
@@ -27,11 +28,13 @@ class _ElectricityState extends State<Electricity> {
     debugPrint(
         'changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
     if (Constants.inspection.basicInformation != null) {
-      for (BasicInformation ele in (Constants.inspection.basicInformation ?? [])) {
+      for (BasicInformation ele
+          in (Constants.inspection.basicInformation ?? [])) {
         if (ele.metertype == 'Electricity') {
           reading1Controller.text = ele.reading1 ?? '';
           reading2Controller.text = ele.reading2 ?? '';
           descriptionsController.text = ele.description ?? '';
+          notAbleToAccess = ele.noTableToAccess ?? false;
           info = ele;
           found = true;
           break;
@@ -95,39 +98,53 @@ class _ElectricityState extends State<Electricity> {
                   )
                 ],
               ),
-              const SizedBox(height: 5,),
+              const SizedBox(
+                height: 10,
+              ),
               Row(
                 children: [
                   Column(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(left: 15,),
+                        padding: const EdgeInsets.only(
+                          left: 15,
+                        ),
                         child: Container(
                           width: 200,
                           height: 30,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(3,),
-                            border: Border.all(color: AppColors.divider,),
+                            borderRadius: BorderRadius.circular(
+                              3,
+                            ),
+                            border: Border.all(
+                              color: AppColors.divider,
+                            ),
                           ),
                           child: Padding(
                             padding: const EdgeInsets.only(left: 5),
                             child: TextFormField(
                               controller: reading1Controller,
-                              onChanged: (s){
+                              onChanged: (s) {
                                 info.reading1 = s;
-                                Constants.inspection.basicInformation ?? [];
+                                //Constants.inspection.basicInformation ?? [];
                                 bool found = false;
-                                for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
-                                  if(item.metertype == 'Electricity') {
+                                for (BasicInformation item
+                                    in Constants.inspection.basicInformation ??
+                                        []) {
+                                  if (item.metertype == 'Electricity') {
                                     item.reading1 = s;
                                     found = true;
                                   }
                                 }
-                                if(!found) {
-                                  Constants.inspection.basicInformation?.add(info);
+                                if (!found) {
+                                  Constants.inspection.basicInformation
+                                      ?.add(info);
                                 }
-                                Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                Constants.myLocalDB.put(
+                                    Constants.currentInspectionId,
+                                    (Constants.inspection.toJson()));
+                                debugPrint(
+                                    '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
                                 // debugPrint('!@# 0');
                                 // if(Constants.inspection.basicInformation != null){
                                 //   debugPrint('!@# 1');
@@ -159,7 +176,6 @@ class _ElectricityState extends State<Electricity> {
                                 //   Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
                                 //   debugPrint('inspection: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
                                 // }
-
 
                                 // basicinformation.reading1 = s;
                                 // basicInfooo.addAll({'reading1': reading1Controller.text});
@@ -217,27 +233,36 @@ class _ElectricityState extends State<Electricity> {
                           width: 200,
                           height: 30,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(3,),
-                            border: Border.all(color: AppColors.divider,),
+                            borderRadius: BorderRadius.circular(
+                              3,
+                            ),
+                            border: Border.all(
+                              color: AppColors.divider,
+                            ),
                           ),
                           child: Padding(
                             padding: const EdgeInsets.only(left: 5),
                             child: TextFormField(
                               controller: reading2Controller,
-                              onChanged: (s){
+                              onChanged: (s) {
                                 info.reading2 = s;
                                 Constants.inspection.basicInformation ?? [];
                                 bool found = false;
-                                for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
-                                  if(item.metertype == 'Electricity') {
+                                for (BasicInformation item
+                                    in Constants.inspection.basicInformation ??
+                                        []) {
+                                  if (item.metertype == 'Electricity') {
                                     item.reading2 = s;
                                     found = true;
                                   }
                                 }
-                                if(!found) {
-                                  Constants.inspection.basicInformation?.add(info);
+                                if (!found) {
+                                  Constants.inspection.basicInformation
+                                      ?.add(info);
                                 }
-                                Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                Constants.myLocalDB.put(
+                                    Constants.currentInspectionId,
+                                    (Constants.inspection.toJson()));
                               },
                               decoration: InputDecoration(
                                 hintText: 'Write Reading',
@@ -258,50 +283,113 @@ class _ElectricityState extends State<Electricity> {
                   ),
                 ],
               ),
+
+              //
+              // Row(
+              //   children: [
+              //     Column(
+              //       children: [
+              //         Padding(
+              //           padding: const EdgeInsets.only(left: 15, top: 7),
+              //           child: Container(
+              //             width: 10,
+              //             height: 10,
+              //             decoration: BoxDecoration(
+              //               shape: BoxShape.circle,
+              //               border: Border.all(
+              //                 color: AppColors.divider,
+              //                 width: 1.5,
+              //               ),
+              //             ),
+              //             child: const CircleAvatar(
+              //               backgroundColor: AppColors.container,
+              //               radius: 5,
+              //             ),
+              //           ),
+              //         ),
+              //       ],
+              //     ),
+              //     Column(
+              //       children: [
+              //         Padding(
+              //           padding: const EdgeInsets.only(
+              //             left: 5,
+              //             top: 6,
+              //           ),
+              //           child: Text(
+              //             "I was not able to access the equipment",
+              //             style: TextStyle(
+              //               fontSize: 9,
+              //               fontWeight: FontWeight.w400,
+              //               color: AppColors.text.withOpacity(
+              //                 0.5,
+              //               ),
+              //             ),
+              //           ),
+              //         ),
+              //       ],
+              //     ),
+              //   ],
+              // ),
+              //
               Row(
                 children: [
-                  Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left: 15, top: 7),
-                        child: Container(
-                          width: 10,
-                          height: 10,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: AppColors.divider,
-                              width: 1.5,
-                            ),
-                          ),
-                          child: const CircleAvatar(
-                            backgroundColor: AppColors.container,
-                            radius: 5,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          left: 5,
-                          top: 6,
-                        ),
-                        child: Text(
-                          "I was not able to access the equipment",
-                          style: TextStyle(
-                            fontSize: 9,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.text.withOpacity(
-                              0.5,
+                  Flexible(
+                    child: Theme(
+                      data: ThemeData(
+                        checkboxTheme: const CheckboxThemeData(
+                          shape: RoundedRectangleBorder(
+                            side: BorderSide(
+                              color: AppColors.text,
                             ),
                           ),
                         ),
                       ),
-                    ],
+                      child: Transform.scale(
+                        scale: 0.7,
+                        child: Checkbox(
+                          value: notAbleToAccess,
+                          onChanged: (value) => setState(() {
+                            notAbleToAccess = value!;
+                            info.noTableToAccess = notAbleToAccess;
+                            //Constants.inspection.basicInformation ?? [];
+                            bool found = false;
+                            for (BasicInformation item
+                                in Constants.inspection.basicInformation ??
+                                    []) {
+                              if (item.metertype == 'Electricity') {
+                                item.noTableToAccess = notAbleToAccess;
+                                found = true;
+                              }
+                            }
+                            if (!found) {
+                              Constants.inspection.basicInformation?.add(info);
+                            }
+                            Debug("electricity_desc", [
+                              Constants.currentInspectionId,
+                              found,
+                              Constants.inspection.toJson()
+                            ]);
+                            Constants.myLocalDB.put(
+                                Constants.currentInspectionId,
+                                (Constants.inspection.toJson()));
+                            Debug.info(
+                                '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                          }),
+                        ),
+                      ),
+                    ),
                   ),
+                  Text(
+                    "I was not able to access the equipment",
+                    style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.text.withOpacity(
+                        0.5,
+                      ),
+                    ),
+                  )
                 ],
               ),
               const SizedBox(
@@ -333,22 +421,26 @@ class _ElectricityState extends State<Electricity> {
                             ),
                             child: TextFormField(
                               controller: descriptionsController,
-                              onChanged: (s){
+                              onChanged: (s) {
                                 info.description = s;
                                 Constants.inspection.basicInformation ?? [];
                                 bool found = false;
-                                for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
-                                  if(item.metertype == 'Electricity') {
+                                for (BasicInformation item
+                                    in Constants.inspection.basicInformation ??
+                                        []) {
+                                  if (item.metertype == 'Electricity') {
                                     item.description = s;
                                     found = true;
                                   }
                                 }
-                                if(!found) {
-                                  Constants.inspection.basicInformation?.add(info);
+                                if (!found) {
+                                  Constants.inspection.basicInformation
+                                      ?.add(info);
                                 }
-                                Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                Constants.myLocalDB.put(
+                                    Constants.currentInspectionId,
+                                    (Constants.inspection.toJson()));
                               },
-
                               decoration: InputDecoration(
                                 hintText: 'Observation',
                                 hintStyle: TextStyle(
@@ -368,7 +460,9 @@ class _ElectricityState extends State<Electricity> {
                   ),
                 ],
               ),
-              const SizedBox(height: 10,),
+              const SizedBox(
+                height: 10,
+              ),
               Padding(
                 padding: const EdgeInsets.only(left: 15),
                 child: Container(
@@ -388,6 +482,3 @@ class _ElectricityState extends State<Electricity> {
     );
   }
 }
-
-
-

@@ -1,12 +1,11 @@
 import 'package:fabioo/component/camera/camera_module.dart';
-import 'package:fabioo/pages/tabPages/basic/updated_basic_information_data.dart';
+import 'package:fabioo/model/inspectionModel/inspections_model.dart';
+import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:get/get.dart';
-import 'package:fabioo/model/inspectionModel/inspections_model.dart';
-import 'package:fabioo/theme/color.dart';
+
+import '../../../clean_architecture/core/utils/debugger.dart';
 
 class Fascade extends StatefulWidget {
   Fascade({
@@ -18,19 +17,19 @@ class Fascade extends StatefulWidget {
 }
 
 class _FascadeState extends State<Fascade> {
-
   TextEditingController descriptionController = TextEditingController();
   BasicInformation basicInformation = BasicInformation();
-  bool found  = false;
-
+  bool found = false;
 
   @override
   void initState() {
     super.initState();
-    debugPrint('changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-    if(Constants.inspection.basicInformation != null) {
-      for(BasicInformation ele in (Constants.inspection.basicInformation ?? [])) {
-        if(ele.metertype == 'Fascade') {
+    debugPrint(
+        'changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+    if (Constants.inspection.basicInformation != null) {
+      for (BasicInformation ele
+          in (Constants.inspection.basicInformation ?? [])) {
+        if (ele.metertype == 'Fascade') {
           descriptionController.text = ele.description ?? '';
           basicInformation = ele;
           found = true;
@@ -38,12 +37,10 @@ class _FascadeState extends State<Fascade> {
         }
       }
     }
-    if(!found){
+    if (!found) {
       basicInformation.metertype = 'Fascade';
     }
-
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -59,31 +56,33 @@ class _FascadeState extends State<Fascade> {
               ),
               child: Row(
                 children: [
-                  Container(
+                  SizedBox(
                     width: MediaQuery.of(context).size.shortestSide < 600
                         ? 0.3 * screenWidth
                         : 0.05 * screenWidth,
                     height: MediaQuery.of(context).size.shortestSide < 600
                         ? 0.06 * screenHeight
                         : 0.05 * screenHeight,
-                    child: Text(
+                    child: const Text(
                       "Description",
-                      style: TextConstants.subheadingTextStyle3.copyWith(
+                      style: TextStyle(
                         fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.text,
                       ),
-
                     ),
                   ),
                 ],
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(left: 15),
+              padding: EdgeInsets.only(left: 0.01 * screenWidth),
               child: Row(
                 children: [
                   Container(
-                    width: 477,
-                    height: 73,
+                    width: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.59 * screenWidth
+                        : 0.05 * screenWidth,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(
                         3,
@@ -96,21 +95,33 @@ class _FascadeState extends State<Fascade> {
                       maxLines: 4,
                       minLines: 3,
                       controller: descriptionController,
-                      onChanged: (s){
+                      onChanged: (s) {
                         basicInformation.description = s;
-                        Constants.inspection.basicInformation ?? [];
+
+                        //Constants.inspection.basicInformation ?? [];
                         bool found = false;
-                        for(BasicInformation item in Constants.inspection.basicInformation ?? []) {
-                          if(item.metertype == 'Fascade') {
+                        for (BasicInformation item
+                            in Constants.inspection.basicInformation ?? []) {
+                          if (item.metertype == 'Fascade') {
                             item.description = s;
                             found = true;
                           }
                         }
-                        if(!found) {
-                          Constants.inspection.basicInformation?.add(basicInformation);
+                        if (!found) {
+                          Constants.inspection.basicInformation
+                              ?.add(basicInformation);
                         }
-                        Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                        debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                        //Constants.inspection.basicInformation = null;
+                        Constants.myLocalDB.put(Constants.currentInspectionId,
+                            (Constants.inspection.toJson()));
+                        Debug("fascasde_desc", [
+                          Constants.currentInspectionId,
+                          found,
+                          Constants.inspection.toJson()
+                        ]);
+                        //Debug("init_inspection", Inspection().toJson());
+                        Debug.info(
+                            '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
                       },
                       decoration: InputDecoration(
                         hintText: 'Write Your Text',
@@ -122,8 +133,8 @@ class _FascadeState extends State<Fascade> {
                           ),
                         ),
                         border: InputBorder.none,
-                        contentPadding: const EdgeInsets.only(
-                          left: 10,
+                        contentPadding: EdgeInsets.only(
+                          left: 0.01 * screenWidth,
                         ),
                       ),
                     ),
@@ -131,7 +142,9 @@ class _FascadeState extends State<Fascade> {
                 ],
               ),
             ),
-            const SizedBox(height: 15,),
+            const SizedBox(
+              height: 15,
+            ),
             Padding(
               padding: const EdgeInsets.only(left: 15),
               child: SizedBox(
@@ -361,5 +374,4 @@ class _FascadeState extends State<Fascade> {
       ),
     );
   }
-
 }

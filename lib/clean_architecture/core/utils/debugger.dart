@@ -19,7 +19,7 @@ class Debug {
       DateTime currentDate = DateTime.now();
       if (isAndroidStudio) {
         Logger log = Logger("pro_logger");
-        log.info("$identifier~~~$currentDate");
+        log.info("$identifier~~~$value~~~$currentDate");
       } else {
         Get.log("$green$identifier~~~$currentDate$ending");
         print("$green$identifier~~~$value$ending");

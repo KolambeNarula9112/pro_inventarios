@@ -429,7 +429,7 @@ class BasicInformation {
   String? metertype;
   String? reading1;
   String? reading2;
-  String? noTableToAccess;
+  bool? noTableToAccess;
   String? description;
   List<String>? basicPhotos;
   String? sId;
@@ -472,7 +472,7 @@ class BasicInformation {
     String? metertype,
     String? reading1,
     String? reading2,
-    String? noTableToAccess,
+    bool? noTableToAccess,
     String? description,
     List<String>? basicPhotos,
     String? sId,
