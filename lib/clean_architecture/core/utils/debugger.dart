@@ -4,7 +4,7 @@ import 'package:logging/logging.dart';
 class Debug {
   static bool isAndroidStudio = true;
   static bool devMode = true;
-  static const bool useColor = true;
+  static const bool useColor = false;
   static const red = useColor ? "\x1B[31m" : '';
   static const green = useColor ? "\x1B[32m" : '';
   static const blue = useColor ? "\x1B[34m" : '';

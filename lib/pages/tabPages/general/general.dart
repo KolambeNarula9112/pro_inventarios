@@ -1,9 +1,10 @@
+import 'dart:ui' as ui;
+
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'dart:ui' as ui;
 
 class GeneralInformation extends StatelessWidget {
   final Inspection inspection;
@@ -28,32 +29,40 @@ class GeneralInformation extends StatelessWidget {
             ? inspection.surveyor!.userId!.name!
             : '';
     inspectionController.typeController.text =
-        (inspection.propertyId!.type != null)
-            ? inspection.propertyId!.type!.name.toString()
-            : 'null';
+        (inspection.propertyId!.type.name != null)
+            ? inspection.propertyId!.type.name!
+            : '';
     inspectionController.purposeController.text =
-        (inspection.propertyId!.purpose != null)
-            ? inspection.propertyId!.purpose!.name.toString()
-            : 'null';
+        (inspection.propertyId!.purpose.name != null)
+            ? inspection.propertyId!.purpose.name!
+            : '';
     inspectionController.areaController.text =
-        inspection.propertyId!.area.toString();
+        inspection.propertyId!.area != null ? inspection.propertyId!.area! : '';
     inspectionController.furnishedController.text =
-        inspection.propertyId!.furnished.toString();
+        inspection.propertyId!.furnished != null
+            ? inspection.propertyId!.furnished!
+            : '';
     inspectionController.dateController.text =
         (inspection.surveyor!.surveyorDate != null)
             ? DateFormat('yyyy-MMM-dd')
                 .format(DateTime.parse('${inspection.surveyor!.surveyorDate}'))
-            : 'null';
+            : '';
     inspectionController.realTimeController = TextEditingController();
     inspectionController.cepController = TextEditingController();
     inspectionController.cityController.text =
-        (inspection.propertyId?.city).toString();
+        inspection.propertyId!.city != null ? inspection.propertyId!.city! : '';
     inspectionController.streetNumberController.text =
-        (inspection.propertyId?.roadno).toString();
+        inspection.propertyId?.roadno != null
+            ? inspection.propertyId!.roadno!
+            : '';
     inspectionController.stateController.text =
-        (inspection.propertyId?.state).toString();
+        inspection.propertyId!.state != null
+            ? inspection.propertyId!.state!
+            : '';
     inspectionController.neighborhoodController.text =
-        (inspection.propertyId?.neighborhood).toString();
+        inspection.propertyId!.neighborhood != null
+            ? inspection.propertyId!.neighborhood!
+            : '';
     inspectionController.countryController.text =
         (inspection.surveyor?.userId?.email) ?? '';
 
@@ -155,6 +164,7 @@ class GeneralInformation extends StatelessWidget {
                                     controller:
                                         inspectionController.typeController,
                                     decoration: const InputDecoration(
+                                      hintTextDirection: ui.TextDirection.rtl,
                                       hintText: "Type",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
@@ -207,6 +217,7 @@ class GeneralInformation extends StatelessWidget {
                                     controller:
                                         inspectionController.areaController,
                                     decoration: const InputDecoration(
+                                      hintTextDirection: ui.TextDirection.rtl,
                                       hintText: "Area",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
@@ -259,6 +270,7 @@ class GeneralInformation extends StatelessWidget {
                                     controller:
                                         inspectionController.dateController,
                                     decoration: const InputDecoration(
+                                      hintTextDirection: ui.TextDirection.rtl,
                                       hintText: "Date",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
@@ -309,7 +321,8 @@ class GeneralInformation extends StatelessWidget {
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     decoration: const InputDecoration(
-                                      hintText: "",
+                                      hintTextDirection: ui.TextDirection.rtl,
+                                      hintText: "Location",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
@@ -361,7 +374,8 @@ class GeneralInformation extends StatelessWidget {
                                     controller: inspectionController
                                         .streetNumberController,
                                     decoration: const InputDecoration(
-                                      hintText: "Type ",
+                                      hintTextDirection: ui.TextDirection.rtl,
+                                      hintText: "Street No",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
@@ -414,6 +428,7 @@ class GeneralInformation extends StatelessWidget {
                                     controller: inspectionController
                                         .neighborhoodController,
                                     decoration: const InputDecoration(
+                                      hintTextDirection: ui.TextDirection.rtl,
                                       hintText: "Area",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
@@ -667,7 +682,8 @@ class GeneralInformation extends StatelessWidget {
                                     controller:
                                         inspectionController.purposeController,
                                     decoration: const InputDecoration(
-                                      hintText: "Residental",
+                                      hintTextDirection: ui.TextDirection.rtl,
+                                      hintText: "Residential",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
@@ -719,6 +735,7 @@ class GeneralInformation extends StatelessWidget {
                                     controller: inspectionController
                                         .furnishedController,
                                     decoration: const InputDecoration(
+                                      hintTextDirection: ui.TextDirection.rtl,
                                       hintText: "Sao Paulo",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
@@ -842,6 +859,7 @@ class GeneralInformation extends StatelessWidget {
                                     controller:
                                         inspectionController.cityController,
                                     decoration: const InputDecoration(
+                                      hintTextDirection: ui.TextDirection.rtl,
                                       hintText: "Sao Paulo",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
@@ -894,7 +912,8 @@ class GeneralInformation extends StatelessWidget {
                                     controller:
                                         inspectionController.stateController,
                                     decoration: const InputDecoration(
-                                      hintText: "Residental ",
+                                      hintTextDirection: ui.TextDirection.rtl,
+                                      hintText: "Residential ",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
@@ -945,7 +964,7 @@ class GeneralInformation extends StatelessWidget {
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     decoration: const InputDecoration(
-                                      hintText: "",
+                                      hintText: "Country",
                                       hintTextDirection: ui.TextDirection.rtl,
                                       hintStyle: TextStyle(
                                         fontSize: 12,
