@@ -493,7 +493,7 @@ class _InProgressState extends State<InProgress> {
                           (progressItem.surveyor!.surveyorDate != null)
                               ? DateFormat('dd-MMM-yyyy').format(DateTime.parse(
                                   '${progressItem.surveyor!.surveyorDate}'))
-                              : 'null',
+                              : '',
                           style: TextConstants.subheadingTextStyle1.copyWith(
                             fontSize:
                                 MediaQuery.of(context).size.shortestSide < 600
@@ -530,7 +530,7 @@ class _InProgressState extends State<InProgress> {
                                   children: [
                                     TextSpan(
                                         text:
-                                            "${progressItem.propertyId?.complement} ${progressItem.propertyId?.roadno}  ${progressItem.propertyId?.street} \n",
+                                            "${progressItem.propertyId?.complement ?? ''} ${progressItem.propertyId?.roadno ?? ''}  ${progressItem.propertyId?.street ?? ''} \n",
                                         style: TextConstants.headingTextStyle1
                                             .copyWith(
                                           fontSize: MediaQuery.of(context)
@@ -542,7 +542,7 @@ class _InProgressState extends State<InProgress> {
                                         )),
                                     TextSpan(
                                         text:
-                                            "${progressItem.propertyId?.city} ${progressItem.propertyId?.state} ${progressItem.propertyId?.pincode} ",
+                                            "${progressItem.propertyId?.city ?? ''} ${progressItem.propertyId?.state ?? ''} ${progressItem.propertyId?.pincode ?? ''} ",
                                         style: TextConstants.headingTextStyle1
                                             .copyWith(
                                           fontSize: MediaQuery.of(context)

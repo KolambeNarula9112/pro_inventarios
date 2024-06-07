@@ -4,7 +4,6 @@ import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
-
 import '../../../clean_architecture/core/utils/debugger.dart';
 
 class Fascade extends StatefulWidget {
