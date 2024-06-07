@@ -1115,43 +1115,48 @@ class _InProgressState extends State<InProgress> {
                                 Row(children: [
                                   GestureDetector(
                                     onTap: () {
-                                      Constants.currentInspectionId =
-                                          progressItem.sId ?? '';
-                                      Constants.inspection = Inspection();
-                                      if (Constants.myLocalDB.keys
-                                          .contains(progressItem.sId)) {
-                                        Constants.inspection =
-                                            Inspection.fromJson(Constants
-                                                .myLocalDB
-                                                .get(progressItem.sId));
-                                      }
-                                      DependenciesTypes().items = [];
-                                      if (Constants.myLocalDB
-                                          .containsKey('dependenciesType')) {
-                                        for (var item in jsonDecode((Constants
-                                            .myLocalDB
-                                            .get('dependenciesType')))) {
-                                          DependenciesTypes().items.add(
-                                              DependenciesItems.fromJson(item));
+                                      Sync.createFolderInAppDocDir(
+                                              Constants.currentInspectionId)
+                                          .then((inspectionDirPath) {
+                                        Constants.currentInspectionId =
+                                            progressItem.sId ?? '';
+                                        Constants.inspection = Inspection();
+                                        if (Constants.myLocalDB.keys
+                                            .contains(progressItem.sId)) {
+                                          Constants.inspection =
+                                              Inspection.fromJson(Constants
+                                                  .myLocalDB
+                                                  .get(progressItem.sId));
                                         }
-                                      }
-                                      debugPrint(
-                                          'material 12 ! ${(Constants.currentInspectionId)}');
-                                      debugPrint(
-                                          'material 12 ! ${(Constants.myLocalDB.keys)}');
-                                      debugPrint(
-                                          'material 123 ${Constants.myLocalDB.get('dependenciesType')}');
-                                      debugPrint(
-                                          'material 12 ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                      Debug("test_inspection",
-                                          Constants.inspection);
-                                      // Constants.inspection.dependencyPhotos = [];
-                                      // Constants.inspection.dependencies?[1].nonConformities?.removeAt(5);
-                                      // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
-                                      controller.setCurrentInspection(
-                                          progressItem.sId);
-                                      Debug.info("edit_screen");
-                                      Get.to(EditScreen());
+                                        DependenciesTypes().items = [];
+                                        if (Constants.myLocalDB
+                                            .containsKey('dependenciesType')) {
+                                          for (var item in jsonDecode((Constants
+                                              .myLocalDB
+                                              .get('dependenciesType')))) {
+                                            DependenciesTypes().items.add(
+                                                DependenciesItems.fromJson(
+                                                    item));
+                                          }
+                                        }
+                                        debugPrint(
+                                            'material 12 ! ${(Constants.currentInspectionId)}');
+                                        debugPrint(
+                                            'material 12 ! ${(Constants.myLocalDB.keys)}');
+                                        debugPrint(
+                                            'material 123 ${Constants.myLocalDB.get('dependenciesType')}');
+                                        debugPrint(
+                                            'material 12 ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                        Debug("test_inspection",
+                                            Constants.inspection);
+                                        // Constants.inspection.dependencyPhotos = [];
+                                        // Constants.inspection.dependencies?[1].nonConformities?.removeAt(5);
+                                        // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+                                        controller.setCurrentInspection(
+                                            progressItem.sId);
+                                        Debug.info("edit_screen");
+                                        Get.to(EditScreen());
+                                      });
                                     },
                                     child: Container(
                                       width: MediaQuery.of(context)

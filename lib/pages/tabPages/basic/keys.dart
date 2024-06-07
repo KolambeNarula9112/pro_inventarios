@@ -26,6 +26,28 @@ class _KeysState extends State<Keys> {
   int selectedImageIndex = 0;
   BasicInformation basicInformation = BasicInformation();
   bool found = false;
+
+  @override
+  void initState() {
+    super.initState();
+    debugPrint(
+        'changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+    if (Constants.inspection.basicInformation != null) {
+      for (BasicInformation ele
+          in (Constants.inspection.basicInformation ?? [])) {
+        if (ele.metertype == 'Keys') {
+          descriptionController.text = ele.description ?? '';
+          basicInformation = ele;
+          found = true;
+          break;
+        }
+      }
+    }
+    if (!found) {
+      basicInformation.metertype = 'Keys';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -131,7 +153,7 @@ class _KeysState extends State<Keys> {
             ),
             Padding(
               padding: const EdgeInsets.only(left: 15),
-              child: Container(
+              child: SizedBox(
                 width: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.700 * screenWidth
                     : 0.05 * screenWidth,
