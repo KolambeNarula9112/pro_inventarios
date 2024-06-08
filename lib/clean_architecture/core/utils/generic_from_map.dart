@@ -1,4 +1,5 @@
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/features/characteristics_master/data/model/characteristics_master_model.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
 
 class Generic {
@@ -6,11 +7,9 @@ class Generic {
     try {
       if (T == MediaUploadModel) {
         return MediaUploadModel.fromMap(json) as T;
-      }
-      // else if (T == BloodsugarManagementModel) {
-      //   return BloodsugarManagementModel.fromMap(json) as T;
-      // }
-      else {
+      } else if (T == CharacteristicsMasterModel) {
+        return CharacteristicsMasterModel.fromMap(json) as T;
+      } else {
         throw Exception("Unknown class");
       }
     } catch (e) {
