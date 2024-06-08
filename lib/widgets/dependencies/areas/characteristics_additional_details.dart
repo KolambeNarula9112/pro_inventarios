@@ -9,11 +9,17 @@ import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../clean_architecture/features/characteristics_master/presentation/controllers/characteristics_master.dart';
+import '../../../model/inspectionModel/dependencies.dart';
+import '../../../utility/constants.dart';
 
 class CharacteristicsAdditionalDetails extends StatefulWidget {
-  final int indexOfCharacteristics;
+  final int indexOfCharacteristics, dependencyCurrentIndex, areaCurrentIndex;
+
   const CharacteristicsAdditionalDetails(
-      {super.key, required this.indexOfCharacteristics});
+      {super.key,
+      required this.indexOfCharacteristics,
+      required this.dependencyCurrentIndex,
+      required this.areaCurrentIndex});
 
   @override
   State<CharacteristicsAdditionalDetails> createState() =>
@@ -35,6 +41,19 @@ class _CharacteristicsAdditionalDetailsState
         charMasterController.charMaster[widget.indexOfCharacteristics].name;
     charMaster = charMasterController.charMaster[widget.indexOfCharacteristics];
     totalSize = charMaster.values.length;
+
+    final charList = Constants
+        .inspection
+        .dependencies?[widget.dependencyCurrentIndex]
+        .areas?[widget.areaCurrentIndex]
+        .characteristics;
+    if (charList != null && charList.isNotEmpty) {
+      charList.map((e) {
+        if (e.name == characteristic) {
+          selectedValue = e.value!;
+        }
+      }).toList();
+    }
     super.initState();
   }
 
@@ -56,7 +75,7 @@ class _CharacteristicsAdditionalDetailsState
               controller: textEditingController,
               cursorColor: Colors.black,
               decoration: InputDecoration(
-                hintText: 'Add new color',
+                hintText: 'Add New',
                 hintStyle: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w400,
@@ -98,6 +117,49 @@ class _CharacteristicsAdditionalDetailsState
                             onChanged: (bool? val) {
                               selectedValue = e;
                               setState(() {});
+
+                              Constants
+                                  .inspection
+                                  .dependencies![widget.dependencyCurrentIndex]
+                                  .areas![widget.areaCurrentIndex]
+                                  .characteristics = Constants
+                                      .inspection
+                                      .dependencies![
+                                          widget.dependencyCurrentIndex]
+                                      .areas![widget.areaCurrentIndex]
+                                      .characteristics ??
+                                  [];
+
+                              final charIndex = Constants
+                                  .inspection
+                                  .dependencies![widget.dependencyCurrentIndex]
+                                  .areas![widget.areaCurrentIndex]
+                                  .characteristics!
+                                  .indexWhere((element) =>
+                                      element.name == characteristic);
+
+                              if (charIndex == -1) {
+                                Constants
+                                    .inspection
+                                    .dependencies?[
+                                        widget.dependencyCurrentIndex]
+                                    .areas?[widget.areaCurrentIndex]
+                                    .characteristics!
+                                    .add(Characteristics(
+                                        name: characteristic, value: e));
+                              } else {
+                                Constants
+                                    .inspection
+                                    .dependencies?[
+                                        widget.dependencyCurrentIndex]
+                                    .areas?[widget.areaCurrentIndex]
+                                    .characteristics![charIndex]
+                                    .value = e;
+                              }
+
+                              Constants.myLocalDB.put(
+                                  Constants.currentInspectionId,
+                                  Constants.inspection.toJson());
                             }),
                         const SizedBox(width: 10),
                         Text(e, style: setTextStyle(15, FontWeight.w600))

@@ -16,21 +16,22 @@ import 'package:fabioo/theme/color.dart';
 
 class Areas extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
-  const Areas({super.key, required this.dependencyCurrentIndex, required this.areaCurrentIndex});
+  const Areas(
+      {super.key,
+      required this.dependencyCurrentIndex,
+      required this.areaCurrentIndex});
 
   @override
   State<Areas> createState() => _AreasState();
 }
 
-class _AreasState extends State<Areas> with TickerProviderStateMixin{
-
-
+class _AreasState extends State<Areas> with TickerProviderStateMixin {
   late int dependencyCurrentIndex, areaCurrentIndex;
   int tabIndex = 0;
   late TabController tabController;
   TextEditingController cameraDescriptionController = TextEditingController();
-  TextEditingController nonConformitiesDescriptionController = TextEditingController();
-
+  TextEditingController nonConformitiesDescriptionController =
+      TextEditingController();
 
   List<String> selectedItems = [];
   String? selectedItem;
@@ -51,9 +52,16 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
   }
 
   initializeAreaCondition() {
-    if(Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].condition != null) {
-      selectedItem = Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].condition;
-      selectedRadioValue = Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].condition;
+    if (Constants.inspection.dependencies?[dependencyCurrentIndex]
+            .areas?[areaCurrentIndex].condition !=
+        null) {
+      selectedItem = Constants.inspection.dependencies?[dependencyCurrentIndex]
+          .areas?[areaCurrentIndex].condition;
+      selectedRadioValue = Constants
+          .inspection
+          .dependencies?[dependencyCurrentIndex]
+          .areas?[areaCurrentIndex]
+          .condition;
     } else {
       selectedRadioValue = null;
       selectedItem = null;
@@ -62,8 +70,12 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
 
   initializeControllers() {
     cameraDescriptionController.clear();
-    if(Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].description != null) {
-      cameraDescriptionController = TextEditingController(text: Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].description);
+    if (Constants.inspection.dependencies?[dependencyCurrentIndex]
+            .areas?[areaCurrentIndex].description !=
+        null) {
+      cameraDescriptionController = TextEditingController(
+          text: Constants.inspection.dependencies?[dependencyCurrentIndex]
+              .areas?[areaCurrentIndex].description);
     }
   }
 
@@ -113,7 +125,15 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                     color: Colors.white,
                     height: 0,
                   ),
-                  for(int i=0; i < (Constants.inspection.dependencies?[dependencyCurrentIndex].areas ?? []).length; i++)
+                  for (int i = 0;
+                      i <
+                          (Constants
+                                      .inspection
+                                      .dependencies?[dependencyCurrentIndex]
+                                      .areas ??
+                                  [])
+                              .length;
+                      i++)
                     Column(
                       children: [
                         GestureDetector(
@@ -129,11 +149,18 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                               vertical: -4,
                             ),
                             title: Text(
-                              Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[i].name ?? '',
+                              Constants
+                                      .inspection
+                                      .dependencies?[dependencyCurrentIndex]
+                                      .areas?[i]
+                                      .name ??
+                                  '',
                               style: TextConstants.subheadingTextStyle1
                                   .copyWith(
-                                  color: i==areaCurrentIndex? AppColors.primary: AppColors.white,
-                                  fontSize: 0.015 * screenWidth),
+                                      color: i == areaCurrentIndex
+                                          ? AppColors.primary
+                                          : AppColors.white,
+                                      fontSize: 0.015 * screenWidth),
                             ),
                             trailing: Icon(
                               Icons.arrow_forward_ios,
@@ -142,7 +169,13 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                             ),
                           ),
                         ),
-                        if(i+1 !=  (Constants.inspection.dependencies?[dependencyCurrentIndex].areas ?? []).length)
+                        if (i + 1 !=
+                            (Constants
+                                        .inspection
+                                        .dependencies?[dependencyCurrentIndex]
+                                        .areas ??
+                                    [])
+                                .length)
                           Divider(
                             color: Colors.white.withOpacity(0.5),
                             height: 0,
@@ -154,9 +187,8 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
             ),
             Expanded(
               child: NestedScrollView(
-                headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) => [
-
-                ],
+                headerSliverBuilder:
+                    (BuildContext context, bool innerBoxIsScrolled) => [],
                 body: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -172,8 +204,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                               "assets/back_arrow.png",
                               height: 0.04 * screenHeight,
                               color: AppColors.text,
-                            )
-                        ),
+                            )),
                         const Expanded(child: SizedBox()),
                         Text(
                           'Photos',
@@ -183,14 +214,11 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                         ),
                         const Expanded(child: SizedBox()),
                         IconButton(
-                            onPressed: () {
-
-                            },
+                            onPressed: () {},
                             icon: Image.asset(
                               "assets/attachment.png",
                               height: 0.045 * screenHeight,
-                            )
-                        )
+                            ))
                       ],
                     ),
                     const Divider(height: 1),
@@ -201,15 +229,20 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                       indicatorColor: AppColors.primary,
                       labelPadding: EdgeInsets.zero,
                       padding: EdgeInsets.zero,
-                      labelStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
-                      unselectedLabelStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w400),
+                      labelStyle: const TextStyle(
+                          fontSize: 15, fontWeight: FontWeight.w700),
+                      unselectedLabelStyle: const TextStyle(
+                          fontSize: 15, fontWeight: FontWeight.w400),
                       tabs: [
                         const Tab(
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             // mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.camera_alt, size: 25,),
+                              Icon(
+                                Icons.camera_alt,
+                                size: 25,
+                              ),
                               SizedBox(width: 5),
                               Text('Camera'),
                             ],
@@ -219,15 +252,15 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              tabIndex == 1?
-                              Image.asset(
-                                "assets/characteristics_selected.png",
-                                scale: 2.2,
-                              ):
-                              Image.asset(
-                                "assets/characteristics_unselected.png",
-                                scale: 2.2,
-                              ),
+                              tabIndex == 1
+                                  ? Image.asset(
+                                      "assets/characteristics_selected.png",
+                                      scale: 2.2,
+                                    )
+                                  : Image.asset(
+                                      "assets/characteristics_unselected.png",
+                                      scale: 2.2,
+                                    ),
                               const SizedBox(width: 5),
                               const Text('Characteristics'),
                             ],
@@ -237,15 +270,15 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              tabIndex == 2?
-                              Image.asset(
-                                "assets/non_conformities_selected.png",
-                                scale: 2.2,
-                              ):
-                              Image.asset(
-                                "assets/non_conformities_unselected.png",
-                                scale: 2.2,
-                              ),
+                              tabIndex == 2
+                                  ? Image.asset(
+                                      "assets/non_conformities_selected.png",
+                                      scale: 2.2,
+                                    )
+                                  : Image.asset(
+                                      "assets/non_conformities_unselected.png",
+                                      scale: 2.2,
+                                    ),
                               const SizedBox(width: 5),
                               const Text('Non-Conformities'),
                             ],
@@ -255,7 +288,11 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                     ),
                     Flexible(
                       child: Padding(
-                        padding: EdgeInsets.only(left: 20, right: 20, bottom: MediaQuery.of(context).viewInsets.bottom, top: 10),
+                        padding: EdgeInsets.only(
+                            left: 20,
+                            right: 20,
+                            bottom: MediaQuery.of(context).viewInsets.bottom,
+                            top: 10),
                         child: TabBarView(
                           controller: tabController,
                           children: [
@@ -265,7 +302,8 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                                 children: [
                                   Text(
                                     'Description',
-                                    style: TextConstants.headingTextStyle1.copyWith(
+                                    style: TextConstants.headingTextStyle1
+                                        .copyWith(
                                       fontSize: 0.015 * screenWidth,
                                     ),
                                   ),
@@ -276,8 +314,14 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                                     minLines: 4,
                                     maxLines: 4,
                                     onChanged: (val) {
-                                      Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].description = val;
-                                      Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+                                      Constants
+                                          .inspection
+                                          .dependencies?[dependencyCurrentIndex]
+                                          .areas?[areaCurrentIndex]
+                                          .description = val;
+                                      Constants.myLocalDB.put(
+                                          Constants.currentInspectionId,
+                                          Constants.inspection.toJson());
                                     },
                                     decoration: InputDecoration(
                                       hintText: 'Write Description',
@@ -286,15 +330,23 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                                         fontWeight: FontWeight.w400,
                                         color: Colors.black.withOpacity(0.3),
                                       ),
-                                      contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                              horizontal: 10),
                                       enabledBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(5),
-                                          borderSide: const BorderSide(width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))
-                                      ),
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          borderSide: const BorderSide(
+                                              width: 0.5,
+                                              color: Color.fromRGBO(
+                                                  166, 166, 166, 1))),
                                       focusedBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(5),
-                                          borderSide: const BorderSide(width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))
-                                      ),
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          borderSide: const BorderSide(
+                                              width: 0.5,
+                                              color: Color.fromRGBO(
+                                                  166, 166, 166, 1))),
                                     ),
                                   ),
                                   const SizedBox(height: 10),
@@ -304,7 +356,8 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                                       children: <Widget>[
                                         CameraModule(
                                           tabName: 'AreaCamera',
-                                          dependencyCurrentIndex: dependencyCurrentIndex,
+                                          dependencyCurrentIndex:
+                                              dependencyCurrentIndex,
                                           areaCurrentIndex: areaCurrentIndex,
                                         ),
                                       ],
@@ -320,36 +373,51 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                                   child: Center(
                                     child: Text(
                                       'No Data Available',
-                                      style: TextConstants.headingTextStyle1.copyWith(
-                                        fontSize: 34,
-                                        color: const Color.fromRGBO(35, 35, 35, 0.2)
-                                      ),
+                                      style: TextConstants.headingTextStyle1
+                                          .copyWith(
+                                              fontSize: 34,
+                                              color: const Color.fromRGBO(
+                                                  35, 35, 35, 0.2)),
                                     ),
                                   ),
                                 ),
                                 MaterialButton(
                                   onPressed: () {
                                     showDialog(
-                                        context: context,
-                                        builder: (context) {
-                                          return AddCharacteristics(
-                                            dependencyName: Constants.inspection.dependencies?[dependencyCurrentIndex].name ?? '',
-                                            areaName: Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].name ?? '',
-                                          );
-                                        },
+                                      context: context,
+                                      builder: (context) {
+                                        return AddCharacteristics(
+                                          dependencyName: Constants
+                                                  .inspection
+                                                  .dependencies?[
+                                                      dependencyCurrentIndex]
+                                                  .name ??
+                                              '',
+                                          areaName: Constants
+                                                  .inspection
+                                                  .dependencies?[
+                                                      dependencyCurrentIndex]
+                                                  .areas?[areaCurrentIndex]
+                                                  .name ??
+                                              '',
+                                          dependencyCurrentIndex:
+                                              widget.dependencyCurrentIndex,
+                                          areaCurrentIndex:
+                                              widget.areaCurrentIndex,
+                                        );
+                                      },
                                     );
                                   },
                                   color: AppColors.primary,
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(5)
-                                  ),
-                                  padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 10),
+                                      borderRadius: BorderRadius.circular(5)),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 60, vertical: 10),
                                   child: Text(
                                     'Add',
-                                    style: TextConstants.bodyTextStyle4.copyWith(
-                                      fontSize: 18
-                                    ),
+                                    style: TextConstants.bodyTextStyle4
+                                        .copyWith(fontSize: 18),
                                   ),
                                 ),
                                 const SizedBox(height: 10)
@@ -360,184 +428,272 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                                 SingleChildScrollView(
                                   child: Column(
                                     children: [
-                                      if((Constants.inspection.dependencies?[dependencyCurrentIndex].areas?[areaCurrentIndex].nonConformities ?? []).isEmpty)
+                                      if ((Constants
+                                                  .inspection
+                                                  .dependencies?[
+                                                      dependencyCurrentIndex]
+                                                  .areas?[areaCurrentIndex]
+                                                  .nonConformities ??
+                                              [])
+                                          .isEmpty)
                                         Center(
                                           child: Text(
                                             'No Data Available',
-                                            style: TextConstants.headingTextStyle1.copyWith(
-                                                fontSize: 34,
-                                                color: const Color.fromRGBO(35, 35, 35, 0.2)
-                                            ),
+                                            style: TextConstants
+                                                .headingTextStyle1
+                                                .copyWith(
+                                                    fontSize: 34,
+                                                    color: const Color.fromRGBO(
+                                                        35, 35, 35, 0.2)),
                                           ),
                                         )
                                       else
-                                        for(NonConformities item in Constants.inspection.dependencies![dependencyCurrentIndex].areas![areaCurrentIndex].nonConformities!)
+                                        for (NonConformities item in Constants
+                                            .inspection
+                                            .dependencies![
+                                                dependencyCurrentIndex]
+                                            .areas![areaCurrentIndex]
+                                            .nonConformities!)
                                           Padding(
-                                            padding: const EdgeInsets.only(bottom: 10),
+                                            padding: const EdgeInsets.only(
+                                                bottom: 10),
                                             child: Container(
                                               decoration: BoxDecoration(
-                                                  color: const Color.fromRGBO(166, 166, 166, 0.1),
+                                                  color: const Color.fromRGBO(
+                                                      166, 166, 166, 0.1),
                                                   border: Border.all(
-                                                      color: Colors.transparent
-                                                  )
-                                              ),
+                                                      color:
+                                                          Colors.transparent)),
                                               padding: const EdgeInsets.all(5),
                                               child: Row(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
                                                 children: [
-                                                  if((item.dependenciesConformitiesPhotos ?? []).isNotEmpty)
+                                                  if ((item.dependenciesConformitiesPhotos ??
+                                                          [])
+                                                      .isNotEmpty)
                                                     Row(
                                                       children: [
                                                         SizedBox(
                                                           width: 70,
                                                           height: 70,
-                                                          child: item.dependenciesConformitiesPhotos![0].endsWith('.mp4')?
-                                                          GestureDetector(
-                                                            onTap: () {
-                                                              Navigator.push(
-                                                                context,
-                                                                MaterialPageRoute(
-                                                                  builder: (context) => VideoPlayerWidget(
-                                                                    videoPath: item.dependenciesConformitiesPhotos![0],
+                                                          child: item
+                                                                  .dependenciesConformitiesPhotos![
+                                                                      0]
+                                                                  .endsWith(
+                                                                      '.mp4')
+                                                              ? GestureDetector(
+                                                                  onTap: () {
+                                                                    Navigator
+                                                                        .push(
+                                                                      context,
+                                                                      MaterialPageRoute(
+                                                                        builder:
+                                                                            (context) =>
+                                                                                VideoPlayerWidget(
+                                                                          videoPath:
+                                                                              item.dependenciesConformitiesPhotos![0],
+                                                                        ),
+                                                                      ),
+                                                                    );
+                                                                  },
+                                                                  child: Stack(
+                                                                    children: [
+                                                                      VideoPlayerWidget(
+                                                                        videoPath:
+                                                                            item.dependenciesConformitiesPhotos![0],
+                                                                        aspectRatio:
+                                                                            1.0,
+                                                                      ),
+                                                                      const Center(
+                                                                        child:
+                                                                            Icon(
+                                                                          Icons
+                                                                              .play_arrow,
+                                                                          size:
+                                                                              50,
+                                                                          color:
+                                                                              Colors.white,
+                                                                        ),
+                                                                      ),
+                                                                    ],
+                                                                  ),
+                                                                )
+                                                              : GestureDetector(
+                                                                  onTap: () {
+                                                                    Navigator
+                                                                        .push(
+                                                                      context,
+                                                                      MaterialPageRoute(
+                                                                        builder:
+                                                                            (context) =>
+                                                                                ImagePreview(
+                                                                          imagePath:
+                                                                              item.dependenciesConformitiesPhotos![0],
+                                                                        ),
+                                                                      ),
+                                                                    );
+                                                                  },
+                                                                  child: Image
+                                                                      .file(
+                                                                    File(item
+                                                                        .dependenciesConformitiesPhotos![0]),
+                                                                    fit: BoxFit
+                                                                        .cover,
                                                                   ),
                                                                 ),
-                                                              );
-                                                            },
-                                                            child: Stack(
-                                                              children: [
-                                                                VideoPlayerWidget(
-                                                                  videoPath: item.dependenciesConformitiesPhotos![0],
-                                                                  aspectRatio: 1.0,
-                                                                ),
-                                                                const Center(
-                                                                  child: Icon(
-                                                                    Icons.play_arrow,
-                                                                    size: 50,
-                                                                    color: Colors.white,
-                                                                  ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ):
-                                                          GestureDetector(
-                                                            onTap: () {
-                                                              Navigator.push(
-                                                                context,
-                                                                MaterialPageRoute(
-                                                                  builder: (context) => ImagePreview(
-                                                                    imagePath: item.dependenciesConformitiesPhotos![0],
-                                                                  ),
-                                                                ),
-                                                              );
-                                                            },
-                                                            child: Image.file(
-                                                              File(item.dependenciesConformitiesPhotos![0]),
-                                                              fit: BoxFit.cover,
-                                                            ),
-                                                          ),
                                                         ),
-                                                        const SizedBox(width: 5),
+                                                        const SizedBox(
+                                                            width: 5),
                                                       ],
                                                     ),
-                                                  if((item.dependenciesConformitiesPhotos ?? []).length ==2)
+                                                  if ((item.dependenciesConformitiesPhotos ??
+                                                              [])
+                                                          .length ==
+                                                      2)
                                                     SizedBox(
                                                       width: 70,
                                                       height: 70,
-                                                      child: item.dependenciesConformitiesPhotos![1].endsWith('.mp4')?
-                                                      GestureDetector(
-                                                        onTap: () {
-                                                          Navigator.push(
-                                                            context,
-                                                            MaterialPageRoute(
-                                                              builder: (context) => VideoPlayerWidget(
-                                                                videoPath: item.dependenciesConformitiesPhotos![1],
+                                                      child: item
+                                                              .dependenciesConformitiesPhotos![
+                                                                  1]
+                                                              .endsWith('.mp4')
+                                                          ? GestureDetector(
+                                                              onTap: () {
+                                                                Navigator.push(
+                                                                  context,
+                                                                  MaterialPageRoute(
+                                                                    builder:
+                                                                        (context) =>
+                                                                            VideoPlayerWidget(
+                                                                      videoPath:
+                                                                          item.dependenciesConformitiesPhotos![
+                                                                              1],
+                                                                    ),
+                                                                  ),
+                                                                );
+                                                              },
+                                                              child: Stack(
+                                                                children: [
+                                                                  VideoPlayerWidget(
+                                                                    videoPath:
+                                                                        item.dependenciesConformitiesPhotos![
+                                                                            1],
+                                                                    aspectRatio:
+                                                                        1.0,
+                                                                  ),
+                                                                  const Center(
+                                                                    child: Icon(
+                                                                      Icons
+                                                                          .play_arrow,
+                                                                      size: 50,
+                                                                      color: Colors
+                                                                          .white,
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            )
+                                                          : GestureDetector(
+                                                              onTap: () {
+                                                                Navigator.push(
+                                                                  context,
+                                                                  MaterialPageRoute(
+                                                                    builder:
+                                                                        (context) =>
+                                                                            ImagePreview(
+                                                                      imagePath:
+                                                                          item.dependenciesConformitiesPhotos![
+                                                                              1],
+                                                                    ),
+                                                                  ),
+                                                                );
+                                                              },
+                                                              child: Image.file(
+                                                                File(item
+                                                                    .dependenciesConformitiesPhotos![1]),
+                                                                fit: BoxFit
+                                                                    .cover,
                                                               ),
                                                             ),
-                                                          );
-                                                        },
-                                                        child: Stack(
-                                                          children: [
-                                                            VideoPlayerWidget(
-                                                              videoPath: item.dependenciesConformitiesPhotos![1],
-                                                              aspectRatio: 1.0,
-                                                            ),
-                                                            const Center(
-                                                              child: Icon(
-                                                                Icons.play_arrow,
-                                                                size: 50,
-                                                                color: Colors.white,
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ):
-                                                      GestureDetector(
-                                                        onTap: () {
-                                                          Navigator.push(
-                                                            context,
-                                                            MaterialPageRoute(
-                                                              builder: (context) => ImagePreview(
-                                                                imagePath: item.dependenciesConformitiesPhotos![1],
-                                                              ),
-                                                            ),
-                                                          );
-                                                        },
-                                                        child: Image.file(
-                                                          File(item.dependenciesConformitiesPhotos![1]),
-                                                          fit: BoxFit.cover,
-                                                        ),
-                                                      ),
                                                     )
-                                                  else if((item.dependenciesConformitiesPhotos ?? []).length > 2)
+                                                  else if ((item.dependenciesConformitiesPhotos ??
+                                                              [])
+                                                          .length >
+                                                      2)
                                                     GestureDetector(
                                                       onTap: () {
-                                                        nextScreen(context, ViewGallery(galleryPaths: item.dependenciesConformitiesPhotos!));
+                                                        nextScreen(
+                                                            context,
+                                                            ViewGallery(
+                                                                galleryPaths: item
+                                                                    .dependenciesConformitiesPhotos!));
                                                       },
                                                       child: Stack(
-                                                        alignment: Alignment.center,
+                                                        alignment:
+                                                            Alignment.center,
                                                         children: [
                                                           SizedBox(
                                                             width: 70,
                                                             height: 70,
                                                             child: Opacity(
                                                               opacity: 0.3,
-                                                              child: item.dependenciesConformitiesPhotos![1].endsWith('.mp4')?
-                                                              Stack(
-                                                                children: [
-                                                                  VideoPlayerWidget(
-                                                                    videoPath: item.dependenciesConformitiesPhotos![1],
-                                                                    aspectRatio: 1.0,
-                                                                  ),
-                                                                  const Center(
-                                                                    child: Icon(
-                                                                      Icons.play_arrow,
-                                                                      size: 50,
-                                                                      color: Colors.white,
+                                                              child: item
+                                                                      .dependenciesConformitiesPhotos![
+                                                                          1]
+                                                                      .endsWith(
+                                                                          '.mp4')
+                                                                  ? Stack(
+                                                                      children: [
+                                                                        VideoPlayerWidget(
+                                                                          videoPath:
+                                                                              item.dependenciesConformitiesPhotos![1],
+                                                                          aspectRatio:
+                                                                              1.0,
+                                                                        ),
+                                                                        const Center(
+                                                                          child:
+                                                                              Icon(
+                                                                            Icons.play_arrow,
+                                                                            size:
+                                                                                50,
+                                                                            color:
+                                                                                Colors.white,
+                                                                          ),
+                                                                        ),
+                                                                      ],
+                                                                    )
+                                                                  : Image.file(
+                                                                      File(item
+                                                                          .dependenciesConformitiesPhotos![1]),
+                                                                      fit: BoxFit
+                                                                          .cover,
                                                                     ),
-                                                                  ),
-                                                                ],
-                                                              ):
-                                                              Image.file(
-                                                                File(item.dependenciesConformitiesPhotos![1]),
-                                                                fit: BoxFit.cover,
-                                                              ),
                                                             ),
                                                           ),
                                                           Text(
-                                                            '+ ${(item.dependenciesConformitiesPhotos ?? []).length-1}',
-                                                            style: setTextStyle(22, FontWeight.w700),
+                                                            '+ ${(item.dependenciesConformitiesPhotos ?? []).length - 1}',
+                                                            style: setTextStyle(
+                                                                22,
+                                                                FontWeight
+                                                                    .w700),
                                                           )
                                                         ],
                                                       ),
                                                     ),
                                                   Flexible(
                                                     child: Padding(
-                                                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                          horizontal: 5),
                                                       child: Text(
                                                         item.description ?? '',
-                                                        style: setTextStyle(screenWidth * 0.018, FontWeight.w400),
+                                                        style: setTextStyle(
+                                                            screenWidth * 0.018,
+                                                            FontWeight.w400),
                                                         maxLines: 4,
-                                                        overflow: TextOverflow.ellipsis,
+                                                        overflow: TextOverflow
+                                                            .ellipsis,
                                                       ),
                                                     ),
                                                   )
@@ -558,31 +714,30 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
                                           context: context,
                                           builder: (context) {
                                             return AddNonConformities(
-                                              dependencyCurrentIndex: dependencyCurrentIndex,
-                                              areaCurrentIndex: areaCurrentIndex,
+                                              dependencyCurrentIndex:
+                                                  dependencyCurrentIndex,
+                                              areaCurrentIndex:
+                                                  areaCurrentIndex,
                                             );
-                                          }
-                                      ).whenComplete(() {
+                                          }).whenComplete(() {
                                         setState(() {});
                                       });
                                     },
                                     color: AppColors.primary,
                                     elevation: 0,
                                     shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(5)
-                                    ),
-                                    padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 10),
+                                        borderRadius: BorderRadius.circular(5)),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 60, vertical: 10),
                                     child: Text(
                                       'Add',
-                                      style: TextConstants.bodyTextStyle4.copyWith(
-                                          fontSize: 18
-                                      ),
+                                      style: TextConstants.bodyTextStyle4
+                                          .copyWith(fontSize: 18),
                                     ),
                                   ),
                                 ),
                               ],
                             ),
-
                           ],
                         ),
                       ),
@@ -668,7 +823,6 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
     );
   }
 
-
   Widget buildItems(String item) {
     Color radioButtonColor;
     switch (item) {
@@ -711,7 +865,8 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
             selectedItem = item; // Update the selected item
             Constants.inspection.dependencies?[dependencyCurrentIndex]
                 .areas?[areaCurrentIndex].condition = item;
-            Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+            Constants.myLocalDB.put(
+                Constants.currentInspectionId, Constants.inspection.toJson());
           });
         },
         child: Container(
@@ -720,14 +875,17 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin{
             children: [
               Radio<String>(
                 value: item,
-                groupValue: selectedRadioValue, // Assign the selected radio value
+                groupValue:
+                    selectedRadioValue, // Assign the selected radio value
                 onChanged: (value) {
                   setState(() {
-                    selectedRadioValue = value; // Update the selected radio value
+                    selectedRadioValue =
+                        value; // Update the selected radio value
                     selectedItem = value; // Update the selected item
                     Constants.inspection.dependencies?[dependencyCurrentIndex]
                         .areas?[areaCurrentIndex].condition = value;
-                    Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+                    Constants.myLocalDB.put(Constants.currentInspectionId,
+                        Constants.inspection.toJson());
                   });
                 },
                 activeColor: radioButtonColor, // Active color when selected

@@ -14,8 +14,13 @@ import '../../../clean_architecture/features/characteristics_master/presentation
 
 class AddCharacteristics extends StatefulWidget {
   final String dependencyName, areaName;
+  final int dependencyCurrentIndex, areaCurrentIndex;
   const AddCharacteristics(
-      {super.key, required this.dependencyName, required this.areaName});
+      {super.key,
+      required this.dependencyName,
+      required this.areaName,
+      required this.dependencyCurrentIndex,
+      required this.areaCurrentIndex});
 
   @override
   State<AddCharacteristics> createState() => _AddCharacteristicsState();
@@ -69,8 +74,12 @@ class _AddCharacteristicsState extends State<AddCharacteristics> {
                               context: context,
                               builder: (context) {
                                 return CharacteristicsAdditionalDetails(
-                                    indexOfCharacteristics:
-                                        indexOfCharacteristics);
+                                  indexOfCharacteristics:
+                                      indexOfCharacteristics,
+                                  dependencyCurrentIndex:
+                                      widget.dependencyCurrentIndex,
+                                  areaCurrentIndex: widget.areaCurrentIndex,
+                                );
                               });
                         },
                         child: Row(
