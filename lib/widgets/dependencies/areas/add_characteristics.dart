@@ -8,21 +8,24 @@ import 'package:fabioo/widgets/dependencies/areas/characteristics_additional_det
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../clean_architecture/features/characteristics_master/presentation/controllers/characteristics_master.dart';
 
 class AddCharacteristics extends StatefulWidget {
   final String dependencyName, areaName;
-  const AddCharacteristics({super.key, required this.dependencyName, required this.areaName});
+  const AddCharacteristics(
+      {super.key, required this.dependencyName, required this.areaName});
 
   @override
   State<AddCharacteristics> createState() => _AddCharacteristicsState();
 }
 
 class _AddCharacteristicsState extends State<AddCharacteristics> {
-
   TextEditingController nameController = TextEditingController();
-  int itemCount =0;
-  int totalItems =0;
-
+  int itemCount = 0;
+  int totalItems = 0;
+  final CharacteristicsMasterController charMasterController = Get.find();
   @override
   void initState() {
     super.initState();
@@ -30,79 +33,74 @@ class _AddCharacteristicsState extends State<AddCharacteristics> {
 
   @override
   Widget build(BuildContext context) {
-    for (var e in CharacteristicsModel().characteristics) {
-      if(e.dependencyName == widget.dependencyName &&
-          e.areaName == widget.areaName &&
-          e.inspectionId == Constants.currentInspectionId) {
-        totalItems++;
-      }
-    }
-
+    // for (var e in CharacteristicsModel().characteristics) {
+    //   if (e.dependencyName == widget.dependencyName &&
+    //       e.areaName == widget.areaName &&
+    //       e.inspectionId == Constants.currentInspectionId) {
+    //     totalItems++;
+    //   }
+    // }
+    totalItems = charMasterController.charMaster.length;
     return AlertDialog(
       surfaceTintColor: Colors.white,
       scrollable: true,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10)
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       title: Text(
         'Characteristics Details',
-        style: TextConstants.bodyTextStyle4.copyWith(
-          fontSize: 18
-        ),
+        style: TextConstants.bodyTextStyle4.copyWith(fontSize: 18),
       ),
       content: SizedBox(
         width: 0.75 * MediaQuery.of(context).size.width,
-        child: totalItems>0?
-        Column(
-          mainAxisSize: MainAxisSize.min,
-          children: CharacteristicsModel().characteristics.map((e) {
-            int indexOfCharacteristics = CharacteristicsModel().characteristics.indexOf(e);
-            if(e.dependencyName == widget.dependencyName &&
-                e.areaName == widget.areaName &&
-                e.inspectionId == Constants.currentInspectionId) {
-              itemCount++;
-              return Column(
-                children: [
-                  InkWell(
-                    onTap: () {
-                      showDialog(
-                          context: context,
-                          builder: (context) {
-                            return CharacteristicsAdditionalDetails(
-                              indexOfCharacteristics: indexOfCharacteristics
-                            );
-                          }
-                      );
-                    },
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            e.characteristicsName ?? '',
-                            style: setTextStyle(15, FontWeight.w600),
-                          ),
+        child: charMasterController.charMaster.isNotEmpty
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                children: charMasterController.charMaster.map((e) {
+                  int indexOfCharacteristics =
+                      charMasterController.charMaster.indexOf(e);
+                  // if (e.dependencyName == widget.dependencyName &&
+                  //     e.areaName == widget.areaName &&
+                  //     e.inspectionId == Constants.currentInspectionId) {
+                  itemCount++;
+                  return Column(
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          showDialog(
+                              context: context,
+                              builder: (context) {
+                                return CharacteristicsAdditionalDetails(
+                                    indexOfCharacteristics:
+                                        indexOfCharacteristics);
+                              });
+                        },
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                e.name ?? '',
+                                style: setTextStyle(15, FontWeight.w600),
+                              ),
+                            ),
+                            const Icon(Icons.keyboard_arrow_right_rounded)
+                          ],
                         ),
-                        const Icon(Icons.keyboard_arrow_right_rounded)
-                      ],
-                    ),
-                  ),
-                  if(itemCount != totalItems)
-                    const Divider(
-                      color: Color.fromRGBO(35, 35, 35, 0.3),
-                    ),
-                  // if(indexOfCharacteristics != CharacteristicsModel().characteristics.length-1)
-
-                ],
-              );
-            } else {
-              return const SizedBox.shrink();
-            }
-          }).toList(),
-        ):
-        Text(
-            'Add characteristics',
-          style: setTextStyle(15, FontWeight.w400),
-        ),
+                      ),
+                      if (itemCount != totalItems)
+                        const Divider(
+                          color: Color.fromRGBO(35, 35, 35, 0.3),
+                        ),
+                      // if(indexOfCharacteristics != CharacteristicsModel().characteristics.length-1)
+                    ],
+                  );
+                  // } else {
+                  //   return const SizedBox.shrink();
+                  // }
+                }).toList(),
+              )
+            : Text(
+                'Add characteristics',
+                style: setTextStyle(15, FontWeight.w400),
+              ),
       ),
       actions: [
         GestureDetector(
@@ -120,72 +118,79 @@ class _AddCharacteristicsState extends State<AddCharacteristics> {
             showDialog(
                 context: context,
                 builder: (context) => AlertDialog(
-                  scrollable: true,
-                  surfaceTintColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)
-                  ),
-                  content: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Enter characteristics name',
-                        style: setTextStyle(14, FontWeight.w500),
-                      ),
-                      const SizedBox(height: 10),
-                      SizedBox(
-                        width: 260,
-                        child: TextFormField(
-                          controller: nameController,
-                          cursorColor: Colors.black,
-                          decoration: InputDecoration(
-                            hintText: 'Enter',
-                            hintStyle: setTextStyle(
-                              16,
-                              FontWeight.w400,
-                              Colors.black.withOpacity(0.3),
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(horizontal: 10),
-                            enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(5),
-                                borderSide: const BorderSide(width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(5),
-                                borderSide: const BorderSide(width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))
+                      scrollable: true,
+                      surfaceTintColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10)),
+                      content: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Enter characteristics name',
+                            style: setTextStyle(14, FontWeight.w500),
+                          ),
+                          const SizedBox(height: 10),
+                          SizedBox(
+                            width: 260,
+                            child: TextFormField(
+                              controller: nameController,
+                              cursorColor: Colors.black,
+                              decoration: InputDecoration(
+                                hintText: 'Enter',
+                                hintStyle: setTextStyle(
+                                  16,
+                                  FontWeight.w400,
+                                  Colors.black.withOpacity(0.3),
+                                ),
+                                contentPadding:
+                                    const EdgeInsets.symmetric(horizontal: 10),
+                                enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5),
+                                    borderSide: const BorderSide(
+                                        width: 0.5,
+                                        color:
+                                            Color.fromRGBO(166, 166, 166, 1))),
+                                focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(5),
+                                    borderSide: const BorderSide(
+                                        width: 0.5,
+                                        color:
+                                            Color.fromRGBO(166, 166, 166, 1))),
+                              ),
                             ),
                           ),
-                        ),
+                          const SizedBox(height: 10),
+                          Align(
+                            alignment: AlignmentDirectional.centerEnd,
+                            child: GestureDetector(
+                              onTap: () {
+                                CharacteristicsModel()
+                                    .characteristics
+                                    .add(CharacteristicsItem.fromJson({
+                                      'characteristicsName':
+                                          nameController.text,
+                                      'inspectionId':
+                                          Constants.currentInspectionId,
+                                      'dependencyName': widget.dependencyName,
+                                      'areaName': widget.areaName,
+                                      'characteristicsDetails': []
+                                    }));
+                                setState(() {});
+                                debugPrint(
+                                    'characteristics ${jsonEncode(CharacteristicsModel().characteristics)}');
+                                popScreen(context);
+                              },
+                              child: Text(
+                                'Save',
+                                style: setTextStyle(
+                                    15, FontWeight.w700, AppColors.primary),
+                              ),
+                            ),
+                          )
+                        ],
                       ),
-                      const SizedBox(height: 10),
-                      Align(
-                        alignment: AlignmentDirectional.centerEnd,
-                        child: GestureDetector(
-                          onTap: () {
-                            CharacteristicsModel().characteristics.add(
-                              CharacteristicsItem.fromJson({
-                                'characteristicsName': nameController.text,
-                                'inspectionId': Constants.currentInspectionId,
-                                'dependencyName' : widget.dependencyName,
-                                'areaName' : widget.areaName,
-                                'characteristicsDetails': []
-                              })
-                            );
-                            setState(() {});
-                            debugPrint('characteristics ${jsonEncode(CharacteristicsModel().characteristics)}');
-                            popScreen(context);
-                          },
-                          child: Text(
-                            'Save',
-                            style: setTextStyle(15, FontWeight.w700, AppColors.primary),
-                          ),
-                        ),
-                      )
-                    ],
-                  ),
-                )
-            ).whenComplete(() {
+                    )).whenComplete(() {
               nameController.clear();
             });
           },

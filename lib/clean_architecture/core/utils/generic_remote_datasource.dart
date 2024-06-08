@@ -125,7 +125,8 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
   }
 
   @override
-  Future<List<T>> getRequest<T>(String endpoint, String userId) async {
+  Future<List<T>> getRequest<T>(String endpoint, String userId,
+      {String responseDataKey = 'data'}) async {
     Debug("endpoint", '$endpoint/$userId');
     Uri uri = Uri.parse(endpoint);
     if (userId.isNotEmpty) uri = Uri.parse('$endpoint/$userId');
@@ -139,7 +140,7 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
       }
 
       DataMap responseBody = jsonDecode(response.body);
-      List<dynamic> bodyData = responseBody['data'];
+      List<dynamic> bodyData = responseBody[responseDataKey];
 
       final List<T> responseList = List<DataMap>.from(bodyData)
           .map((item) => Generic.fromMap<T>(item))

@@ -1,37 +1,52 @@
 import 'dart:convert';
 
+import 'package:fabioo/clean_architecture/features/characteristics_master/domain/entity/characteristics_master.dart';
 import 'package:fabioo/model/dependenciesModel/characteristics_model.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../../clean_architecture/features/characteristics_master/presentation/controllers/characteristics_master.dart';
 
 class CharacteristicsAdditionalDetails extends StatefulWidget {
   final int indexOfCharacteristics;
-  const CharacteristicsAdditionalDetails({super.key, required this.indexOfCharacteristics});
+  const CharacteristicsAdditionalDetails(
+      {super.key, required this.indexOfCharacteristics});
 
   @override
-  State<CharacteristicsAdditionalDetails> createState() => _CharacteristicsAdditionalDetailsState();
+  State<CharacteristicsAdditionalDetails> createState() =>
+      _CharacteristicsAdditionalDetailsState();
 }
 
-class _CharacteristicsAdditionalDetailsState extends State<CharacteristicsAdditionalDetails> {
-
+class _CharacteristicsAdditionalDetailsState
+    extends State<CharacteristicsAdditionalDetails> {
   TextEditingController textEditingController = TextEditingController();
+  final CharacteristicsMasterController charMasterController = Get.find();
+  int totalSize = 0;
+  String selectedValue = '';
+  String characteristic = '';
+  late CharacteristicsMaster charMaster;
+
+  @override
+  void initState() {
+    characteristic =
+        charMasterController.charMaster[widget.indexOfCharacteristics].name;
+    charMaster = charMasterController.charMaster[widget.indexOfCharacteristics];
+    totalSize = charMaster.values.length;
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
       surfaceTintColor: Colors.white,
       scrollable: true,
-      shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10)
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       title: Text(
         'Additional Details',
-        style: TextConstants.bodyTextStyle4.copyWith(
-            fontSize: 18
-        ),
+        style: TextConstants.bodyTextStyle4.copyWith(fontSize: 18),
       ),
       content: SizedBox(
         width: 0.75 * MediaQuery.of(context).size.width,
@@ -50,48 +65,45 @@ class _CharacteristicsAdditionalDetailsState extends State<CharacteristicsAdditi
                 contentPadding: const EdgeInsets.symmetric(horizontal: 10),
                 enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5),
-                    borderSide: const BorderSide(width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))
-                ),
+                    borderSide: const BorderSide(
+                        width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))),
                 focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5),
-                    borderSide: const BorderSide(width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))
-                ),
+                    borderSide: const BorderSide(
+                        width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))),
               ),
               onFieldSubmitted: (val) {
+                charMaster.values.add(val);
+                totalSize++;
                 debugPrint('on submit $val');
-                CharacteristicsModel().characteristics[widget.indexOfCharacteristics].characteristicsDetails.add({
-                  val: false
-                });
-                textEditingController.clear();
+                // CharacteristicsModel()
+                //     .characteristics[widget.indexOfCharacteristics]
+                //     .characteristicsDetails
+                //     .add({val: false});
+                // textEditingController.clear();
                 setState(() {});
               },
             ),
             const SizedBox(height: 10),
             Column(
-              children: CharacteristicsModel().characteristics[widget.indexOfCharacteristics].characteristicsDetails.map((e) {
-                int indexOfAdditionalDetails = CharacteristicsModel().characteristics[widget.indexOfCharacteristics].characteristicsDetails.indexOf(e);
+              children: charMaster.values.map((e) {
+                int indexOfAdditionalDetails = charMaster.values.indexOf(e);
                 return Column(
                   children: [
                     Row(
                       children: [
                         Checkbox(
                             visualDensity: const VisualDensity(horizontal: -4),
-                            value: e.values.first,
+                            value: selectedValue == e,
                             onChanged: (bool? val) {
-                              e[e.keys.first] = val!;
-                              setState(() {
-
-                              });
-                            }
-                        ),
+                              selectedValue = e;
+                              setState(() {});
+                            }),
                         const SizedBox(width: 10),
-                        Text(
-                            e.keys.first,
-                            style: setTextStyle(15, FontWeight.w600)
-                        )
+                        Text(e, style: setTextStyle(15, FontWeight.w600))
                       ],
                     ),
-                    if(indexOfAdditionalDetails +1 != CharacteristicsModel().characteristics[widget.indexOfCharacteristics].characteristicsDetails.length)
+                    if (indexOfAdditionalDetails + 1 != totalSize)
                       const Divider(height: 1)
                   ],
                 );
@@ -119,7 +131,6 @@ class _CharacteristicsAdditionalDetailsState extends State<CharacteristicsAdditi
           ),
         ),
       ],
-
     );
   }
 }

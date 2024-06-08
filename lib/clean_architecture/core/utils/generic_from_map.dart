@@ -14,7 +14,6 @@ class Generic {
       }
     } catch (e) {
       Debug("cast_error_fromMap", e);
-      print('Error parsing data: $e');
       throw FormatException('Error parsing data for model $T: $e');
       // throw Exception(e);
     }
