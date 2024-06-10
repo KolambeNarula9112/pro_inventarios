@@ -7,6 +7,7 @@ import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/utility/constants.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
@@ -250,8 +251,8 @@ class CameraModuleState extends State<CameraModule> {
       child: Column(
         children: [
           SizedBox(
-            height: 85,
-            width: 112,
+            height: 95,
+            width: 122,
             child: capturedFiles[index] != null
                 ? capturedFiles[index]!.path.endsWith('.mp4')
                     ? GestureDetector(
@@ -280,20 +281,38 @@ class CameraModuleState extends State<CameraModule> {
                           ],
                         ),
                       )
-                    : GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => ImagePreview(
-                                imagePath: capturedFiles[index]!.path,
+                    : Stack(
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => ImagePreview(
+                                    imagePath: capturedFiles[index]!.path,
+                                  ),
+                                ),
+                              );
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.all(6),
+                              child: Image.file(
+                                File(capturedFiles[index]!.path),
                               ),
                             ),
-                          );
-                        },
-                        child: Image.file(
-                          File(capturedFiles[index]!.path),
-                        ),
+                          ),
+                          Positioned(
+                            top: 0,
+                            right: 0,
+                            child: GestureDetector(
+                                onTap: () => Debug.info("test_tap"),
+                                child: Image.asset(
+                                  height: 20,
+                                  width: 20,
+                                  "assets/delete.png",
+                                )),
+                          )
+                        ],
                       )
                 : Container(),
           ),

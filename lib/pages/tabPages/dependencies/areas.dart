@@ -839,6 +839,11 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                     color: Colors.white.withOpacity(0.5),
                     height: 0,
                   ),
+                  buildItems('New'),
+                  Divider(
+                    color: Colors.white.withOpacity(0.5),
+                    height: 0,
+                  ),
                   buildItems('Good'),
                   Divider(
                     color: Colors.white.withOpacity(0.5),
@@ -890,6 +895,9 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
       case 'Bad':
         radioButtonColor = Colors.red;
         break;
+      case 'New':
+        radioButtonColor = Colors.green;
+        break;
       default:
         radioButtonColor = AppColors.primary;
     }
@@ -908,7 +916,10 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
               return Colors.orange; // Pink color for unselected "New" option
             } else if (item == 'Bad') {
               return Colors.red; // Pink color for unselected "New" option
+            } else if (item == 'New') {
+              return Colors.green; // Pink color for unselected "New" option
             }
+
             return Colors.white; // White color for other unselected options
           }),
         ),

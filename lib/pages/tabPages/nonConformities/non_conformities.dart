@@ -8,7 +8,6 @@ import '../../../component/camera/imagepreview.dart';
 import '../../../component/camera/videoplayback.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart' as dep;
 import 'dart:io' as dio;
-
 import '../view_gallery.dart';
 
 class NonConformities extends StatefulWidget {

@@ -12,14 +12,17 @@ class AddNew extends StatefulWidget {
   final int currentIndex;
   final String title;
 
-  const AddNew({required this.title, required this.callback, this.currentIndex = 0, super.key});
+  const AddNew(
+      {required this.title,
+      required this.callback,
+      this.currentIndex = 0,
+      super.key});
 
   @override
   State<AddNew> createState() => _AddNewState();
 }
 
 class _AddNewState extends State<AddNew> {
-
   late List<DependenciesItems> items = [];
 
   @override
@@ -30,9 +33,11 @@ class _AddNewState extends State<AddNew> {
 
   initializeItems() {
     items = [];
-    for(int i=0 ; i< DependenciesTypes().items.length; i++) {
-      if(DependenciesTypes().items[i].inspectionId == Constants.currentInspectionId &&
-          DependenciesTypes().items[i].primaryName?.toLowerCase() == widget.title.toLowerCase()) {
+    for (int i = 0; i < DependenciesTypes().items.length; i++) {
+      if (DependenciesTypes().items[i].inspectionId ==
+              Constants.currentInspectionId &&
+          DependenciesTypes().items[i].primaryName?.toLowerCase() ==
+              widget.title.toLowerCase()) {
         items.add(DependenciesTypes().items[i]);
       }
     }
@@ -105,36 +110,52 @@ class _AddNewState extends State<AddNew> {
                         ),
                       ),
                     ),
-                    for(int i=0 ; i< items.length; i++)
+                    for (int i = 0; i < items.length; i++)
                       Stack(
                         children: [
                           GestureDetector(
                             onTap: () {
                               setState(() {
                                 items[i].count = items[i].count! + 1;
-                                for(int j=0; j<DependenciesTypes().items.length; j++) {
-                                    if(items[i] == DependenciesTypes().items[j]) {
-                                      DependenciesTypes().items[j].count = items[i].count;
-                                    }
+                                for (int j = 0;
+                                    j < DependenciesTypes().items.length;
+                                    j++) {
+                                  if (items[i] ==
+                                      DependenciesTypes().items[j]) {
+                                    DependenciesTypes().items[j].count =
+                                        items[i].count;
+                                  }
                                 }
-                                Constants.myLocalDB.put('dependenciesType', jsonEncode(DependenciesTypes().items));
-                                switch(widget.title.toLowerCase()) {
-                                  case 'dependencies' :
+                                Constants.myLocalDB.put('dependenciesType',
+                                    jsonEncode(DependenciesTypes().items));
+                                switch (widget.title.toLowerCase()) {
+                                  case 'dependencies':
                                     Dependencies dependency = Dependencies();
-                                    dependency.name = '${items[i].cardName} ${items[i].count}';
+                                    dependency.name =
+                                        '${items[i].cardName} ${items[i].count}';
                                     Constants.inspection.dependencies ??= [];
-                                    Constants.inspection.dependencies?.add(dependency);
+                                    Constants.inspection.dependencies
+                                        ?.add(dependency);
                                     // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
                                     break;
                                   default:
                                     Areas area = Areas();
-                                    area.name = '${items[i].cardName} ${items[i].count}';
-                                    Constants.inspection.dependencies?[widget.currentIndex].areas ??= [];
-                                    (Constants.inspection.dependencies?[widget.currentIndex].areas?.add(area));
-                                    // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
-
+                                    area.name =
+                                        '${items[i].cardName} ${items[i].count}';
+                                    Constants
+                                        .inspection
+                                        .dependencies?[widget.currentIndex]
+                                        .areas ??= [];
+                                    (Constants
+                                        .inspection
+                                        .dependencies?[widget.currentIndex]
+                                        .areas
+                                        ?.add(area));
+                                  // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
                                 }
-                                Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+                                Constants.myLocalDB.put(
+                                    Constants.currentInspectionId,
+                                    Constants.inspection.toJson());
                                 widget.callback();
                               });
                             },
@@ -144,12 +165,10 @@ class _AddNewState extends State<AddNew> {
                               decoration: BoxDecoration(
                                 border: Border.all(color: Colors.grey),
                               ),
-                              child: Center(
-                                  child: Text(items[i].cardName!)
-                              ),
+                              child: Center(child: Text(items[i].cardName!)),
                             ),
                           ),
-                          if(items[i].count! > 0)
+                          if (items[i].count! > 0)
                             Positioned(
                               top: 0,
                               left: 0,
@@ -159,13 +178,11 @@ class _AddNewState extends State<AddNew> {
                                 decoration: const BoxDecoration(
                                   color: Color.fromRGBO(35, 35, 35, 0.15),
                                   border: Border(
-                                    top: BorderSide(color: Colors.grey),
-                                    left: BorderSide(color: Colors.grey)
-                                  ),
+                                      top: BorderSide(color: Colors.grey),
+                                      left: BorderSide(color: Colors.grey)),
                                 ),
                                 child: Center(
-                                  child: Text(items[i].count!.toString())
-                                ),
+                                    child: Text(items[i].count!.toString())),
                               ),
                             ),
                           // Positioned(
@@ -198,10 +215,8 @@ class _AddNewState extends State<AddNew> {
                           // ),
                         ],
                       )
-
                   ],
                 ),
-
               ),
               const SizedBox(height: 15)
             ],
