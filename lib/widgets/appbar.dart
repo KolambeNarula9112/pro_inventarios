@@ -83,8 +83,17 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
                 inspection.propertyId != null &&
                         inspection.propertyId?.uniqueId != 'null'
-                    ? Text('${inspection.uniqueId} '
-                        '${inspection.propertyId?.uniqueId}')
+                    ? Text(
+                        '${inspection.uniqueId} '
+                        '${inspection.propertyId?.uniqueId}',
+                        style: TextStyle(
+                          fontSize:
+                              MediaQuery.of(context).size.shortestSide < 600
+                                  ? 0.0155 * screenWidth
+                                  : 0.05 * screenWidth,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      )
                     : Text(
                         '${inspection.uniqueId} ',
                         style: TextStyle(
