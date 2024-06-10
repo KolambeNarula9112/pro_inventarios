@@ -400,7 +400,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                     children: [
                                                       const Icon(
                                                         Icons.check,
-                                                        size: 14,
+                                                        size: 15,
                                                       ),
                                                       const SizedBox(width: 5),
                                                       Text(
@@ -486,15 +486,20 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                   .nonConformities ??
                                               [])
                                           .isEmpty)
-                                        Center(
-                                          child: Text(
-                                            'No Data Available',
-                                            style: TextConstants
-                                                .headingTextStyle1
-                                                .copyWith(
-                                                    fontSize: 34,
-                                                    color: const Color.fromRGBO(
-                                                        35, 35, 35, 0.2)),
+                                        Padding(
+                                          padding: EdgeInsets.only(
+                                              top: screenHeight * 0.15),
+                                          child: Center(
+                                            child: Text(
+                                              'No Data Available',
+                                              style: TextConstants
+                                                  .headingTextStyle1
+                                                  .copyWith(
+                                                      fontSize: 34,
+                                                      color:
+                                                          const Color.fromRGBO(
+                                                              35, 35, 35, 0.2)),
+                                            ),
                                           ),
                                         )
                                       else
