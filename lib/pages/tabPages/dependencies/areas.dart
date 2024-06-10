@@ -36,7 +36,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
   List<String> selectedItems = [];
   String? selectedItem;
   String? selectedRadioValue;
-
+  List<Characteristics>? characteristics = [];
   @override
   void initState() {
     super.initState();
@@ -49,6 +49,19 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
     areaCurrentIndex = widget.areaCurrentIndex;
     initializeAreaCondition();
     initializeControllers();
+    initCharacteristics();
+  }
+
+  initCharacteristics() {
+    if (Constants.inspection.dependencies?[dependencyCurrentIndex]
+            .areas?[areaCurrentIndex].characteristics !=
+        null) {
+      characteristics = Constants
+          .inspection
+          .dependencies?[dependencyCurrentIndex]
+          .areas?[areaCurrentIndex]
+          .characteristics;
+    }
   }
 
   initializeAreaCondition() {
@@ -369,18 +382,55 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                             ),
                             Column(
                               children: [
-                                Expanded(
-                                  child: Center(
-                                    child: Text(
-                                      'No Data Available',
-                                      style: TextConstants.headingTextStyle1
-                                          .copyWith(
-                                              fontSize: 34,
-                                              color: const Color.fromRGBO(
-                                                  35, 35, 35, 0.2)),
-                                    ),
-                                  ),
-                                ),
+                                characteristics!.isNotEmpty
+                                    ? Container(
+                                        padding: const EdgeInsets.only(
+                                            right: 5, left: 5),
+                                        height: screenHeight * 0.47,
+                                        child: ListView.builder(
+                                            shrinkWrap: true,
+                                            itemCount: characteristics!.length,
+                                            itemBuilder: (context, index) {
+                                              return Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Row(
+                                                    children: [
+                                                      const Icon(
+                                                        Icons.check,
+                                                        size: 14,
+                                                      ),
+                                                      const SizedBox(width: 5),
+                                                      Text(
+                                                        characteristics![index]
+                                                            .name!,
+                                                        style: black14w500,
+                                                      )
+                                                    ],
+                                                  ),
+                                                  Text(
+                                                    characteristics![index]
+                                                        .value!,
+                                                    style: black14w200,
+                                                  )
+                                                ],
+                                              );
+                                            }))
+                                    : Expanded(
+                                        child: Center(
+                                          child: Text(
+                                            'No Data Available',
+                                            style: TextConstants
+                                                .headingTextStyle1
+                                                .copyWith(
+                                                    fontSize: 34,
+                                                    color: const Color.fromRGBO(
+                                                        35, 35, 35, 0.2)),
+                                          ),
+                                        ),
+                                      ),
                                 MaterialButton(
                                   onPressed: () {
                                     showDialog(
