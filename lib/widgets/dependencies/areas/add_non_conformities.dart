@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:fabioo/clean_architecture/core/base_components/select_control.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/component/camera/camera.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
@@ -28,6 +29,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
   List<String> capturedFilesForLocalDB = [];
   NonConformities? nonConformities = NonConformities();
   final TextEditingController descriptionController = TextEditingController();
+  final TextEditingController costController = TextEditingController();
 
   @override
   void initState() {
@@ -92,7 +94,48 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
               CameraModule2(
                 callback: callback,
               ),
-              // const SizedBox(height: 20),
+              const SizedBox(height: 10),
+              SelectControl(getIndex: (index) {
+                switch (index) {
+                  case 0:
+                    nonConformities?.type = 'Owner Responsible';
+                    break;
+                  case 1:
+                    nonConformities?.type = 'Renter Responsible';
+                    break;
+                  case 2:
+                    nonConformities?.type = 'Same Condition';
+                    break;
+                }
+              }),
+              const SizedBox(height: 10),
+              TextFormField(
+                controller: costController,
+                cursorColor: Colors.black,
+                minLines: 1,
+                maxLines: 4,
+                onChanged: (val) {
+                  nonConformities?.cost = int.tryParse(val) ?? 0;
+                },
+                decoration: InputDecoration(
+                  hintText: 'Cost',
+                  hintStyle: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w400,
+                    color: Colors.black.withOpacity(0.3),
+                  ),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(5),
+                      borderSide: const BorderSide(
+                          width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))),
+                  focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(5),
+                      borderSide: const BorderSide(
+                          width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))),
+                ),
+              ),
             ],
           ),
         ),
@@ -117,18 +160,37 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
               nonConformities?.dependenciesConformitiesPhotos =
                   capturedFilesForLocalDB;
             }
-            Debug("non_conformity_before_save", [
-              nonConformities?.description,
-              nonConformities?.dependenciesConformitiesPhotos,
-              capturedFilesForLocalDB
-            ]);
-            if (nonConformities?.description != null ||
-                nonConformities?.dependenciesConformitiesPhotos != null) {
-              Constants.inspection.dependencies?[widget.dependencyCurrentIndex]
-                  .areas?[widget.areaCurrentIndex].nonConformities ??= [];
-              Constants.inspection.dependencies?[widget.dependencyCurrentIndex]
-                  .areas?[widget.areaCurrentIndex].nonConformities!
-                  .add(nonConformities!);
+            nonConformities?.resolved = false;
+            if (widget.areaCurrentIndex == -1) {
+              if (nonConformities?.description != null ||
+                  nonConformities?.dependenciesConformitiesPhotos != null) {
+                Constants
+                    .inspection
+                    .dependencies?[widget.dependencyCurrentIndex]
+                    .nonConformities ??= [];
+                Constants
+                    .inspection
+                    .dependencies?[widget.dependencyCurrentIndex]
+                    .nonConformities!
+                    .add(nonConformities!);
+                Constants.myLocalDB.put(Constants.currentInspectionId,
+                    Constants.inspection.toJson());
+              }
+            } else {
+              if (nonConformities?.description != null ||
+                  nonConformities?.dependenciesConformitiesPhotos != null) {
+                Constants
+                    .inspection
+                    .dependencies?[widget.dependencyCurrentIndex]
+                    .areas?[widget.areaCurrentIndex]
+                    .nonConformities ??= [];
+                Constants
+                    .inspection
+                    .dependencies?[widget.dependencyCurrentIndex]
+                    .areas?[widget.areaCurrentIndex]
+                    .nonConformities!
+                    .add(nonConformities!);
+              }
 
               Constants.myLocalDB.put(
                   Constants.currentInspectionId, Constants.inspection.toJson());
