@@ -6,21 +6,21 @@ class Dependencies {
   List<NonConformities>? nonConformities;
   List<Areas>? areas;
 
-  Dependencies({
-    this.name,
-    this.priorityOrder,
-    this.description,
-    this.dependenciesPhotos,
-    this.nonConformities,
-    this.areas
-  });
+  Dependencies(
+      {this.name,
+      this.priorityOrder,
+      this.description,
+      this.dependenciesPhotos,
+      this.nonConformities,
+      this.areas});
 
   Dependencies.fromJson(Map<dynamic, dynamic> json) {
     name = json['name'];
     priorityOrder = json['priorityorder'];
     description = json['description'];
-    dependenciesPhotos = json['dependencies_photos'] != null?
-        json['dependencies_photos'].cast<String>(): <String>[];
+    dependenciesPhotos = json['dependencies_photos'] != null
+        ? json['dependencies_photos'].cast<String>()
+        : <String>[];
     if (json['nonconformities'] != null) {
       nonConformities = <NonConformities>[];
       json['nonconformities'].forEach((v) {
@@ -59,20 +59,31 @@ class Dependencies {
 class NonConformities {
   List<String>? dependenciesConformitiesPhotos;
   String? description;
+  String? type;
+  int? cost;
+  bool? resolved;
 
-  NonConformities({this.dependenciesConformitiesPhotos, this.description});
+  NonConformities(
+      {this.dependenciesConformitiesPhotos,
+      this.description,
+      this.type,
+      this.cost,
+      this.resolved});
 
   NonConformities.fromJson(Map<dynamic, dynamic> json) {
-    if(json['dependencies_conformities_photos'] != null) {
-      dependenciesConformitiesPhotos = json['dependencies_conformities_photos'].cast<String>();
+    if (json['dependencies_conformities_photos'] != null) {
+      dependenciesConformitiesPhotos =
+          json['dependencies_conformities_photos'].cast<String>();
     }
     description = json['description'];
+    type = json['type'];
+    cost = json['cost'];
+    resolved = json['Resolved'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['dependencies_conformities_photos'] =
-        dependenciesConformitiesPhotos;
+    data['dependencies_conformities_photos'] = dependenciesConformitiesPhotos;
     data['description'] = description;
     return data;
   }
@@ -86,20 +97,21 @@ class Areas {
   List<Characteristics>? characteristics;
   List<NonConformities>? nonConformities;
 
-  Areas({
-    this.name,
-    this.condition,
-    this.description,
-    this.areasPhotos,
-    this.characteristics,
-    this.nonConformities
-  });
+  Areas(
+      {this.name,
+      this.condition,
+      this.description,
+      this.areasPhotos,
+      this.characteristics,
+      this.nonConformities});
 
   Areas.fromJson(Map<dynamic, dynamic> json) {
     name = json['name'];
     condition = json['condition'];
     description = json['description'];
-    areasPhotos = json['areas_photos'] != null? json['areas_photos'].cast<String>(): <String>[];
+    areasPhotos = json['areas_photos'] != null
+        ? json['areas_photos'].cast<String>()
+        : <String>[];
     if (json['characteristics'] != null) {
       characteristics = <Characteristics>[];
       json['characteristics'].forEach((v) {
