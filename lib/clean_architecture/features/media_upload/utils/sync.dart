@@ -49,16 +49,17 @@ class Sync {
           jsonObj[key] = oneDataKey.first[jsonObj[key]];
           //Debug('replaceUrl', jsonObj[key]);
         }
-
-        if (jsonObj[key] == null ||
-            jsonObj[key] == "null" ||
-            jsonObj[key].isEmpty) {
-          jsonObj.remove(key);
-        } else {
-          recursiveTraverse(value,
-              indent: indent + 2,
-              keyId: newKeyId,
-              type: type == "createKey" ? "createKey" : "replaceUrl");
+        if (jsonObj[key].runtimeType != bool) {
+          if (jsonObj[key] == null ||
+              jsonObj[key] == "null" ||
+              jsonObj[key].isEmpty) {
+            jsonObj.remove(key);
+          } else {
+            recursiveTraverse(value,
+                indent: indent + 2,
+                keyId: newKeyId,
+                type: type == "createKey" ? "createKey" : "replaceUrl");
+          }
         }
       });
     }
@@ -88,13 +89,17 @@ class Sync {
           Debug("replaceUrl", [jsonObj[i], oneDataKey.first[jsonObj[i]]]);
           jsonObj[i] = oneDataKey.first[jsonObj[i]];
         }
-        if (jsonObj[i] == null || jsonObj[i] == "null" || jsonObj[i].isEmpty) {
-          jsonObj.remove(i);
-        } else {
-          recursiveTraverse(jsonObj[i],
-              indent: indent + 2,
-              keyId: keyId,
-              type: type == "createKey" ? "createKey" : "replaceUrl");
+        if (jsonObj[i].runtimeType != bool) {
+          if (jsonObj[i] == null ||
+              jsonObj[i] == "null" ||
+              jsonObj[i].isEmpty) {
+            jsonObj.remove(i);
+          } else {
+            recursiveTraverse(jsonObj[i],
+                indent: indent + 2,
+                keyId: keyId,
+                type: type == "createKey" ? "createKey" : "replaceUrl");
+          }
         }
       }
     } else {

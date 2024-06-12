@@ -80,6 +80,7 @@ void callbackDispatcher() {
 */
 
   Workmanager().executeTask((task, inputData) async {
+    initLogging();
     // Your background task logic goes here
     Debug.info("Background task is running");
 
@@ -109,7 +110,9 @@ void callbackDispatcher() {
 
       await Log.wcs(inspectionId, "path_replace_started");
       await Log.wl(inspectionId, "path replace started successfully");
+      Debug.info("deep_copy_1");
       Map<dynamic, dynamic> dataCopy = inspectionData.deepcopy();
+      Debug("deep_copy_2", dataCopy);
       syncObj.recursiveTraverse(dataCopy);
       await Log.wcs(inspectionId, "path_replace_done");
       await Log.wl(inspectionId, "path replace done successfully");
