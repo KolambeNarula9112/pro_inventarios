@@ -832,6 +832,9 @@ class _InProgressState extends State<InProgress> {
                                                             AppColors.primary)))
                                         : InkWell(
                                             onTap: () {
+                                              // Debug("checkoutinspectiondata",
+                                              //     progressItem.toJson());
+                                              // return;
                                               Constants.currentInspectionId =
                                                   progressItem.sId ?? '';
                                               setState(() {
@@ -886,6 +889,9 @@ class _InProgressState extends State<InProgress> {
                                                               Constants
                                                                   .currentInspectionId, // task name
                                                               inputData: {
+                                                            'inspectionType':
+                                                                progressItem
+                                                                    .type,
                                                             'authToken':
                                                                 authService
                                                                     .authToken
@@ -893,8 +899,12 @@ class _InProgressState extends State<InProgress> {
                                                             'inspectionId':
                                                                 Constants
                                                                     .currentInspectionId,
-                                                            'inspectionData':
-                                                                jsonEncode(Constants
+                                                            'inspectionData': progressItem
+                                                                        .type ==
+                                                                    'check-out'
+                                                                ? jsonEncode(
+                                                                    progressItem)
+                                                                : jsonEncode(Constants
                                                                     .myLocalDB
                                                                     .get(Constants
                                                                         .currentInspectionId))

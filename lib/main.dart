@@ -113,55 +113,91 @@ void callbackDispatcher() {
       Debug.info("deep_copy_1");
       Map<dynamic, dynamic> dataCopy = inspectionData.deepcopy();
       Debug("deep_copy_2", dataCopy);
-      syncObj.recursiveTraverse(dataCopy);
-      await Log.wcs(inspectionId, "path_replace_done");
-      await Log.wl(inspectionId, "path replace done successfully");
-      Debug("data_keys", syncObj.pathDataKeys);
-      Debug("data_copy", dataCopy);
 
       http.Client client = http.Client();
       final dto = GenericRemoteDatasourceImplementation(client: client);
-      const endpointUploadFile =
-          '${Constants.proInventariosBaseAPI}${APIPath.uploadInspectionMedia}';
-      const endpointUpdateInspection =
-          '${Constants.proInventariosBaseAPI}${APIPath.updateInspections}';
 
-      Log.wcs(inspectionId, "file_upload_started");
-      Log.wl(inspectionId, "file upload started successfully");
+      if (inputData['inspectionType'] == 'check-out') {
+        syncObj.recursiveTraverse(dataCopy, type: "downloadCreateKey");
+        await Log.wcs(inspectionId, "url_replace_done");
+        await Log.wl(inspectionId, "url replace done successfully");
+        Debug("data_keys", syncObj.downloadPathDataKeys);
+        Debug("data_copy", dataCopy);
+        //Debug("inspection_data_after_replace_", dataCopy);
 
-      await Future.wait(syncObj.pathDataKeys.map((e) async {
-        final response = await dto.createRequestMultipart<MediaUploadModel>(
-            {'file': e[e.keys.first]!}, endpointUploadFile);
-        syncObj.urlDataKeys.add({e.keys.first: response.url});
-        Debug("file_upload_response", response.url);
-      }).toList());
+        Log.wcs(inspectionId, "file_download_started");
+        Log.wl(inspectionId, "file download started successfully");
 
-      Log.wcs(inspectionId, "file_upload_successfully");
-      Log.wl(inspectionId, "file upload done successfully");
+        await Future.wait(syncObj.downloadUrlDataKeys.map((e) async {
+          String mediaPath = await syncObj.downloadAndSaveFileToUploadDirectory(
+              e.values.first, inspectionData['_id']);
+          syncObj.urlDataKeys.add({e.keys.first: mediaPath});
+          Debug("inspection_data_after", inspectionData);
+        }));
 
-      Log.wcs(inspectionId, "url_replace_started");
-      Log.wl(inspectionId, "url replace started successfully");
+        Log.wcs(inspectionId, "file_download_successfully");
+        Log.wl(inspectionId, "file download done successfully");
 
-      syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
+        Log.wcs(inspectionId, "path_replace_started");
+        Log.wl(inspectionId, "path replace started successfully");
 
-      Log.wcs(inspectionId, "url_replace_done");
-      Log.wl(inspectionId, "url replace done successfully");
+        syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
+        Debug("inspection_data_after_replace", dataCopy);
 
-      Log.wcs(inspectionId, "inspection_update_started");
-      Log.wl(inspectionId, "inspection update started");
+        //save inspection locally
 
-      if (dataCopy['propertyId'] != null && dataCopy['propertyId'].isEmpty) {
-        dataCopy.remove('propertyId');
+        Log.ws(inspectionId, "complete");
+        Log.wcs(inspectionId, "inspection_update_done");
+        Log.wl(inspectionId, "inspection update done successfully");
+      } else {
+        syncObj.recursiveTraverse(dataCopy);
+        await Log.wcs(inspectionId, "path_replace_done");
+        await Log.wl(inspectionId, "path replace done successfully");
+        Debug("data_keys", syncObj.pathDataKeys);
+        Debug("data_copy", dataCopy);
+
+        const endpointUploadFile =
+            '${Constants.proInventariosBaseAPI}${APIPath.uploadInspectionMedia}';
+        const endpointUpdateInspection =
+            '${Constants.proInventariosBaseAPI}${APIPath.updateInspections}';
+
+        Log.wcs(inspectionId, "file_upload_started");
+        Log.wl(inspectionId, "file upload started successfully");
+
+        await Future.wait(syncObj.pathDataKeys.map((e) async {
+          final response = await dto.createRequestMultipart<MediaUploadModel>(
+              {'file': e[e.keys.first]!}, endpointUploadFile);
+          syncObj.urlDataKeys.add({e.keys.first: response.url});
+          Debug("file_upload_response", response.url);
+        }).toList());
+
+        Log.wcs(inspectionId, "file_upload_successfully");
+        Log.wl(inspectionId, "file upload done successfully");
+
+        Log.wcs(inspectionId, "url_replace_started");
+        Log.wl(inspectionId, "url replace started successfully");
+
+        syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
+
+        Log.wcs(inspectionId, "url_replace_done");
+        Log.wl(inspectionId, "url replace done successfully");
+
+        Log.wcs(inspectionId, "inspection_update_started");
+        Log.wl(inspectionId, "inspection update started");
+
+        if (dataCopy['propertyId'] != null && dataCopy['propertyId'].isEmpty) {
+          dataCopy.remove('propertyId');
+        }
+        final updateResponse = await dto.putRequest(
+            dataCopy, endpointUpdateInspection, inspectionId,
+            authToken: inputData['authToken']);
+
+        Log.ws(inspectionId, "complete");
+        Log.wcs(inspectionId, "inspection_update_done");
+        Log.wl(inspectionId, "inspection update done successfully");
+
+        Debug("updateResponse", updateResponse);
       }
-      final updateResponse = await dto.putRequest(
-          dataCopy, endpointUpdateInspection, inspectionId,
-          authToken: inputData['authToken']);
-
-      Log.ws(inspectionId, "complete");
-      Log.wcs(inspectionId, "inspection_update_done");
-      Log.wl(inspectionId, "inspection update done successfully");
-
-      Debug("updateResponse", updateResponse);
 
       // Debug.info("beforeRegister");
       // Hive.registerAdapter(UserAdapter());
