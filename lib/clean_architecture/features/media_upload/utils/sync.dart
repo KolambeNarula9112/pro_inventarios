@@ -1,18 +1,23 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
+import 'package:http/http.dart' as http;
 
 class Sync {
   List<Map<String, String>> pathDataKeys = [];
   List<Map<String, String>> urlDataKeys = [];
+  List<Map<String, String>> downloadPathDataKeys = [];
+  List<Map<String, String>> downloadUrlDataKeys = [];
+  var random = Random();
+
   void recursiveTraverse(dynamic jsonObj,
       {int indent = 0, String keyId = '', String type = "createKey"}) {
     // Check if the current object is a Map
-
     if (jsonObj is Map) {
       final jsonObjCopy = Map<String, dynamic>.from(jsonObj);
       jsonObjCopy.forEach((key, value) {
@@ -26,6 +31,15 @@ class Sync {
           newKeyId = key;
         }
         Debug("key_key_obj", newKeyId);
+
+        if (type == 'downloadCreateKey' &&
+            jsonObj[key] is String &&
+            jsonObj[key].toString().contains('https://')) {
+          final uid = 'media-id-${const Uuid().v1()}';
+          downloadUrlDataKeys.add({uid: value});
+          jsonObj[key] = uid;
+          Debug("media_file_obj", jsonObj[key]);
+        }
 
         // Recursively traverse the value
         if (type == 'createKey' &&
@@ -49,7 +63,8 @@ class Sync {
           jsonObj[key] = oneDataKey.first[jsonObj[key]];
           //Debug('replaceUrl', jsonObj[key]);
         }
-        if (jsonObj[key].runtimeType != bool) {
+        if (jsonObj[key].runtimeType != bool &&
+            jsonObj[key].runtimeType != int) {
           if (jsonObj[key] == null ||
               jsonObj[key] == "null" ||
               jsonObj[key].isEmpty) {
@@ -58,7 +73,11 @@ class Sync {
             recursiveTraverse(value,
                 indent: indent + 2,
                 keyId: newKeyId,
-                type: type == "createKey" ? "createKey" : "replaceUrl");
+                type: type == "createKey"
+                    ? "createKey"
+                    : type == "replaceUrl"
+                        ? "replaceUrl"
+                        : "downloadCreateKey");
           }
         }
       });
@@ -69,6 +88,15 @@ class Sync {
       for (var i = 0; i < jsonObj.length; i++) {
         // Print the index with appropriate indentation
         Debug.info('${' ' * indent}[$i]:');
+
+        if (type == 'downloadCreateKey' &&
+            jsonObj[i] is String &&
+            jsonObj[i].toString().contains('https://')) {
+          final uid = 'media-id-${const Uuid().v1()}';
+          downloadUrlDataKeys.add({uid: jsonObj[i]});
+          jsonObj[i] = uid;
+          Debug("media_file_loop", jsonObj[i]);
+        }
 
         //Recursively traverse the item
         if (type == 'createKey' &&
@@ -89,7 +117,7 @@ class Sync {
           Debug("replaceUrl", [jsonObj[i], oneDataKey.first[jsonObj[i]]]);
           jsonObj[i] = oneDataKey.first[jsonObj[i]];
         }
-        if (jsonObj[i].runtimeType != bool) {
+        if (jsonObj[i].runtimeType != bool && jsonObj[i].runtimeType != int) {
           if (jsonObj[i] == null ||
               jsonObj[i] == "null" ||
               jsonObj[i].isEmpty) {
@@ -98,7 +126,11 @@ class Sync {
             recursiveTraverse(jsonObj[i],
                 indent: indent + 2,
                 keyId: keyId,
-                type: type == "createKey" ? "createKey" : "replaceUrl");
+                type: type == "createKey"
+                    ? "createKey"
+                    : type == "replaceUrl"
+                        ? "replaceUrl"
+                        : "downloadCreateKey");
           }
         }
       }
@@ -135,6 +167,33 @@ class Sync {
         await Constants.myLocalDB.delete(directoryName);
       }
       return await mediaDir.delete(recursive: true);
+    } catch (error) {
+      throw Exception(error);
+    }
+  }
+
+  Future<String> downloadAndSaveFileToUploadDirectory(
+      String url, String destinationDirName) async {
+    try {
+      // Download image
+      final http.Response response = await http.get(Uri.parse(url));
+
+      String destinationFileName = url.split('/').last;
+
+      // Get temporary directory
+      Directory uploadDir = await getApplicationDocumentsDirectory();
+      final dir = await getTemporaryDirectory();
+
+      // Create an image name
+      //var filename = '${dir.path}/SaveImage${random.nextInt(100)}.jpg';
+      // Create file paths for the source and destination files
+      String destinationPath =
+          '${uploadDir.path}/$destinationDirName/$destinationFileName';
+
+      // Save to filesystem
+      final file = File(destinationPath);
+      await file.writeAsBytes(response.bodyBytes);
+      return file.path;
     } catch (error) {
       throw Exception(error);
     }

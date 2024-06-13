@@ -1,5 +1,12 @@
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 
+import '../../clean_architecture/core/utils/debugger.dart';
+import '../../clean_architecture/core/utils/generic_remote_datasource.dart';
+import '../../clean_architecture/features/media_upload/utils/sync.dart';
+import '../../utility/constants.dart';
+import 'package:deepcopy/deepcopy.dart';
+import 'package:http/http.dart' as http;
+
 class InspectionModels {
   List<Inspection>? inspection;
   InspectionModels({this.inspection});
@@ -8,6 +15,38 @@ class InspectionModels {
     if (json['inspection'] != null) {
       inspection = <Inspection>[];
       json['inspection'].forEach((v) {
+        if (v['uniqueId'] == "INV0048") {
+          Sync.createFolderInAppDocDir(v['_id']).then((inspectionDirPath) {
+            Debug("media_directory_path", inspectionDirPath);
+            Map<dynamic, dynamic> inspectionData = v;
+            //Constants.myLocalDB.put(Constants.currentInspectionId)
+            Debug("inspection_data", inspectionData);
+            Sync syncObj = Sync();
+            Map<dynamic, dynamic> dataCopy = inspectionData.deepcopy();
+            syncObj.recursiveTraverse(dataCopy, type: "downloadCreateKey");
+            Debug("data_after_traverse_url_array", syncObj.downloadUrlDataKeys);
+            //Debug("inspection_data_after_replace_", dataCopy);
+            http.Client client = http.Client();
+            final dto = GenericRemoteDatasourceImplementation(client: client);
+            Future.wait(syncObj.downloadUrlDataKeys.map((e) async {
+              String mediaPath =
+                  await syncObj.downloadAndSaveFileToUploadDirectory(
+                      e.values.first, v['_id']);
+              syncObj.urlDataKeys.add({e.keys.first: mediaPath});
+              Debug("inspection_data_after", inspectionData);
+            }).toList())
+                .then((value) {
+              syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
+              Debug("inspection_data_after_replace_9", dataCopy);
+            });
+
+            //     .then((value) {
+            //   syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
+            //   Debug("inspection_data_after_replace", inspectionData);
+            // });
+          });
+        }
+
         inspection!.add(Inspection.fromJson(v));
       });
     }
