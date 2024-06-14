@@ -113,13 +113,20 @@ void callbackDispatcher() {
       Debug.info("deep_copy_1");
       Map<dynamic, dynamic> dataCopy = inspectionData.deepcopy();
       Debug("deep_copy_2", dataCopy);
-
+      await Hand.openBox('myLocalDB');
+      await Case.prefs.reload();
       http.Client client = http.Client();
       final dto = GenericRemoteDatasourceImplementation(client: client);
-
-      if (inputData['inspectionType'] == 'check-out') {
+      final inspectionUpTime =
+          Hand.get('${inspectionId}_up_time'); // last sync upload time
+      final inspectionDownTime =
+          Hand.get('${inspectionId}_down_time'); // last sync download time
+      // checkout need to download first then uplaod
+      if (inputData['inspectionType'] == 'check-out' &&
+          inspectionDownTime == null) {
         // Debug("checkoutinspectiondata", inputData);
         // return Future.value(true);
+
         syncObj.recursiveTraverse(dataCopy, type: "downloadCreateKey");
         await Log.wcs(inspectionId, "url_replace_done");
         await Log.wl(inspectionId, "url replace done successfully");
@@ -144,9 +151,15 @@ void callbackDispatcher() {
         Log.wl(inspectionId, "path replace started successfully");
 
         syncObj.recursiveTraverse(dataCopy, type: "replaceUrl");
-        Debug("inspection_data_after_replace", dataCopy);
 
         //save inspection locally
+        await Hand.put(inspectionId, dataCopy);
+
+        await Hand.put('${inspectionId}_down_time', DateTime.now().toString());
+
+        //final insp = Hand.get(inspectionId);
+
+        //Debug("inspectionInCase", [inspectionId, insp]);
 
         Log.ws(inspectionId, "complete");
         Log.wcs(inspectionId, "inspection_update_done");
@@ -197,7 +210,9 @@ void callbackDispatcher() {
         Log.ws(inspectionId, "complete");
         Log.wcs(inspectionId, "inspection_update_done");
         Log.wl(inspectionId, "inspection update done successfully");
-
+        // Debug.info(
+        //     DateTime.parse(jsonDecode(jsonEncode(DateTime.now().toString()))).month.toString());
+        await Hand.put('${inspectionId}_up_time', DateTime.now().toString());
         Debug("updateResponse", updateResponse);
       }
 

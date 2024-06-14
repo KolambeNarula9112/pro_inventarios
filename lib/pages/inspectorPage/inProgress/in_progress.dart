@@ -831,12 +831,17 @@ class _InProgressState extends State<InProgress> {
                                                         color:
                                                             AppColors.primary)))
                                         : InkWell(
-                                            onTap: () {
+                                            onTap: () async {
                                               // Debug("checkoutinspectiondata",
                                               //     progressItem.toJson());
                                               // return;
                                               Constants.currentInspectionId =
                                                   progressItem.sId ?? '';
+                                              await Case.prefs.reload();
+                                              final inspectionUpTime = Hand.get(
+                                                  '${Constants.currentInspectionId}_up_time'); // last sync upload time
+                                              final inspectionDownTime = Hand.get(
+                                                  '${Constants.currentInspectionId}_down_time'); // last sync download time
                                               setState(() {
                                                 syncButtonPress.add(Constants
                                                     .currentInspectionId);
@@ -898,8 +903,10 @@ class _InProgressState extends State<InProgress> {
                                                           'inspectionId': Constants
                                                               .currentInspectionId,
                                                           'inspectionData': progressItem
-                                                                      .type ==
-                                                                  'check-out'
+                                                                          .type ==
+                                                                      'check-out' &&
+                                                                  inspectionDownTime ==
+                                                                      null
                                                               ? jsonEncode(
                                                                   progressItem
                                                                       .toJson())
@@ -1032,10 +1039,49 @@ class _InProgressState extends State<InProgress> {
                                     const SizedBox(width: 10),
 
                                     GestureDetector(
-                                      onTap: () {
+                                      onTap: () async {
                                         Constants.currentInspectionId =
                                             progressItem.sId ?? '';
-                                        Constants.inspection = Inspection();
+                                        final inspectionUp =
+                                            Constants.inspection = Inspection();
+                                        await Case.prefs.reload();
+                                        final inspectionUpTime = await Hand.get(
+                                            '${Constants.currentInspectionId}_up_time'); // last sync upload time
+                                        final inspectionDownTime = await Hand.get(
+                                            '${Constants.currentInspectionId}_down_time'); // last sync download time
+
+                                        if (progressItem.type == 'check-out' &&
+                                            inspectionDownTime == null) {
+                                          Get.dialog(const AlertDialog(
+                                            title: Text(
+                                              "Please sync before edit",
+                                              style: TextStyle(fontSize: 14),
+                                            ),
+                                          ));
+                                          return;
+                                        }
+
+                                        if (progressItem.type == 'check-out') {
+                                          final inspectionInCase = Hand.get(
+                                              Constants.currentInspectionId);
+                                          final inspectionInHive =
+                                              Constants.myLocalDB.get(Constants
+                                                  .currentInspectionId);
+                                          Debug("inspectionInCase", [
+                                            Constants.currentInspectionId,
+                                            inspectionInCase
+                                          ]);
+                                          if (inspectionInHive == null &&
+                                              inspectionInCase != null) {
+                                            Constants.myLocalDB.put(
+                                                Constants.currentInspectionId,
+                                                inspectionInCase);
+                                          }
+                                          // await Hand.del(
+                                          //     Constants.currentInspectionId);
+                                          // await Constants.myLocalDB.delete(
+                                          //     Constants.currentInspectionId);
+                                        }
                                         if (Constants.myLocalDB.keys
                                             .contains(progressItem.sId)) {
                                           Constants.inspection =
