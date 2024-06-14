@@ -118,6 +118,8 @@ void callbackDispatcher() {
       final dto = GenericRemoteDatasourceImplementation(client: client);
 
       if (inputData['inspectionType'] == 'check-out') {
+        // Debug("checkoutinspectiondata", inputData);
+        // return Future.value(true);
         syncObj.recursiveTraverse(dataCopy, type: "downloadCreateKey");
         await Log.wcs(inspectionId, "url_replace_done");
         await Log.wl(inspectionId, "url replace done successfully");

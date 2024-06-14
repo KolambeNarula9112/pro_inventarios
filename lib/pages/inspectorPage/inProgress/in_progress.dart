@@ -865,83 +865,78 @@ class _InProgressState extends State<InProgress> {
                                                 Log.rs(Constants
                                                         .currentInspectionId)
                                                     .then((syncStatus) {
-                                                  if (syncStatus !=
-                                                          'sync_inprocess' &&
-                                                      syncStatus != 'error') {
-                                                    Sync.createFolderInAppDocDir(
-                                                            Constants
-                                                                .currentInspectionId)
-                                                        .then(
-                                                            (inspectionDirPath) {
-                                                      Debug(
-                                                          "media_directory_path",
-                                                          inspectionDirPath);
-                                                      /* clear inspection data and media files from local */
-                                                      // Sync.clearInspection(
-                                                      //     Constants
-                                                      //         .currentInspectionId,
-                                                      //     data: true);
+                                                  // if (syncStatus !=
+                                                  //         'sync_inprocess' &&
+                                                  //     syncStatus != 'error') {
+                                                  Sync.createFolderInAppDocDir(
+                                                          Constants
+                                                              .currentInspectionId)
+                                                      .then(
+                                                          (inspectionDirPath) {
+                                                    Debug(
+                                                        "media_directory_path",
+                                                        inspectionDirPath);
+                                                    /* clear inspection data and media files from local */
+                                                    // Sync.clearInspection(
+                                                    //     Constants
+                                                    //         .currentInspectionId,
+                                                    //     data: true);
 
-                                                      Workmanager()
-                                                          .registerOneOffTask(
-                                                              Constants
-                                                                  .currentInspectionId, // task id
-                                                              Constants
-                                                                  .currentInspectionId, // task name
-                                                              inputData: {
-                                                            'inspectionType':
-                                                                progressItem
-                                                                    .type,
-                                                            'authToken':
-                                                                authService
-                                                                    .authToken
-                                                                    .value,
-                                                            'inspectionId':
-                                                                Constants
-                                                                    .currentInspectionId,
-                                                            'inspectionData': progressItem
-                                                                        .type ==
-                                                                    'check-out'
-                                                                ? jsonEncode(
-                                                                    progressItem)
-                                                                : jsonEncode(Constants
-                                                                    .myLocalDB
-                                                                    .get(Constants
-                                                                        .currentInspectionId))
-                                                          }).then((value) {
-                                                        Timer t = Timer(
-                                                            const Duration(
-                                                                seconds: 5),
-                                                            () {
-                                                          setState(() {
-                                                            syncButtonPress
-                                                                .remove(Constants
-                                                                    .currentInspectionId);
-                                                          });
-                                                        });
-                                                        loadTimers.add(t);
-                                                      }).onError((error,
-                                                              stackTrace) {
-                                                        Debug(
-                                                            "work_manager_error",
-                                                            [
-                                                              error,
-                                                              stackTrace
-                                                            ]);
+                                                    Workmanager()
+                                                        .registerOneOffTask(
+                                                            Constants
+                                                                .currentInspectionId, // task id
+                                                            Constants
+                                                                .currentInspectionId, // task name
+                                                            inputData: {
+                                                          'inspectionType':
+                                                              progressItem.type,
+                                                          'authToken':
+                                                              authService
+                                                                  .authToken
+                                                                  .value,
+                                                          'inspectionId': Constants
+                                                              .currentInspectionId,
+                                                          'inspectionData': progressItem
+                                                                      .type ==
+                                                                  'check-out'
+                                                              ? jsonEncode(
+                                                                  progressItem
+                                                                      .toJson())
+                                                              : jsonEncode(Constants
+                                                                  .myLocalDB
+                                                                  .get(Constants
+                                                                      .currentInspectionId))
+                                                        }).then((value) {
+                                                      Timer t = Timer(
+                                                          const Duration(
+                                                              seconds: 5), () {
                                                         setState(() {
                                                           syncButtonPress
                                                               .remove(Constants
                                                                   .currentInspectionId);
                                                         });
                                                       });
+                                                      loadTimers.add(t);
+                                                    }).onError((error,
+                                                            stackTrace) {
+                                                      Debug(
+                                                          "work_manager_error",
+                                                          [error, stackTrace]);
+                                                      setState(() {
+                                                        syncButtonPress.remove(
+                                                            Constants
+                                                                .currentInspectionId);
+                                                      });
                                                     });
-                                                  } else {
-                                                    Get.dialog(
-                                                        const AlertDialog(
-                                                      title: Text(
-                                                          "Sync in-progress"),
-                                                    ));
-                                                  }
+                                                  });
+                                                  // } else {
+                                                  //   Get.dialog(
+                                                  //       const AlertDialog(
+                                                  //     title: Text(
+                                                  //         "Sync in-progress"),
+                                                  //   ));
+                                                  // }
                                                 });
                                               } else {
                                                 Get.dialog(const AlertDialog(
