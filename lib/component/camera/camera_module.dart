@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math';
 import 'package:camera/camera.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/core/utils/log.dart';
 import 'package:fabioo/component/camera/camera.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
@@ -12,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import '../../../theme/color.dart';
+import 'compare_camera.dart';
 
 class CameraModule extends StatefulWidget {
   final String tabName, sideTabName;
@@ -302,8 +304,49 @@ class CameraModuleState extends State<CameraModule> {
                             },
                             child: Padding(
                               padding: const EdgeInsets.all(6),
-                              child: Image.file(
-                                File(capturedFiles[index]!.path),
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  Image.file(
+                                    File(capturedFiles[index]!.path),
+                                  ),
+                                  Positioned(
+                                      bottom: 0,
+                                      right: 0,
+                                      child: InkWell(
+                                        onTap: () async {
+                                          // Open Camera with blurry background
+                                          // Debug("hgdhg", "dhhuh");
+                                          await Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      CompareCameraPage(
+                                                        onCapture: (XFile?
+                                                                capturedImage,
+                                                            XFile?
+                                                                capturedVideo) {
+                                                          setState(() {
+                                                            // Add the captured image file
+                                                            if (capturedImage !=
+                                                                null) {
+                                                              capturedFiles.add(
+                                                                  capturedImage);
+                                                            }
+                                                            // Add the captured video file
+                                                            if (capturedVideo !=
+                                                                null) {
+                                                              capturedFiles.add(
+                                                                  capturedVideo);
+                                                            }
+                                                          });
+                                                        },
+                                                      )));
+                                        },
+                                        child: Image.asset("assets/compare.png",
+                                            width: 30, height: 30),
+                                      )),
+                                ],
                               ),
                             ),
                           ),
