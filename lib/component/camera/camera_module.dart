@@ -35,6 +35,7 @@ class CameraModuleState extends State<CameraModule> {
   List<String> capturedFilesForLocalDB = [];
   bool dataFetched = false;
   late int dependencyCurrentIndex, areaCurrentIndex;
+
   @override
   void initState() {
     super.initState();
@@ -310,46 +311,50 @@ class CameraModuleState extends State<CameraModule> {
                                   Image.file(
                                     File(capturedFiles[index]!.path),
                                   ),
-                                  Positioned(
-                                      bottom: 0,
-                                      right: 0,
-                                      child: InkWell(
-                                        onTap: () async {
-                                          // Open Camera with blurry background
-                                          // Debug("hgdhg", "dhhuh");
-                                          await Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      CompareCameraPage(
-                                                        imagePathToCompare:
-                                                            capturedFiles[
-                                                                    index]!
-                                                                .path,
-                                                        onCapture: (XFile?
-                                                                capturedImage,
-                                                            XFile?
-                                                                capturedVideo) {
-                                                          setState(() {
-                                                            // Add the captured image file
-                                                            if (capturedImage !=
-                                                                null) {
-                                                              capturedFiles.add(
-                                                                  capturedImage);
-                                                            }
-                                                            // Add the captured video file
-                                                            if (capturedVideo !=
-                                                                null) {
-                                                              capturedFiles.add(
-                                                                  capturedVideo);
-                                                            }
-                                                          });
-                                                        },
-                                                      )));
-                                        },
-                                        child: Image.asset("assets/compare.png",
-                                            width: 30, height: 30),
-                                      )),
+                                  if (Constants.inspection.type != null &&
+                                      Constants.inspection.type == "check-out")
+                                    Positioned(
+                                        bottom: 0,
+                                        right: 0,
+                                        child: InkWell(
+                                          onTap: () async {
+                                            // Open Camera with blurry background
+                                            // Debug("hgdhg", "dhhuh");
+                                            await Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        CompareCameraPage(
+                                                          imagePathToCompare:
+                                                              capturedFiles[
+                                                                      index]!
+                                                                  .path,
+                                                          onCapture: (XFile?
+                                                                  capturedImage,
+                                                              XFile?
+                                                                  capturedVideo) {
+                                                            setState(() {
+                                                              // Add the captured image file
+                                                              if (capturedImage !=
+                                                                  null) {
+                                                                capturedFiles.add(
+                                                                    capturedImage);
+                                                              }
+                                                              // Add the captured video file
+                                                              if (capturedVideo !=
+                                                                  null) {
+                                                                capturedFiles.add(
+                                                                    capturedVideo);
+                                                              }
+                                                            });
+                                                          },
+                                                        )));
+                                          },
+                                          child: Image.asset(
+                                              "assets/compare.png",
+                                              width: 30,
+                                              height: 30),
+                                        )),
                                 ],
                               ),
                             ),

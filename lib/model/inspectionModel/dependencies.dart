@@ -62,13 +62,15 @@ class NonConformities {
   String? type;
   int? cost;
   bool? resolved;
+  bool? checkout;
 
   NonConformities(
       {this.dependenciesConformitiesPhotos,
       this.description,
       this.type,
       this.cost,
-      this.resolved});
+      this.resolved,
+      this.checkout});
 
   NonConformities.fromJson(Map<dynamic, dynamic> json) {
     if (json['dependencies_conformities_photos'] != null) {
@@ -79,12 +81,14 @@ class NonConformities {
     type = json['type'];
     cost = json['cost'];
     resolved = json['Resolved'];
+    checkout = json['checkout'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['dependencies_conformities_photos'] = dependenciesConformitiesPhotos;
     data['description'] = description;
+    data['checkout'] = checkout;
     return data;
   }
 }
