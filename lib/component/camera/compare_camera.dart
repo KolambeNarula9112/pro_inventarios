@@ -13,9 +13,11 @@ import 'package:video_player/video_player.dart';
 import 'dart:math';
 
 class CompareCameraPage extends StatefulWidget {
+  final String imagePathToCompare;
   final Function(XFile? imageFile, XFile? videoFile) onCapture;
 
-  const CompareCameraPage({Key? key, required this.onCapture})
+  const CompareCameraPage(
+      {Key? key, required this.onCapture, required this.imagePathToCompare})
       : super(key: key);
 
   @override
@@ -301,9 +303,13 @@ class _CameraPageState extends State<CompareCameraPage>
                       child: _cameraPreviewWidget(),
                     ),
                     Positioned.fill(
-                      child: Image.asset("assets/background111.png",
-                          fit: BoxFit.cover,
-                          opacity: const AlwaysStoppedAnimation(.2)),
+                      child:
+                          // Image.file(
+                          //   File(widget.imagePathToCompare),
+                          // )
+                          Image.asset("assets/background111.png",
+                              fit: BoxFit.cover,
+                              opacity: const AlwaysStoppedAnimation(.2)),
                     )
                     // Positioned(
                     //   top: 34,
@@ -925,43 +931,45 @@ class _CameraPageState extends State<CompareCameraPage>
 }
 
 /// CameraApp is the Main Application.
-class CameraApp extends StatelessWidget {
-  /// Default Constructor
-  const CameraApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    SystemChrome.setPreferredOrientations(
-      [
-        DeviceOrientation.landscapeLeft,
-        DeviceOrientation.landscapeRight,
-      ],
-    );
-    return MaterialApp(
-      home: CompareCameraPage(
-        onCapture: (imageFile, videoFile) {},
-      ),
-    );
-  }
-}
+// class CameraApp extends StatelessWidget {
+//   /// Default Constructor
+//   const CameraApp({super.key});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     SystemChrome.setPreferredOrientations(
+//       [
+//         DeviceOrientation.landscapeLeft,
+//         DeviceOrientation.landscapeRight,
+//       ],
+//     );
+//     return MaterialApp(
+//       home: CompareCameraPage(
+//         imagePathToCompare: "",
+//         onCapture: (imageFile, videoFile) {},
+//       ),
+//     );
+//   }
+// }
 
 List<CameraDescription> _cameras = <CameraDescription>[];
 
-Future<void> main() async {
-  // Fetch the available cameras before initializing the app.
-  try {
-    WidgetsFlutterBinding.ensureInitialized();
-    _cameras = await availableCameras();
-    final rearCamera = _cameras.firstWhere(
-      (camera) => camera.lensDirection == CameraLensDirection.back,
-      orElse: () => _cameras.first,
-    );
-  } on CameraException catch (e) {
-    _logError(e.code, e.description);
-  }
-  runApp(const CameraApp());
-}
-
+//
+// Future<void> main() async {
+//   // Fetch the available cameras before initializing the app.
+//   try {
+//     WidgetsFlutterBinding.ensureInitialized();
+//     _cameras = await availableCameras();
+//     final rearCamera = _cameras.firstWhere(
+//       (camera) => camera.lensDirection == CameraLensDirection.back,
+//       orElse: () => _cameras.first,
+//     );
+//   } on CameraException catch (e) {
+//     _logError(e.code, e.description);
+//   }
+//   runApp(const CameraApp());
+// }
+//
 enum CameraMode {
   photo,
   video,

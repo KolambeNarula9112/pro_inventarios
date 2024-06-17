@@ -322,6 +322,10 @@ class CameraModuleState extends State<CameraModule> {
                                               MaterialPageRoute(
                                                   builder: (context) =>
                                                       CompareCameraPage(
+                                                        imagePathToCompare:
+                                                            capturedFiles[
+                                                                    index]!
+                                                                .path,
                                                         onCapture: (XFile?
                                                                 capturedImage,
                                                             XFile?

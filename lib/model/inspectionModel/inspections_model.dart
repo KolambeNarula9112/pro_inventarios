@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 
 class InspectionModels {
   List<Inspection>? inspection;
+
   InspectionModels({this.inspection});
 
   InspectionModels.fromJson(Map<String, dynamic> json) {
@@ -85,6 +86,7 @@ class Inspection {
   String? attachment;
   String? comment;
   PropertyId? propertyId;
+  bool? checkout;
 
   Inspection(
       {this.surveyor,
@@ -108,49 +110,53 @@ class Inspection {
       this.iV,
       this.attachment,
       this.comment,
-      this.propertyId});
+      this.propertyId,
+      this.checkout});
 
   factory Inspection.fromJson(Map<dynamic, dynamic> json) {
     return Inspection(
-      surveyor:
-          json['surveyor'] != null ? Surveyor.fromJson(json['surveyor']) : null,
-      accessInformation: json['accessinformation'] != null
-          ? AccessInformation.fromJson(json['accessinformation'])
-          : null,
-      accompanyInspection: json['accompanyinspection'] != null
-          ? Accompanyinspection.fromJson(json['accompanyinspection'])
-          : null,
-      sId: json['_id'] ?? 'null',
-      type: json['type'] ?? 'null',
-      approvalStatus: json['approvalstatus'],
-      uniqueId: json['uniqueId'] ?? 'null',
-      isDelete: json['isdelete'],
-      status: json['status'] ?? 'null',
-      people: json['people'] != null
-          ? List<People>.from(json['people'].map((x) => People.fromJson(x)))
-          : null,
-      entityId: json['entityId'],
-      basicInformation: json['basicinformation'] != null
-          ? List<BasicInformation>.from(
-              json['basicinformation'].map((x) => BasicInformation.fromJson(x)))
-          : <BasicInformation>[],
-      dependencyDescription: json['dependencydescription'],
-      dependencyPhotos: json['dependencyphotos'] != null
-          ? List<String>.from(json['dependencyphotos'].map((x) => x.toString()))
-          : [],
-      dependencies: json['dependencies'] != null
-          ? List<Dependencies>.from(
-              json['dependencies'].map((e) => Dependencies.fromJson(e)))
-          : <Dependencies>[],
-      summaryTab:
-          json['summary'] != null ? SummaryTab.fromJson(json['summary']) : null,
-      createdAt: json['createdAt'],
-      updatedAt: json['updatedAt'],
-      iV: json['__v'],
-      attachment: json['attachment'],
-      comment: json['comment'],
-      propertyId: PropertyId.fromJson(json['propertyId'] ?? {}),
-    );
+        surveyor: json['surveyor'] != null
+            ? Surveyor.fromJson(json['surveyor'])
+            : null,
+        accessInformation: json['accessinformation'] != null
+            ? AccessInformation.fromJson(json['accessinformation'])
+            : null,
+        accompanyInspection: json['accompanyinspection'] != null
+            ? Accompanyinspection.fromJson(json['accompanyinspection'])
+            : null,
+        sId: json['_id'] ?? 'null',
+        type: json['type'] ?? 'null',
+        approvalStatus: json['approvalstatus'],
+        uniqueId: json['uniqueId'] ?? 'null',
+        isDelete: json['isdelete'],
+        status: json['status'] ?? 'null',
+        people: json['people'] != null
+            ? List<People>.from(json['people'].map((x) => People.fromJson(x)))
+            : null,
+        entityId: json['entityId'],
+        basicInformation: json['basicinformation'] != null
+            ? List<BasicInformation>.from(json['basicinformation']
+                .map((x) => BasicInformation.fromJson(x)))
+            : <BasicInformation>[],
+        dependencyDescription: json['dependencydescription'],
+        dependencyPhotos: json['dependencyphotos'] != null
+            ? List<String>.from(
+                json['dependencyphotos'].map((x) => x.toString()))
+            : [],
+        dependencies: json['dependencies'] != null
+            ? List<Dependencies>.from(
+                json['dependencies'].map((e) => Dependencies.fromJson(e)))
+            : <Dependencies>[],
+        summaryTab: json['summary'] != null
+            ? SummaryTab.fromJson(json['summary'])
+            : null,
+        createdAt: json['createdAt'],
+        updatedAt: json['updatedAt'],
+        iV: json['__v'],
+        attachment: json['attachment'],
+        comment: json['comment'],
+        propertyId: PropertyId.fromJson(json['propertyId'] ?? {}),
+        checkout: json['checkout']);
   }
 
   Map<String, dynamic> toJson() {
@@ -186,6 +192,7 @@ class Inspection {
     data['attachment'] = attachment;
     data['comment'] = comment;
     data['propertyId'] = propertyId?.toJson();
+    data['checkout'] = checkout;
     return data;
   }
 }

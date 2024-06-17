@@ -63,6 +63,7 @@ dependencies:
   uuid: ^4.4.0
   logging_to_logcat: ^1.0.3
   logging: ^1.2.0
+  before_after: ^3.0.0+1
 
 dev_dependencies:
   flutter_test:
