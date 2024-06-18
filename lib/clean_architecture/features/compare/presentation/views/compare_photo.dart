@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:fabioo/clean_architecture/core/utils/ss.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:before_after/before_after.dart';
 
@@ -33,72 +34,80 @@ class _ComparePhoto extends State<ComparePhoto> {
     final compareScreenWidth = s.width;
     return Scaffold(
       backgroundColor: Colors.grey[300],
-      appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        title: const Text(''),
-        centerTitle: true,
-        actions: [
-          InkWell(
-            onTap: () {
-              // open non conformity modal
-              // on save navigate back to dependency
-              // navigate two step back
-              showDialog(
-                  context: context,
-                  builder: (context) {
-                    return AddNonConformities(
-                      dependencyCurrentIndex: widget.dependencyCurrentIndex,
-                      areaCurrentIndex: widget.areaCurrentIndex,
-                      nonConfPhoto: widget.secondPhotoPath,
-                    );
-                  }).whenComplete(() {
-                setState(() {});
-                Navigator.of(context).pop();
-                Navigator.of(context).pop();
-              });
-            },
-            child: const Icon(
-              Icons.check,
-              color: Colors.green,
-            ),
-          ),
-          const SizedBox(
-            width: 20,
-          ),
-        ],
-      ),
+      // appBar: AppBar(
+      //   backgroundColor: AppColors.primary,
+      //   title: const Text(''),
+      //   centerTitle: true,
+      //   actions: [
+      //     InkWell(
+      //       onTap: () {
+      //         // open non conformity modal
+      //         // on save navigate back to dependency
+      //         // navigate two step back
+      //         showDialog(
+      //             context: context,
+      //             builder: (context) {
+      //               return AddNonConformities(
+      //                 dependencyCurrentIndex: widget.dependencyCurrentIndex,
+      //                 areaCurrentIndex: widget.areaCurrentIndex,
+      //                 nonConfPhoto: widget.secondPhotoPath,
+      //               );
+      //             }).whenComplete(() {
+      //           setState(() {});
+      //           Navigator.of(context).pop();
+      //           Navigator.of(context).pop();
+      //         });
+      //       },
+      //       child: const Icon(
+      //         Icons.check,
+      //         color: Colors.green,
+      //       ),
+      //     ),
+      //     const SizedBox(
+      //       width: 20,
+      //     ),
+      //   ],
+      // ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Flexible(
-              child: Container(
-                width: compareScreenWidth,
-                height: compareScreenHeight,
-                color: const Color(0xff232323),
-                child: BeforeAfter(
+            Stack(
+              children: [
+                Container(
                   width: compareScreenWidth,
                   height: compareScreenHeight,
-                  value: value,
-                  before: Image.file(File(widget.firstPhotoPath),
-                      width: compareScreenWidth,
-                      height: compareScreenHeight,
-                      fit: BoxFit.contain),
-                  // Image.asset(
-                  //   'assets/after.jpg',
-                  // ),
-                  after: Image.file(File(widget.secondPhotoPath),
-                      width: compareScreenWidth,
-                      height: compareScreenHeight,
-                      fit: BoxFit.contain),
-                  // Image.asset(
-                  //   'assets/before.jpeg',
-                  // ),
-                  onValueChanged: (value) {
-                    setState(() => this.value = value);
-                  },
+                  color: const Color(0xff232323),
+                  child: BeforeAfter(
+                    width: compareScreenWidth,
+                    height: compareScreenHeight,
+                    value: value,
+                    before: Image.file(File(widget.firstPhotoPath),
+                        width: compareScreenWidth,
+                        height: compareScreenHeight,
+                        fit: BoxFit.contain),
+                    // Image.asset(
+                    //   'assets/after.jpg',
+                    // ),
+                    after: Image.file(File(widget.secondPhotoPath),
+                        width: compareScreenWidth,
+                        height: compareScreenHeight,
+                        fit: BoxFit.contain),
+                    // Image.asset(
+                    //   'assets/before.jpeg',
+                    // ),
+                    onValueChanged: (value) {
+                      setState(() => this.value = value);
+                    },
+                  ),
                 ),
-              ),
+                SizedBox(
+                    width: compareScreenWidth,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [Text("data"), Text("data")],
+                    ))
+              ],
             ),
           ],
         ),
