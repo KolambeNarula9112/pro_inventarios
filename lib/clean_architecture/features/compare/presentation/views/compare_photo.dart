@@ -53,8 +53,8 @@ class _ComparePhoto extends State<ComparePhoto> {
                     );
                   }).whenComplete(() {
                 setState(() {});
-                // Navigator.of(context).pop();
-                // Navigator.of(context).pop();
+                Navigator.of(context).pop();
+                Navigator.of(context).pop();
               });
             },
             child: const Icon(
@@ -72,27 +72,32 @@ class _ComparePhoto extends State<ComparePhoto> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             Flexible(
-              child: BeforeAfter(
+              child: Container(
                 width: compareScreenWidth,
                 height: compareScreenHeight,
-                value: value,
-                before: Image.file(File(widget.firstPhotoPath),
-                    width: compareScreenWidth,
-                    height: compareScreenHeight,
-                    fit: BoxFit.fill),
-                // Image.asset(
-                //   'assets/after.jpg',
-                // ),
-                after: Image.file(File(widget.secondPhotoPath),
-                    width: compareScreenWidth,
-                    height: compareScreenHeight,
-                    fit: BoxFit.fill),
-                // Image.asset(
-                //   'assets/before.jpeg',
-                // ),
-                onValueChanged: (value) {
-                  setState(() => this.value = value);
-                },
+                color: const Color(0xff232323),
+                child: BeforeAfter(
+                  width: compareScreenWidth,
+                  height: compareScreenHeight,
+                  value: value,
+                  before: Image.file(File(widget.firstPhotoPath),
+                      width: compareScreenWidth,
+                      height: compareScreenHeight,
+                      fit: BoxFit.contain),
+                  // Image.asset(
+                  //   'assets/after.jpg',
+                  // ),
+                  after: Image.file(File(widget.secondPhotoPath),
+                      width: compareScreenWidth,
+                      height: compareScreenHeight,
+                      fit: BoxFit.contain),
+                  // Image.asset(
+                  //   'assets/before.jpeg',
+                  // ),
+                  onValueChanged: (value) {
+                    setState(() => this.value = value);
+                  },
+                ),
               ),
             ),
           ],

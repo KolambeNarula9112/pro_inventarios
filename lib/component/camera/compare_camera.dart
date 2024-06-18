@@ -313,9 +313,9 @@ class _CameraPageState extends State<CompareCameraPage>
                           // Image.file(
                           //   File(widget.imagePathToCompare),
                           // )
-                          Image.asset("assets/background111.png",
+                          Image.file(File(widget.imagePathToCompare),
                               fit: BoxFit.cover,
-                              opacity: const AlwaysStoppedAnimation(.2)),
+                              opacity: const AlwaysStoppedAnimation(.5)),
                     )
                     // Positioned(
                     //   top: 34,

@@ -123,6 +123,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
               }),
               const SizedBox(height: 10),
               TextFormField(
+                keyboardType: TextInputType.number,
                 controller: costController,
                 cursorColor: Colors.black,
                 minLines: 1,

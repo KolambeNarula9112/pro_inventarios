@@ -312,14 +312,17 @@ class CameraModuleState extends State<CameraModule> {
                                     File(capturedFiles[index]!.path),
                                   ),
                                   if (Constants.inspection.type != null &&
-                                      Constants.inspection.type == "check-out")
+                                      Constants.inspection.type ==
+                                          "check-out" &&
+                                      (widget.dependencyCurrentIndex != -1 ||
+                                          widget.areaCurrentIndex != -1))
                                     Positioned(
                                         bottom: 0,
                                         right: 0,
                                         child: InkWell(
                                           onTap: () async {
                                             // Open Camera with blurry background
-                                            // Debug("hgdhg", "dhhuh");
+
                                             await Navigator.push(
                                                 context,
                                                 MaterialPageRoute(
