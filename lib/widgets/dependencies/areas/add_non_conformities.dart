@@ -11,15 +11,18 @@ import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
 class AddNonConformities extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
+  final String nonConfPhoto;
 
   const AddNonConformities(
       {super.key,
       this.dependencyCurrentIndex = -1,
-      this.areaCurrentIndex = -1});
+      this.areaCurrentIndex = -1,
+      this.nonConfPhoto = ""});
 
   @override
   State<AddNonConformities> createState() => _AddNonConformitiesState();
@@ -34,6 +37,9 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
   @override
   void initState() {
     super.initState();
+    if (widget.nonConfPhoto.isNotEmpty) {
+      capturedFilesForLocalDB = [widget.nonConfPhoto];
+    }
   }
 
   callback(capturedFiles) {
@@ -91,9 +97,16 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                 ),
               ),
               const SizedBox(height: 10),
-              CameraModule2(
-                callback: callback,
-              ),
+              if (widget.nonConfPhoto.isNotEmpty)
+                Image.file(
+                  File(widget.nonConfPhoto),
+                  width: 100,
+                  height: 100,
+                )
+              else
+                CameraModule2(
+                  callback: callback,
+                ),
               const SizedBox(height: 10),
               SelectControl(getIndex: (index) {
                 switch (index) {
@@ -161,6 +174,8 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                   capturedFilesForLocalDB;
             }
             nonConformities?.resolved = false;
+            nonConformities?.checkout =
+                widget.nonConfPhoto.isNotEmpty ? true : false;
             if (widget.areaCurrentIndex == -1) {
               if (nonConformities?.description != null ||
                   nonConformities?.dependenciesConformitiesPhotos != null) {

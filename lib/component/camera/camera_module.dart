@@ -325,6 +325,11 @@ class CameraModuleState extends State<CameraModule> {
                                                 MaterialPageRoute(
                                                     builder: (context) =>
                                                         CompareCameraPage(
+                                                          dependencyCurrentIndex:
+                                                              widget
+                                                                  .dependencyCurrentIndex,
+                                                          areaCurrentIndex: widget
+                                                              .areaCurrentIndex,
                                                           imagePathToCompare:
                                                               capturedFiles[
                                                                       index]!
@@ -333,20 +338,20 @@ class CameraModuleState extends State<CameraModule> {
                                                                   capturedImage,
                                                               XFile?
                                                                   capturedVideo) {
-                                                            setState(() {
-                                                              // Add the captured image file
-                                                              if (capturedImage !=
-                                                                  null) {
-                                                                capturedFiles.add(
-                                                                    capturedImage);
-                                                              }
-                                                              // Add the captured video file
-                                                              if (capturedVideo !=
-                                                                  null) {
-                                                                capturedFiles.add(
-                                                                    capturedVideo);
-                                                              }
-                                                            });
+                                                            // setState(() {
+                                                            //   // Add the captured image file
+                                                            //   if (capturedImage !=
+                                                            //       null) {
+                                                            //     capturedFiles.add(
+                                                            //         capturedImage);
+                                                            //   }
+                                                            //   // Add the captured video file
+                                                            //   if (capturedVideo !=
+                                                            //       null) {
+                                                            //     capturedFiles.add(
+                                                            //         capturedVideo);
+                                                            //   }
+                                                            // });
                                                           },
                                                         )));
                                           },

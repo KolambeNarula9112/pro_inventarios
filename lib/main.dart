@@ -26,7 +26,6 @@ import 'model/login.dart';
 import 'package:deepcopy/deepcopy.dart';
 import 'package:http/http.dart' as http;
 import 'package:logging_to_logcat/logging_to_logcat.dart';
-import 'package:before_after/before_after.dart';
 
 const testData = {
   'name': 'John',

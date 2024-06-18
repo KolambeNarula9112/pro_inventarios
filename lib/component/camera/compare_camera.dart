@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:camera/camera.dart';
+import 'package:fabioo/clean_architecture/features/compare/presentation/views/compare_photo.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/utils/sync.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 import 'package:flutter/foundation.dart';
@@ -13,11 +14,16 @@ import 'package:video_player/video_player.dart';
 import 'dart:math';
 
 class CompareCameraPage extends StatefulWidget {
+  final int dependencyCurrentIndex, areaCurrentIndex;
   final String imagePathToCompare;
   final Function(XFile? imageFile, XFile? videoFile) onCapture;
 
   const CompareCameraPage(
-      {Key? key, required this.onCapture, required this.imagePathToCompare})
+      {Key? key,
+      required this.onCapture,
+      required this.imagePathToCompare,
+      required this.dependencyCurrentIndex,
+      required this.areaCurrentIndex})
       : super(key: key);
 
   @override
@@ -178,11 +184,11 @@ class _CameraPageState extends State<CompareCameraPage>
                       onTap: () {
                         Navigator.of(context).pop();
                       },
-                      child: Container(
+                      child: const SizedBox(
                         width: 100,
                         height: 50,
                         //color: Colors.green,
-                        child: const Row(
+                        child: Row(
                           children: [
                             Icon(
                               Icons.arrow_back,
@@ -642,6 +648,16 @@ class _CameraPageState extends State<CompareCameraPage>
               });
               if (newFile != null) {
                 showInSnackBar('Picture saved to ${newFile.path}');
+                // navigate to compare photo screen
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => ComparePhoto(
+                            dependencyCurrentIndex:
+                                widget.dependencyCurrentIndex,
+                            areaCurrentIndex: widget.areaCurrentIndex,
+                            firstPhotoPath: widget.imagePathToCompare,
+                            secondPhotoPath: newFile.path)));
               }
               widget.onCapture(imageFile, null);
               setFlashMode(FlashMode.off);
