@@ -105,7 +105,45 @@ class _ComparePhoto extends State<ComparePhoto> {
                     width: compareScreenWidth,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [Text("data"), Text("data")],
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(25.0),
+                          child: InkWell(
+                            onTap: () => Navigator.pop(context),
+                            child: Container(
+                              // padding: const EdgeInsets.all(25),
+                              width: 30,
+                              height: 30,
+                              decoration: const BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.arrow_back,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(25.0),
+                          child: InkWell(
+                            onTap: () => Navigator.pop(context),
+                            child: Container(
+                              width: 30,
+                              height: 30,
+                              decoration: const BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.check,
+                                color: Colors.green,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ))
               ],
             ),
