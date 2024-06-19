@@ -4,9 +4,14 @@ import 'package:fabioo/clean_architecture/core/utils/ss.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:before_after/before_after.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
+import 'package:native_exif/native_exif.dart';
 
 import '../../../../../theme/color.dart';
 import '../../../../../widgets/dependencies/areas/add_non_conformities.dart';
+import '../../../../core/utils/debugger.dart';
 
 class ComparePhoto extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
@@ -26,6 +31,15 @@ class ComparePhoto extends StatefulWidget {
 
 class _ComparePhoto extends State<ComparePhoto> {
   var value = 0.5;
+  String photoDate = "";
+  @override
+  void initState() {
+    Exif.fromPath(widget.firstPhotoPath)
+        .then((exif) => exif.getOriginalDate().then((value) => setState(() {
+              photoDate = DateFormat("dd/MM/yyyy").format(value!);
+            })));
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +142,20 @@ class _ComparePhoto extends State<ComparePhoto> {
                         Padding(
                           padding: const EdgeInsets.all(25.0),
                           child: InkWell(
-                            onTap: () => Navigator.pop(context),
+                            onTap: () => showDialog(
+                                context: context,
+                                builder: (context) {
+                                  return AddNonConformities(
+                                    dependencyCurrentIndex:
+                                        widget.dependencyCurrentIndex,
+                                    areaCurrentIndex: widget.areaCurrentIndex,
+                                    nonConfPhoto: widget.secondPhotoPath,
+                                  );
+                                }).whenComplete(() {
+                              setState(() {});
+                              Navigator.of(context).pop();
+                              Navigator.of(context).pop();
+                            }),
                             child: Container(
                               width: 30,
                               height: 30,
@@ -144,7 +171,19 @@ class _ComparePhoto extends State<ComparePhoto> {
                           ),
                         ),
                       ],
-                    ))
+                    )),
+                Positioned(
+                  bottom: 20,
+                  left: 20,
+                  child: Container(
+                      width: 100,
+                      height: 30,
+                      decoration: const BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.rectangle,
+                          borderRadius: BorderRadius.all(Radius.circular(20))),
+                      child: Center(child: Text(photoDate))),
+                ),
               ],
             ),
           ],

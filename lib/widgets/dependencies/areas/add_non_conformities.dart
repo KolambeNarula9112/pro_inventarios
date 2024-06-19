@@ -38,6 +38,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
   void initState() {
     super.initState();
     if (widget.nonConfPhoto.isNotEmpty) {
+      nonConformities?.type = 'Owner Responsible';
       capturedFilesForLocalDB = [widget.nonConfPhoto];
     }
   }
@@ -108,20 +109,26 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                   callback: callback,
                 ),
               const SizedBox(height: 10),
-              SelectControl(getIndex: (index) {
-                switch (index) {
-                  case 0:
-                    nonConformities?.type = 'Owner Responsible';
-                    break;
-                  case 1:
-                    nonConformities?.type = 'Renter Responsible';
-                    break;
-                  case 2:
-                    nonConformities?.type = 'Same Condition';
-                    break;
-                }
-              }),
-              const SizedBox(height: 10),
+              widget.nonConfPhoto.isNotEmpty
+                  ? SizedBox()
+                  : Column(
+                      children: [
+                        SelectControl(getIndex: (index) {
+                          switch (index) {
+                            case 0:
+                              nonConformities?.type = 'Owner Responsible';
+                              break;
+                            case 1:
+                              nonConformities?.type = 'Renter Responsible';
+                              break;
+                            case 2:
+                              nonConformities?.type = 'Same Condition';
+                              break;
+                          }
+                        }),
+                        const SizedBox(height: 10),
+                      ],
+                    ),
               TextFormField(
                 keyboardType: TextInputType.number,
                 controller: costController,

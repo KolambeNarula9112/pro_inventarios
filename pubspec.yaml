@@ -64,6 +64,7 @@ dependencies:
   logging_to_logcat: ^1.0.3
   logging: ^1.2.0
   before_after: ^3.0.0+1
+  native_exif: ^0.6.0
 
 dev_dependencies:
   flutter_test:
