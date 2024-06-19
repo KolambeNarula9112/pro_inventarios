@@ -32,6 +32,7 @@ import 'package:workmanager/workmanager.dart';
 import 'package:http/http.dart' as http;
 import 'package:fabioo/clean_architecture/features/template/presentation/views/dependencies.dart'
     as dep;
+import 'package:json_store/json_store.dart';
 
 class InProgress extends StatefulWidget {
   const InProgress({super.key});
@@ -47,6 +48,7 @@ class _InProgressState extends State<InProgress> {
   bool syncStatus = false;
   List<String> syncButtonPress = [];
   List<Timer?> loadTimers = [];
+
   @override
   void dispose() {
     loadTimers.map((e) => e?.cancel()).toList();
@@ -867,6 +869,9 @@ class _InProgressState extends State<InProgress> {
                                                 // return;
                                                 /**************************/
 
+                                                Debug("data_data",
+                                                    progressItem.toJson());
+
                                                 Log.rs(Constants
                                                         .currentInspectionId)
                                                     .then((syncStatus) {
@@ -877,7 +882,7 @@ class _InProgressState extends State<InProgress> {
                                                           Constants
                                                               .currentInspectionId)
                                                       .then(
-                                                          (inspectionDirPath) {
+                                                          (inspectionDirPath) async {
                                                     Debug(
                                                         "media_directory_path",
                                                         inspectionDirPath);
@@ -887,12 +892,71 @@ class _InProgressState extends State<InProgress> {
                                                     //         .currentInspectionId,
                                                     //     data: true);
 
+                                                    // final dynamic inspectionData = (progressItem
+                                                    //                     .type ==
+                                                    //                 'check-out' &&
+                                                    //             inspectionDownTime ==
+                                                    //                 null) ||
+                                                    //         (progressItem.type ==
+                                                    //                 'conference' &&
+                                                    //             inspectionDownTime ==
+                                                    //                 null)
+                                                    //     ?  jsonStore.setItem(
+                                                    //         'inspectionData',
+                                                    //         progressItem
+                                                    //             .toJson())
+                                                    //     :  jsonEncode(Constants
+                                                    //         .myLocalDB
+                                                    //         .get(Constants
+                                                    //             .currentInspectionId));
+
+                                                    dynamic inspectionData = "";
+                                                    if ((progressItem.type ==
+                                                                'check-out' &&
+                                                            inspectionDownTime ==
+                                                                null) ||
+                                                        (progressItem.type ==
+                                                                'conference' &&
+                                                            inspectionDownTime ==
+                                                                null)) {
+                                                      JsonStore jsonStore =
+                                                          JsonStore(
+                                                              dbName:
+                                                                  'pro_inventarios_inspection');
+                                                      await jsonStore
+                                                          .setItem(
+                                                              'inspectionData',
+                                                              progressItem
+                                                                  .toJson())
+                                                          .onError((error,
+                                                                  stackTrace) =>
+                                                              Debug(
+                                                                  "storage_exception",
+                                                                  [
+                                                                    (error as StorageException)
+                                                                        .message,
+                                                                    error
+                                                                        .causedBy,
+                                                                    error
+                                                                        .stackTrace,
+                                                                    stackTrace,
+                                                                  ]));
+                                                    } else {
+                                                      inspectionData =
+                                                          jsonEncode(Constants
+                                                              .myLocalDB
+                                                              .get(Constants
+                                                                  .currentInspectionId));
+                                                    }
+
                                                     Workmanager()
                                                         .registerOneOffTask(
                                                             Constants
-                                                                .currentInspectionId, // task id
+                                                                .currentInspectionId,
+                                                            // task id
                                                             Constants
-                                                                .currentInspectionId, // task name
+                                                                .currentInspectionId,
+                                                            // task name
                                                             inputData: {
                                                           'inspectionType':
                                                               progressItem.type,
@@ -902,18 +966,8 @@ class _InProgressState extends State<InProgress> {
                                                                   .value,
                                                           'inspectionId': Constants
                                                               .currentInspectionId,
-                                                          'inspectionData': progressItem
-                                                                          .type ==
-                                                                      'check-out' &&
-                                                                  inspectionDownTime ==
-                                                                      null
-                                                              ? jsonEncode(
-                                                                  progressItem
-                                                                      .toJson())
-                                                              : jsonEncode(Constants
-                                                                  .myLocalDB
-                                                                  .get(Constants
-                                                                      .currentInspectionId))
+                                                          'inspectionData':
+                                                              inspectionData
                                                         }).then((value) {
                                                       Timer t = Timer(
                                                           const Duration(
@@ -1050,8 +1104,11 @@ class _InProgressState extends State<InProgress> {
                                         final inspectionDownTime = await Hand.get(
                                             '${Constants.currentInspectionId}_down_time'); // last sync download time
 
-                                        if (progressItem.type == 'check-out' &&
-                                            inspectionDownTime == null) {
+                                        if ((progressItem.type == 'check-out' &&
+                                                inspectionDownTime == null) ||
+                                            (progressItem.type ==
+                                                    'conference' &&
+                                                inspectionDownTime == null)) {
                                           Get.dialog(const AlertDialog(
                                             title: Text(
                                               "Please sync before edit",
@@ -1061,7 +1118,8 @@ class _InProgressState extends State<InProgress> {
                                           return;
                                         }
 
-                                        if (progressItem.type == 'check-out') {
+                                        if (progressItem.type == 'check-out' ||
+                                            progressItem.type == 'conference') {
                                           final inspectionInCase = Hand.get(
                                               Constants.currentInspectionId);
                                           final inspectionInHive =

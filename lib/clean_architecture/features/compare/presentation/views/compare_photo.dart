@@ -8,7 +8,6 @@ import 'package:flutter/painting.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:native_exif/native_exif.dart';
-
 import '../../../../../theme/color.dart';
 import '../../../../../widgets/dependencies/areas/add_non_conformities.dart';
 import '../../../../core/utils/debugger.dart';

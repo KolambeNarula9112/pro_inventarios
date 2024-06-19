@@ -26,6 +26,7 @@ import 'model/login.dart';
 import 'package:deepcopy/deepcopy.dart';
 import 'package:http/http.dart' as http;
 import 'package:logging_to_logcat/logging_to_logcat.dart';
+import 'package:json_store/json_store.dart';
 
 const testData = {
   'name': 'John',
@@ -101,11 +102,15 @@ void callbackDispatcher() {
         return Future.value(true);
       }
       Debug("inspectionInputData", [
-        jsonDecode(inputData['inspectionData']),
+        //  jsonDecode(inputData['inspectionData']),
         inputData['inspectionData'].runtimeType
       ]);
-      Map<dynamic, dynamic> inspectionData =
-          jsonDecode(inputData['inspectionData']);
+      JsonStore jsonStore = JsonStore(dbName: 'pro_inventarios_inspection');
+      Map<dynamic, dynamic> inspectionData = inputData['inspectionData'] == ""
+          ? await jsonStore.getItem('inspectionData')
+          : jsonDecode(inputData['inspectionData']);
+      Debug("back_inspection_data", inspectionData);
+      //return Future.value(true);
       Sync syncObj = Sync();
 
       await Log.wcs(inspectionId, "path_replace_started");
@@ -122,8 +127,10 @@ void callbackDispatcher() {
       final inspectionDownTime =
           Hand.get('${inspectionId}_down_time'); // last sync download time
       // checkout need to download first then uplaod
-      if (inputData['inspectionType'] == 'check-out' &&
-          inspectionDownTime == null) {
+      if ((inputData['inspectionType'] == 'check-out' &&
+              inspectionDownTime == null) ||
+          (inputData['inspectionType'] == 'conference' &&
+              inspectionDownTime == null)) {
         // Debug("checkoutinspectiondata", inputData);
         // return Future.value(true);
 
