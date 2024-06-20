@@ -371,17 +371,22 @@ class _InProgressState extends State<InProgress> {
                               left: 0.01 * screenWidth,
                               top: 0.01 * screenWidth,
                             ),
-                            child: Text(
-                              // "${progressItem?.propertyId?.sId}",
-                              "${progressItem.uniqueId} ${progressItem.propertyId?.uniqueId}",
-                              style: TextConstants.headingTextStyle4.copyWith(
-                                fontSize:
-                                    MediaQuery.of(context).size.shortestSide <
-                                            600
-                                        ? 0.014 * screenWidth
-                                        : 0.05 * screenWidth,
-                              ),
-                            ),
+                            child: progressItem.propertyId == null ||
+                                    progressItem.propertyId?.uniqueId == "null"
+                                ? Text("${progressItem.uniqueId}")
+                                : Text(
+                                    // "${progressItem?.propertyId?.sId}",
+                                    "${progressItem.uniqueId} ${progressItem.propertyId?.uniqueId}",
+                                    style: TextConstants.headingTextStyle4
+                                        .copyWith(
+                                      fontSize: MediaQuery.of(context)
+                                                  .size
+                                                  .shortestSide <
+                                              600
+                                          ? 0.014 * screenWidth
+                                          : 0.05 * screenWidth,
+                                    ),
+                                  ),
                           ),
                         ],
                       ),
