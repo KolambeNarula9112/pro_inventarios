@@ -80,7 +80,7 @@ class NonConformities {
     description = json['description'];
     type = json['type'];
     cost = json['cost'];
-    resolved = json['Resolved'];
+    resolved = json['Resolved'] ?? json['resolved'];
     checkout = json['checkout'];
   }
 
@@ -89,6 +89,7 @@ class NonConformities {
     data['dependencies_conformities_photos'] = dependenciesConformitiesPhotos;
     data['description'] = description;
     data['checkout'] = checkout;
+    data['resolved'] = resolved;
     return data;
   }
 }

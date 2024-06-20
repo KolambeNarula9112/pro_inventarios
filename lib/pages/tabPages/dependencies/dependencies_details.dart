@@ -16,6 +16,417 @@ import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
 
+import '../../../clean_architecture/core/utils/debugger.dart';
+
+const testData = {
+  "surveyor": {
+    "userId": {
+      "_id": "664b0c324c770376074bf577",
+      "name": null,
+      "email": "abhishek@gmail.com"
+    },
+    "surveyordate": "2024-06-23",
+    "surveyorcomments": "Assigned to Abhishek"
+  },
+  "accessinformation": {
+    "removalkeys": "At the Property",
+    "returnkeys": "Same",
+    "comment1": "test comment parties involved"
+  },
+  "accompanyinspection": {
+    "going": "No",
+    "name": null,
+    "date": null,
+    "contact": null,
+    "time": null,
+    "email1": null,
+    "comment2": null
+  },
+  "_id": "66715fb908edadf9ba2f1f71",
+  "type": "conference",
+  "approvalstatus": "Approved",
+  "uniqueId": "INV0049",
+  "isdelete": false,
+  "status": "Accepted",
+  "people": [
+    {
+      "clientId": {
+        "_id": "661dc5beb7fabee1dcc6a91e",
+        "name": "FABIO",
+        "cpf": "700.442.041-83"
+      },
+      "role": "Lessor",
+      "addToReport": false,
+      "_id": "664ae96f4c770376074bf43b"
+    }
+  ],
+  "entityId": "34ade5d6-c6cb-4b6b-9b76-acd74a2fa320",
+  "basicinformation": [
+    {
+      "metertype": "Fascade",
+      "reading1": null,
+      "reading2": null,
+      "notabletoaccess": null,
+      "description": "Test Fascade test uplaod",
+      "basic_photos": [
+        "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111295_file_1718190373234_file_CAP4041614991283358253.jpg"
+      ],
+      "_id": "66698126a0d2de0ed968493b"
+    },
+    {
+      "metertype": "Electricity",
+      "reading1": "123",
+      "reading2": "456",
+      "notabletoaccess": true,
+      "description": "test observation",
+      "basic_photos": [
+        "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111297_file_1718190373236_file_CAP3810409537977532252.jpg"
+      ],
+      "_id": "66698126a0d2de0ed968493c"
+    },
+    {
+      "metertype": "Water",
+      "reading1": "test water reading",
+      "reading2": "Id of equip",
+      "notabletoaccess": true,
+      "description": "test water observation",
+      "basic_photos": [
+        "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111297_file_1718190373237_file_CAP8849338122079876236.jpg"
+      ],
+      "_id": "66698126a0d2de0ed968493d"
+    },
+    {
+      "metertype": null,
+      "reading1": null,
+      "reading2": null,
+      "notabletoaccess": null,
+      "description": "Test Keys",
+      "basic_photos": null,
+      "_id": "66698126a0d2de0ed968493e"
+    },
+    {
+      "metertype": null,
+      "reading1": null,
+      "reading2": null,
+      "notabletoaccess": null,
+      "description": "Test Keys",
+      "basic_photos": null,
+      "_id": "66698126a0d2de0ed968493f"
+    },
+    {
+      "metertype": null,
+      "reading1": null,
+      "reading2": null,
+      "notabletoaccess": null,
+      "description": "Test Keys",
+      "basic_photos": null,
+      "_id": "66698126a0d2de0ed9684940"
+    },
+    {
+      "metertype": null,
+      "reading1": null,
+      "reading2": null,
+      "notabletoaccess": null,
+      "description": "Test Keys",
+      "basic_photos": null,
+      "_id": "66698126a0d2de0ed9684941"
+    },
+    {
+      "metertype": null,
+      "reading1": null,
+      "reading2": null,
+      "notabletoaccess": null,
+      "description": "Test Keys",
+      "basic_photos": null,
+      "_id": "66698126a0d2de0ed9684942"
+    },
+    {
+      "metertype": null,
+      "reading1": null,
+      "reading2": null,
+      "notabletoaccess": null,
+      "description": "Test Keys",
+      "basic_photos": null,
+      "_id": "66698126a0d2de0ed9684943"
+    },
+    {
+      "metertype": null,
+      "reading1": null,
+      "reading2": null,
+      "notabletoaccess": null,
+      "description": "Test Keys",
+      "basic_photos": null,
+      "_id": "66698126a0d2de0ed9684944"
+    },
+    {
+      "metertype": null,
+      "reading1": null,
+      "reading2": null,
+      "notabletoaccess": null,
+      "description": "Test Keys",
+      "basic_photos": null,
+      "_id": "66698126a0d2de0ed9684945"
+    },
+    {
+      "metertype": null,
+      "reading1": null,
+      "reading2": null,
+      "notabletoaccess": null,
+      "description": "Test Keys",
+      "basic_photos": null,
+      "_id": "66698126a0d2de0ed9684946"
+    },
+    {
+      "metertype": "Keys",
+      "reading1": null,
+      "reading2": null,
+      "notabletoaccess": null,
+      "description": "test key desc",
+      "basic_photos": [
+        "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111298_file_1718190373237_file_CAP8047533837406653818.jpg"
+      ],
+      "_id": "66698126a0d2de0ed9684947"
+    },
+    {
+      "metertype": "Gas",
+      "reading1": "water reading 1",
+      "reading2": "id of equipment",
+      "notabletoaccess": true,
+      "description": "test observation",
+      "basic_photos": [
+        "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111300_file_1718190373237_file_CAP2410388757664736799.jpg"
+      ],
+      "_id": "66698126a0d2de0ed9684948"
+    },
+    {
+      "metertype": "LetterBox",
+      "reading1": null,
+      "reading2": null,
+      "notabletoaccess": null,
+      "description": "test letter box",
+      "basic_photos": [
+        "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111302_file_1718190373238_file_CAP3347490816650219590.jpg"
+      ],
+      "_id": "66698126a0d2de0ed9684949"
+    },
+    {
+      "metertype": "Garage",
+      "reading1": null,
+      "reading2": null,
+      "notabletoaccess": null,
+      "description": "test garage",
+      "basic_photos": [
+        "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111303_file_1718190373239_file_CAP135453250996018330.jpg"
+      ],
+      "_id": "66698126a0d2de0ed968494a"
+    }
+  ],
+  "dependencydescription": "dependency description test ",
+  "dependencyphotos": [],
+  "dependencies": [
+    {
+      "name": "test dep 1 1",
+      "priorityorder": null,
+      "description": "dep photo test",
+      "dependencies_photos": [],
+      "nonconformities": [
+        {
+          "dependencies_conformities_photos": [
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111305_file_1718190373241_file_CAP7323803920078417384.jpg"
+          ],
+          "description": "non conf",
+          "checkout": false,
+          "resolved": true
+        },
+        {
+          "dependencies_conformities_photos": [
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111312_file_1718190373242_file_CAP4843870238478765035.jpg"
+          ],
+          "description": "non conf 2",
+          "checkout": false,
+          "resolved": null
+        },
+        {
+          "dependencies_conformities_photos": [
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111314_file_1718190373247_file_CAP4173471039038318852.jpg"
+          ],
+          "description": "non conf 1 ",
+          "checkout": false,
+          "resolved": null
+        },
+        {
+          "dependencies_conformities_photos": [
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111316_file_1718190373247_file_CAP6716767286284418263.jpg"
+          ],
+          "description": "test desc",
+          "checkout": false,
+          "resolved": null
+        },
+        {
+          "dependencies_conformities_photos": [
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111318_file_1718190373248_file_CAP6091000589478180766.jpg"
+          ],
+          "description": "test non conf",
+          "checkout": false,
+          "resolved": null
+        },
+        {
+          "dependencies_conformities_photos": [
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111320_file_1718190373249_file_CAP6708199727979434825.jpg",
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111322_file_1718190373250_file_CAP3984857577629094980.jpg"
+          ],
+          "description": "test desc",
+          "checkout": false,
+          "resolved": null
+        },
+        {
+          "dependencies_conformities_photos": [
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111324_file_1718190373251_file_CAP4174972308790445963.jpg"
+          ],
+          "description": "test desc",
+          "checkout": false,
+          "resolved": null
+        },
+        {
+          "dependencies_conformities_photos": [
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111326_file_1718190373253_file_CAP2184517365663686967.jpg"
+          ],
+          "description": "ghhfhf",
+          "checkout": false,
+          "resolved": null
+        },
+        {
+          "dependencies_conformities_photos": [
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111327_file_1718190373254_file_CAP5636521697651256025.jpg"
+          ],
+          "description": "ffhgj",
+          "checkout": false,
+          "resolved": null
+        },
+        {
+          "dependencies_conformities_photos": [
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111330_file_1718190373255_file_CAP6248675938557353104.jpg"
+          ],
+          "description": "gjgjghjg",
+          "checkout": false,
+          "resolved": null
+        },
+        {
+          "dependencies_conformities_photos": [
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111332_file_1718190373264_file_CAP938235297902638890.jpg"
+          ],
+          "description": "area desc",
+          "checkout": false,
+          "resolved": null
+        },
+        {
+          "dependencies_conformities_photos": [
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111333_file_1718190373268_file_CAP3815424056720329738.jpg"
+          ],
+          "description": "depen des",
+          "checkout": false,
+          "resolved": null
+        },
+        {
+          "dependencies_conformities_photos": [
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111335_file_1718190373270_file_CAP5960920468975356449.jpg"
+          ],
+          "description": "aaaaa nonconf",
+          "checkout": false,
+          "resolved": null
+        }
+      ],
+      "areas": [
+        {
+          "name": "test area 1",
+          "condition": "New",
+          "description": "test area camera 1",
+          "areas_photos": [
+            "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111337_file_1718190373272_file_CAP6696549822571800115.jpg"
+          ],
+          "characteristics": [
+            {"name": "Tiles", "value": "Blue"}
+          ],
+          "nonconformities": [
+            {
+              "dependencies_conformities_photos": null,
+              "description": "test non conf",
+              "checkout": false,
+              "resolved": null
+            },
+            {
+              "dependencies_conformities_photos": null,
+              "description": "test desc",
+              "checkout": false,
+              "resolved": null
+            },
+            {
+              "dependencies_conformities_photos": null,
+              "description": "test desc",
+              "checkout": false,
+              "resolved": null
+            },
+            {
+              "dependencies_conformities_photos": null,
+              "description": null,
+              "checkout": false,
+              "resolved": null
+            },
+            {
+              "dependencies_conformities_photos": null,
+              "description": "123",
+              "checkout": false,
+              "resolved": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "test dep 2 1",
+      "priorityorder": null,
+      "description": null,
+      "dependencies_photos": [
+        "/data/user/0/com.example.fabioo/app_flutter/66715fb908edadf9ba2f1f71/1718366111341_file_1718190373285_file_CAP3147462746086227154.jpg"
+      ],
+      "nonconformities": [],
+      "areas": []
+    }
+  ],
+  "summary": null,
+  "createdAt": "2024-06-18T10:21:45.141Z",
+  "updatedAt": "2024-06-18T10:43:22.149Z",
+  "__v": 0,
+  "attachment": "1716185438572-Screenshot_1715575741.png",
+  "comment": "test comment",
+  "propertyId": {
+    "_id": "664aea404c770376074bf4e2",
+    "uniqueId": "Ed. Bora do centro - AP 804",
+    "type": {
+      "_id": "65efedcadb5f62aabe7d31a2",
+      "name": "LOFT",
+      "status": "active"
+    },
+    "purpose": {
+      "_id": "65efee12db5f62aabe7d31ac",
+      "name": "RESIDENCIAL",
+      "status": "active"
+    },
+    "area": "100",
+    "furnished": "SEMI FURNISHED",
+    "rooms": 4,
+    "pincode": "205001",
+    "city": "Mainpuri",
+    "street": "ff",
+    "state": "Uttar Pradesh",
+    "neighborhood": "fggf",
+    "complement": "hfh",
+    "roadno": "fhf",
+    "entityId": "34ade5d6-c6cb-4b6b-9b76-acd74a2fa320",
+    "createdAt": "2024-05-20T06:14:24.565Z"
+  }
+};
+
 class DependenciesDetails extends StatefulWidget {
   final int currentIndex;
   const DependenciesDetails({required this.currentIndex, Key? key})
@@ -31,6 +442,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
   late int currentIndex;
   int tabIndex = 0;
   String? selectedItem;
+  String selectedValue = '';
   late TabController tabController;
   TextEditingController cameraDescriptionController = TextEditingController();
   TextEditingController nonConformitiesDescriptionController =
@@ -62,10 +474,10 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
 
   @override
   Widget build(BuildContext context) {
-    debugPrint(
-        'inside dependency details: ${jsonEncode(Constants.inspection.dependencies?[currentIndex])}');
-    debugPrint(
-        'inside dependency details 2: ${(Constants.inspection.dependencies?[currentIndex].toJson())}');
+    // debugPrint(
+    //     'inside dependency details: ${jsonEncode(Constants.inspection.dependencies?[currentIndex])}');
+    // debugPrint(
+    //     'inside dependency details 2: ${(Constants.inspection.dependencies?[currentIndex].toJson())}');
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
@@ -357,6 +769,71 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                                 crossAxisAlignment:
                                                     CrossAxisAlignment.start,
                                                 children: [
+                                                  if (Constants
+                                                          .inspection.type ==
+                                                      "conference")
+                                                    Checkbox(
+                                                        visualDensity:
+                                                            const VisualDensity(
+                                                                horizontal: -4),
+                                                        value: item.resolved ??
+                                                            false,
+                                                        onChanged: (bool? val) {
+                                                          final index = Constants
+                                                              .inspection
+                                                              .dependencies![
+                                                                  currentIndex]
+                                                              .nonConformities!
+                                                              .indexOf(item);
+
+                                                          // Constants.inspection
+                                                          //             .dependencies![currentIndex].nonConformities![
+                                                          //         index] =
+                                                          //     NonConformities(
+                                                          //         dependenciesConformitiesPhotos:
+                                                          //             item
+                                                          //                 .dependenciesConformitiesPhotos,
+                                                          //         description: item
+                                                          //             .description,
+                                                          //         type: item.type,
+                                                          //         cost: item.cost,
+                                                          //         resolved:
+                                                          //             item.resolved ==
+                                                          //                     null
+                                                          //                 ? true
+                                                          //                 : !item
+                                                          //                     .resolved!,
+                                                          //         checkout: item
+                                                          //             .checkout);
+
+                                                          Constants
+                                                              .inspection
+                                                              .dependencies![
+                                                                  currentIndex]
+                                                              .nonConformities![
+                                                                  index]
+                                                              .resolved = item
+                                                                      .resolved ==
+                                                                  null
+                                                              ? true
+                                                              : !item.resolved!;
+
+                                                          Constants.myLocalDB
+                                                              .put(
+                                                                  Constants
+                                                                      .currentInspectionId,
+                                                                  Constants
+                                                                      .inspection
+                                                                      .toJson())
+                                                              .then((value) =>
+                                                                  setState(
+                                                                      () {}))
+                                                              .onError((error,
+                                                                      stackTrace) =>
+                                                                  Debug(
+                                                                      "dependency_non_conformity_resolved_save_error",
+                                                                      error));
+                                                        }),
                                                   if ((item.dependenciesConformitiesPhotos ??
                                                           [])
                                                       .isNotEmpty)

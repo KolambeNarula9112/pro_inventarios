@@ -1096,8 +1096,8 @@ class _InProgressState extends State<InProgress> {
                                       onTap: () async {
                                         Constants.currentInspectionId =
                                             progressItem.sId ?? '';
-                                        final inspectionUp =
-                                            Constants.inspection = Inspection();
+
+                                        Constants.inspection = Inspection();
                                         await Case.prefs.reload();
                                         final inspectionUpTime = await Hand.get(
                                             '${Constants.currentInspectionId}_up_time'); // last sync upload time
@@ -1166,8 +1166,16 @@ class _InProgressState extends State<InProgress> {
                                             'material 123 ${Constants.myLocalDB.get('dependenciesType')}');
                                         debugPrint(
                                             'material 12 ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                        Debug("test_inspection",
-                                            Constants.inspection);
+                                        print("**********************");
+                                        // debugPrint(
+                                        //     jsonEncode(
+                                        //         Constants.inspection.toJson()),
+                                        //     wrapWidth: 1000);
+                                        debugPrint(
+                                            jsonEncode(Constants.myLocalDB.get(
+                                                Constants.currentInspectionId)),
+                                            wrapWidth: 1000);
+                                        print("**********************");
                                         // Constants.inspection.dependencyPhotos = [];
                                         // Constants.inspection.dependencies?[1].nonConformities?.removeAt(5);
                                         // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
