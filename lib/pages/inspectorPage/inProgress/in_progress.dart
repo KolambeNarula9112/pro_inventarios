@@ -909,7 +909,9 @@ class _InProgressState extends State<InProgress> {
                                                     //         .myLocalDB
                                                     //         .get(Constants
                                                     //             .currentInspectionId));
-
+                                                    JsonStore jsonStore = JsonStore(
+                                                        dbName:
+                                                            'pro_inventarios_inspection');
                                                     dynamic inspectionData = "";
                                                     if ((progressItem.type ==
                                                                 'check-out' &&
@@ -918,11 +920,11 @@ class _InProgressState extends State<InProgress> {
                                                         (progressItem.type ==
                                                                 'conference' &&
                                                             inspectionDownTime ==
+                                                                null) ||
+                                                        (progressItem.type ==
+                                                                'additional' &&
+                                                            inspectionDownTime ==
                                                                 null)) {
-                                                      JsonStore jsonStore =
-                                                          JsonStore(
-                                                              dbName:
-                                                                  'pro_inventarios_inspection');
                                                       await jsonStore
                                                           .setItem(
                                                               'inspectionData',
@@ -942,11 +944,33 @@ class _InProgressState extends State<InProgress> {
                                                                     stackTrace,
                                                                   ]));
                                                     } else {
-                                                      inspectionData =
-                                                          jsonEncode(Constants
-                                                              .myLocalDB
-                                                              .get(Constants
-                                                                  .currentInspectionId));
+                                                      // inspectionData =
+                                                      //     jsonEncode(Constants
+                                                      //         .myLocalDB
+                                                      //         .get(Constants
+                                                      //             .currentInspectionId));
+
+                                                      await jsonStore
+                                                          .setItem(
+                                                              'inspectionData',
+                                                              Inspection.fromJson(Constants
+                                                                      .myLocalDB
+                                                                      .get(Constants
+                                                                          .currentInspectionId))
+                                                                  .toJson())
+                                                          .onError((error,
+                                                                  stackTrace) =>
+                                                              Debug(
+                                                                  "storage_exception",
+                                                                  [
+                                                                    (error as StorageException)
+                                                                        .message,
+                                                                    error
+                                                                        .causedBy,
+                                                                    error
+                                                                        .stackTrace,
+                                                                    stackTrace,
+                                                                  ]));
                                                     }
 
                                                     Workmanager()
@@ -1108,6 +1132,9 @@ class _InProgressState extends State<InProgress> {
                                                 inspectionDownTime == null) ||
                                             (progressItem.type ==
                                                     'conference' &&
+                                                inspectionDownTime == null) ||
+                                            (progressItem.type ==
+                                                    'additional' &&
                                                 inspectionDownTime == null)) {
                                           Get.dialog(const AlertDialog(
                                             title: Text(
@@ -1119,7 +1146,8 @@ class _InProgressState extends State<InProgress> {
                                         }
 
                                         if (progressItem.type == 'check-out' ||
-                                            progressItem.type == 'conference') {
+                                            progressItem.type == 'conference' ||
+                                            progressItem.type == 'additional') {
                                           final inspectionInCase = Hand.get(
                                               Constants.currentInspectionId);
                                           final inspectionInHive =

@@ -94,7 +94,11 @@ void callbackDispatcher() {
       await Log.wl(inspectionId, "sync started successfully");
 
       Debug("inspectionId", inspectionId);
-      if (inputData['inspectionData'] == 'null') {
+      JsonStore jsonStore = JsonStore(dbName: 'pro_inventarios_inspection');
+      Map<dynamic, dynamic> inspectionData =
+          await jsonStore.getItem('inspectionData') ?? {};
+      Debug("back_inspection_data", inspectionData);
+      if (inspectionData.isEmpty) {
         await Log.ws(inspectionId, "complete");
         await Log.wcs(inspectionId, "inspection_data_empty");
         await Log.wl(inspectionId, "no inspection data found");
@@ -105,11 +109,7 @@ void callbackDispatcher() {
         //  jsonDecode(inputData['inspectionData']),
         inputData['inspectionData'].runtimeType
       ]);
-      JsonStore jsonStore = JsonStore(dbName: 'pro_inventarios_inspection');
-      Map<dynamic, dynamic> inspectionData = inputData['inspectionData'] == ""
-          ? await jsonStore.getItem('inspectionData')
-          : jsonDecode(inputData['inspectionData']);
-      Debug("back_inspection_data", inspectionData);
+
       //return Future.value(true);
       Sync syncObj = Sync();
 
@@ -126,14 +126,14 @@ void callbackDispatcher() {
           Hand.get('${inspectionId}_up_time'); // last sync upload time
       final inspectionDownTime =
           Hand.get('${inspectionId}_down_time'); // last sync download time
-      // checkout need to download first then uplaod
+      // checkout, conference and additional need to download first then upload
+
       if ((inputData['inspectionType'] == 'check-out' &&
               inspectionDownTime == null) ||
           (inputData['inspectionType'] == 'conference' &&
+              inspectionDownTime == null) ||
+          (inputData['inspectionType'] == 'additional' &&
               inspectionDownTime == null)) {
-        // Debug("checkoutinspectiondata", inputData);
-        // return Future.value(true);
-
         syncObj.recursiveTraverse(dataCopy, type: "downloadCreateKey");
         await Log.wcs(inspectionId, "url_replace_done");
         await Log.wl(inspectionId, "url replace done successfully");
@@ -166,12 +166,15 @@ void callbackDispatcher() {
 
         //final insp = Hand.get(inspectionId);
 
-        //Debug("inspectionInCase", [inspectionId, insp]);
+        Debug("inspectionInCase", [inspectionId]);
 
         Log.ws(inspectionId, "complete");
         Log.wcs(inspectionId, "inspection_update_done");
         Log.wl(inspectionId, "inspection update done successfully");
       } else {
+        // Debug("inspectionType",
+        //     [inspectionDownTime, inputData['inspectionType'], "else"]);
+        // return Future.value(true);
         syncObj.recursiveTraverse(dataCopy);
         await Log.wcs(inspectionId, "path_replace_done");
         await Log.wl(inspectionId, "path replace done successfully");
