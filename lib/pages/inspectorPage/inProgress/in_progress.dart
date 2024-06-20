@@ -373,7 +373,16 @@ class _InProgressState extends State<InProgress> {
                             ),
                             child: progressItem.propertyId == null ||
                                     progressItem.propertyId?.uniqueId == "null"
-                                ? Text("${progressItem.uniqueId}")
+                                ? Text("${progressItem.uniqueId}",
+                                    style: TextConstants.headingTextStyle4
+                                        .copyWith(
+                                      fontSize: MediaQuery.of(context)
+                                                  .size
+                                                  .shortestSide <
+                                              600
+                                          ? 0.014 * screenWidth
+                                          : 0.05 * screenWidth,
+                                    ))
                                 : Text(
                                     // "${progressItem?.propertyId?.sId}",
                                     "${progressItem.uniqueId} ${progressItem.propertyId?.uniqueId}",

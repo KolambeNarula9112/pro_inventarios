@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:fabioo/clean_architecture/core/utils/case.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
@@ -11,6 +10,10 @@ import 'package:fabioo/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:uuid/uuid.dart';
+import 'package:http/http.dart' as http;
+
+import '../../clean_architecture/core/utils/generic_remote_datasource.dart';
+import '../../utility/constants.dart';
 
 class InspectorController extends GetxController {
   // TextEditController
@@ -30,6 +33,7 @@ class InspectorController extends GetxController {
   TextEditingController countryController = TextEditingController();
   TextEditingController dependencyDescriptionController =
       TextEditingController();
+
   // basicController
   TextEditingController fadeDescriptionsController = TextEditingController();
 
@@ -38,8 +42,11 @@ class InspectorController extends GetxController {
   bool inspectionModelLoading = true;
 
   String? _selectedInspection;
+
   String? get selectedInspection => _selectedInspection;
+
   void setCurrentInspection(String? s) => _selectedInspection = s;
+
   int? get selectedInspectionIndex {
     if (_selectedInspection == null) {
       return null;
@@ -53,8 +60,11 @@ class InspectorController extends GetxController {
   }
 
   String? _selectedBasicInfo;
+
   String? get selectedBasicInfo => _selectedBasicInfo;
+
   void setSelectedBasicInfo(String? s) => _selectedBasicInfo = s;
+
   int? get selectedBasicInfoIndex {
     if (_selectedInspection == null ||
         _selectedBasicInfo == null ||
@@ -78,7 +88,9 @@ class InspectorController extends GetxController {
   }
 
   int _tabIndex = 0;
+
   int get tabIndex => _tabIndex;
+
   void setTabIndex(int i) {
     _tabIndex = i;
     update();
@@ -199,6 +211,15 @@ class InspectorController extends GetxController {
     Debug("template_list", templates);
     update();
     return templates;
+  }
+
+  Future<Inspection> createInspection() async {
+    const String endpoint =
+        '${Constants.proInventariosBaseAPI}${APIPath.createInspection}';
+    http.Client client = http.Client();
+    final dto = GenericRemoteDatasourceImplementation(client: client);
+    final inspection = await dto.createRequest<Inspection>({}, endpoint);
+    return inspection;
   }
 
   /// *******************abhi********************

@@ -127,7 +127,7 @@ class _InspectorState extends State<Inspector> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   InkWell(
-                      onTap: () {},
+                      onTap: () => controller.createInspection(),
                       child: Image.asset(
                           width: 70 * 1.3, "assets/inspection_button.png")),
                   InkWell(

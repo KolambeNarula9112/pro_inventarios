@@ -6,4 +6,5 @@ class APIPath {
   static const String uploadInspectionMedia = 'upload-file';
   static const String getTranslation = 'translation/get';
   static const String getCharacteristicsMaster = 'characteristicmaster/get';
+  static const String createInspection = 'inspection/add';
 }

@@ -225,13 +225,17 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
   }
 
   @override
-  Future<T> createRequest<T>(DataMap data, String endpoint) async {
+  Future<T> createRequest<T>(DataMap data, String endpoint,
+      {String? authToken}) async {
+    String token = '';
     try {
+      token = authToken ?? '';
       Debug("generic_data", data);
       final response = await _client.post(Uri.parse(endpoint),
           headers: <String, String>{
             "apikey": "Config.apiKey",
             'Content-Type': 'application/json; charset=UTF-8',
+            'Authorization': 'Bearer $token',
           },
           body: jsonEncode(data));
 
