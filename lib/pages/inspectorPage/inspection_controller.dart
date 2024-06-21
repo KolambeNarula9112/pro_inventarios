@@ -9,6 +9,8 @@ import 'package:fabioo/api_path.dart';
 import 'package:fabioo/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
 import 'package:http/http.dart' as http;
 
@@ -214,11 +216,19 @@ class InspectorController extends GetxController {
   }
 
   Future<Inspection> createInspection() async {
+    final authService = Get.find<AuthService>();
     const String endpoint =
         '${Constants.proInventariosBaseAPI}${APIPath.createInspection}';
     http.Client client = http.Client();
     final dto = GenericRemoteDatasourceImplementation(client: client);
-    final inspection = await dto.createRequest<Inspection>({}, endpoint);
+    final inspection = await dto.createRequest<Inspection>({
+      'type': 'check-in',
+      'approvalstatus': 'Pending',
+      'surveyor': {
+        'userId': authService.authUserId.value,
+        'surveyordate': DateFormat("yyyy-MM-dd").format(DateTime.now())
+      }
+    }, endpoint, authToken: authService.authToken.value,responseDataKey: 'inspection');
     return inspection;
   }
 

@@ -2,6 +2,8 @@ import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/features/characteristics_master/data/model/characteristics_master_model.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
 
+import '../../../model/inspectionModel/inspections_model.dart';
+
 class Generic {
   static T fromMap<T>(dynamic json) {
     try {
@@ -9,6 +11,8 @@ class Generic {
         return MediaUploadModel.fromMap(json) as T;
       } else if (T == CharacteristicsMasterModel) {
         return CharacteristicsMasterModel.fromMap(json) as T;
+      }else if (T == Inspection) {
+        return Inspection.fromJson(json) as T;
       } else {
         throw Exception("Unknown class");
       }

@@ -226,7 +226,7 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
 
   @override
   Future<T> createRequest<T>(DataMap data, String endpoint,
-      {String? authToken}) async {
+      {String? authToken,String responseDataKey = 'data' }) async {
     String token = '';
     try {
       token = authToken ?? '';
@@ -245,7 +245,7 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
       }
 
       final DataMap responseBody = jsonDecode(response.body);
-      final dynamic responseData = responseBody['data'];
+      final dynamic responseData = responseBody[responseDataKey];
       Debug("generic_api_response", responseData);
       Debug("classType", T);
       return Generic.fromMap<T>(responseData);

@@ -25,6 +25,7 @@ class _InspectorState extends State<Inspector> {
   final InspectorController controller = Get.put(InspectorController());
   final LocalStorage storage = LocalStorage('my_data');
   TextEditingController templateNameController = TextEditingController();
+
   @override
   void initState() {
     // TODO: implement initState
@@ -127,7 +128,13 @@ class _InspectorState extends State<Inspector> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   InkWell(
-                      onTap: () => controller.createInspection(),
+                      onTap: () {
+                        controller.createInspection().then((value) {
+                          Get.back();
+                          Get.dialog(const AlertDialog(
+                              title: Text("Inspection created successfully")));
+                        });
+                      },
                       child: Image.asset(
                           width: 70 * 1.3, "assets/inspection_button.png")),
                   InkWell(
