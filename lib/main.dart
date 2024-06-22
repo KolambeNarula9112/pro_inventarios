@@ -62,6 +62,10 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
         // appBar: AppBar(),
         body: SfCalendar(
+
+allowAppointmentResize: true,
+          //scheduleViewSettings: ScheduleViewSettings(appointmentItemHeight:50) ,
+
       // appointmentBuilder: (BuildContext context,
       //     CalendarAppointmentDetails calendarAppointmentDetails) {
       //   return Container(
@@ -71,9 +75,9 @@ class _MyHomePageState extends State<MyHomePage> {
       //     color: Colors.red,
       //   );
       // },
-      monthCellBuilder: (BuildContext b, MonthCellDetails m) => Text(
-        "0",
-      ),
+      // monthCellBuilder: (BuildContext b, MonthCellDetails m) => Text(
+      //   "0",
+      // ),
       //todayTextStyle: TextStyle(fontSize: 0),
       //allowAppointmentResize: true,
       // appointmentBuilder: appointmentBuilder,
@@ -84,12 +88,16 @@ class _MyHomePageState extends State<MyHomePage> {
       // by default the month appointment display mode set as Indicator, we can
       // change the display mode as appointment using the appointment display
       // mode property
-      monthViewSettings: const MonthViewSettings(
-          agendaStyle: AgendaStyle(
-            appointmentTextStyle: TextStyle(fontSize: 14),
-          ),
-          appointmentDisplayMode: MonthAppointmentDisplayMode.appointment),
-    ));
+    monthViewSettings: const MonthViewSettings(
+               dayFormat: 'EEE',
+               numberOfWeeksInView: 4,
+               appointmentDisplayCount: 1,
+               appointmentDisplayMode: MonthAppointmentDisplayMode.appointment,
+               showAgenda: false,
+              navigationDirection: MonthNavigationDirection.horizontal,
+    )
+         ),
+    );
   }
 
   List<Meeting> _getDataSource() {
