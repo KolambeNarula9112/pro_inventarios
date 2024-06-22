@@ -66,6 +66,7 @@ dependencies:
   before_after: ^3.0.0+1
   native_exif: ^0.6.0
   json_store: ^2.0.0
+  syncfusion_flutter_calendar: ^26.1.38
 
 dev_dependencies:
   flutter_test:
