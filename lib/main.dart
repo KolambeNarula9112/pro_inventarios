@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_calendar/calendar.dart';
 
+
 void main() {
   return runApp(CalendarApp());
 }
@@ -83,14 +84,16 @@ allowAppointmentResize: true,
       // appointmentBuilder: appointmentBuilder,
       showNavigationArrow: true,
       view: CalendarView.month,
-      appointmentTextStyle: TextStyle(fontSize: 70),
+      appointmentTextStyle: TextStyle(fontWeight: FontWeight.w900, fontSize: 70,color: Colors.white),
       dataSource: MeetingDataSource(_getDataSource()),
       // by default the month appointment display mode set as Indicator, we can
       // change the display mode as appointment using the appointment display
       // mode property
+           // resourceViewSettings: ResourceViewSettings(size:10),
     monthViewSettings: const MonthViewSettings(
                dayFormat: 'EEE',
-               numberOfWeeksInView: 4,
+               agendaItemHeight: 50,
+               //numberOfWeeksInView: 4,
                appointmentDisplayCount: 1,
                appointmentDisplayMode: MonthAppointmentDisplayMode.appointment,
                showAgenda: false,
