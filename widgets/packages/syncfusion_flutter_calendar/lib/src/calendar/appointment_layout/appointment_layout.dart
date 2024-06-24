@@ -1777,7 +1777,7 @@ class _AppointmentRenderObject extends CustomCalendarRenderObject {
 
     final int maximumDisplayCount =
         calendar.monthViewSettings.appointmentDisplayCount;
-    double textSize = -1;
+    double textSize = 12;
     // right side padding used to add padding on appointment view right side
     // in month view
     for (int i = 0; i < appointmentCollection.length; i++) {
@@ -1829,8 +1829,18 @@ class _AppointmentRenderObject extends CustomCalendarRenderObject {
           _textPainter =
               _updateTextPainter(span, _textPainter, isRTL, _textScaleFactor);
         }
+        //appointmentRect.top = appointmentRect.top * 0.110;
 
-        canvas.drawRRect(appointmentRect, paint);
+        final appRect = RRect.fromLTRBR(
+            appointmentRect.left,
+            appointmentRect.top - 5,
+            appointmentRect.right,
+            appointmentRect.bottom + 2,
+            appointmentRect.trRadius);
+
+        print("drawRRect");
+        print([appointmentRect, appointmentRect.trRadius]);
+        canvas.drawRRect(appRect, paint);
 
         final bool isRecurrenceAppointment =
             appointment.recurrenceRule != null &&
