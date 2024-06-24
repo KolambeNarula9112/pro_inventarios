@@ -68,6 +68,8 @@ dependencies:
   json_store: ^2.0.0
   syncfusion_flutter_calendar:
     path: widgets/packages/syncfusion_flutter_calendar/
+  url_launcher: ^6.3.0
+  whatsapp_unilink: ^2.1.0
 
 dev_dependencies:
   flutter_test:
