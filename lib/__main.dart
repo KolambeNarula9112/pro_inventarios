@@ -83,7 +83,7 @@ class _MyHomePageState extends State<MyHomePage> {
             // appointmentBuilder: appointmentBuilder,
             showNavigationArrow: true,
             //timeSlotViewSettings : TimeSlotViewSettings()
-            view: CalendarView.month,
+            view: CalendarView.week,
             appointmentTextStyle: TextStyle(fontSize: 50, color: Colors.white),
             dataSource: MeetingDataSource(_getDataSource()),
             // by default the month appointment display mode set as Indicator, we can

@@ -37,6 +37,7 @@ class _PICalendar extends State<PICalendar> {
         child: Stack(
           children: [
             SfCalendar(
+                //view: CalendarView.week,
                 controller: _controller,
                 onTap: (CalendarTapDetails details) async {
                   if (details.appointments != null &&
@@ -153,7 +154,7 @@ class _PICalendar extends State<PICalendar> {
                 //timeSlotViewSettings : TimeSlotViewSettings()
 
                 appointmentTextStyle:
-                    TextStyle(fontSize: 50, color: Colors.black),
+                    TextStyle(fontSize: 20, color: Colors.black),
                 dataSource: InspectionDataSource(_getDataSource()),
                 // by default the month appointment display mode set as Indicator, we can
                 // change the display mode as appointment using the appointment display
@@ -165,7 +166,7 @@ class _PICalendar extends State<PICalendar> {
                       dayTextStyle: TextStyle(fontSize: 2),
                       dateTextStyle: TextStyle(fontSize: 2)),
                   dayFormat: 'EEE',
-                  agendaItemHeight: 50,
+                  //agendaItemHeight: 50,
                   //numberOfWeeksInView: 4,
                   appointmentDisplayCount: 1,
                   appointmentDisplayMode:
@@ -210,9 +211,9 @@ class _PICalendar extends State<PICalendar> {
     inspections.map((e) {
       if (e.surveyor != null && e.surveyor!.surveyorDate != null) {
         final startTime = DateTime.parse(e.surveyor!.surveyorDate!);
-        final endTime = startTime;
-        iSurvey.add(InspectionSurvey(e.sId!, "Inspection", e.type!, startTime,
-            endTime, Colors.yellow, false));
+        final endTime = startTime.add(const Duration(hours: 1));
+        iSurvey.add(InspectionSurvey(e.sId!, e.uniqueId!, e.uniqueId!, e.type!,
+            startTime, endTime, Colors.yellow, false));
       }
     }).toList();
     return iSurvey;
@@ -276,9 +277,10 @@ class InspectionDataSource extends CalendarDataSource {
 /// Custom business object class which contains properties to hold the detailed
 /// information about the event data which will be rendered in calendar.
 class InspectionSurvey {
-  InspectionSurvey(this.id, this.title, this.type, this.from, this.to,
-      this.background, this.isAllDay);
+  InspectionSurvey(this.id, this.uniqueId, this.title, this.type, this.from,
+      this.to, this.background, this.isAllDay);
   String id;
+  String uniqueId;
   String title;
   String type;
   DateTime from;
