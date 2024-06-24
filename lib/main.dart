@@ -60,43 +60,53 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: AppBar(),
-      body: SfCalendar(
+      body: Padding(
+        padding: EdgeInsets.only(top: 25),
+        child: SfCalendar(
 
-          //scheduleViewSettings: ScheduleViewSettings(appointmentItemHeight:50) ,
+            //scheduleViewSettings: ScheduleViewSettings(appointmentItemHeight:50) ,
 
-          // appointmentBuilder: (BuildContext context,
-          //     CalendarAppointmentDetails calendarAppointmentDetails) {
-          //   return Container(
-          //     // padding: EdgeInsets.all(30),
-          //     // height: 120,
-          //     // width: 120,
-          //     color: Colors.red,
-          //   );
-          // },
-          // monthCellBuilder: (BuildContext b, MonthCellDetails m) => Text(
-          //   "0",
-          // ),
-          //todayTextStyle: TextStyle(fontSize: 0),
-          //allowAppointmentResize: true,
-          // appointmentBuilder: appointmentBuilder,
-          showNavigationArrow: true,
-          view: CalendarView.month,
-          appointmentTextStyle: TextStyle(fontSize: 50, color: Colors.white),
-          dataSource: MeetingDataSource(_getDataSource()),
-          // by default the month appointment display mode set as Indicator, we can
-          // change the display mode as appointment using the appointment display
-          // mode property
-          // resourceViewSettings: ResourceViewSettings(size:10),
-          monthViewSettings: const MonthViewSettings(
-            dayFormat: 'EEE',
-            agendaItemHeight: 50,
-            //numberOfWeeksInView: 4,
-            appointmentDisplayCount: 1,
-            appointmentDisplayMode: MonthAppointmentDisplayMode.appointment,
-            showAgenda: false,
-            navigationDirection: MonthNavigationDirection.horizontal,
-          )),
+            // appointmentBuilder: (BuildContext context,
+            //     CalendarAppointmentDetails calendarAppointmentDetails) {
+            //   return Container(
+            //     // padding: EdgeInsets.all(30),
+            //     // height: 120,
+            //     // width: 120,
+            //     color: Colors.red,
+            //   );
+            // },
+            // monthCellBuilder: (BuildContext b, MonthCellDetails m) => Text(
+            //   "0",
+            // ),
+            //todayTextStyle: TextStyle(fontSize: 0),
+            //allowAppointmentResize: true,
+            // appointmentBuilder: appointmentBuilder,
+            showNavigationArrow: true,
+            //timeSlotViewSettings : TimeSlotViewSettings()
+            view: CalendarView.month,
+            appointmentTextStyle: TextStyle(fontSize: 50, color: Colors.white),
+            dataSource: MeetingDataSource(_getDataSource()),
+            // by default the month appointment display mode set as Indicator, we can
+            // change the display mode as appointment using the appointment display
+            // mode property
+            // resourceViewSettings: ResourceViewSettings(size:10),
+            todayTextStyle: TextStyle(fontSize: 10),
+            monthViewSettings: const MonthViewSettings(
+              agendaStyle: AgendaStyle(
+                  dayTextStyle: TextStyle(fontSize: 2),
+                  dateTextStyle: TextStyle(fontSize: 2)),
+              dayFormat: 'EEE',
+              agendaItemHeight: 50,
+              //numberOfWeeksInView: 4,
+              appointmentDisplayCount: 1,
+              appointmentDisplayMode: MonthAppointmentDisplayMode.appointment,
+              agendaViewHeight: 20,
+              monthCellStyle:
+                  MonthCellStyle(textStyle: TextStyle(fontSize: 10)),
+              showAgenda: false,
+              navigationDirection: MonthNavigationDirection.horizontal,
+            )),
+      ),
     );
   }
 

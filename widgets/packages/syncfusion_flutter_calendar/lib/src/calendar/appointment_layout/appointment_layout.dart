@@ -1777,7 +1777,7 @@ class _AppointmentRenderObject extends CustomCalendarRenderObject {
 
     final int maximumDisplayCount =
         calendar.monthViewSettings.appointmentDisplayCount;
-    double textSize = 12;
+    double textSize = 15;
     // right side padding used to add padding on appointment view right side
     // in month view
     for (int i = 0; i < appointmentCollection.length; i++) {
