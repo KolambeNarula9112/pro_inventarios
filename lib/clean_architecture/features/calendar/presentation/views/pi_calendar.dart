@@ -1,5 +1,4 @@
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -16,6 +15,14 @@ class PICalendar extends StatefulWidget {
 }
 
 class _PICalendar extends State<PICalendar> {
+  late CalendarController _controller;
+  @override
+  void initState() {
+    _controller = CalendarController();
+    _controller.view = CalendarView.month;
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -24,6 +31,7 @@ class _PICalendar extends State<PICalendar> {
         child: Stack(
           children: [
             SfCalendar(
+                controller: _controller,
                 onTap: (CalendarTapDetails details) {
                   // Debug(" details.appointments",
                   //     (details.appointments!.first as Meeting).eventName);
@@ -51,7 +59,7 @@ class _PICalendar extends State<PICalendar> {
                 // appointmentBuilder: appointmentBuilder,
                 //showNavigationArrow: true,
                 //timeSlotViewSettings : TimeSlotViewSettings()
-                view: CalendarView.week,
+
                 appointmentTextStyle:
                     TextStyle(fontSize: 50, color: Colors.black),
                 dataSource: InspectionDataSource(_getDataSource()),
@@ -85,9 +93,15 @@ class _PICalendar extends State<PICalendar> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      InkWell(onTap: () {}, child: const Text("M")),
-                      InkWell(onTap: () {}, child: const Text("W")),
-                      InkWell(onTap: () {}, child: const Text("D")),
+                      InkWell(
+                          onTap: () => _controller.view = CalendarView.month,
+                          child: const Text("M")),
+                      InkWell(
+                          onTap: () => _controller.view = CalendarView.week,
+                          child: const Text("W")),
+                      InkWell(
+                          onTap: () => _controller.view = CalendarView.day,
+                          child: const Text("D")),
                     ],
                   ),
                 )),
