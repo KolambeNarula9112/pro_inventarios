@@ -1838,8 +1838,8 @@ class _AppointmentRenderObject extends CustomCalendarRenderObject {
             appointmentRect.bottom + 2,
             appointmentRect.trRadius);
 
-        print("drawRRect");
-        print([appointmentRect, appointmentRect.trRadius]);
+        // print("drawRRect");
+        // print([appointmentRect, appointmentRect.trRadius]);
         canvas.drawRRect(appRect, paint);
 
         final bool isRecurrenceAppointment =

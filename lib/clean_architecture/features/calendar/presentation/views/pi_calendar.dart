@@ -1,11 +1,17 @@
+import 'dart:convert';
+
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_calendar/calendar.dart';
 
+import '../../../../../model/dependenciesModel/dependencies_types_model.dart';
 import '../../../../../model/inspectionModel/inspections_model.dart';
+import '../../../../../pages/edit/edit_screen.dart';
 import '../../../../../pages/inspectorPage/inspection_controller.dart';
+import '../../../../../utility/constants.dart';
+import '../../../../core/utils/case.dart';
 
 class PICalendar extends StatefulWidget {
   const PICalendar({super.key});
@@ -32,9 +38,95 @@ class _PICalendar extends State<PICalendar> {
           children: [
             SfCalendar(
                 controller: _controller,
-                onTap: (CalendarTapDetails details) {
-                  // Debug(" details.appointments",
-                  //     (details.appointments!.first as Meeting).eventName);
+                onTap: (CalendarTapDetails details) async {
+                  if (details.appointments != null &&
+                      details.appointments!.isNotEmpty) {
+                    Debug(" details.appointments",
+                        (details.appointments!.first as InspectionSurvey).id);
+                    final iSurvey =
+                        (details.appointments!.first as InspectionSurvey);
+                    Constants.currentInspectionId = iSurvey.id ?? '';
+                    Constants.inspection = Inspection();
+                    await Case.prefs.reload();
+                    final inspectionUpTime = await Hand.get(
+                        '${Constants.currentInspectionId}_up_time'); // last sync upload time
+                    final inspectionDownTime = await Hand.get(
+                        '${Constants.currentInspectionId}_down_time'); // last sync download time
+
+                    if ((iSurvey.type == 'check-out' &&
+                            inspectionDownTime == null) ||
+                        (iSurvey.type == 'conference' &&
+                            inspectionDownTime == null) ||
+                        (iSurvey.type == 'additional' &&
+                            inspectionDownTime == null)) {
+                      Get.dialog(const AlertDialog(
+                        title: Text(
+                          "Please sync before edit",
+                          style: TextStyle(fontSize: 14),
+                        ),
+                      ));
+                      return;
+                    }
+
+                    if (iSurvey.type == 'check-out' ||
+                        iSurvey.type == 'conference' ||
+                        iSurvey.type == 'additional') {
+                      final inspectionInCase =
+                          Hand.get(Constants.currentInspectionId);
+                      final inspectionInHive = Constants.myLocalDB
+                          .get(Constants.currentInspectionId);
+                      Debug("inspectionInCase",
+                          [Constants.currentInspectionId, inspectionInCase]);
+                      if (inspectionInHive == null &&
+                          inspectionInCase != null) {
+                        Constants.myLocalDB.put(
+                            Constants.currentInspectionId, inspectionInCase);
+                      }
+                      // await Hand.del(
+                      //     Constants.currentInspectionId);
+                      // await Constants.myLocalDB.delete(
+                      //     Constants.currentInspectionId);
+                    }
+                    if (Constants.myLocalDB.keys.contains(iSurvey.id)) {
+                      Constants.inspection = Inspection.fromJson(
+                          Constants.myLocalDB.get(iSurvey.id));
+                    }
+                    DependenciesTypes().items = [];
+                    if (Constants.myLocalDB.containsKey('dependenciesType')) {
+                      for (var item in jsonDecode(
+                          (Constants.myLocalDB.get('dependenciesType')))) {
+                        DependenciesTypes()
+                            .items
+                            .add(DependenciesItems.fromJson(item));
+                      }
+                    }
+                    debugPrint(
+                        'material 12 ! ${(Constants.currentInspectionId)}');
+                    debugPrint('material 12 ! ${(Constants.myLocalDB.keys)}');
+                    debugPrint(
+                        'material 123 ${Constants.myLocalDB.get('dependenciesType')}');
+                    debugPrint(
+                        'material 12 ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                    print("**********************");
+                    // debugPrint(
+                    //     jsonEncode(
+                    //         Constants.inspection.toJson()),
+                    //     wrapWidth: 1000);
+                    debugPrint(
+                        jsonEncode(Constants.myLocalDB
+                            .get(Constants.currentInspectionId)),
+                        wrapWidth: 1000);
+                    print("**********************");
+                    // Constants.inspection.dependencyPhotos = [];
+                    // Constants.inspection.dependencies?[1].nonConformities?.removeAt(5);
+                    // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+                    InspectorController controller = Get.find();
+                    controller.setCurrentInspection(iSurvey.id);
+                    Debug.info("edit_screen");
+                    Get.to(EditScreen());
+
+                    // go to edit of inspection
+                  }
                 },
                 headerStyle: const CalendarHeaderStyle(
                     textAlign: TextAlign.center,
@@ -119,8 +211,8 @@ class _PICalendar extends State<PICalendar> {
       if (e.surveyor != null && e.surveyor!.surveyorDate != null) {
         final startTime = DateTime.parse(e.surveyor!.surveyorDate!);
         final endTime = startTime;
-        iSurvey.add(InspectionSurvey(
-            "Inspection", startTime, endTime, Colors.yellow, false));
+        iSurvey.add(InspectionSurvey(e.sId!, "Inspection", e.type!, startTime,
+            endTime, Colors.yellow, false));
       }
     }).toList();
     return iSurvey;
@@ -184,9 +276,11 @@ class InspectionDataSource extends CalendarDataSource {
 /// Custom business object class which contains properties to hold the detailed
 /// information about the event data which will be rendered in calendar.
 class InspectionSurvey {
-  InspectionSurvey(
-      this.title, this.from, this.to, this.background, this.isAllDay);
+  InspectionSurvey(this.id, this.title, this.type, this.from, this.to,
+      this.background, this.isAllDay);
+  String id;
   String title;
+  String type;
   DateTime from;
   DateTime to;
   Color background;
