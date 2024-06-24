@@ -10235,13 +10235,19 @@ class _CalendarHeaderViewState extends State<_CalendarHeaderView> {
     } else {
       if (widget.isMobilePlatform) {
         rowChildren = <Widget>[
-          leftArrow,
+          InkWell(
+              onTap: () => Navigator.pop(context),
+              child: const Icon(
+                size: 15,
+                Icons.arrow_back_ios,
+              )),
+          //leftArrow,
           headerText,
           weekNumberWidget,
           todayIcon,
           dividerWidget,
           calendarViewIcon,
-          rightArrow,
+          //rightArrow,
         ];
       } else {
         rowChildren = <Widget>[

@@ -9,6 +9,8 @@ import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:flutter/material.dart';
 
+import '../clean_architecture/features/calendar/presentation/views/pi_calendar.dart';
+
 class CommonDrawer extends StatefulWidget {
   const CommonDrawer({super.key});
 
@@ -17,7 +19,6 @@ class CommonDrawer extends StatefulWidget {
 }
 
 class _CommonDrawerState extends State<CommonDrawer> {
-
   List drawerList = [
     {'item_name': "Inspection", 'image': "assets/inspection_search.png"},
     {'item_name': "Calendar", 'image': "assets/calendar.png"},
@@ -40,7 +41,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                 child: Column(
                   children: [
                     GestureDetector(
-                      onTap: (){
+                      onTap: () {
                         nextScreen(context, const CreateProfile());
                       },
                       child: const CircleAvatar(
@@ -48,7 +49,9 @@ class _CommonDrawerState extends State<CommonDrawer> {
                         backgroundImage: AssetImage("assets/profile_pic.png"),
                       ),
                     ),
-                    const SizedBox(height: 2,),
+                    const SizedBox(
+                      height: 2,
+                    ),
                     Text(
                       'Daniel Christiania',
                       style: TextConstants.headingTextStyle4.copyWith(
@@ -63,7 +66,9 @@ class _CommonDrawerState extends State<CommonDrawer> {
                 height: .5,
                 thickness: .88,
               ),
-              const SizedBox(height: 5,),
+              const SizedBox(
+                height: 5,
+              ),
               ListView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -74,10 +79,10 @@ class _CommonDrawerState extends State<CommonDrawer> {
                       onTap: () {
                         switch (index) {
                           case 0:
-                           nextScreen(context, const Inspector());
+                            nextScreen(context, const Inspector());
                             break;
                           case 1:
-                            nextScreen(context, const Inspector());
+                            nextScreen(context, const PICalendar());
                             break;
                           case 2:
                             nextScreen(context, const Support());
@@ -90,7 +95,10 @@ class _CommonDrawerState extends State<CommonDrawer> {
                         }
                       },
                       child: Padding(
-                        padding: const EdgeInsets.only(left: 15, right: 15,),
+                        padding: const EdgeInsets.only(
+                          left: 15,
+                          right: 15,
+                        ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -103,16 +111,21 @@ class _CommonDrawerState extends State<CommonDrawer> {
                                     height: 20,
                                     color: Colors.black,
                                   ),
-                                  const SizedBox(width: 12,),
-                                  Text(drawerItem['item_name'],
-                                    style: TextConstants.headingTextStyle2.copyWith(
+                                  const SizedBox(
+                                    width: 12,
+                                  ),
+                                  Text(
+                                    drawerItem['item_name'],
+                                    style: TextConstants.headingTextStyle2
+                                        .copyWith(
                                       fontSize: 10,
-                                    ),),
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(top:6,bottom: 6),
+                              padding: const EdgeInsets.only(top: 6, bottom: 6),
                               child: Divider(
                                 color: AppColors.line.withOpacity(.8),
                                 height: .5,
@@ -125,7 +138,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                     );
                   }),
               Padding(
-                padding: const EdgeInsets.only(left: 15,right: 15,top: 8),
+                padding: const EdgeInsets.only(left: 15, right: 15, top: 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -169,7 +182,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(left: 15,right: 15,top: 10),
+                padding: const EdgeInsets.only(left: 15, right: 15, top: 10),
                 child: GestureDetector(
                   onTap: () async {
                     await UserRepository.singOut(context);
@@ -200,7 +213,6 @@ class _CommonDrawerState extends State<CommonDrawer> {
             ],
             // color: AppColors.white,
           ),
-        )
-    );
+        ));
   }
 }
