@@ -15,6 +15,8 @@ import 'package:fabioo/routes.dart';
 import 'package:fabioo/services/auth_service.dart';
 import 'package:fabioo/services/storage_service.dart';
 import 'package:fabioo/utility/constants.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -22,6 +24,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:logging/logging.dart';
 import 'package:workmanager/workmanager.dart';
 import 'clean_architecture/features/characteristics_master/presentation/controllers/characteristics_master.dart';
+import 'firebase_options.dart';
 import 'model/login.dart';
 import 'package:deepcopy/deepcopy.dart';
 import 'package:http/http.dart' as http;
@@ -339,9 +342,19 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 }
 */
+
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  Debug('Handling a background message', message);
+}
+
 void main() async {
   initLogging();
   WidgetsFlutterBinding.ensureInitialized();
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  String? token = await FirebaseMessaging.instance.getToken();
+  Debug("fcm_token", token);
   Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
   Hive.registerAdapter(UserAdapter());
   await Hive.initFlutter();

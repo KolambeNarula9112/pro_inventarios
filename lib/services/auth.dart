@@ -9,6 +9,7 @@ import 'package:fabioo/api_path.dart';
 import 'package:fabioo/services/auth_service.dart';
 import 'package:fabioo/services/storage_service.dart';
 import 'package:fabioo/utility/constants.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
@@ -36,9 +37,11 @@ class Auth {
     try {
       const endpoint = "${Constants.proInventariosBaseAPI}auth/login";
       final uri = Uri.parse(endpoint);
+      String? token = await FirebaseMessaging.instance.getToken();
+
       final response = await http.post(uri,
           headers: <String, String>{"Content-Type": "application/json"},
-          body: jsonEncode(data));
+          body: jsonEncode({'token': token, ...data}));
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw ApiException(
             statusCode: response.statusCode, message: response.body);
