@@ -8,17 +8,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:whatsapp_unilink/whatsapp_unilink.dart';
 import '../../theme/color.dart';
 
-class MyConstantClass {
-  final String value;
-  const MyConstantClass(this.value);
-}
-// void main() {
-//   final nonConstantValue = 'Hello';
-//   const myConstant = MyConstantClass(nonConstantValue);
-//   print(myConstant.value);
-//   // Output: Hello}
-// }
-
 class Support extends StatefulWidget {
   const Support({Key? key});
 
@@ -55,10 +44,10 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
     }
   }
 
-  static const phoneNo = "+919874671880";
+  final String phoneNo = "+91 987 467 1880";
   launchWhatsApp() async {
-    const link = WhatsAppUnilink(
-      phoneNumber: phoneNo,
+    final link = WhatsAppUnilink(
+      phoneNumber: phoneNo.removeAllWhitespace,
       text: "Hey! I'm inquiring about the apartment listing",
     );
     await launch('$link');
@@ -307,7 +296,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                 ],
               )
             : Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.only(top: 10, bottom: 50),
                 child: Align(
                   alignment: Alignment.center,
                   child: Container(
@@ -344,10 +333,13 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                                       style: setTextStyle(18, FontWeight.w600)),
                                 ),
                                 const Spacer(),
-                                Image.asset(
-                                  'assets/Whatsapp.png',
-                                  height: 30,
-                                  width: 30,
+                                InkWell(
+                                  onTap: () => launchWhatsApp(),
+                                  child: Image.asset(
+                                    'assets/Whatsapp.png',
+                                    height: 30,
+                                    width: 30,
+                                  ),
                                 )
                               ],
                             ),
@@ -373,7 +365,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                         ),
                         const Divider(),
                         Expanded(
-                          flex: 3,
+                          flex: 2,
                           child: Align(
                             alignment: AlignmentDirectional.topStart,
                             child: Padding(
@@ -393,7 +385,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                               ),
                             ),
                           ),
-                        )
+                        ),
                       ],
                     ),
                   ),
