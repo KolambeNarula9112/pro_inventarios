@@ -64,6 +64,15 @@ class InspectorController extends GetxController {
             .onError((error, stackTrace) {
           Debug("subscribeToTopic_error", [error, stackTrace]);
         });
+        FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+          Debug.info('Got a message whilst in the foreground!');
+          Debug.info('Message data: ${message.data}');
+
+          if (message.notification != null) {
+            Debug.info(
+                'Message also contained a notification: ${message.notification}');
+          }
+        });
       }
     }).onError((error, stackTrace) {
       Debug("requestNotificationPermission_error", [error, stackTrace]);
