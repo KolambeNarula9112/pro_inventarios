@@ -133,7 +133,37 @@ class _InProgressState extends State<InProgress> {
                               right: 0.01 * screenWidth,
                               top: 0.005 * screenWidth,
                             ),
-                            child: GestureDetector(
+                            child:
+
+                                //     SizedBox(
+                                //   height: 20,
+                                //   child: PopupMenuButton<int>(
+                                //     iconSize: 20,
+                                //     onSelected: (value) {
+                                //       // Handle the selection from the PopupMenuButton
+                                //       if (value == 0) {
+                                //         //_showSnackbar(context, "Option 1 selected");
+                                //       } else if (value == 1) {
+                                //         //_showSnackbar(context, "Option 2 selected");
+                                //       }
+                                //     },
+                                //     itemBuilder: (BuildContext context) {
+                                //       // Define the menu items for the PopupMenuButton
+                                //       return <PopupMenuEntry<int>>[
+                                //         PopupMenuItem<int>(
+                                //           value: 0,
+                                //           child: Text("Option 1"),
+                                //         ),
+                                //         PopupMenuItem<int>(
+                                //           value: 1,
+                                //           child: Text("Option 2"),
+                                //         ),
+                                //       ];
+                                //     },
+                                //   ),
+                                // ),
+
+                                GestureDetector(
                               onTap: () {
                                 showPopupMenuTemplate(context, (String type) {
                                   Get.back();

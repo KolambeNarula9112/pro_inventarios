@@ -83,6 +83,7 @@ class _InspectorState extends State<Inspector> {
                         if (templateNameController.text.isNotEmpty) {
                           controller.createTemplate(
                               templateNameController.text, DateTime.now());
+                          templateNameController.text = "";
                           controller.setTabIndex(2);
                           Get.back();
                         }
