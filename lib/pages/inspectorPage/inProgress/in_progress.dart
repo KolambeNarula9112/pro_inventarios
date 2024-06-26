@@ -190,8 +190,11 @@ class _InProgressState extends State<InProgress> {
                                               child: const Text("Continue",
                                                   style: TextStyle(
                                                       color: Colors.amber)),
-                                              onPressed: () => controller
-                                                  .deleteTemplate(template.id!),
+                                              onPressed: () {
+                                                controller.deleteTemplate(
+                                                    template.id!);
+                                                Get.back();
+                                              },
                                             );
                                             // set up the AlertDialog
                                             AlertDialog alert = AlertDialog(
