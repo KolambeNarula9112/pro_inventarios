@@ -7,6 +7,8 @@ import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/services/apiCalls.dart';
 import 'package:fabioo/api_path.dart';
 import 'package:fabioo/services/auth_service.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -48,6 +50,73 @@ class InspectorController extends GetxController {
   String? get selectedInspection => _selectedInspection;
 
   void setCurrentInspection(String? s) => _selectedInspection = s;
+
+  @override
+  void onInit() {
+    requestNotificationPermission().then((AuthorizationStatus value) {
+      if (AuthorizationStatus.authorized == value) {
+        final authService = Get.find<AuthService>();
+        Debug("auth_user_id", authService.authUserId.value);
+        FirebaseMessaging.instance
+            .subscribeToTopic(authService.authUserId.value)
+            // .then((value) => FirebaseMessaging.onBackgroundMessage(
+            //     _firebaseMessagingBackgroundHandler))
+            .onError((error, stackTrace) {
+          Debug("subscribeToTopic_error", [error, stackTrace]);
+        });
+      }
+    }).onError((error, stackTrace) {
+      Debug("requestNotificationPermission_error", [error, stackTrace]);
+    });
+
+    super.onInit();
+  }
+
+  Future<void> _firebaseMessagingBackgroundHandler(
+      RemoteMessage message) async {
+    await Firebase.initializeApp();
+    Debug('Handling a background message', message);
+  }
+
+  void _firebaseMessagingForegroundHandler(RemoteMessage message) async {
+    Debug("Got a message while in foreground");
+    Debug("Message Data", message.data);
+    if (message.notification != null) {
+      Debug("Message contains a notification", message.notification);
+    }
+  }
+
+  Future<void> setupInteractedMessage() async {
+    RemoteMessage? initialMessage =
+        await FirebaseMessaging.instance.getInitialMessage();
+    if (initialMessage != null) {
+      _handleMessageOpenTerminated(initialMessage);
+    }
+    FirebaseMessaging.onMessageOpenedApp.listen(_handleMessageOpenBackground);
+  }
+
+  void _handleMessageOpenTerminated(RemoteMessage message) =>
+      _handleMessageOpen(message);
+  void _handleMessageOpenBackground(RemoteMessage message) =>
+      _handleMessageOpen(message);
+  void _handleMessageOpen(RemoteMessage message) {
+    Debug(message.toString());
+  }
+
+  Future<AuthorizationStatus> requestNotificationPermission() async {
+    FirebaseMessaging messaging = FirebaseMessaging.instance;
+    NotificationSettings settings = await messaging.requestPermission(
+      alert: true,
+      announcement: false,
+      badge: true,
+      carPlay: false,
+      criticalAlert: false,
+      provisional: false,
+      sound: true,
+    );
+    Debug('User granted permission: ', settings.authorizationStatus);
+    return settings.authorizationStatus;
+  }
 
   int? get selectedInspectionIndex {
     if (_selectedInspection == null) {
@@ -228,7 +297,8 @@ class InspectorController extends GetxController {
         'userId': authService.authUserId.value,
         'surveyordate': DateFormat("yyyy-MM-dd").format(DateTime.now())
       }
-    }, endpoint, authToken: authService.authToken.value,responseDataKey: 'inspection');
+    }, endpoint,
+        authToken: authService.authToken.value, responseDataKey: 'inspection');
     return inspection;
   }
 
