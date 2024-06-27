@@ -2,6 +2,7 @@ import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/features/template/data/model/template_model.dart';
 import 'package:fabioo/clean_architecture/features/template/presentation/views/add_new.dart';
 import 'package:fabioo/clean_architecture/features/template/presentation/views/dependencies_details.dart';
+import 'package:fabioo/clean_architecture/features/template/utility/template_dialog.dart';
 import 'package:fabioo/clean_architecture/presentation/appbar.dart';
 import 'package:fabioo/component/popupmenu/popup_dependency.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
@@ -110,6 +111,37 @@ class _DependenciesState extends State<Dependencies> {
                     Column(
                       children: [
                         GestureDetector(
+                          onLongPress: () {
+                            showDialog(
+                                context: context,
+                                builder: (context) => TemplateDialog(
+                                    type: 'dependency',
+                                    value: Constants
+                                            .template.dependencies?[i].name ??
+                                        '',
+                                    onSave: (String updatedValue) {
+                                      setState(() {
+                                        Characteristics newCharacteristic =
+                                            Characteristics.fromJson(
+                                                {'name': updatedValue});
+                                        Constants
+                                            .template
+                                            .dependencies![Constants
+                                                .template.dependencies!
+                                                .indexWhere((element) =>
+                                                    element.name ==
+                                                    Constants.template
+                                                        .dependencies?[i].name)]
+                                            .name = updatedValue;
+
+                                        Constants.myLocalDB.put(
+                                            Constants.currentTemplateId,
+                                            Constants.template.toJson());
+                                      });
+
+                                      popScreen(context);
+                                    }));
+                          },
                           onTap: () {
                             currentIndex = i;
                             characteristics = Constants.template.dependencies !=
@@ -217,6 +249,42 @@ class _DependenciesState extends State<Dependencies> {
                     Column(
                       children: [
                         GestureDetector(
+                          onLongPress: () {
+                            showDialog(
+                                context: context,
+                                builder: (context) => TemplateDialog(
+                                    type: 'area',
+                                    value: Constants.template.dependencies?[i]
+                                            .areas?[areaCurrentIndex].name ??
+                                        '',
+                                    onSave: (String updatedValue) {
+                                      setState(() {
+                                        Characteristics newCharacteristic =
+                                            Characteristics.fromJson(
+                                                {'name': updatedValue});
+                                        Constants
+                                            .template
+                                            .dependencies?[i]
+                                            .areas?[Constants.template
+                                                .dependencies![i].areas!
+                                                .indexWhere((element) =>
+                                                    element.name ==
+                                                    Constants
+                                                        .template
+                                                        .dependencies?[i]
+                                                        .areas?[
+                                                            areaCurrentIndex]
+                                                        .name)]
+                                            .name = updatedValue;
+
+                                        Constants.myLocalDB.put(
+                                            Constants.currentTemplateId,
+                                            Constants.template.toJson());
+                                      });
+
+                                      popScreen(context);
+                                    }));
+                          },
                           onTap: () {
                             areaCurrentIndex = i;
                             setState(() {});
@@ -479,7 +547,46 @@ class _DependenciesState extends State<Dependencies> {
                               Stack(
                                 children: [
                                   GestureDetector(
-                                    onTap: () {},
+                                    onLongPress: () {
+                                      showDialog(
+                                          context: context,
+                                          builder: (context) => TemplateDialog(
+                                              type: 'characteristics',
+                                              value:
+                                                  characteristics[i].name ?? '',
+                                              onSave: (String updatedValue) {
+                                                setState(() {
+                                                  Characteristics
+                                                      newCharacteristic =
+                                                      Characteristics.fromJson({
+                                                    'name': updatedValue
+                                                  });
+                                                  characteristics[characteristics
+                                                          .indexWhere((element) =>
+                                                              element.name ==
+                                                              characteristics[i]
+                                                                  .name)] =
+                                                      newCharacteristic;
+                                                  // characteristics.add(
+                                                  //     newCharacteristic);
+                                                  Constants
+                                                          .template
+                                                          .dependencies?[
+                                                              currentIndex]
+                                                          .areas?[areaCurrentIndex]
+                                                          .characteristics =
+                                                      characteristics;
+
+                                                  Constants.myLocalDB.put(
+                                                      Constants
+                                                          .currentTemplateId,
+                                                      Constants.template
+                                                          .toJson());
+                                                });
+
+                                                popScreen(context);
+                                              }));
+                                    },
                                     child: Container(
                                       width: 100,
                                       height: 80,
