@@ -60,6 +60,144 @@ class _InProgressState extends State<InProgress> {
     super.initState();
   }
 
+  syncInspection(Inspection progressItem) async {
+    Constants.currentInspectionId = progressItem.sId ?? '';
+    await Case.prefs.reload();
+    final inspectionUpTime = Hand.get(
+        '${Constants.currentInspectionId}_up_time'); // last sync upload time
+    final inspectionDownTime = Hand.get(
+        '${Constants.currentInspectionId}_down_time'); // last sync download time
+    setState(() {
+      syncButtonPress.add(Constants.currentInspectionId);
+    });
+    if (Constants.currentInspectionId.isNotEmpty) {
+      /**************************/
+      // Log.reset(Constants
+      //     .currentInspectionId);
+      // Sync.clearInspection(
+      //     Constants
+      //         .currentInspectionId,
+      //     data: true);
+      // Sync.createFolderInAppDocDir(
+      //         Constants
+      //             .currentInspectionId)
+      //     .then((inspectionDirPath) {
+      //   Debug("media_directory_path",
+      //       inspectionDirPath);
+      // });
+      // Debug.info(
+      //     "data cleared successfully");
+      // return;
+      /**************************/
+
+      Debug("data_data", progressItem.toJson());
+
+      Log.rs(Constants.currentInspectionId).then((syncStatus) {
+        // if (syncStatus !=
+        //         'sync_inprocess' &&
+        //     syncStatus != 'error') {
+        Sync.createFolderInAppDocDir(Constants.currentInspectionId)
+            .then((inspectionDirPath) async {
+          Debug("media_directory_path", inspectionDirPath);
+          /* clear inspection data and media files from local */
+          // Sync.clearInspection(
+          //     Constants
+          //         .currentInspectionId,
+          //     data: true);
+
+          // final dynamic inspectionData = (progressItem
+          //                     .type ==
+          //                 'check-out' &&
+          //             inspectionDownTime ==
+          //                 null) ||
+          //         (progressItem.type ==
+          //                 'conference' &&
+          //             inspectionDownTime ==
+          //                 null)
+          //     ?  jsonStore.setItem(
+          //         'inspectionData',
+          //         progressItem
+          //             .toJson())
+          //     :  jsonEncode(Constants
+          //         .myLocalDB
+          //         .get(Constants
+          //             .currentInspectionId));
+          JsonStore jsonStore = JsonStore(dbName: 'pro_inventarios_inspection');
+          dynamic inspectionData = "";
+          if ((progressItem.type == 'check-out' &&
+                  inspectionDownTime == null) ||
+              (progressItem.type == 'conference' &&
+                  inspectionDownTime == null) ||
+              (progressItem.type == 'additional' &&
+                  inspectionDownTime == null)) {
+            await jsonStore
+                .setItem('inspectionData', progressItem.toJson())
+                .onError((error, stackTrace) => Debug("storage_exception", [
+                      (error as StorageException).message,
+                      error.causedBy,
+                      error.stackTrace,
+                      stackTrace,
+                    ]));
+          } else {
+            // inspectionData =
+            //     jsonEncode(Constants
+            //         .myLocalDB
+            //         .get(Constants
+            //             .currentInspectionId));
+
+            await jsonStore
+                .setItem(
+                    'inspectionData',
+                    Inspection.fromJson(Constants.myLocalDB
+                            .get(Constants.currentInspectionId))
+                        .toJson())
+                .onError((error, stackTrace) => Debug("storage_exception", [
+                      (error as StorageException).message,
+                      error.causedBy,
+                      error.stackTrace,
+                      stackTrace,
+                    ]));
+          }
+
+          Workmanager().registerOneOffTask(
+              Constants.currentInspectionId,
+              // task id
+              Constants.currentInspectionId,
+              // task name
+              inputData: {
+                'inspectionType': progressItem.type,
+                'authToken': authService.authToken.value,
+                'inspectionId': Constants.currentInspectionId,
+                'inspectionData': inspectionData
+              }).then((value) {
+            Timer t = Timer(const Duration(seconds: 5), () {
+              setState(() {
+                syncButtonPress.remove(Constants.currentInspectionId);
+              });
+            });
+            loadTimers.add(t);
+          }).onError((error, stackTrace) {
+            Debug("work_manager_error", [error, stackTrace]);
+            setState(() {
+              syncButtonPress.remove(Constants.currentInspectionId);
+            });
+          });
+        });
+        // } else {
+        //   Get.dialog(
+        //       const AlertDialog(
+        //     title: Text(
+        //         "Sync in-progress"),
+        //   ));
+        // }
+      });
+    } else {
+      Get.dialog(const AlertDialog(
+        title: Text("Inspection id not found"),
+      ));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -400,7 +538,7 @@ class _InProgressState extends State<InProgress> {
         itemCount: controller.getInspections()!.length,
         itemBuilder: (context, index) {
           final progressItem = controller.getInspections()![index];
-
+          Sync.createFolderInAppDocDir(progressItem.sId!);
           return Padding(
             padding: EdgeInsets.only(
               left: 0.088 * screenWidth,
@@ -962,198 +1100,8 @@ class _InProgressState extends State<InProgress> {
                                               // Debug("checkoutinspectiondata",
                                               //     progressItem.toJson());
                                               // return;
-                                              Constants.currentInspectionId =
-                                                  progressItem.sId ?? '';
-                                              await Case.prefs.reload();
-                                              final inspectionUpTime = Hand.get(
-                                                  '${Constants.currentInspectionId}_up_time'); // last sync upload time
-                                              final inspectionDownTime = Hand.get(
-                                                  '${Constants.currentInspectionId}_down_time'); // last sync download time
-                                              setState(() {
-                                                syncButtonPress.add(Constants
-                                                    .currentInspectionId);
-                                              });
-                                              if (Constants.currentInspectionId
-                                                  .isNotEmpty) {
-                                                /**************************/
-                                                // Log.reset(Constants
-                                                //     .currentInspectionId);
-                                                // Sync.clearInspection(
-                                                //     Constants
-                                                //         .currentInspectionId,
-                                                //     data: true);
-                                                // Sync.createFolderInAppDocDir(
-                                                //         Constants
-                                                //             .currentInspectionId)
-                                                //     .then((inspectionDirPath) {
-                                                //   Debug("media_directory_path",
-                                                //       inspectionDirPath);
-                                                // });
-                                                // Debug.info(
-                                                //     "data cleared successfully");
-                                                // return;
-                                                /**************************/
-
-                                                Debug("data_data",
-                                                    progressItem.toJson());
-
-                                                Log.rs(Constants
-                                                        .currentInspectionId)
-                                                    .then((syncStatus) {
-                                                  // if (syncStatus !=
-                                                  //         'sync_inprocess' &&
-                                                  //     syncStatus != 'error') {
-                                                  Sync.createFolderInAppDocDir(
-                                                          Constants
-                                                              .currentInspectionId)
-                                                      .then(
-                                                          (inspectionDirPath) async {
-                                                    Debug(
-                                                        "media_directory_path",
-                                                        inspectionDirPath);
-                                                    /* clear inspection data and media files from local */
-                                                    // Sync.clearInspection(
-                                                    //     Constants
-                                                    //         .currentInspectionId,
-                                                    //     data: true);
-
-                                                    // final dynamic inspectionData = (progressItem
-                                                    //                     .type ==
-                                                    //                 'check-out' &&
-                                                    //             inspectionDownTime ==
-                                                    //                 null) ||
-                                                    //         (progressItem.type ==
-                                                    //                 'conference' &&
-                                                    //             inspectionDownTime ==
-                                                    //                 null)
-                                                    //     ?  jsonStore.setItem(
-                                                    //         'inspectionData',
-                                                    //         progressItem
-                                                    //             .toJson())
-                                                    //     :  jsonEncode(Constants
-                                                    //         .myLocalDB
-                                                    //         .get(Constants
-                                                    //             .currentInspectionId));
-                                                    JsonStore jsonStore = JsonStore(
-                                                        dbName:
-                                                            'pro_inventarios_inspection');
-                                                    dynamic inspectionData = "";
-                                                    if ((progressItem.type ==
-                                                                'check-out' &&
-                                                            inspectionDownTime ==
-                                                                null) ||
-                                                        (progressItem.type ==
-                                                                'conference' &&
-                                                            inspectionDownTime ==
-                                                                null) ||
-                                                        (progressItem.type ==
-                                                                'additional' &&
-                                                            inspectionDownTime ==
-                                                                null)) {
-                                                      await jsonStore
-                                                          .setItem(
-                                                              'inspectionData',
-                                                              progressItem
-                                                                  .toJson())
-                                                          .onError((error,
-                                                                  stackTrace) =>
-                                                              Debug(
-                                                                  "storage_exception",
-                                                                  [
-                                                                    (error as StorageException)
-                                                                        .message,
-                                                                    error
-                                                                        .causedBy,
-                                                                    error
-                                                                        .stackTrace,
-                                                                    stackTrace,
-                                                                  ]));
-                                                    } else {
-                                                      // inspectionData =
-                                                      //     jsonEncode(Constants
-                                                      //         .myLocalDB
-                                                      //         .get(Constants
-                                                      //             .currentInspectionId));
-
-                                                      await jsonStore
-                                                          .setItem(
-                                                              'inspectionData',
-                                                              Inspection.fromJson(Constants
-                                                                      .myLocalDB
-                                                                      .get(Constants
-                                                                          .currentInspectionId))
-                                                                  .toJson())
-                                                          .onError((error,
-                                                                  stackTrace) =>
-                                                              Debug(
-                                                                  "storage_exception",
-                                                                  [
-                                                                    (error as StorageException)
-                                                                        .message,
-                                                                    error
-                                                                        .causedBy,
-                                                                    error
-                                                                        .stackTrace,
-                                                                    stackTrace,
-                                                                  ]));
-                                                    }
-
-                                                    Workmanager()
-                                                        .registerOneOffTask(
-                                                            Constants
-                                                                .currentInspectionId,
-                                                            // task id
-                                                            Constants
-                                                                .currentInspectionId,
-                                                            // task name
-                                                            inputData: {
-                                                          'inspectionType':
-                                                              progressItem.type,
-                                                          'authToken':
-                                                              authService
-                                                                  .authToken
-                                                                  .value,
-                                                          'inspectionId': Constants
-                                                              .currentInspectionId,
-                                                          'inspectionData':
-                                                              inspectionData
-                                                        }).then((value) {
-                                                      Timer t = Timer(
-                                                          const Duration(
-                                                              seconds: 5), () {
-                                                        setState(() {
-                                                          syncButtonPress
-                                                              .remove(Constants
-                                                                  .currentInspectionId);
-                                                        });
-                                                      });
-                                                      loadTimers.add(t);
-                                                    }).onError((error,
-                                                            stackTrace) {
-                                                      Debug(
-                                                          "work_manager_error",
-                                                          [error, stackTrace]);
-                                                      setState(() {
-                                                        syncButtonPress.remove(
-                                                            Constants
-                                                                .currentInspectionId);
-                                                      });
-                                                    });
-                                                  });
-                                                  // } else {
-                                                  //   Get.dialog(
-                                                  //       const AlertDialog(
-                                                  //     title: Text(
-                                                  //         "Sync in-progress"),
-                                                  //   ));
-                                                  // }
-                                                });
-                                              } else {
-                                                Get.dialog(const AlertDialog(
-                                                  title: Text(
-                                                      "Inspection id not found"),
-                                                ));
-                                              }
+                                              await syncInspection(
+                                                  progressItem);
                                             },
                                             child: Container(
                                               width: MediaQuery.of(context)
@@ -1196,12 +1144,17 @@ class _InProgressState extends State<InProgress> {
                                           ),
                                     const SizedBox(width: 10),
                                     InkWell(
-                                      onTap: () {
-                                        inspectionController
-                                            .inspectionStatusUpdate(
-                                                context,
-                                                progressItem.sId,
-                                                {"status": "Finalized"});
+                                      onTap: () async {
+                                        progressItem.status = "Finalized";
+                                        Debug("finalized_status",
+                                            progressItem.status);
+                                        await syncInspection(progressItem);
+
+                                        // inspectionController
+                                        //     .inspectionStatusUpdate(
+                                        //         context,
+                                        //         progressItem.sId,
+                                        //         {"status": "Finalized"});
                                       },
                                       child: Container(
                                         width: MediaQuery.of(context)
