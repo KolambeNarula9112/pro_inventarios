@@ -133,134 +133,212 @@ class _InProgressState extends State<InProgress> {
                               right: 0.01 * screenWidth,
                               top: 0.005 * screenWidth,
                             ),
-                            child:
-
-                                //     SizedBox(
-                                //   height: 20,
-                                //   child: PopupMenuButton<int>(
-                                //     iconSize: 20,
-                                //     onSelected: (value) {
-                                //       // Handle the selection from the PopupMenuButton
-                                //       if (value == 0) {
-                                //         //_showSnackbar(context, "Option 1 selected");
-                                //       } else if (value == 1) {
-                                //         //_showSnackbar(context, "Option 2 selected");
-                                //       }
-                                //     },
-                                //     itemBuilder: (BuildContext context) {
-                                //       // Define the menu items for the PopupMenuButton
-                                //       return <PopupMenuEntry<int>>[
-                                //         PopupMenuItem<int>(
-                                //           value: 0,
-                                //           child: Text("Option 1"),
-                                //         ),
-                                //         PopupMenuItem<int>(
-                                //           value: 1,
-                                //           child: Text("Option 2"),
-                                //         ),
-                                //       ];
-                                //     },
-                                //   ),
-                                // ),
-
-                                GestureDetector(
-                              onTap: () {
-                                showPopupMenuTemplate(context, (String type) {
+                            child: SizedBox(
+                              height: 20,
+                              child: PopupMenuButton<String>(
+                                iconSize: 20,
+                                onSelected: (value) {
                                   Get.back();
-                                  // Debug("temp",
-                                  //     Constants.myLocalDB.get(template.id!));
-                                  // Constants.myLocalDB.delete(template.id!);
-                                  //return;
-                                  Debug("tempi", [
-                                    Constants.myLocalDB
-                                        .get(Constants.currentTemplateId)
-                                  ]);
-                                  switch (type) {
-                                    case 'Delete':
-                                      showDialog(
-                                          context: context,
-                                          builder: (context) {
-                                            Widget cancelButton = TextButton(
-                                              child: const Text("Cancel",
-                                                  style: TextStyle(
-                                                      color: Colors.amber)),
-                                              onPressed: () {},
-                                            );
-                                            Widget continueButton = TextButton(
-                                              child: const Text("Continue",
-                                                  style: TextStyle(
-                                                      color: Colors.amber)),
-                                              onPressed: () {
-                                                controller.deleteTemplate(
-                                                    template.id!);
-                                                Get.back();
-                                              },
-                                            );
-                                            // set up the AlertDialog
-                                            AlertDialog alert = AlertDialog(
-                                              title: const Text("Delete"),
-                                              content: const Text(
-                                                  "Are you sure you want to delete this template?"),
-                                              actions: [
-                                                cancelButton,
-                                                continueButton,
-                                              ],
-                                            );
+                                  //       // Debug("temp",
+                                  //       //     Constants.myLocalDB.get(template.id!));
+                                  //       // Constants.myLocalDB.delete(template.id!);
+                                  //       //return;
+                                  //       Debug("tempi", [
+                                  //         Constants.myLocalDB
+                                  //             .get(Constants.currentTemplateId)
+                                  //       ]);
+                                  if (value == "Edit") {
+                                    Debug.info("Edit");
+                                    Constants.currentTemplateId = template.id!;
+                                    if (Constants.myLocalDB.keys
+                                        .contains(template.id!)) {
+                                      dynamic temp =
+                                          Constants.myLocalDB.get(template.id!);
 
-                                            return alert;
-                                          });
-
-                                      break;
-                                    case 'Edit':
-                                      Debug.info("Edit");
-                                      Constants.currentTemplateId =
-                                          template.id!;
-                                      if (Constants.myLocalDB.keys
-                                          .contains(template.id!)) {
-                                        dynamic temp = Constants.myLocalDB
-                                            .get(template.id!);
-
-                                        temp['id'] = template.id!;
-                                        temp['name'] = template.name!;
-                                        temp['addedAt'] = template.addedAt!;
-                                        Constants.template =
-                                            TemplateModel.fromMap(temp);
-                                        Debug("saved_template",
-                                            [temp, template.dependencies]);
+                                      temp['id'] = template.id!;
+                                      temp['name'] = template.name!;
+                                      temp['addedAt'] = template.addedAt!;
+                                      Constants.template =
+                                          TemplateModel.fromMap(temp);
+                                      Debug("saved_template",
+                                          [temp, template.dependencies]);
+                                    }
+                                    DependenciesTypes().items = [];
+                                    if (Constants.myLocalDB.containsKey(
+                                        'dependenciesTypeTemplate')) {
+                                      for (var item in jsonDecode((Constants
+                                          .myLocalDB
+                                          .get('dependenciesTypeTemplate')))) {
+                                        DependenciesTypes().items.add(
+                                            DependenciesItems.fromJson(item));
                                       }
-                                      DependenciesTypes().items = [];
-                                      if (Constants.myLocalDB.containsKey(
-                                          'dependenciesTypeTemplate')) {
-                                        for (var item in jsonDecode(
-                                            (Constants.myLocalDB.get(
-                                                'dependenciesTypeTemplate')))) {
-                                          DependenciesTypes().items.add(
-                                              DependenciesItems.fromJson(item));
-                                        }
-                                      }
-                                      Debug(
-                                          "test_temp_2",
-                                          Constants.myLocalDB.get(
-                                              '7be91e60-da30-1ff8-9938-5dc43656e022'));
-                                      Debug("identifieridentifier", [
-                                        Constants.currentTemplateId,
-                                        template.id!,
-                                        Constants.template,
-                                        Constants.template.dependencies,
-                                        Constants.myLocalDB
-                                            .get('dependenciesTypeTemplate')
-                                      ]);
-                                      Get.to(() =>
-                                          dep.Dependencies(template: template));
-                                    default:
+                                    }
+                                    Debug(
+                                        "test_temp_2",
+                                        Constants.myLocalDB.get(
+                                            '7be91e60-da30-1ff8-9938-5dc43656e022'));
+                                    Debug("identifieridentifier", [
+                                      Constants.currentTemplateId,
+                                      template.id!,
+                                      Constants.template,
+                                      Constants.template.dependencies,
+                                      Constants.myLocalDB
+                                          .get('dependenciesTypeTemplate')
+                                    ]);
+                                    Get.to(() =>
+                                        dep.Dependencies(template: template));
+                                  } else if (value == "Delete") {
+                                    showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          Widget cancelButton = TextButton(
+                                            child: const Text("Cancel",
+                                                style: TextStyle(
+                                                    color: Colors.amber)),
+                                            onPressed: () {},
+                                          );
+                                          Widget continueButton = TextButton(
+                                            child: const Text("Continue",
+                                                style: TextStyle(
+                                                    color: Colors.amber)),
+                                            onPressed: () {
+                                              controller
+                                                  .deleteTemplate(template.id!);
+                                              Get.back();
+                                            },
+                                          );
+                                          // set up the AlertDialog
+                                          AlertDialog alert = AlertDialog(
+                                            title: const Text("Delete"),
+                                            content: const Text(
+                                                "Are you sure you want to delete this template?"),
+                                            actions: [
+                                              cancelButton,
+                                              continueButton,
+                                            ],
+                                          );
+
+                                          return alert;
+                                        });
                                   }
-                                });
-                              },
-                              child: const Icon(
-                                Icons.more_vert,
-                                size: 20,
+                                },
+                                itemBuilder: (BuildContext context) {
+                                  // Define the menu items for the PopupMenuButton
+                                  return <PopupMenuEntry<String>>[
+                                    const PopupMenuItem<String>(
+                                      value: "Edit",
+                                      child: Text("Edit"),
+                                    ),
+                                    const PopupMenuItem<String>(
+                                      value: "Delete",
+                                      child: Text("Delete"),
+                                    ),
+                                  ];
+                                },
                               ),
                             ),
+
+                            //
+                            //     GestureDetector(
+                            //   onTap: () {
+                            //     showPopupMenuTemplate(context, (String type) {
+                            //       Get.back();
+                            //       // Debug("temp",
+                            //       //     Constants.myLocalDB.get(template.id!));
+                            //       // Constants.myLocalDB.delete(template.id!);
+                            //       //return;
+                            //       Debug("tempi", [
+                            //         Constants.myLocalDB
+                            //             .get(Constants.currentTemplateId)
+                            //       ]);
+                            //       switch (type) {
+                            //         case 'Delete':
+                            //           showDialog(
+                            //               context: context,
+                            //               builder: (context) {
+                            //                 Widget cancelButton = TextButton(
+                            //                   child: const Text("Cancel",
+                            //                       style: TextStyle(
+                            //                           color: Colors.amber)),
+                            //                   onPressed: () {},
+                            //                 );
+                            //                 Widget continueButton = TextButton(
+                            //                   child: const Text("Continue",
+                            //                       style: TextStyle(
+                            //                           color: Colors.amber)),
+                            //                   onPressed: () {
+                            //                     controller.deleteTemplate(
+                            //                         template.id!);
+                            //                     Get.back();
+                            //                   },
+                            //                 );
+                            //                 // set up the AlertDialog
+                            //                 AlertDialog alert = AlertDialog(
+                            //                   title: const Text("Delete"),
+                            //                   content: const Text(
+                            //                       "Are you sure you want to delete this template?"),
+                            //                   actions: [
+                            //                     cancelButton,
+                            //                     continueButton,
+                            //                   ],
+                            //                 );
+                            //
+                            //                 return alert;
+                            //               });
+                            //
+                            //           break;
+                            //         case 'Edit':
+                            //           Debug.info("Edit");
+                            //           Constants.currentTemplateId =
+                            //               template.id!;
+                            //           if (Constants.myLocalDB.keys
+                            //               .contains(template.id!)) {
+                            //             dynamic temp = Constants.myLocalDB
+                            //                 .get(template.id!);
+                            //
+                            //             temp['id'] = template.id!;
+                            //             temp['name'] = template.name!;
+                            //             temp['addedAt'] = template.addedAt!;
+                            //             Constants.template =
+                            //                 TemplateModel.fromMap(temp);
+                            //             Debug("saved_template",
+                            //                 [temp, template.dependencies]);
+                            //           }
+                            //           DependenciesTypes().items = [];
+                            //           if (Constants.myLocalDB.containsKey(
+                            //               'dependenciesTypeTemplate')) {
+                            //             for (var item in jsonDecode(
+                            //                 (Constants.myLocalDB.get(
+                            //                     'dependenciesTypeTemplate')))) {
+                            //               DependenciesTypes().items.add(
+                            //                   DependenciesItems.fromJson(item));
+                            //             }
+                            //           }
+                            //           Debug(
+                            //               "test_temp_2",
+                            //               Constants.myLocalDB.get(
+                            //                   '7be91e60-da30-1ff8-9938-5dc43656e022'));
+                            //           Debug("identifieridentifier", [
+                            //             Constants.currentTemplateId,
+                            //             template.id!,
+                            //             Constants.template,
+                            //             Constants.template.dependencies,
+                            //             Constants.myLocalDB
+                            //                 .get('dependenciesTypeTemplate')
+                            //           ]);
+                            //           Get.to(() =>
+                            //               dep.Dependencies(template: template));
+                            //         default:
+                            //       }
+                            //     });
+                            //   },
+                            //   child: const Icon(
+                            //     Icons.more_vert,
+                            //     size: 20,
+                            //   ),
+                            // ),
+                            //
+                            //
 
                             //   ),
                             // ),
