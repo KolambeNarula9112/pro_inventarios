@@ -5,6 +5,7 @@ import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/widgets/common_drawer.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
 import 'package:fabioo/widgets/text_style.dart';
+import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -262,7 +263,17 @@ class _InspectorState extends State<Inspector> {
                   ),
                   child: InkWell(
                       onTap: () {
-                        Get.dialog(chooseOptionDialog());
+                        try {
+                          DatabaseReference ref =
+                              FirebaseDatabase.instance.ref();
+                          ref.child('user').set({
+                            'key1': 'value1',
+                            'key2': 'value2',
+                          });
+                        } catch (error) {
+                          Debug("firebase_error", error);
+                        }
+                        //Get.dialog(chooseOptionDialog());
                       },
                       child: Text(
                         "Create New",

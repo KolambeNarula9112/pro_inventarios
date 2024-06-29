@@ -54,6 +54,7 @@ class DefaultFirebaseOptions {
     appId: '1:98283563028:android:9eacc9e27d6dec23349f01',
     messagingSenderId: '98283563028',
     projectId: 'pro-inventarios-3a674',
+    databaseURL: 'https://pro-inventarios-3a674-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'pro-inventarios-3a674.appspot.com',
   );
 
@@ -62,7 +63,9 @@ class DefaultFirebaseOptions {
     appId: '1:98283563028:ios:d8357e41057629fb349f01',
     messagingSenderId: '98283563028',
     projectId: 'pro-inventarios-3a674',
+    databaseURL: 'https://pro-inventarios-3a674-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'pro-inventarios-3a674.appspot.com',
     iosBundleId: 'com.example.fabioo',
   );
+
 }

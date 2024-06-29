@@ -72,6 +72,7 @@ dependencies:
   whatsapp_unilink: ^2.1.0
   firebase_core: ^3.1.0
   firebase_messaging: ^15.0.1
+  firebase_database: ^11.0.2
 
 dev_dependencies:
   flutter_test:

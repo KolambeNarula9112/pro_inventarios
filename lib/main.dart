@@ -30,6 +30,7 @@ import 'package:deepcopy/deepcopy.dart';
 import 'package:http/http.dart' as http;
 import 'package:logging_to_logcat/logging_to_logcat.dart';
 import 'package:json_store/json_store.dart';
+import 'package:firebase_database/firebase_database.dart';
 
 const testData = {
   'name': 'John',
@@ -85,6 +86,8 @@ void callbackDispatcher() {
 
   Workmanager().executeTask((task, inputData) async {
     initLogging();
+    await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform);
     // Your background task logic goes here
     Debug.info("Background task is running");
 
@@ -130,7 +133,7 @@ void callbackDispatcher() {
       final inspectionDownTime =
           Hand.get('${inspectionId}_down_time'); // last sync download time
       // checkout, conference and additional need to download first then upload
-
+      DatabaseReference ref = FirebaseDatabase.instance.ref();
       if ((inputData['inspectionType'] == 'check-out' &&
               inspectionDownTime == null) ||
           (inputData['inspectionType'] == 'conference' &&
@@ -146,12 +149,16 @@ void callbackDispatcher() {
 
         Log.wcs(inspectionId, "file_download_started");
         Log.wl(inspectionId, "file download started successfully");
-
+        int counter = 0;
+        final total = syncObj.downloadUrlDataKeys.length;
         await Future.wait(syncObj.downloadUrlDataKeys.map((e) async {
           String mediaPath = await syncObj.downloadAndSaveFileToUploadDirectory(
               e.values.first, inspectionData['_id']);
           syncObj.urlDataKeys.add({e.keys.first: mediaPath});
           Debug("inspection_data_after", inspectionData);
+          counter++;
+          int percentage = (counter * 100 / total).floor();
+          ref.child(inspectionId).set({"sync_percentage": percentage});
         }));
 
         Log.wcs(inspectionId, "file_download_successfully");
@@ -191,12 +198,16 @@ void callbackDispatcher() {
 
         Log.wcs(inspectionId, "file_upload_started");
         Log.wl(inspectionId, "file upload started successfully");
-
+        int counter = 0;
+        final total = syncObj.pathDataKeys.length;
         await Future.wait(syncObj.pathDataKeys.map((e) async {
           final response = await dto.createRequestMultipart<MediaUploadModel>(
               {'file': e[e.keys.first]!}, endpointUploadFile);
           syncObj.urlDataKeys.add({e.keys.first: response.url});
           Debug("file_upload_response", response.url);
+          int percentage = (counter * 100 / total).floor();
+          ref.child(inspectionId).set({"sync_percentage": percentage});
+          counter++;
         }).toList());
 
         Log.wcs(inspectionId, "file_upload_successfully");
@@ -223,6 +234,7 @@ void callbackDispatcher() {
         Log.ws(inspectionId, "complete");
         Log.wcs(inspectionId, "inspection_update_done");
         Log.wl(inspectionId, "inspection update done successfully");
+
         // Debug.info(
         //     DateTime.parse(jsonDecode(jsonEncode(DateTime.now().toString()))).month.toString());
         await Hand.put('${inspectionId}_up_time', DateTime.now().toString());
@@ -248,6 +260,8 @@ void callbackDispatcher() {
       });
       //return Future.value(false);
     }
+    DatabaseReference ref = FirebaseDatabase.instance.ref();
+    ref.child(inspectionId).set({"sync_percentage": 0});
     return Future.value(true);
   });
 }
