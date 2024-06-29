@@ -176,22 +176,22 @@ class _CharacteristicsAdditionalDetailsState
       ),
       actions: [
         GestureDetector(
-          onTap: () {
-            popScreen(context);
-          },
-          child: Text(
-            'Cancel',
-            style: setTextStyle(15, FontWeight.w400),
-          ),
-        ),
+            onTap: () {
+              popScreen(context);
+            },
+            child: SizedBox()
+            // Text(
+            //   'Cancel',
+            //   style: setTextStyle(15, FontWeight.w400),
+            // ),
+            ),
         const SizedBox(width: 10),
-        GestureDetector(
-          onTap: () {},
-          child: Text(
-            'Save',
-            style: setTextStyle(15, FontWeight.w700, AppColors.primary),
-          ),
-        ),
+        GestureDetector(onTap: () {}, child: SizedBox()
+            // Text(
+            //   'Save',
+            //   style: setTextStyle(15, FontWeight.w700, AppColors.primary),
+            // ),
+            ),
       ],
     );
   }

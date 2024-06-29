@@ -113,101 +113,103 @@ class _AddCharacteristicsState extends State<AddCharacteristics> {
       ),
       actions: [
         GestureDetector(
-          onTap: () {
-            popScreen(context);
-          },
-          child: Text(
-            'Cancel',
-            style: setTextStyle(15, FontWeight.w400),
-          ),
-        ),
+            onTap: () {
+              popScreen(context);
+            },
+            child: SizedBox()
+            // Text(
+            //   'Cancel',
+            //   style: setTextStyle(15, FontWeight.w400),
+            // ),
+            ),
         const SizedBox(width: 10),
         GestureDetector(
-          onTap: () {
-            showDialog(
-                context: context,
-                builder: (context) => AlertDialog(
-                      scrollable: true,
-                      surfaceTintColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10)),
-                      content: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Enter characteristics name',
-                            style: setTextStyle(14, FontWeight.w500),
-                          ),
-                          const SizedBox(height: 10),
-                          SizedBox(
-                            width: 260,
-                            child: TextFormField(
-                              controller: nameController,
-                              cursorColor: Colors.black,
-                              decoration: InputDecoration(
-                                hintText: 'Enter',
-                                hintStyle: setTextStyle(
-                                  16,
-                                  FontWeight.w400,
-                                  Colors.black.withOpacity(0.3),
+            onTap: () {
+              showDialog(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                        scrollable: true,
+                        surfaceTintColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10)),
+                        content: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Enter characteristics name',
+                              style: setTextStyle(14, FontWeight.w500),
+                            ),
+                            const SizedBox(height: 10),
+                            SizedBox(
+                              width: 260,
+                              child: TextFormField(
+                                controller: nameController,
+                                cursorColor: Colors.black,
+                                decoration: InputDecoration(
+                                  hintText: 'Enter',
+                                  hintStyle: setTextStyle(
+                                    16,
+                                    FontWeight.w400,
+                                    Colors.black.withOpacity(0.3),
+                                  ),
+                                  contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 10),
+                                  enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(5),
+                                      borderSide: const BorderSide(
+                                          width: 0.5,
+                                          color: Color.fromRGBO(
+                                              166, 166, 166, 1))),
+                                  focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(5),
+                                      borderSide: const BorderSide(
+                                          width: 0.5,
+                                          color: Color.fromRGBO(
+                                              166, 166, 166, 1))),
                                 ),
-                                contentPadding:
-                                    const EdgeInsets.symmetric(horizontal: 10),
-                                enabledBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(5),
-                                    borderSide: const BorderSide(
-                                        width: 0.5,
-                                        color:
-                                            Color.fromRGBO(166, 166, 166, 1))),
-                                focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(5),
-                                    borderSide: const BorderSide(
-                                        width: 0.5,
-                                        color:
-                                            Color.fromRGBO(166, 166, 166, 1))),
                               ),
                             ),
-                          ),
-                          const SizedBox(height: 10),
-                          Align(
-                            alignment: AlignmentDirectional.centerEnd,
-                            child: GestureDetector(
-                              onTap: () {
-                                CharacteristicsModel()
-                                    .characteristics
-                                    .add(CharacteristicsItem.fromJson({
-                                      'characteristicsName':
-                                          nameController.text,
-                                      'inspectionId':
-                                          Constants.currentInspectionId,
-                                      'dependencyName': widget.dependencyName,
-                                      'areaName': widget.areaName,
-                                      'characteristicsDetails': []
-                                    }));
-                                setState(() {});
-                                debugPrint(
-                                    'characteristics ${jsonEncode(CharacteristicsModel().characteristics)}');
-                                popScreen(context);
-                              },
-                              child: Text(
-                                'Save',
-                                style: setTextStyle(
-                                    15, FontWeight.w700, AppColors.primary),
+                            const SizedBox(height: 10),
+                            Align(
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: GestureDetector(
+                                onTap: () {
+                                  CharacteristicsModel()
+                                      .characteristics
+                                      .add(CharacteristicsItem.fromJson({
+                                        'characteristicsName':
+                                            nameController.text,
+                                        'inspectionId':
+                                            Constants.currentInspectionId,
+                                        'dependencyName': widget.dependencyName,
+                                        'areaName': widget.areaName,
+                                        'characteristicsDetails': []
+                                      }));
+                                  setState(() {});
+                                  debugPrint(
+                                      'characteristics ${jsonEncode(CharacteristicsModel().characteristics)}');
+                                  popScreen(context);
+                                },
+                                child: Text(
+                                  'Save',
+                                  style: setTextStyle(
+                                      15, FontWeight.w700, AppColors.primary),
+                                ),
                               ),
-                            ),
-                          )
-                        ],
-                      ),
-                    )).whenComplete(() {
-              nameController.clear();
-            });
-          },
-          child: Text(
-            'Create New',
-            style: setTextStyle(15, FontWeight.w700, AppColors.primary),
-          ),
-        ),
+                            )
+                          ],
+                        ),
+                      )).whenComplete(() {
+                nameController.clear();
+              });
+            },
+            child: SizedBox()
+            // Text(
+            //   'Create New',
+            //   style: setTextStyle(15, FontWeight.w700, AppColors.primary),
+            // ),
+            ),
       ],
     );
   }
