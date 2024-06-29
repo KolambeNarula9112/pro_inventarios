@@ -21,6 +21,7 @@ import 'package:fabioo/services/auth_service.dart';
 import 'package:fabioo/services/storage_service.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
+import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -57,8 +58,17 @@ class _InProgressState extends State<InProgress> {
 
   @override
   void initState() {
+    DatabaseReference ref = FirebaseDatabase.instance.ref('sync_percentage');
+    ref.onValue.listen((DatabaseEvent event) {
+      final syncPercentageData = event.snapshot.value;
+      // Debug("syncPercentageData", syncPercentageData.runtimeType);
+      (syncPercentageData as Map<Object?, Object?>)
+          .forEach((k, v) => Debug("syncPercentageData", [k, v]));
+    });
     super.initState();
   }
+
+  Map<String, dynamic>? syncPercentage;
 
   syncInspection(Inspection progressItem) async {
     Constants.currentInspectionId = progressItem.sId ?? '';

@@ -158,7 +158,7 @@ void callbackDispatcher() {
           Debug("inspection_data_after", inspectionData);
           counter++;
           int percentage = (counter * 100 / total).floor();
-          ref.child(inspectionId).set({"sync_percentage": percentage});
+          ref.child("sync_percentage").set({inspectionId: percentage});
         }));
 
         Log.wcs(inspectionId, "file_download_successfully");
@@ -206,7 +206,7 @@ void callbackDispatcher() {
           syncObj.urlDataKeys.add({e.keys.first: response.url});
           Debug("file_upload_response", response.url);
           int percentage = (counter * 100 / total).floor();
-          ref.child(inspectionId).set({"sync_percentage": percentage});
+          ref.child("sync_percentage").set({inspectionId: percentage});
           counter++;
         }).toList());
 
@@ -261,7 +261,7 @@ void callbackDispatcher() {
       //return Future.value(false);
     }
     DatabaseReference ref = FirebaseDatabase.instance.ref();
-    ref.child(inspectionId).set({"sync_percentage": 0});
+    ref.child("sync_percentage").set({inspectionId: 0});
     return Future.value(true);
   });
 }
