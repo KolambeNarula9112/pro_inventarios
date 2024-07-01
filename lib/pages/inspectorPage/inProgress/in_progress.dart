@@ -228,7 +228,7 @@ class _InProgressState extends State<InProgress> {
 
         return RefreshIndicator(
           onRefresh: () async {
-            controller.getTemplates;
+            controller.fetchTemplate();
           },
           child: ListView.builder(
               shrinkWrap: true,
@@ -557,7 +557,7 @@ class _InProgressState extends State<InProgress> {
       }
       return RefreshIndicator(
         onRefresh: () async {
-          controller.getInspections();
+          controller.fetchInspections();
         },
         child: ListView.builder(
           shrinkWrap: true,
