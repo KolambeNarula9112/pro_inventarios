@@ -28,6 +28,7 @@ import 'package:intl/intl.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:uuid/uuid.dart';
 import 'package:workmanager/workmanager.dart';
 import 'package:http/http.dart' as http;
@@ -62,13 +63,16 @@ class _InProgressState extends State<InProgress> {
     ref.onValue.listen((DatabaseEvent event) {
       final syncPercentageData = event.snapshot.value;
       // Debug("syncPercentageData", syncPercentageData.runtimeType);
-      (syncPercentageData as Map<Object?, Object?>)
-          .forEach((k, v) => Debug("syncPercentageData", [k, v]));
+      (syncPercentageData as Map<Object?, Object?>).forEach((k, v) =>
+          syncPercentage[k.toString()] = double.tryParse(v.toString()));
+      setState(() {});
+      Debug("syncPercentage", syncPercentage);
     });
+
     super.initState();
   }
 
-  Map<String, dynamic>? syncPercentage;
+  Map<String, dynamic> syncPercentage = {};
 
   syncInspection(Inspection progressItem) async {
     Constants.currentInspectionId = progressItem.sId ?? '';
@@ -1096,15 +1100,25 @@ class _InProgressState extends State<InProgress> {
                                     // ),
 
                                     const SizedBox(width: 10),
-                                    syncButtonPress.contains(progressItem.sId)
-                                        ? const Center(
-                                            child: SizedBox(
-                                                height: 20,
-                                                width: 20,
-                                                child:
-                                                    CircularProgressIndicator(
-                                                        color:
-                                                            AppColors.primary)))
+                                    // syncButtonPress.contains(progressItem.sId)
+                                    syncPercentage[progressItem.sId] != null &&
+                                            syncPercentage[progressItem.sId] !=
+                                                0
+                                        ? Center(
+                                            child: CircularPercentIndicator(
+                                            radius: 12.0,
+                                            lineWidth: 2.0,
+                                            percent: syncPercentage[
+                                                    progressItem.sId] /
+                                                100,
+                                            center: Text(
+                                                syncPercentage[progressItem.sId]
+                                                    .floor()
+                                                    .toString(),
+                                                style: const TextStyle(
+                                                    fontSize: 10)),
+                                            progressColor: AppColors.primary,
+                                          ))
                                         : InkWell(
                                             onTap: () async {
                                               // Debug("checkoutinspectiondata",
