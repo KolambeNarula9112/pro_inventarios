@@ -109,7 +109,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                   callback: callback,
                 ),
               const SizedBox(height: 10),
-              widget.nonConfPhoto.isNotEmpty
+              widget.nonConfPhoto.isEmpty
                   ? SizedBox()
                   : Column(
                       children: [
