@@ -263,17 +263,7 @@ class _InspectorState extends State<Inspector> {
                   ),
                   child: InkWell(
                       onTap: () {
-                        try {
-                          DatabaseReference ref =
-                              FirebaseDatabase.instance.ref();
-                          ref.child('user').set({
-                            'key1': 'value1',
-                            'key2': 'value2',
-                          });
-                        } catch (error) {
-                          Debug("firebase_error", error);
-                        }
-                        //Get.dialog(chooseOptionDialog());
+                        Get.dialog(chooseOptionDialog());
                       },
                       child: Text(
                         "Create New",
