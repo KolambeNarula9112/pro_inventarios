@@ -17,6 +17,7 @@ import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
 
 import '../../../clean_architecture/core/utils/debugger.dart';
+import '../../../clean_architecture/features/dependency/edit_non_conformities.dart';
 import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
 
 const testData = {
@@ -459,6 +460,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
     tabController = TabController(length: 2, vsync: this);
     currentIndex = widget.currentIndex;
     initializeControllers();
+
     tabController.addListener(() {
       tabIndex = tabController.index;
       setState(() {});
@@ -758,262 +760,135 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                           Padding(
                                             padding: const EdgeInsets.only(
                                                 bottom: 10),
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                  color: const Color.fromRGBO(
-                                                      166, 166, 166, 0.1),
-                                                  border: Border.all(
-                                                      color:
-                                                          Colors.transparent)),
-                                              padding: const EdgeInsets.all(5),
-                                              child: Row(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  if (Constants
-                                                          .inspection.type ==
-                                                      "conference")
-                                                    Checkbox(
-                                                        visualDensity:
-                                                            const VisualDensity(
-                                                                horizontal: -4),
-                                                        value: item.resolved ??
-                                                            false,
-                                                        onChanged: (bool? val) {
-                                                          final index = Constants
-                                                              .inspection
-                                                              .dependencies![
-                                                                  currentIndex]
-                                                              .nonConformities!
-                                                              .indexOf(item);
+                                            child: InkWell(
+                                              onLongPress: () {
+                                                showDialog(
+                                                    context: context,
+                                                    builder: (context) {
+                                                      return EditNonConformities(
+                                                        nonConf: item,
+                                                        dependencyCurrentIndex:
+                                                            currentIndex,
+                                                      );
+                                                    }).whenComplete(() {
+                                                  setState(() {});
+                                                });
+                                              },
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                    color: const Color.fromRGBO(
+                                                        166, 166, 166, 0.1),
+                                                    border: Border.all(
+                                                        color: Colors
+                                                            .transparent)),
+                                                padding:
+                                                    const EdgeInsets.all(5),
+                                                child: Row(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    if (Constants
+                                                            .inspection.type ==
+                                                        "conference")
+                                                      Checkbox(
+                                                          visualDensity:
+                                                              const VisualDensity(
+                                                                  horizontal:
+                                                                      -4),
+                                                          value:
+                                                              item.resolved ??
+                                                                  false,
+                                                          onChanged:
+                                                              (bool? val) {
+                                                            final index = Constants
+                                                                .inspection
+                                                                .dependencies![
+                                                                    currentIndex]
+                                                                .nonConformities!
+                                                                .indexOf(item);
 
-                                                          // Constants.inspection
-                                                          //             .dependencies![currentIndex].nonConformities![
-                                                          //         index] =
-                                                          //     NonConformities(
-                                                          //         dependenciesConformitiesPhotos:
-                                                          //             item
-                                                          //                 .dependenciesConformitiesPhotos,
-                                                          //         description: item
-                                                          //             .description,
-                                                          //         type: item.type,
-                                                          //         cost: item.cost,
-                                                          //         resolved:
-                                                          //             item.resolved ==
-                                                          //                     null
-                                                          //                 ? true
-                                                          //                 : !item
-                                                          //                     .resolved!,
-                                                          //         checkout: item
-                                                          //             .checkout);
+                                                            // Constants.inspection
+                                                            //             .dependencies![currentIndex].nonConformities![
+                                                            //         index] =
+                                                            //     NonConformities(
+                                                            //         dependenciesConformitiesPhotos:
+                                                            //             item
+                                                            //                 .dependenciesConformitiesPhotos,
+                                                            //         description: item
+                                                            //             .description,
+                                                            //         type: item.type,
+                                                            //         cost: item.cost,
+                                                            //         resolved:
+                                                            //             item.resolved ==
+                                                            //                     null
+                                                            //                 ? true
+                                                            //                 : !item
+                                                            //                     .resolved!,
+                                                            //         checkout: item
+                                                            //             .checkout);
 
-                                                          Constants
-                                                              .inspection
-                                                              .dependencies![
-                                                                  currentIndex]
-                                                              .nonConformities![
-                                                                  index]
-                                                              .resolved = item
-                                                                      .resolved ==
-                                                                  null
-                                                              ? true
-                                                              : !item.resolved!;
+                                                            Constants
+                                                                .inspection
+                                                                .dependencies![
+                                                                    currentIndex]
+                                                                .nonConformities![
+                                                                    index]
+                                                                .resolved = item
+                                                                        .resolved ==
+                                                                    null
+                                                                ? true
+                                                                : !item
+                                                                    .resolved!;
 
-                                                          Constants.myLocalDB
-                                                              .put(
-                                                                  Constants
-                                                                      .currentInspectionId,
-                                                                  Constants
-                                                                      .inspection
-                                                                      .toJson())
-                                                              .then((value) =>
-                                                                  setState(
-                                                                      () {}))
-                                                              .onError((error,
-                                                                      stackTrace) =>
-                                                                  Debug(
-                                                                      "dependency_non_conformity_resolved_save_error",
-                                                                      error));
-                                                        }),
-                                                  if ((item.dependenciesConformitiesPhotos ??
-                                                          [])
-                                                      .isNotEmpty)
-                                                    Row(
-                                                      children: [
-                                                        SizedBox(
-                                                          width: 70,
-                                                          height: 70,
-                                                          child: item
-                                                                  .dependenciesConformitiesPhotos![
-                                                                      0]
-                                                                  .endsWith(
-                                                                      '.mp4')
-                                                              ? GestureDetector(
-                                                                  onTap: () {
-                                                                    Navigator
-                                                                        .push(
-                                                                      context,
-                                                                      MaterialPageRoute(
-                                                                        builder:
-                                                                            (context) =>
-                                                                                VideoPlayerWidget(
-                                                                          videoPath:
-                                                                              item.dependenciesConformitiesPhotos![0],
-                                                                        ),
-                                                                      ),
-                                                                    );
-                                                                  },
-                                                                  child: Stack(
-                                                                    children: [
-                                                                      VideoPlayerWidget(
-                                                                        videoPath:
-                                                                            item.dependenciesConformitiesPhotos![0],
-                                                                        aspectRatio:
-                                                                            1.0,
-                                                                      ),
-                                                                      const Center(
-                                                                        child:
-                                                                            Icon(
-                                                                          Icons
-                                                                              .play_arrow,
-                                                                          size:
-                                                                              50,
-                                                                          color:
-                                                                              Colors.white,
-                                                                        ),
-                                                                      ),
-                                                                    ],
-                                                                  ),
-                                                                )
-                                                              : GestureDetector(
-                                                                  onTap: () {
-                                                                    Navigator
-                                                                        .push(
-                                                                      context,
-                                                                      MaterialPageRoute(
-                                                                        builder:
-                                                                            (context) =>
-                                                                                ImagePreview(
-                                                                          imagePath:
-                                                                              item.dependenciesConformitiesPhotos![0],
-                                                                        ),
-                                                                      ),
-                                                                    );
-                                                                  },
-                                                                  child: Image
-                                                                      .file(
-                                                                    File(item
-                                                                        .dependenciesConformitiesPhotos![0]),
-                                                                    fit: BoxFit
-                                                                        .cover,
-                                                                  ),
-                                                                ),
-                                                        ),
-                                                        const SizedBox(
-                                                            width: 5),
-                                                      ],
-                                                    ),
-                                                  if ((item.dependenciesConformitiesPhotos ??
-                                                              [])
-                                                          .length ==
-                                                      2)
-                                                    SizedBox(
-                                                      width: 70,
-                                                      height: 70,
-                                                      child: item
-                                                              .dependenciesConformitiesPhotos![
-                                                                  1]
-                                                              .endsWith('.mp4')
-                                                          ? GestureDetector(
-                                                              onTap: () {
-                                                                Navigator.push(
-                                                                  context,
-                                                                  MaterialPageRoute(
-                                                                    builder:
-                                                                        (context) =>
-                                                                            VideoPlayerWidget(
-                                                                      videoPath:
-                                                                          item.dependenciesConformitiesPhotos![
-                                                                              1],
-                                                                    ),
-                                                                  ),
-                                                                );
-                                                              },
-                                                              child: Stack(
-                                                                children: [
-                                                                  VideoPlayerWidget(
-                                                                    videoPath:
-                                                                        item.dependenciesConformitiesPhotos![
-                                                                            1],
-                                                                    aspectRatio:
-                                                                        1.0,
-                                                                  ),
-                                                                  const Center(
-                                                                    child: Icon(
-                                                                      Icons
-                                                                          .play_arrow,
-                                                                      size: 50,
-                                                                      color: Colors
-                                                                          .white,
-                                                                    ),
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                            )
-                                                          : GestureDetector(
-                                                              onTap: () {
-                                                                Navigator.push(
-                                                                  context,
-                                                                  MaterialPageRoute(
-                                                                    builder:
-                                                                        (context) =>
-                                                                            ImagePreview(
-                                                                      imagePath:
-                                                                          item.dependenciesConformitiesPhotos![
-                                                                              1],
-                                                                    ),
-                                                                  ),
-                                                                );
-                                                              },
-                                                              child: Image.file(
-                                                                File(item
-                                                                    .dependenciesConformitiesPhotos![1]),
-                                                                fit: BoxFit
-                                                                    .cover,
-                                                              ),
-                                                            ),
-                                                    )
-                                                  else if ((item.dependenciesConformitiesPhotos ??
-                                                              [])
-                                                          .length >
-                                                      2)
-                                                    GestureDetector(
-                                                      onTap: () {
-                                                        nextScreen(
-                                                            context,
-                                                            ViewGallery(
-                                                                galleryPaths: item
-                                                                    .dependenciesConformitiesPhotos!));
-                                                      },
-                                                      child: Stack(
-                                                        alignment:
-                                                            Alignment.center,
+                                                            Constants.myLocalDB
+                                                                .put(
+                                                                    Constants
+                                                                        .currentInspectionId,
+                                                                    Constants
+                                                                        .inspection
+                                                                        .toJson())
+                                                                .then((value) =>
+                                                                    setState(
+                                                                        () {}))
+                                                                .onError((error,
+                                                                        stackTrace) =>
+                                                                    Debug(
+                                                                        "dependency_non_conformity_resolved_save_error",
+                                                                        error));
+                                                          }),
+                                                    if ((item.dependenciesConformitiesPhotos ??
+                                                            [])
+                                                        .isNotEmpty)
+                                                      Row(
                                                         children: [
                                                           SizedBox(
                                                             width: 70,
                                                             height: 70,
-                                                            child: Opacity(
-                                                              opacity: 0.3,
-                                                              child: item
-                                                                      .dependenciesConformitiesPhotos![
-                                                                          1]
-                                                                      .endsWith(
-                                                                          '.mp4')
-                                                                  ? Stack(
+                                                            child: item
+                                                                    .dependenciesConformitiesPhotos![
+                                                                        0]
+                                                                    .endsWith(
+                                                                        '.mp4')
+                                                                ? GestureDetector(
+                                                                    onTap: () {
+                                                                      Navigator
+                                                                          .push(
+                                                                        context,
+                                                                        MaterialPageRoute(
+                                                                          builder: (context) =>
+                                                                              VideoPlayerWidget(
+                                                                            videoPath:
+                                                                                item.dependenciesConformitiesPhotos![0],
+                                                                          ),
+                                                                        ),
+                                                                      );
+                                                                    },
+                                                                    child:
+                                                                        Stack(
                                                                       children: [
                                                                         VideoPlayerWidget(
                                                                           videoPath:
-                                                                              item.dependenciesConformitiesPhotos![1],
+                                                                              item.dependenciesConformitiesPhotos![0],
                                                                           aspectRatio:
                                                                               1.0,
                                                                         ),
@@ -1028,42 +903,194 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                                                           ),
                                                                         ),
                                                                       ],
-                                                                    )
-                                                                  : Image.file(
+                                                                    ),
+                                                                  )
+                                                                : GestureDetector(
+                                                                    onTap: () {
+                                                                      Navigator
+                                                                          .push(
+                                                                        context,
+                                                                        MaterialPageRoute(
+                                                                          builder: (context) =>
+                                                                              ImagePreview(
+                                                                            imagePath:
+                                                                                item.dependenciesConformitiesPhotos![0],
+                                                                          ),
+                                                                        ),
+                                                                      );
+                                                                    },
+                                                                    child: Image
+                                                                        .file(
                                                                       File(item
-                                                                          .dependenciesConformitiesPhotos![1]),
+                                                                          .dependenciesConformitiesPhotos![0]),
                                                                       fit: BoxFit
                                                                           .cover,
                                                                     ),
-                                                            ),
+                                                                  ),
                                                           ),
-                                                          Text(
-                                                            '+ ${(item.dependenciesConformitiesPhotos ?? []).length - 1}',
-                                                            style: setTextStyle(
-                                                                22,
-                                                                FontWeight
-                                                                    .w700),
-                                                          )
+                                                          const SizedBox(
+                                                              width: 5),
                                                         ],
                                                       ),
-                                                    ),
-                                                  Flexible(
-                                                    child: Padding(
-                                                      padding: const EdgeInsets
-                                                          .symmetric(
-                                                          horizontal: 5),
-                                                      child: Text(
-                                                        item.description ?? '',
-                                                        style: setTextStyle(
-                                                            screenWidth * 0.018,
-                                                            FontWeight.w400),
-                                                        maxLines: 4,
-                                                        overflow: TextOverflow
-                                                            .ellipsis,
+                                                    if ((item.dependenciesConformitiesPhotos ??
+                                                                [])
+                                                            .length ==
+                                                        2)
+                                                      SizedBox(
+                                                        width: 70,
+                                                        height: 70,
+                                                        child: item
+                                                                .dependenciesConformitiesPhotos![
+                                                                    1]
+                                                                .endsWith(
+                                                                    '.mp4')
+                                                            ? GestureDetector(
+                                                                onTap: () {
+                                                                  Navigator
+                                                                      .push(
+                                                                    context,
+                                                                    MaterialPageRoute(
+                                                                      builder:
+                                                                          (context) =>
+                                                                              VideoPlayerWidget(
+                                                                        videoPath:
+                                                                            item.dependenciesConformitiesPhotos![1],
+                                                                      ),
+                                                                    ),
+                                                                  );
+                                                                },
+                                                                child: Stack(
+                                                                  children: [
+                                                                    VideoPlayerWidget(
+                                                                      videoPath:
+                                                                          item.dependenciesConformitiesPhotos![
+                                                                              1],
+                                                                      aspectRatio:
+                                                                          1.0,
+                                                                    ),
+                                                                    const Center(
+                                                                      child:
+                                                                          Icon(
+                                                                        Icons
+                                                                            .play_arrow,
+                                                                        size:
+                                                                            50,
+                                                                        color: Colors
+                                                                            .white,
+                                                                      ),
+                                                                    ),
+                                                                  ],
+                                                                ),
+                                                              )
+                                                            : GestureDetector(
+                                                                onTap: () {
+                                                                  Navigator
+                                                                      .push(
+                                                                    context,
+                                                                    MaterialPageRoute(
+                                                                      builder:
+                                                                          (context) =>
+                                                                              ImagePreview(
+                                                                        imagePath:
+                                                                            item.dependenciesConformitiesPhotos![1],
+                                                                      ),
+                                                                    ),
+                                                                  );
+                                                                },
+                                                                child:
+                                                                    Image.file(
+                                                                  File(item
+                                                                      .dependenciesConformitiesPhotos![1]),
+                                                                  fit: BoxFit
+                                                                      .cover,
+                                                                ),
+                                                              ),
+                                                      )
+                                                    else if ((item.dependenciesConformitiesPhotos ??
+                                                                [])
+                                                            .length >
+                                                        2)
+                                                      GestureDetector(
+                                                        onTap: () {
+                                                          nextScreen(
+                                                              context,
+                                                              ViewGallery(
+                                                                  galleryPaths:
+                                                                      item.dependenciesConformitiesPhotos!));
+                                                        },
+                                                        child: Stack(
+                                                          alignment:
+                                                              Alignment.center,
+                                                          children: [
+                                                            SizedBox(
+                                                              width: 70,
+                                                              height: 70,
+                                                              child: Opacity(
+                                                                opacity: 0.3,
+                                                                child: item
+                                                                        .dependenciesConformitiesPhotos![
+                                                                            1]
+                                                                        .endsWith(
+                                                                            '.mp4')
+                                                                    ? Stack(
+                                                                        children: [
+                                                                          VideoPlayerWidget(
+                                                                            videoPath:
+                                                                                item.dependenciesConformitiesPhotos![1],
+                                                                            aspectRatio:
+                                                                                1.0,
+                                                                          ),
+                                                                          const Center(
+                                                                            child:
+                                                                                Icon(
+                                                                              Icons.play_arrow,
+                                                                              size: 50,
+                                                                              color: Colors.white,
+                                                                            ),
+                                                                          ),
+                                                                        ],
+                                                                      )
+                                                                    : Image
+                                                                        .file(
+                                                                        File(item
+                                                                            .dependenciesConformitiesPhotos![1]),
+                                                                        fit: BoxFit
+                                                                            .cover,
+                                                                      ),
+                                                              ),
+                                                            ),
+                                                            Text(
+                                                              '+ ${(item.dependenciesConformitiesPhotos ?? []).length - 1}',
+                                                              style:
+                                                                  setTextStyle(
+                                                                      22,
+                                                                      FontWeight
+                                                                          .w700),
+                                                            )
+                                                          ],
+                                                        ),
                                                       ),
-                                                    ),
-                                                  )
-                                                ],
+                                                    Flexible(
+                                                      child: Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .symmetric(
+                                                                horizontal: 5),
+                                                        child: Text(
+                                                          item.description ??
+                                                              '',
+                                                          style: setTextStyle(
+                                                              screenWidth *
+                                                                  0.018,
+                                                              FontWeight.w400),
+                                                          maxLines: 4,
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                        ),
+                                                      ),
+                                                    )
+                                                  ],
+                                                ),
                                               ),
                                             ),
                                           ),

@@ -1,3 +1,5 @@
+import 'package:uuid/uuid.dart';
+
 class Dependencies {
   String? name;
   int? priorityOrder;
@@ -63,6 +65,7 @@ class NonConformities {
   int? cost;
   bool? resolved;
   bool? checkout;
+  String? id;
 
   NonConformities(
       {this.dependenciesConformitiesPhotos,
@@ -70,7 +73,8 @@ class NonConformities {
       this.type,
       this.cost,
       this.resolved,
-      this.checkout});
+      this.checkout})
+      : id = const Uuid().v1();
 
   NonConformities.fromJson(Map<dynamic, dynamic> json) {
     if (json['dependencies_conformities_photos'] != null) {
@@ -82,6 +86,7 @@ class NonConformities {
     cost = json['cost'];
     resolved = json['Resolved'] ?? json['resolved'];
     checkout = json['checkout'];
+    id = const Uuid().v1();
   }
 
   Map<String, dynamic> toJson() {

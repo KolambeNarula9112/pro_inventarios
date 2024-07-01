@@ -1,0 +1,391 @@
+import 'dart:io';
+import 'package:fabioo/clean_architecture/core/base_components/select_control.dart';
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/component/camera/camera.dart';
+import 'package:fabioo/component/camera/imagepreview.dart';
+import 'package:fabioo/component/camera/videoplayback.dart';
+import 'package:fabioo/model/inspectionModel/dependencies.dart';
+import 'package:fabioo/theme/color.dart';
+import 'package:fabioo/theme/theme.dart';
+import 'package:fabioo/utility/constants.dart';
+import 'package:fabioo/widgets/screen_navigation.dart';
+import 'package:fabioo/widgets/text_style.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+
+class EditNonConformities extends StatefulWidget {
+  final NonConformities nonConf;
+  final int dependencyCurrentIndex, areaCurrentIndex;
+  final String nonConfPhoto;
+  final bool isCheckin;
+
+  const EditNonConformities(
+      {super.key,
+      required this.nonConf,
+      this.dependencyCurrentIndex = -1,
+      this.areaCurrentIndex = -1,
+      this.nonConfPhoto = "",
+      this.isCheckin = false});
+
+  @override
+  State<EditNonConformities> createState() => _EditNonConformitiesState();
+}
+
+class _EditNonConformitiesState extends State<EditNonConformities> {
+  List<String> capturedFilesForLocalDB = [];
+  NonConformities? nonConformities = NonConformities();
+  final TextEditingController descriptionController = TextEditingController();
+  final TextEditingController costController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    descriptionController.text = widget.nonConf.description ?? '';
+
+    costController.text =
+        widget.nonConf.cost == null ? '' : widget.nonConf.cost.toString();
+    if (widget.nonConfPhoto.isNotEmpty) {
+      nonConformities?.type = 'Owner Responsible';
+      capturedFilesForLocalDB = [widget.nonConfPhoto];
+    }
+  }
+
+  callback(capturedFiles) {
+    Debug("captured_files", capturedFiles);
+    setState(() {
+      capturedFilesForLocalDB = capturedFiles;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      surfaceTintColor: Colors.white,
+      scrollable: true,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      content: SizedBox(
+        width: 480,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Description',
+                style: TextConstants.headingTextStyle1.copyWith(
+                  fontSize: 16,
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextFormField(
+                controller: descriptionController,
+                cursorColor: Colors.black,
+                minLines: 1,
+                maxLines: 4,
+                onChanged: (val) {
+                  nonConformities?.description = val;
+                },
+                decoration: InputDecoration(
+                  hintText: 'Write Description',
+                  hintStyle: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w400,
+                    color: Colors.black.withOpacity(0.3),
+                  ),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(5),
+                      borderSide: const BorderSide(
+                          width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))),
+                  focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(5),
+                      borderSide: const BorderSide(
+                          width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))),
+                ),
+              ),
+              const SizedBox(height: 10),
+              if (widget.nonConfPhoto.isNotEmpty)
+                Image.file(
+                  File(widget.nonConfPhoto),
+                  width: 100,
+                  height: 100,
+                )
+              else
+                CameraModule2(
+                  callback: callback,
+                ),
+              const SizedBox(height: 10),
+              widget.nonConfPhoto.isEmpty
+                  ? SizedBox()
+                  : Column(
+                      children: [
+                        SelectControl(getIndex: (index) {
+                          switch (index) {
+                            case 0:
+                              nonConformities?.type = 'Owner Responsible';
+                              break;
+                            case 1:
+                              nonConformities?.type = 'Renter Responsible';
+                              break;
+                            case 2:
+                              nonConformities?.type = 'Same Condition';
+                              break;
+                          }
+                        }),
+                        const SizedBox(height: 10),
+                      ],
+                    ),
+              TextFormField(
+                keyboardType: TextInputType.number,
+                controller: costController,
+                cursorColor: Colors.black,
+                minLines: 1,
+                maxLines: 4,
+                onChanged: (val) {
+                  nonConformities?.cost = int.tryParse(val) ?? 0;
+                },
+                decoration: InputDecoration(
+                  hintText: 'Cost',
+                  hintStyle: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w400,
+                    color: Colors.black.withOpacity(0.3),
+                  ),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(5),
+                      borderSide: const BorderSide(
+                          width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))),
+                  focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(5),
+                      borderSide: const BorderSide(
+                          width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      contentPadding: const EdgeInsets.only(top: 15, left: 15, right: 15),
+      actionsPadding: const EdgeInsets.only(bottom: 20, right: 20, top: 5),
+      actions: [
+        GestureDetector(
+          onTap: () {
+            popScreen(context);
+          },
+          child: Text(
+            'Cancel',
+            style: setTextStyle(15, FontWeight.w400),
+          ),
+        ),
+        const SizedBox(width: 10),
+        GestureDetector(
+          onTap: () {
+            if (capturedFilesForLocalDB.isNotEmpty) {
+              nonConformities?.dependenciesConformitiesPhotos ??= [];
+              nonConformities?.dependenciesConformitiesPhotos =
+                  capturedFilesForLocalDB;
+            }
+            nonConformities?.resolved = false;
+            nonConformities?.checkout =
+                widget.nonConfPhoto.isNotEmpty ? true : false;
+            if (widget.areaCurrentIndex == -1) {
+              if (nonConformities?.description != null ||
+                  nonConformities?.dependenciesConformitiesPhotos != null) {
+                Constants
+                    .inspection
+                    .dependencies?[widget.dependencyCurrentIndex]
+                    .nonConformities ??= [];
+                if (widget.nonConf.id != null) {
+                  Constants
+                              .inspection
+                              .dependencies?[widget.dependencyCurrentIndex]
+                              .nonConformities![
+                          Constants
+                              .inspection
+                              .dependencies![widget.dependencyCurrentIndex]
+                              .nonConformities!
+                              .indexWhere((nc) => nc.id == widget.nonConf.id)] =
+                      nonConformities!;
+                }
+
+                Constants
+                    .inspection
+                    .dependencies?[widget.dependencyCurrentIndex]
+                    .nonConformities!
+                    .add(nonConformities!);
+                Constants.myLocalDB.put(Constants.currentInspectionId,
+                    Constants.inspection.toJson());
+              }
+            } else {
+              if (nonConformities?.description != null ||
+                  nonConformities?.dependenciesConformitiesPhotos != null) {
+                Constants
+                    .inspection
+                    .dependencies?[widget.dependencyCurrentIndex]
+                    .areas?[widget.areaCurrentIndex]
+                    .nonConformities ??= [];
+                // Constants
+                //     .inspection
+                //     .dependencies?[widget.dependencyCurrentIndex]
+                //     .areas?[widget.areaCurrentIndex]
+                //     .nonConformities!
+                //     .add(nonConformities!);
+                Constants
+                            .inspection
+                            .dependencies![widget.dependencyCurrentIndex]
+                            .areas![widget.areaCurrentIndex]
+                            .nonConformities![
+                        Constants
+                            .inspection
+                            .dependencies![widget.dependencyCurrentIndex]
+                            .areas![widget.areaCurrentIndex]
+                            .nonConformities!
+                            .indexWhere((nc) => nc.id == widget.nonConf.id)] =
+                    nonConformities!;
+              }
+
+              Constants.myLocalDB.put(
+                  Constants.currentInspectionId, Constants.inspection.toJson());
+              Debug("non_conformity_after_save",
+                  [Constants.myLocalDB.get(Constants.currentInspectionId)]);
+            }
+            popScreen(context);
+          },
+          child: Text(
+            'Submit',
+            style: setTextStyle(15, FontWeight.w700, AppColors.primary),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class CameraModule2 extends StatefulWidget {
+  final Function callback;
+  const CameraModule2({super.key, required this.callback});
+
+  @override
+  State<CameraModule2> createState() => _CameraModule2State();
+}
+
+class _CameraModule2State extends State<CameraModule2> {
+  List<XFile?> capturedFiles = [];
+  List<String> capturedFilesForLocalDB = [];
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          "Photos",
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: Colors.black,
+          ),
+        ),
+        Wrap(
+          spacing: 10,
+          runSpacing: 15,
+          children: [
+            GestureDetector(
+              onTap: () async {
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => CameraPage(
+                      onCapture: (XFile? capturedImage, XFile? capturedVideo) {
+                        setState(() {
+                          // Add the captured image file
+                          if (capturedImage != null) {
+                            capturedFiles.add(capturedImage);
+                            capturedFilesForLocalDB.add(capturedImage.path);
+                          }
+                          // Add the captured video file
+                          if (capturedVideo != null) {
+                            capturedFiles.add(capturedVideo);
+                            capturedFilesForLocalDB.add(capturedVideo.path);
+                          }
+                          widget.callback(capturedFilesForLocalDB);
+                        });
+                      },
+                    ),
+                  ),
+                );
+              },
+              child: Container(
+                height: 85,
+                width: 112,
+                decoration: BoxDecoration(
+                  color: AppColors.imagebox,
+                  borderRadius: BorderRadius.circular(3),
+                ),
+                child: Image.asset(
+                  "assets/camera.png",
+                ),
+              ),
+            ),
+            for (var file in capturedFiles)
+              file!.path.endsWith('.mp4')
+                  ? SizedBox(
+                      height: 85,
+                      width: 112,
+                      child: GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => VideoPlayerWidget(
+                                videoPath: file.path,
+                              ),
+                            ),
+                          );
+                        },
+                        child: Stack(
+                          children: [
+                            VideoPlayerWidget(
+                              videoPath: file.path,
+                              aspectRatio: 112 / 85,
+                            ),
+                            const Center(
+                              child: Icon(
+                                Icons.play_arrow,
+                                size: 50,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  : SizedBox(
+                      height: 85,
+                      width: 112,
+                      child: GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ImagePreview(
+                                imagePath: file.path,
+                              ),
+                            ),
+                          );
+                        },
+                        child: Image.file(
+                          File(file.path),
+                        ),
+                      ),
+                    )
+          ],
+        ),
+      ],
+    );
+  }
+}

@@ -184,6 +184,17 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
             nonConformities?.resolved = false;
             nonConformities?.checkout =
                 widget.nonConfPhoto.isNotEmpty ? true : false;
+            if (costController.text.isNotEmpty) {
+              final int? costInt = int.tryParse(costController.text);
+              final double? costDouble = double.tryParse(costController.text);
+              if (costInt != null) {
+                nonConformities?.cost = costInt;
+              } else {
+                if (costDouble != null) {
+                  nonConformities?.cost = costDouble.floor();
+                }
+              }
+            }
             if (widget.areaCurrentIndex == -1) {
               if (nonConformities?.description != null ||
                   nonConformities?.dependenciesConformitiesPhotos != null) {
