@@ -1,23 +1,17 @@
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/features/template/data/model/template_model.dart';
 import 'package:fabioo/clean_architecture/features/template/presentation/views/add_new.dart';
-import 'package:fabioo/clean_architecture/features/template/presentation/views/dependencies_details.dart';
-import 'package:fabioo/clean_architecture/features/template/utility/template_dialog.dart';
 import 'package:fabioo/clean_architecture/presentation/appbar.dart';
-import 'package:fabioo/component/popupmenu/popup_dependency.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
-import 'package:fabioo/model/inspectionModel/inspections_model.dart';
-import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
-import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
 import 'package:get/get.dart';
-
+import '../../utility/edit_dialog.dart';
 import 'add_template_characteristics.dart';
 
 class Dependencies extends StatefulWidget {
@@ -117,7 +111,7 @@ class _DependenciesState extends State<Dependencies> {
                           onLongPress: () {
                             showDialog(
                                 context: context,
-                                builder: (context) => TemplateDialog(
+                                builder: (context) => EditDialog(
                                     type: 'dependency',
                                     value: Constants
                                             .template.dependencies?[i].name ??
@@ -255,7 +249,7 @@ class _DependenciesState extends State<Dependencies> {
                           onLongPress: () {
                             showDialog(
                                 context: context,
-                                builder: (context) => TemplateDialog(
+                                builder: (context) => EditDialog(
                                     type: 'area',
                                     value: Constants.template.dependencies?[i]
                                             .areas?[areaCurrentIndex].name ??

@@ -12,6 +12,8 @@ import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/widgets/appbar.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
 
+import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
+
 class Dependencies extends StatefulWidget {
   final Inspection inspection;
   const Dependencies({super.key, required this.inspection});
@@ -21,14 +23,13 @@ class Dependencies extends StatefulWidget {
 }
 
 class _DependenciesState extends State<Dependencies> {
-
-
   InspectorController inspectorController = InspectorController();
 
   @override
   void initState() {
     super.initState();
-    inspectorController.dependencyDescriptionController.text = Constants.inspection.dependencyDescription ?? '';
+    inspectorController.dependencyDescriptionController.text =
+        Constants.inspection.dependencyDescription ?? '';
   }
 
   callbackFunction() {
@@ -42,7 +43,8 @@ class _DependenciesState extends State<Dependencies> {
 
     return Scaffold(
       appBar: MyAppBar(
-        title: "", inspection: widget.inspection,
+        title: "",
+        inspection: widget.inspection,
       ),
       drawer: MyDrawer(),
       body: SafeArea(
@@ -70,12 +72,14 @@ class _DependenciesState extends State<Dependencies> {
                             left: 0.09 * screenWidth,
                           ),
                           child: SizedBox(
-                            width: MediaQuery.of(context).size.shortestSide < 600
-                                ? 0.6 * screenWidth
-                                : 0.05 * screenWidth,
-                            height: MediaQuery.of(context).size.shortestSide < 600
-                                ? 0.075 * screenHeight
-                                : 0.05 * screenHeight,
+                            width:
+                                MediaQuery.of(context).size.shortestSide < 600
+                                    ? 0.6 * screenWidth
+                                    : 0.05 * screenWidth,
+                            height:
+                                MediaQuery.of(context).size.shortestSide < 600
+                                    ? 0.075 * screenHeight
+                                    : 0.05 * screenHeight,
                             // color: Colors.green,
                             child: Text(
                               "Description",
@@ -107,22 +111,28 @@ class _DependenciesState extends State<Dependencies> {
                             child: TextField(
                               maxLines: 4,
                               minLines: 3,
-                              controller: inspectorController.dependencyDescriptionController,
+                              controller: inspectorController
+                                  .dependencyDescriptionController,
                               decoration: InputDecoration(
-                                hintText: 'Write Description',
-                                hintStyle: TextConstants.subheadingTextStyle1
-                                    .copyWith(
-                                  fontSize: 0.012 * screenWidth,
-                                  color: AppColors.text.withOpacity(0.3),
-                                ),
-                                border: InputBorder.none,
-                                contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5)
-                              ),
+                                  hintText: 'Write Description',
+                                  hintStyle: TextConstants.subheadingTextStyle1
+                                      .copyWith(
+                                    fontSize: 0.012 * screenWidth,
+                                    color: AppColors.text.withOpacity(0.3),
+                                  ),
+                                  border: InputBorder.none,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 10, vertical: 5)),
                               onChanged: (val) {
-                                Constants.inspection.dependencyDescription = val;
-                                debugPrint('inspection: ${Constants.inspection.dependencyDescription}');
-                                Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                debugPrint('inspection 12: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                Constants.inspection.dependencyDescription =
+                                    val;
+                                debugPrint(
+                                    'inspection: ${Constants.inspection.dependencyDescription}');
+                                Constants.myLocalDB.put(
+                                    Constants.currentInspectionId,
+                                    (Constants.inspection.toJson()));
+                                debugPrint(
+                                    'inspection 12: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
                                 // Constants.myLocalDB.put('dependencydescription', val);
                                 // inspectorController.dependencyDescriptionController.text = Constants.myLocalDB.get('dependencydescription');
                               },
@@ -135,9 +145,10 @@ class _DependenciesState extends State<Dependencies> {
                             top: 0.005 * screenHeight,
                           ),
                           child: SizedBox(
-                            width: MediaQuery.of(context).size.shortestSide < 600
-                                ? 0.625 * screenWidth
-                                : 0.05 * screenWidth,
+                            width:
+                                MediaQuery.of(context).size.shortestSide < 600
+                                    ? 0.625 * screenWidth
+                                    : 0.05 * screenWidth,
                             child: CameraModule(tabName: 'Dependencies'),
                           ),
                         ),
@@ -163,7 +174,8 @@ class _DependenciesState extends State<Dependencies> {
                                   PopupMenuWidget.showPopupMenu(context);
                                 },
                                 child: ListTile(
-                                  contentPadding: EdgeInsetsDirectional.symmetric(
+                                  contentPadding:
+                                      EdgeInsetsDirectional.symmetric(
                                     horizontal: 0.02 * screenWidth,
                                     vertical: -0.2 * screenHeight,
                                   ),
@@ -173,8 +185,8 @@ class _DependenciesState extends State<Dependencies> {
                                   ),
                                   title: Text(
                                     'Dependencies',
-                                    style:
-                                        TextConstants.headingTextStyle3.copyWith(
+                                    style: TextConstants.headingTextStyle3
+                                        .copyWith(
                                       fontSize: 0.018 * screenWidth,
                                       color: AppColors.white,
                                     ),
@@ -190,15 +202,56 @@ class _DependenciesState extends State<Dependencies> {
                                 color: AppColors.white,
                                 height: 0,
                               ),
-                              for(int i=0 ;i< (Constants.inspection.dependencies ?? []).length ; i++)
+                              for (int i = 0;
+                                  i <
+                                      (Constants.inspection.dependencies ?? [])
+                                          .length;
+                                  i++)
                                 Column(
                                   children: [
                                     GestureDetector(
+                                      onLongPress: () {
+                                        showDialog(
+                                            context: context,
+                                            builder: (context) => EditDialog(
+                                                type: 'dependency',
+                                                value: Constants
+                                                        .inspection
+                                                        .dependencies?[i]
+                                                        .name ??
+                                                    '',
+                                                onSave: (String updatedValue) {
+                                                  setState(() {
+                                                    Constants
+                                                        .inspection
+                                                        .dependencies![Constants
+                                                            .inspection
+                                                            .dependencies!
+                                                            .indexWhere((element) =>
+                                                                element.name ==
+                                                                Constants
+                                                                    .inspection
+                                                                    .dependencies?[
+                                                                        i]
+                                                                    .name)]
+                                                        .name = updatedValue;
+
+                                                    Constants.myLocalDB.put(
+                                                        Constants
+                                                            .currentInspectionId,
+                                                        Constants.inspection
+                                                            .toJson());
+                                                  });
+
+                                                  popScreen(context);
+                                                }));
+                                      },
                                       onTap: () {
                                         // debugPrint('!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
-                                        nextScreen(context, DependenciesDetails(
-                                            currentIndex: i
-                                        ));
+                                        nextScreen(
+                                            context,
+                                            DependenciesDetails(
+                                                currentIndex: i));
                                       },
                                       child: ListTile(
                                         visualDensity: const VisualDensity(
@@ -206,11 +259,15 @@ class _DependenciesState extends State<Dependencies> {
                                           vertical: -4,
                                         ),
                                         title: Text(
-                                          Constants.inspection.dependencies?[i].name ?? '',
-                                          style: TextConstants.subheadingTextStyle1
+                                          Constants.inspection.dependencies?[i]
+                                                  .name ??
+                                              '',
+                                          style: TextConstants
+                                              .subheadingTextStyle1
                                               .copyWith(
-                                              color: AppColors.white,
-                                              fontSize: 0.015 * screenWidth),
+                                                  color: AppColors.white,
+                                                  fontSize:
+                                                      0.015 * screenWidth),
                                         ),
                                         trailing: Icon(
                                           Icons.arrow_forward_ios,
@@ -219,8 +276,10 @@ class _DependenciesState extends State<Dependencies> {
                                         ),
                                       ),
                                     ),
-
-                                    if(i+1 !=  (Constants.inspection.dependencies ?? []).length)
+                                    if (i + 1 !=
+                                        (Constants.inspection.dependencies ??
+                                                [])
+                                            .length)
                                       const Divider(
                                         color: AppColors.white,
                                         height: 0,
@@ -244,11 +303,12 @@ class _DependenciesState extends State<Dependencies> {
         width: 0.045 * screenWidth,
         child: FloatingActionButton(
           onPressed: () {
-
-            nextScreen(context, AddNew(
-                title: 'Dependencies',
-                callback: callbackFunction,
-            ));
+            nextScreen(
+                context,
+                AddNew(
+                  title: 'Dependencies',
+                  callback: callbackFunction,
+                ));
           },
           backgroundColor: AppColors.primary,
           shape: RoundedRectangleBorder(

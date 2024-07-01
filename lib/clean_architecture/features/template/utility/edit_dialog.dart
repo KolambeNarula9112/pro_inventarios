@@ -1,25 +1,22 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
-import '../../../../model/inspectionModel/dependencies.dart';
 import '../../../../theme/color.dart';
 import '../../../../widgets/text_style.dart';
 
-class TemplateDialog extends StatefulWidget {
+class EditDialog extends StatefulWidget {
   final String type;
   final String value;
   final Function onSave;
-  const TemplateDialog(
+  const EditDialog(
       {super.key,
       required this.type,
       required this.value,
       required this.onSave});
 
   @override
-  State<TemplateDialog> createState() => _TemplateDialog();
+  State<EditDialog> createState() => _EditDialog();
 }
 
-class _TemplateDialog extends State<TemplateDialog> {
+class _EditDialog extends State<EditDialog> {
   TextEditingController nameController = TextEditingController();
   @override
   void initState() {

@@ -17,6 +17,7 @@ import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
 
 import '../../../clean_architecture/core/utils/debugger.dart';
+import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
 
 const testData = {
   "surveyor": {
@@ -1157,6 +1158,47 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                     Column(
                       children: [
                         GestureDetector(
+                          onLongPress: () {
+                            showDialog(
+                                context: context,
+                                builder: (context) => EditDialog(
+                                    type: 'area',
+                                    value: Constants
+                                            .inspection
+                                            .dependencies?[currentIndex]
+                                            .areas?[i]
+                                            .name ??
+                                        '',
+                                    onSave: (String updatedValue) {
+                                      setState(() {
+                                        Characteristics newCharacteristic =
+                                            Characteristics.fromJson(
+                                                {'name': updatedValue});
+                                        Constants
+                                            .inspection
+                                            .dependencies?[currentIndex]
+                                            .areas?[Constants
+                                                .inspection
+                                                .dependencies![currentIndex]
+                                                .areas!
+                                                .indexWhere((element) =>
+                                                    element.name ==
+                                                    Constants
+                                                        .inspection
+                                                        .dependencies?[
+                                                            currentIndex]
+                                                        .areas?[i]
+                                                        .name)]
+                                            .name = updatedValue;
+
+                                        Constants.myLocalDB.put(
+                                            Constants.currentInspectionId,
+                                            Constants.inspection.toJson());
+                                      });
+
+                                      popScreen(context);
+                                    }));
+                          },
                           onTap: () {
                             nextScreen(
                                 context,
