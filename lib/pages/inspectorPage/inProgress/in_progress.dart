@@ -226,317 +226,323 @@ class _InProgressState extends State<InProgress> {
           );
         }
 
-        return ListView.builder(
-            shrinkWrap: true,
-            itemCount: controller.getTemplates!.length,
-            itemBuilder: (context, index) {
-              TemplateModel template = controller.getTemplates![index];
+        return RefreshIndicator(
+          onRefresh: () async {
+            controller.getTemplates;
+          },
+          child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: controller.getTemplates!.length,
+              itemBuilder: (context, index) {
+                TemplateModel template = controller.getTemplates![index];
 
-              return Padding(
-                padding: EdgeInsets.only(
-                  left: 0.088 * screenWidth,
-                  top: 0.01 * screenWidth,
-                  right: 0.078 * screenWidth,
-                  bottom: 0.01 * screenWidth,
-                ),
-                child: Container(
-                  width: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.83 * screenWidth
-                      : 0.05 * screenWidth,
-                  height: (MediaQuery.of(context).size.shortestSide < 600)
-                      ? 0.09 * screenWidth
-                      : 0.2 * screenWidth,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(5),
-                    border: Border.all(
-                      color: AppColors.searchfield,
-                    ),
-                    color: AppColors.container,
+                return Padding(
+                  padding: EdgeInsets.only(
+                    left: 0.088 * screenWidth,
+                    top: 0.01 * screenWidth,
+                    right: 0.078 * screenWidth,
+                    bottom: 0.01 * screenWidth,
                   ),
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            children: [
-                              Padding(
-                                padding: EdgeInsets.only(
-                                  left: 0.01 * screenWidth,
-                                  top: 0.01 * screenWidth,
-                                ),
-                                child: Text(
-                                  // "${progressItem?.propertyId?.sId}",
-                                  template.name!,
-                                  style:
-                                      TextConstants.headingTextStyle4.copyWith(
-                                    fontSize: MediaQuery.of(context)
-                                                .size
-                                                .shortestSide <
-                                            600
-                                        ? 0.014 * screenWidth
-                                        : 0.05 * screenWidth,
+                  child: Container(
+                    width: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.83 * screenWidth
+                        : 0.05 * screenWidth,
+                    height: (MediaQuery.of(context).size.shortestSide < 600)
+                        ? 0.09 * screenWidth
+                        : 0.2 * screenWidth,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(5),
+                      border: Border.all(
+                        color: AppColors.searchfield,
+                      ),
+                      color: AppColors.container,
+                    ),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Row(
+                              children: [
+                                Padding(
+                                  padding: EdgeInsets.only(
+                                    left: 0.01 * screenWidth,
+                                    top: 0.01 * screenWidth,
+                                  ),
+                                  child: Text(
+                                    // "${progressItem?.propertyId?.sId}",
+                                    template.name!,
+                                    style: TextConstants.headingTextStyle4
+                                        .copyWith(
+                                      fontSize: MediaQuery.of(context)
+                                                  .size
+                                                  .shortestSide <
+                                              600
+                                          ? 0.014 * screenWidth
+                                          : 0.05 * screenWidth,
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
-                          ),
-                          Padding(
-                            padding: EdgeInsets.only(
-                              left: 0.419 * screenWidth,
-                              right: 0.01 * screenWidth,
-                              top: 0.005 * screenWidth,
+                              ],
                             ),
-                            child: SizedBox(
-                              height: 20,
-                              child: PopupMenuButton<String>(
-                                iconSize: 20,
-                                onSelected: (value) {
-                                  Get.back();
-                                  //       // Debug("temp",
-                                  //       //     Constants.myLocalDB.get(template.id!));
-                                  //       // Constants.myLocalDB.delete(template.id!);
-                                  //       //return;
-                                  //       Debug("tempi", [
-                                  //         Constants.myLocalDB
-                                  //             .get(Constants.currentTemplateId)
-                                  //       ]);
-                                  if (value == "Edit") {
-                                    Debug.info("Edit");
-                                    Constants.currentTemplateId = template.id!;
-                                    if (Constants.myLocalDB.keys
-                                        .contains(template.id!)) {
-                                      dynamic temp =
-                                          Constants.myLocalDB.get(template.id!);
+                            Padding(
+                              padding: EdgeInsets.only(
+                                left: 0.419 * screenWidth,
+                                right: 0.01 * screenWidth,
+                                top: 0.005 * screenWidth,
+                              ),
+                              child: SizedBox(
+                                height: 20,
+                                child: PopupMenuButton<String>(
+                                  iconSize: 20,
+                                  onSelected: (value) {
+                                    Get.back();
+                                    //       // Debug("temp",
+                                    //       //     Constants.myLocalDB.get(template.id!));
+                                    //       // Constants.myLocalDB.delete(template.id!);
+                                    //       //return;
+                                    //       Debug("tempi", [
+                                    //         Constants.myLocalDB
+                                    //             .get(Constants.currentTemplateId)
+                                    //       ]);
+                                    if (value == "Edit") {
+                                      Debug.info("Edit");
+                                      Constants.currentTemplateId =
+                                          template.id!;
+                                      if (Constants.myLocalDB.keys
+                                          .contains(template.id!)) {
+                                        dynamic temp = Constants.myLocalDB
+                                            .get(template.id!);
 
-                                      temp['id'] = template.id!;
-                                      temp['name'] = template.name!;
-                                      temp['addedAt'] = template.addedAt!;
-                                      Constants.template =
-                                          TemplateModel.fromMap(temp);
-                                      Debug("saved_template",
-                                          [temp, template.dependencies]);
-                                    }
-                                    DependenciesTypes().items = [];
-                                    if (Constants.myLocalDB.containsKey(
-                                        'dependenciesTypeTemplate')) {
-                                      for (var item in jsonDecode((Constants
-                                          .myLocalDB
-                                          .get('dependenciesTypeTemplate')))) {
-                                        DependenciesTypes().items.add(
-                                            DependenciesItems.fromJson(item));
+                                        temp['id'] = template.id!;
+                                        temp['name'] = template.name!;
+                                        temp['addedAt'] = template.addedAt!;
+                                        Constants.template =
+                                            TemplateModel.fromMap(temp);
+                                        Debug("saved_template",
+                                            [temp, template.dependencies]);
                                       }
+                                      DependenciesTypes().items = [];
+                                      if (Constants.myLocalDB.containsKey(
+                                          'dependenciesTypeTemplate')) {
+                                        for (var item in jsonDecode(
+                                            (Constants.myLocalDB.get(
+                                                'dependenciesTypeTemplate')))) {
+                                          DependenciesTypes().items.add(
+                                              DependenciesItems.fromJson(item));
+                                        }
+                                      }
+                                      Debug(
+                                          "test_temp_2",
+                                          Constants.myLocalDB.get(
+                                              '7be91e60-da30-1ff8-9938-5dc43656e022'));
+                                      Debug("identifieridentifier", [
+                                        Constants.currentTemplateId,
+                                        template.id!,
+                                        Constants.template,
+                                        Constants.template.dependencies,
+                                        Constants.myLocalDB
+                                            .get('dependenciesTypeTemplate')
+                                      ]);
+                                      Get.to(() =>
+                                          dep.Dependencies(template: template));
+                                    } else if (value == "Delete") {
+                                      showDialog(
+                                          context: context,
+                                          builder: (context) {
+                                            Widget cancelButton = TextButton(
+                                              child: const Text("Cancel",
+                                                  style: TextStyle(
+                                                      color: Colors.amber)),
+                                              onPressed: () {},
+                                            );
+                                            Widget continueButton = TextButton(
+                                              child: const Text("Continue",
+                                                  style: TextStyle(
+                                                      color: Colors.amber)),
+                                              onPressed: () {
+                                                controller.deleteTemplate(
+                                                    template.id!);
+                                                Get.back();
+                                              },
+                                            );
+                                            // set up the AlertDialog
+                                            AlertDialog alert = AlertDialog(
+                                              title: const Text("Delete"),
+                                              content: const Text(
+                                                  "Are you sure you want to delete this template?"),
+                                              actions: [
+                                                cancelButton,
+                                                continueButton,
+                                              ],
+                                            );
+
+                                            return alert;
+                                          });
                                     }
-                                    Debug(
-                                        "test_temp_2",
-                                        Constants.myLocalDB.get(
-                                            '7be91e60-da30-1ff8-9938-5dc43656e022'));
-                                    Debug("identifieridentifier", [
-                                      Constants.currentTemplateId,
-                                      template.id!,
-                                      Constants.template,
-                                      Constants.template.dependencies,
-                                      Constants.myLocalDB
-                                          .get('dependenciesTypeTemplate')
-                                    ]);
-                                    Get.to(() =>
-                                        dep.Dependencies(template: template));
-                                  } else if (value == "Delete") {
-                                    showDialog(
-                                        context: context,
-                                        builder: (context) {
-                                          Widget cancelButton = TextButton(
-                                            child: const Text("Cancel",
-                                                style: TextStyle(
-                                                    color: Colors.amber)),
-                                            onPressed: () {},
-                                          );
-                                          Widget continueButton = TextButton(
-                                            child: const Text("Continue",
-                                                style: TextStyle(
-                                                    color: Colors.amber)),
-                                            onPressed: () {
-                                              controller
-                                                  .deleteTemplate(template.id!);
-                                              Get.back();
-                                            },
-                                          );
-                                          // set up the AlertDialog
-                                          AlertDialog alert = AlertDialog(
-                                            title: const Text("Delete"),
-                                            content: const Text(
-                                                "Are you sure you want to delete this template?"),
-                                            actions: [
-                                              cancelButton,
-                                              continueButton,
-                                            ],
-                                          );
+                                  },
+                                  itemBuilder: (BuildContext context) {
+                                    // Define the menu items for the PopupMenuButton
+                                    return <PopupMenuEntry<String>>[
+                                      const PopupMenuItem<String>(
+                                        value: "Edit",
+                                        child: Text("Edit"),
+                                      ),
+                                      const PopupMenuItem<String>(
+                                        value: "Delete",
+                                        child: Text("Delete"),
+                                      ),
+                                    ];
+                                  },
+                                ),
+                              ),
 
-                                          return alert;
-                                        });
-                                  }
-                                },
-                                itemBuilder: (BuildContext context) {
-                                  // Define the menu items for the PopupMenuButton
-                                  return <PopupMenuEntry<String>>[
-                                    const PopupMenuItem<String>(
-                                      value: "Edit",
-                                      child: Text("Edit"),
-                                    ),
-                                    const PopupMenuItem<String>(
-                                      value: "Delete",
-                                      child: Text("Delete"),
-                                    ),
-                                  ];
-                                },
+                              //
+                              //     GestureDetector(
+                              //   onTap: () {
+                              //     showPopupMenuTemplate(context, (String type) {
+                              //       Get.back();
+                              //       // Debug("temp",
+                              //       //     Constants.myLocalDB.get(template.id!));
+                              //       // Constants.myLocalDB.delete(template.id!);
+                              //       //return;
+                              //       Debug("tempi", [
+                              //         Constants.myLocalDB
+                              //             .get(Constants.currentTemplateId)
+                              //       ]);
+                              //       switch (type) {
+                              //         case 'Delete':
+                              //           showDialog(
+                              //               context: context,
+                              //               builder: (context) {
+                              //                 Widget cancelButton = TextButton(
+                              //                   child: const Text("Cancel",
+                              //                       style: TextStyle(
+                              //                           color: Colors.amber)),
+                              //                   onPressed: () {},
+                              //                 );
+                              //                 Widget continueButton = TextButton(
+                              //                   child: const Text("Continue",
+                              //                       style: TextStyle(
+                              //                           color: Colors.amber)),
+                              //                   onPressed: () {
+                              //                     controller.deleteTemplate(
+                              //                         template.id!);
+                              //                     Get.back();
+                              //                   },
+                              //                 );
+                              //                 // set up the AlertDialog
+                              //                 AlertDialog alert = AlertDialog(
+                              //                   title: const Text("Delete"),
+                              //                   content: const Text(
+                              //                       "Are you sure you want to delete this template?"),
+                              //                   actions: [
+                              //                     cancelButton,
+                              //                     continueButton,
+                              //                   ],
+                              //                 );
+                              //
+                              //                 return alert;
+                              //               });
+                              //
+                              //           break;
+                              //         case 'Edit':
+                              //           Debug.info("Edit");
+                              //           Constants.currentTemplateId =
+                              //               template.id!;
+                              //           if (Constants.myLocalDB.keys
+                              //               .contains(template.id!)) {
+                              //             dynamic temp = Constants.myLocalDB
+                              //                 .get(template.id!);
+                              //
+                              //             temp['id'] = template.id!;
+                              //             temp['name'] = template.name!;
+                              //             temp['addedAt'] = template.addedAt!;
+                              //             Constants.template =
+                              //                 TemplateModel.fromMap(temp);
+                              //             Debug("saved_template",
+                              //                 [temp, template.dependencies]);
+                              //           }
+                              //           DependenciesTypes().items = [];
+                              //           if (Constants.myLocalDB.containsKey(
+                              //               'dependenciesTypeTemplate')) {
+                              //             for (var item in jsonDecode(
+                              //                 (Constants.myLocalDB.get(
+                              //                     'dependenciesTypeTemplate')))) {
+                              //               DependenciesTypes().items.add(
+                              //                   DependenciesItems.fromJson(item));
+                              //             }
+                              //           }
+                              //           Debug(
+                              //               "test_temp_2",
+                              //               Constants.myLocalDB.get(
+                              //                   '7be91e60-da30-1ff8-9938-5dc43656e022'));
+                              //           Debug("identifieridentifier", [
+                              //             Constants.currentTemplateId,
+                              //             template.id!,
+                              //             Constants.template,
+                              //             Constants.template.dependencies,
+                              //             Constants.myLocalDB
+                              //                 .get('dependenciesTypeTemplate')
+                              //           ]);
+                              //           Get.to(() =>
+                              //               dep.Dependencies(template: template));
+                              //         default:
+                              //       }
+                              //     });
+                              //   },
+                              //   child: const Icon(
+                              //     Icons.more_vert,
+                              //     size: 20,
+                              //   ),
+                              // ),
+                              //
+                              //
+
+                              //   ),
+                              // ),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.only(
+                                left: 0.025 * screenWidth,
+                                top: 0.01 * screenWidth,
+                              ),
+                              child: Image.asset(
+                                'assets/calendartick.png',
+                                width: 17,
+                                height: 17,
                               ),
                             ),
-
-                            //
-                            //     GestureDetector(
-                            //   onTap: () {
-                            //     showPopupMenuTemplate(context, (String type) {
-                            //       Get.back();
-                            //       // Debug("temp",
-                            //       //     Constants.myLocalDB.get(template.id!));
-                            //       // Constants.myLocalDB.delete(template.id!);
-                            //       //return;
-                            //       Debug("tempi", [
-                            //         Constants.myLocalDB
-                            //             .get(Constants.currentTemplateId)
-                            //       ]);
-                            //       switch (type) {
-                            //         case 'Delete':
-                            //           showDialog(
-                            //               context: context,
-                            //               builder: (context) {
-                            //                 Widget cancelButton = TextButton(
-                            //                   child: const Text("Cancel",
-                            //                       style: TextStyle(
-                            //                           color: Colors.amber)),
-                            //                   onPressed: () {},
-                            //                 );
-                            //                 Widget continueButton = TextButton(
-                            //                   child: const Text("Continue",
-                            //                       style: TextStyle(
-                            //                           color: Colors.amber)),
-                            //                   onPressed: () {
-                            //                     controller.deleteTemplate(
-                            //                         template.id!);
-                            //                     Get.back();
-                            //                   },
-                            //                 );
-                            //                 // set up the AlertDialog
-                            //                 AlertDialog alert = AlertDialog(
-                            //                   title: const Text("Delete"),
-                            //                   content: const Text(
-                            //                       "Are you sure you want to delete this template?"),
-                            //                   actions: [
-                            //                     cancelButton,
-                            //                     continueButton,
-                            //                   ],
-                            //                 );
-                            //
-                            //                 return alert;
-                            //               });
-                            //
-                            //           break;
-                            //         case 'Edit':
-                            //           Debug.info("Edit");
-                            //           Constants.currentTemplateId =
-                            //               template.id!;
-                            //           if (Constants.myLocalDB.keys
-                            //               .contains(template.id!)) {
-                            //             dynamic temp = Constants.myLocalDB
-                            //                 .get(template.id!);
-                            //
-                            //             temp['id'] = template.id!;
-                            //             temp['name'] = template.name!;
-                            //             temp['addedAt'] = template.addedAt!;
-                            //             Constants.template =
-                            //                 TemplateModel.fromMap(temp);
-                            //             Debug("saved_template",
-                            //                 [temp, template.dependencies]);
-                            //           }
-                            //           DependenciesTypes().items = [];
-                            //           if (Constants.myLocalDB.containsKey(
-                            //               'dependenciesTypeTemplate')) {
-                            //             for (var item in jsonDecode(
-                            //                 (Constants.myLocalDB.get(
-                            //                     'dependenciesTypeTemplate')))) {
-                            //               DependenciesTypes().items.add(
-                            //                   DependenciesItems.fromJson(item));
-                            //             }
-                            //           }
-                            //           Debug(
-                            //               "test_temp_2",
-                            //               Constants.myLocalDB.get(
-                            //                   '7be91e60-da30-1ff8-9938-5dc43656e022'));
-                            //           Debug("identifieridentifier", [
-                            //             Constants.currentTemplateId,
-                            //             template.id!,
-                            //             Constants.template,
-                            //             Constants.template.dependencies,
-                            //             Constants.myLocalDB
-                            //                 .get('dependenciesTypeTemplate')
-                            //           ]);
-                            //           Get.to(() =>
-                            //               dep.Dependencies(template: template));
-                            //         default:
-                            //       }
-                            //     });
-                            //   },
-                            //   child: const Icon(
-                            //     Icons.more_vert,
-                            //     size: 20,
-                            //   ),
-                            // ),
-                            //
-                            //
-
-                            //   ),
-                            // ),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.only(
-                              left: 0.025 * screenWidth,
-                              top: 0.01 * screenWidth,
-                            ),
-                            child: Image.asset(
-                              'assets/calendartick.png',
-                              width: 17,
-                              height: 17,
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.only(
-                              left: 0.01 * screenWidth,
-                              top: 0.01 * screenWidth,
-                            ),
-                            child: Text(
-                              DateFormat('dd, MMM, yyyy')
-                                  .format(template.addedAt!),
-                              style:
-                                  TextConstants.subheadingTextStyle1.copyWith(
-                                fontSize:
-                                    MediaQuery.of(context).size.shortestSide <
-                                            600
-                                        ? 0.014 * screenWidth
-                                        : 0.05 * screenWidth,
+                            Padding(
+                              padding: EdgeInsets.only(
+                                left: 0.01 * screenWidth,
+                                top: 0.01 * screenWidth,
+                              ),
+                              child: Text(
+                                DateFormat('dd, MMM, yyyy')
+                                    .format(template.addedAt!),
+                                style:
+                                    TextConstants.subheadingTextStyle1.copyWith(
+                                  fontSize:
+                                      MediaQuery.of(context).size.shortestSide <
+                                              600
+                                          ? 0.014 * screenWidth
+                                          : 0.05 * screenWidth,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ],
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              );
-            });
+                );
+              }),
+        );
       }
 
       if (controller.inspectionModelLoading) {
@@ -549,434 +555,382 @@ class _InProgressState extends State<InProgress> {
           child: Text('No data available'),
         );
       }
-      return ListView.builder(
-        shrinkWrap: true,
-        itemCount: controller.getInspections()!.length,
-        itemBuilder: (context, index) {
-          final progressItem = controller.getInspections()![index];
-          Sync.createFolderInAppDocDir(progressItem.sId!);
-          return Padding(
-            padding: EdgeInsets.only(
-              left: 0.088 * screenWidth,
-              top: 0.01 * screenWidth,
-              right: 0.078 * screenWidth,
-              bottom: 0.01 * screenWidth,
-            ),
-            child: Container(
-              width: MediaQuery.of(context).size.shortestSide < 600
-                  ? 0.83 * screenWidth
-                  : 0.05 * screenWidth,
-              height: (MediaQuery.of(context).size.shortestSide < 600)
-                  ? 0.13 * screenWidth
-                  : 0.2 * screenWidth,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(5),
-                border: Border.all(
-                  color: AppColors.searchfield,
-                ),
-                color: AppColors.container,
+      return RefreshIndicator(
+        onRefresh: () async {
+          controller.getInspections();
+        },
+        child: ListView.builder(
+          shrinkWrap: true,
+          itemCount: controller.getInspections()!.length,
+          itemBuilder: (context, index) {
+            final progressItem = controller.getInspections()![index];
+            Sync.createFolderInAppDocDir(progressItem.sId!);
+            return Padding(
+              padding: EdgeInsets.only(
+                left: 0.088 * screenWidth,
+                top: 0.01 * screenWidth,
+                right: 0.078 * screenWidth,
+                bottom: 0.01 * screenWidth,
               ),
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          if (progressItem.type == 'check-in')
-                            Padding(
-                              padding: EdgeInsets.only(
-                                left: 0.025 * screenWidth,
-                                top: 0.01 * screenWidth,
-                              ),
-                              child: Image.asset(
-                                'assets/check_in.png',
-                                height: 25,
-                                // color: Colors.red,
-                              ),
-                            ),
-                          if (progressItem.type == 'check-out')
-                            Padding(
-                              padding: EdgeInsets.only(
-                                left: 0.025 * screenWidth,
-                                top: 0.01 * screenWidth,
-                              ),
-                              child: Image.asset(
-                                'assets/check_out.png',
-                                height: 25,
-                                // color: Colors.red,
-                              ),
-                            ),
-                          if (progressItem.type == 'conference')
-                            Padding(
-                              padding: EdgeInsets.only(
-                                left: 0.025 * screenWidth,
-                                top: 0.01 * screenWidth,
-                              ),
-                              child: Image.asset(
-                                'assets/conference.png',
-                                height: 25,
-                                // color: Colors.red,
-                              ),
-                            ),
-                          if (progressItem.type == 'additional')
-                            Padding(
-                              padding: EdgeInsets.only(
-                                left: 0.025 * screenWidth,
-                                top: 0.01 * screenWidth,
-                              ),
-                              child: Image.asset(
-                                'assets/additional.png',
-                                height: 25,
-                                // color: Colors.red,
-                              ),
-                            ),
-                          Padding(
-                            padding: EdgeInsets.only(
-                              left: 0.01 * screenWidth,
-                              top: 0.01 * screenWidth,
-                            ),
-                            child: progressItem.propertyId == null ||
-                                    progressItem.propertyId?.uniqueId == "null"
-                                ? Text("${progressItem.uniqueId}",
-                                    style: TextConstants.headingTextStyle4
-                                        .copyWith(
-                                      fontSize: MediaQuery.of(context)
-                                                  .size
-                                                  .shortestSide <
-                                              600
-                                          ? 0.014 * screenWidth
-                                          : 0.05 * screenWidth,
-                                    ))
-                                : Text(
-                                    // "${progressItem?.propertyId?.sId}",
-                                    "${progressItem.uniqueId} ${progressItem.propertyId?.uniqueId}",
-                                    style: TextConstants.headingTextStyle4
-                                        .copyWith(
-                                      fontSize: MediaQuery.of(context)
-                                                  .size
-                                                  .shortestSide <
-                                              600
-                                          ? 0.014 * screenWidth
-                                          : 0.05 * screenWidth,
-                                    ),
-                                  ),
-                          ),
-                        ],
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          left: 0.419 * screenWidth,
-                          right: 0.01 * screenWidth,
-                          top: 0.005 * screenWidth,
-                        ),
-                        child: GestureDetector(
-                          onTap: () {
-                            showPopupMenu(context, (String type) {
-                              Get.back();
-                              switch (type) {
-                                case 'Sync Log':
-                                  Constants.currentInspectionId =
-                                      progressItem.sId ?? '';
-                                  if (Constants
-                                      .currentInspectionId.isNotEmpty) {
-                                    Log.rl(Constants.currentInspectionId)
-                                        .then((log) {
-                                      String syncLog = log ?? '';
-
-                                      if (syncLog.isNotEmpty) {
-                                        Get.dialog(AlertDialog(
-                                          title: Text(
-                                            syncLog,
-                                            style:
-                                                const TextStyle(fontSize: 14),
-                                          ),
-                                        ));
-                                      } else {
-                                        Get.dialog(const AlertDialog(
-                                          title: Text("No Sync Running"),
-                                        ));
-                                      }
-                                    });
-                                  }
-                                  break;
-                                case 'Assign Template':
-                                  Debug.info("assign_template");
-                                  showDialog(
-                                      context: context,
-                                      builder: (context) {
-                                        List<TemplateModel>? templateList =
-                                            controller.getTemplates;
-                                        if (controller.getTemplates == null ||
-                                            controller.getTemplates!.isEmpty) {
-                                          return const AlertDialog(
-                                              content: SizedBox(
-                                                  width: 100,
-                                                  height: 50,
-                                                  child: Center(
-                                                      child: Text(
-                                                          "No Template Available"))));
-                                        } else {
-                                          Constants.currentInspectionId =
-                                              progressItem.sId ?? '';
-                                          Constants.inspection = Inspection();
-                                          if (Constants.myLocalDB.keys
-                                              .contains(progressItem.sId)) {
-                                            Constants.inspection =
-                                                Inspection.fromJson(Constants
-                                                    .myLocalDB
-                                                    .get(progressItem.sId));
-                                          }
-                                          return SelectTemplate(
-                                              templateList: templateList!);
-                                        }
-                                      });
-                                  // get all template
-                                  // show in pop up with multi select CharacteristicsAdditionalDetails
-                                  // get inspection with id
-                                  // add dependencies of template to inspection
-                                  // show success message
-                                  break;
-                                default:
-                              }
-                            });
-                          },
-                          child: const Icon(
-                            Icons.more_vert,
-                            size: 20,
-                          ),
-                        ),
-
-                        //   ),
-                        // ),
-                      ),
-                    ],
+              child: Container(
+                width: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.83 * screenWidth
+                    : 0.05 * screenWidth,
+                height: (MediaQuery.of(context).size.shortestSide < 600)
+                    ? 0.13 * screenWidth
+                    : 0.2 * screenWidth,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(5),
+                  border: Border.all(
+                    color: AppColors.searchfield,
                   ),
-                  Row(
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(
-                          left: 0.025 * screenWidth,
-                          top: 0.01 * screenWidth,
-                        ),
-                        child: Image.asset(
-                          'assets/calendartick.png',
-                          width: 17,
-                          height: 17,
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          left: 0.01 * screenWidth,
-                          top: 0.01 * screenWidth,
-                        ),
-                        child: Text(
-                          (progressItem.surveyor!.surveyorDate != null)
-                              ? DateFormat('dd-MMM-yyyy').format(DateTime.parse(
-                                  '${progressItem.surveyor!.surveyorDate}'))
-                              : '',
-                          style: TextConstants.subheadingTextStyle1.copyWith(
-                            fontSize:
-                                MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.014 * screenWidth
-                                    : 0.05 * screenWidth,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        flex: 5,
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                            left: 0.025 * screenWidth,
-                            top: 0.001 * screenWidth,
-                          ),
-                          child: Row(
-                            children: [
-                              Image.asset(
-                                'assets/location.png',
-                                width: 17,
-                                height: 17,
-                              ),
-                              const SizedBox(
-                                width: 10,
-                              ),
-                              RichText(
-                                text: TextSpan(
-                                  children: [
-                                    TextSpan(
-                                        text:
-                                            "${progressItem.propertyId?.complement ?? ''} ${progressItem.propertyId?.roadno ?? ''}  ${progressItem.propertyId?.street ?? ''} \n",
-                                        style: TextConstants.headingTextStyle1
-                                            .copyWith(
-                                          fontSize: MediaQuery.of(context)
-                                                      .size
-                                                      .shortestSide <
-                                                  600
-                                              ? 0.014 * screenWidth
-                                              : 0.05 * screenWidth,
-                                        )),
-                                    TextSpan(
-                                        text:
-                                            "${progressItem.propertyId?.city ?? ''} ${progressItem.propertyId?.state ?? ''} ${progressItem.propertyId?.pincode ?? ''} ",
-                                        style: TextConstants.headingTextStyle1
-                                            .copyWith(
-                                          fontSize: MediaQuery.of(context)
-                                                      .size
-                                                      .shortestSide <
-                                                  600
-                                              ? 0.014 * screenWidth
-                                              : 0.05 * screenWidth,
-                                        )),
-                                    WidgetSpan(
-                                      child: Container(width: 10),
-                                    ),
-                                    TextSpan(
-                                        text: "View to Map",
-                                        style: TextConstants
-                                            .subheadingTextStyle3
-                                            .copyWith(
-                                          fontSize: MediaQuery.of(context)
-                                                      .size
-                                                      .shortestSide <
-                                                  600
-                                              ? 0.01 * screenWidth
-                                              : 0.05 * screenWidth,
-                                          color: AppColors.primary,
-                                        )),
-                                  ],
+                  color: AppColors.container,
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          children: [
+                            if (progressItem.type == 'check-in')
+                              Padding(
+                                padding: EdgeInsets.only(
+                                  left: 0.025 * screenWidth,
+                                  top: 0.01 * screenWidth,
+                                ),
+                                child: Image.asset(
+                                  'assets/check_in.png',
+                                  height: 25,
+                                  // color: Colors.red,
                                 ),
                               ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        flex: 4,
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                            right: 0.01 * screenWidth,
-                            top: 0.01 * screenWidth,
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              if (progressItem.status == 'Assigned')
-                                Row(
-                                  children: [
-                                    const SizedBox(width: 10),
-                                    GestureDetector(
-                                      onTap: () {
-                                        controller.setCurrentInspection(
-                                            progressItem.sId);
-
-                                        Get.to(EditScreen());
-                                        // Get.toNamed(
-                                        //     RoutesClass.editscreen);
-                                      },
-                                      child: Container(
-                                        width: MediaQuery.of(context)
+                            if (progressItem.type == 'check-out')
+                              Padding(
+                                padding: EdgeInsets.only(
+                                  left: 0.025 * screenWidth,
+                                  top: 0.01 * screenWidth,
+                                ),
+                                child: Image.asset(
+                                  'assets/check_out.png',
+                                  height: 25,
+                                  // color: Colors.red,
+                                ),
+                              ),
+                            if (progressItem.type == 'conference')
+                              Padding(
+                                padding: EdgeInsets.only(
+                                  left: 0.025 * screenWidth,
+                                  top: 0.01 * screenWidth,
+                                ),
+                                child: Image.asset(
+                                  'assets/conference.png',
+                                  height: 25,
+                                  // color: Colors.red,
+                                ),
+                              ),
+                            if (progressItem.type == 'additional')
+                              Padding(
+                                padding: EdgeInsets.only(
+                                  left: 0.025 * screenWidth,
+                                  top: 0.01 * screenWidth,
+                                ),
+                                child: Image.asset(
+                                  'assets/additional.png',
+                                  height: 25,
+                                  // color: Colors.red,
+                                ),
+                              ),
+                            Padding(
+                              padding: EdgeInsets.only(
+                                left: 0.01 * screenWidth,
+                                top: 0.01 * screenWidth,
+                              ),
+                              child: progressItem.propertyId == null ||
+                                      progressItem.propertyId?.uniqueId ==
+                                          "null"
+                                  ? Text("${progressItem.uniqueId}",
+                                      style: TextConstants.headingTextStyle4
+                                          .copyWith(
+                                        fontSize: MediaQuery.of(context)
                                                     .size
                                                     .shortestSide <
                                                 600
-                                            ? 0.1 * screenWidth
+                                            ? 0.014 * screenWidth
                                             : 0.05 * screenWidth,
-                                        height: (MediaQuery.of(context)
+                                      ))
+                                  : Text(
+                                      // "${progressItem?.propertyId?.sId}",
+                                      "${progressItem.uniqueId} ${progressItem.propertyId?.uniqueId}",
+                                      style: TextConstants.headingTextStyle4
+                                          .copyWith(
+                                        fontSize: MediaQuery.of(context)
                                                     .size
                                                     .shortestSide <
-                                                600)
-                                            ? 0.03 * screenWidth
-                                            : 0.2 * screenWidth,
-                                        // width: 91,
-                                        // height: 24,
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(5),
-                                          color: AppColors.primary
-                                              .withOpacity(0.1),
-                                        ),
-                                        child: Center(
-                                          child: Text(
-                                            "View Summary",
-                                            style: TextConstants
-                                                .subheadingTextStyle4
-                                                .copyWith(
-                                              fontSize: MediaQuery.of(context)
-                                                          .size
-                                                          .shortestSide <
-                                                      600
-                                                  ? 0.012 * screenWidth
-                                                  : 0.05 * screenWidth,
+                                                600
+                                            ? 0.014 * screenWidth
+                                            : 0.05 * screenWidth,
+                                      ),
+                                    ),
+                            ),
+                          ],
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: 0.419 * screenWidth,
+                            right: 0.01 * screenWidth,
+                            top: 0.005 * screenWidth,
+                          ),
+                          child: GestureDetector(
+                            onTap: () {
+                              showPopupMenu(context, (String type) {
+                                Get.back();
+                                switch (type) {
+                                  case 'Sync Log':
+                                    Constants.currentInspectionId =
+                                        progressItem.sId ?? '';
+                                    if (Constants
+                                        .currentInspectionId.isNotEmpty) {
+                                      Log.rl(Constants.currentInspectionId)
+                                          .then((log) {
+                                        String syncLog = log ?? '';
+
+                                        if (syncLog.isNotEmpty) {
+                                          Get.dialog(AlertDialog(
+                                            title: Text(
+                                              syncLog,
+                                              style:
+                                                  const TextStyle(fontSize: 14),
+                                            ),
+                                          ));
+                                        } else {
+                                          Get.dialog(const AlertDialog(
+                                            title: Text("No Sync Running"),
+                                          ));
+                                        }
+                                      });
+                                    }
+                                    break;
+                                  case 'Assign Template':
+                                    Debug.info("assign_template");
+                                    showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          List<TemplateModel>? templateList =
+                                              controller.getTemplates;
+                                          if (controller.getTemplates == null ||
+                                              controller
+                                                  .getTemplates!.isEmpty) {
+                                            return const AlertDialog(
+                                                content: SizedBox(
+                                                    width: 100,
+                                                    height: 50,
+                                                    child: Center(
+                                                        child: Text(
+                                                            "No Template Available"))));
+                                          } else {
+                                            Constants.currentInspectionId =
+                                                progressItem.sId ?? '';
+                                            Constants.inspection = Inspection();
+                                            if (Constants.myLocalDB.keys
+                                                .contains(progressItem.sId)) {
+                                              Constants.inspection =
+                                                  Inspection.fromJson(Constants
+                                                      .myLocalDB
+                                                      .get(progressItem.sId));
+                                            }
+                                            return SelectTemplate(
+                                                templateList: templateList!);
+                                          }
+                                        });
+                                    // get all template
+                                    // show in pop up with multi select CharacteristicsAdditionalDetails
+                                    // get inspection with id
+                                    // add dependencies of template to inspection
+                                    // show success message
+                                    break;
+                                  default:
+                                }
+                              });
+                            },
+                            child: const Icon(
+                              Icons.more_vert,
+                              size: 20,
+                            ),
+                          ),
+
+                          //   ),
+                          // ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: 0.025 * screenWidth,
+                            top: 0.01 * screenWidth,
+                          ),
+                          child: Image.asset(
+                            'assets/calendartick.png',
+                            width: 17,
+                            height: 17,
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: 0.01 * screenWidth,
+                            top: 0.01 * screenWidth,
+                          ),
+                          child: Text(
+                            (progressItem.surveyor!.surveyorDate != null)
+                                ? DateFormat('dd-MMM-yyyy').format(DateTime.parse(
+                                    '${progressItem.surveyor!.surveyorDate}'))
+                                : '',
+                            style: TextConstants.subheadingTextStyle1.copyWith(
+                              fontSize:
+                                  MediaQuery.of(context).size.shortestSide < 600
+                                      ? 0.014 * screenWidth
+                                      : 0.05 * screenWidth,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 5,
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                              left: 0.025 * screenWidth,
+                              top: 0.001 * screenWidth,
+                            ),
+                            child: Row(
+                              children: [
+                                Image.asset(
+                                  'assets/location.png',
+                                  width: 17,
+                                  height: 17,
+                                ),
+                                const SizedBox(
+                                  width: 10,
+                                ),
+                                RichText(
+                                  text: TextSpan(
+                                    children: [
+                                      TextSpan(
+                                          text:
+                                              "${progressItem.propertyId?.complement ?? ''} ${progressItem.propertyId?.roadno ?? ''}  ${progressItem.propertyId?.street ?? ''} \n",
+                                          style: TextConstants.headingTextStyle1
+                                              .copyWith(
+                                            fontSize: MediaQuery.of(context)
+                                                        .size
+                                                        .shortestSide <
+                                                    600
+                                                ? 0.014 * screenWidth
+                                                : 0.05 * screenWidth,
+                                          )),
+                                      TextSpan(
+                                          text:
+                                              "${progressItem.propertyId?.city ?? ''} ${progressItem.propertyId?.state ?? ''} ${progressItem.propertyId?.pincode ?? ''} ",
+                                          style: TextConstants.headingTextStyle1
+                                              .copyWith(
+                                            fontSize: MediaQuery.of(context)
+                                                        .size
+                                                        .shortestSide <
+                                                    600
+                                                ? 0.014 * screenWidth
+                                                : 0.05 * screenWidth,
+                                          )),
+                                      WidgetSpan(
+                                        child: Container(width: 10),
+                                      ),
+                                      TextSpan(
+                                          text: "View to Map",
+                                          style: TextConstants
+                                              .subheadingTextStyle3
+                                              .copyWith(
+                                            fontSize: MediaQuery.of(context)
+                                                        .size
+                                                        .shortestSide <
+                                                    600
+                                                ? 0.01 * screenWidth
+                                                : 0.05 * screenWidth,
+                                            color: AppColors.primary,
+                                          )),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 4,
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                              right: 0.01 * screenWidth,
+                              top: 0.01 * screenWidth,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                if (progressItem.status == 'Assigned')
+                                  Row(
+                                    children: [
+                                      const SizedBox(width: 10),
+                                      GestureDetector(
+                                        onTap: () {
+                                          controller.setCurrentInspection(
+                                              progressItem.sId);
+
+                                          Get.to(EditScreen());
+                                          // Get.toNamed(
+                                          //     RoutesClass.editscreen);
+                                        },
+                                        child: Container(
+                                          width: MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600
+                                              ? 0.1 * screenWidth
+                                              : 0.05 * screenWidth,
+                                          height: (MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600)
+                                              ? 0.03 * screenWidth
+                                              : 0.2 * screenWidth,
+                                          // width: 91,
+                                          // height: 24,
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            color: AppColors.primary
+                                                .withOpacity(0.1),
+                                          ),
+                                          child: Center(
+                                            child: Text(
+                                              "View Summary",
+                                              style: TextConstants
+                                                  .subheadingTextStyle4
+                                                  .copyWith(
+                                                fontSize: MediaQuery.of(context)
+                                                            .size
+                                                            .shortestSide <
+                                                        600
+                                                    ? 0.012 * screenWidth
+                                                    : 0.05 * screenWidth,
+                                              ),
                                             ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                    const SizedBox(width: 10),
-                                    Container(
-                                      width: MediaQuery.of(context)
-                                                  .size
-                                                  .shortestSide <
-                                              600
-                                          ? 0.08 * screenWidth
-                                          : 0.05 * screenWidth,
-                                      height: (MediaQuery.of(context)
-                                                  .size
-                                                  .shortestSide <
-                                              600)
-                                          ? 0.03 * screenWidth
-                                          : 0.2 * screenWidth,
-                                      // width: 70,
-                                      // height: 24,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(5),
-                                        color:
-                                            AppColors.reject.withOpacity(0.1),
-                                      ),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Center(
-                                            child: Image.asset(
-                                              'assets/reject.png',
-                                            ),
-                                          ),
-                                          const SizedBox(width: 5),
-                                          Text(
-                                            "Reject",
-                                            style: TextConstants
-                                                .subheadingTextStyle4
-                                                .copyWith(
-                                                    fontSize: MediaQuery.of(
-                                                                    context)
-                                                                .size
-                                                                .shortestSide <
-                                                            600
-                                                        ? 0.012 * screenWidth
-                                                        : 0.05 * screenWidth,
-                                                    color: AppColors.reject),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    const SizedBox(width: 10),
-                                    InkWell(
-                                      onTap: () {
-                                        Debug("inspectionStatusUpdate",
-                                            progressItem.sId);
-                                        inspectionController
-                                            .inspectionStatusUpdate(
-                                                context,
-                                                progressItem.sId,
-                                                {"status": "Accepted"});
-                                      },
-                                      child: Container(
+                                      const SizedBox(width: 10),
+                                      Container(
                                         width: MediaQuery.of(context)
                                                     .size
                                                     .shortestSide <
@@ -989,11 +943,13 @@ class _InProgressState extends State<InProgress> {
                                                 600)
                                             ? 0.03 * screenWidth
                                             : 0.2 * screenWidth,
+                                        // width: 70,
+                                        // height: 24,
                                         decoration: BoxDecoration(
                                           borderRadius:
                                               BorderRadius.circular(5),
                                           color:
-                                              AppColors.accept.withOpacity(0.1),
+                                              AppColors.reject.withOpacity(0.1),
                                         ),
                                         child: Row(
                                           mainAxisAlignment:
@@ -1001,320 +957,479 @@ class _InProgressState extends State<InProgress> {
                                           children: [
                                             Center(
                                               child: Image.asset(
-                                                'assets/accept.png',
+                                                'assets/reject.png',
                                               ),
                                             ),
                                             const SizedBox(width: 5),
                                             Text(
-                                              "Accept",
+                                              "Reject",
                                               style: TextConstants
                                                   .subheadingTextStyle4
+                                                  .copyWith(
+                                                      fontSize: MediaQuery.of(
+                                                                      context)
+                                                                  .size
+                                                                  .shortestSide <
+                                                              600
+                                                          ? 0.012 * screenWidth
+                                                          : 0.05 * screenWidth,
+                                                      color: AppColors.reject),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      InkWell(
+                                        onTap: () {
+                                          Debug("inspectionStatusUpdate",
+                                              progressItem.sId);
+                                          inspectionController
+                                              .inspectionStatusUpdate(
+                                                  context,
+                                                  progressItem.sId,
+                                                  {"status": "Accepted"});
+                                        },
+                                        child: Container(
+                                          width: MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600
+                                              ? 0.08 * screenWidth
+                                              : 0.05 * screenWidth,
+                                          height: (MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600)
+                                              ? 0.03 * screenWidth
+                                              : 0.2 * screenWidth,
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            color: AppColors.accept
+                                                .withOpacity(0.1),
+                                          ),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Center(
+                                                child: Image.asset(
+                                                  'assets/accept.png',
+                                                ),
+                                              ),
+                                              const SizedBox(width: 5),
+                                              Text(
+                                                "Accept",
+                                                style: TextConstants
+                                                    .subheadingTextStyle4
+                                                    .copyWith(
+                                                  fontSize: MediaQuery.of(
+                                                                  context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600
+                                                      ? 0.012 * screenWidth
+                                                      : 0.05 * screenWidth,
+                                                  color: AppColors.accept,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                if (progressItem.status ==
+                                    'Accepted') // Widgets for odd indices
+                                  Row(
+                                    children: [
+                                      // InkWell(
+                                      //   onTap: () {
+                                      //     // print(Constants.currentInspectionId);
+                                      //     // Log.rl(Constants.currentInspectionId)
+                                      //     //     .then((value) => print(value));
+                                      //     //return;
+                                      //     Constants.currentInspectionId =
+                                      //         progressItem.sId ?? '';
+                                      //     if (Constants
+                                      //         .currentInspectionId.isNotEmpty) {
+                                      //       Log.rl(Constants.currentInspectionId)
+                                      //           .then((log) {
+                                      //         String syncLog = log ?? '';
+
+                                      //         if (syncLog.isNotEmpty) {
+                                      //           // Get.defaultDialog(
+                                      //           //     title: syncStatus
+                                      //           //         .replaceAll('_', ' ')
+                                      //           //         .toTitleCase(),
+                                      //           //     content: Text(syncLog));
+                                      //           Get.dialog(AlertDialog(
+                                      //             title: Text(
+                                      //               syncLog,
+                                      //               style: const TextStyle(
+                                      //                   fontSize: 14),
+                                      //             ),
+                                      //           ));
+                                      //         } else {
+                                      //           Get.dialog(const AlertDialog(
+                                      //             title: Text("No Sync Running"),
+                                      //           ));
+                                      //         }
+                                      //       });
+                                      //     }
+                                      //   },
+                                      //   child: Container(
+                                      //     width: MediaQuery.of(context)
+                                      //                 .size
+                                      //                 .shortestSide <
+                                      //             600
+                                      //         ? 0.1 * screenWidth
+                                      //         : 0.05 * screenWidth,
+                                      //     height: (MediaQuery.of(context)
+                                      //                 .size
+                                      //                 .shortestSide <
+                                      //             600)
+                                      //         ? 0.03 * screenWidth
+                                      //         : 0.2 * screenWidth,
+                                      //     decoration: BoxDecoration(
+                                      //       borderRadius:
+                                      //           BorderRadius.circular(5),
+                                      //       color: AppColors.primary
+                                      //           .withOpacity(0.1),
+                                      //     ),
+                                      //     child: Center(
+                                      //       child: Text(
+                                      //         "Log",
+                                      //         style: TextConstants
+                                      //             .headingTextStyle5
+                                      //             .copyWith(
+                                      //           fontSize: MediaQuery.of(context)
+                                      //                       .size
+                                      //                       .shortestSide <
+                                      //                   600
+                                      //               ? 0.011 * screenWidth
+                                      //               : 0.05 * screenWidth,
+                                      //         ),
+                                      //       ),
+                                      //     ),
+                                      //   ),
+                                      // ),
+
+                                      const SizedBox(width: 10),
+                                      // syncButtonPress.contains(progressItem.sId)
+                                      syncPercentage[progressItem.sId] !=
+                                                  null &&
+                                              syncPercentage[
+                                                      progressItem.sId] !=
+                                                  0
+                                          ? Center(
+                                              child: CircularPercentIndicator(
+                                              radius: 12.0,
+                                              lineWidth: 2.0,
+                                              percent: syncPercentage[
+                                                      progressItem.sId] /
+                                                  100,
+                                              center: Text(
+                                                  syncPercentage[
+                                                          progressItem.sId]
+                                                      .floor()
+                                                      .toString(),
+                                                  style: const TextStyle(
+                                                      fontSize: 10)),
+                                              progressColor: AppColors.primary,
+                                            ))
+                                          : InkWell(
+                                              onTap: () async {
+                                                // Debug("checkoutinspectiondata",
+                                                //     progressItem.toJson());
+                                                // return;
+                                                await syncInspection(
+                                                    progressItem);
+                                              },
+                                              child: Container(
+                                                width: MediaQuery.of(context)
+                                                            .size
+                                                            .shortestSide <
+                                                        600
+                                                    ? 0.07 * screenWidth
+                                                    : 0.05 * screenWidth,
+                                                height: (MediaQuery.of(context)
+                                                            .size
+                                                            .shortestSide <
+                                                        600)
+                                                    ? 0.03 * screenWidth
+                                                    : 0.2 * screenWidth,
+                                                // width: 50,
+                                                // height: 24,
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
+                                                  color: AppColors.edit
+                                                      .withOpacity(0.2),
+                                                ),
+                                                child: Center(
+                                                  child: Text(
+                                                    'Sync',
+                                                    style: TextConstants
+                                                        .headingTextStyle5
+                                                        .copyWith(
+                                                      fontSize: MediaQuery.of(
+                                                                      context)
+                                                                  .size
+                                                                  .shortestSide <
+                                                              600
+                                                          ? 0.011 * screenWidth
+                                                          : 0.05 * screenWidth,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                      const SizedBox(width: 10),
+                                      InkWell(
+                                        onTap: () async {
+                                          progressItem.status = "Finalized";
+                                          Debug("finalized_status",
+                                              progressItem.status);
+                                          await syncInspection(progressItem);
+
+                                          // inspectionController
+                                          //     .inspectionStatusUpdate(
+                                          //         context,
+                                          //         progressItem.sId,
+                                          //         {"status": "Finalized"});
+                                        },
+                                        child: Container(
+                                          width: MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600
+                                              ? 0.1 * screenWidth
+                                              : 0.05 * screenWidth,
+                                          height: (MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600)
+                                              ? 0.03 * screenWidth
+                                              : 0.2 * screenWidth,
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            color: AppColors.primary
+                                                .withOpacity(0.1),
+                                          ),
+                                          child: Center(
+                                            child: Text(
+                                              "Finalize",
+                                              style: TextConstants
+                                                  .headingTextStyle5
                                                   .copyWith(
                                                 fontSize: MediaQuery.of(context)
                                                             .size
                                                             .shortestSide <
                                                         600
-                                                    ? 0.012 * screenWidth
+                                                    ? 0.011 * screenWidth
                                                     : 0.05 * screenWidth,
-                                                color: AppColors.accept,
                                               ),
                                             ),
-                                          ],
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  ],
-                                ),
-                              if (progressItem.status ==
-                                  'Accepted') // Widgets for odd indices
-                                Row(
-                                  children: [
-                                    // InkWell(
-                                    //   onTap: () {
-                                    //     // print(Constants.currentInspectionId);
-                                    //     // Log.rl(Constants.currentInspectionId)
-                                    //     //     .then((value) => print(value));
-                                    //     //return;
-                                    //     Constants.currentInspectionId =
-                                    //         progressItem.sId ?? '';
-                                    //     if (Constants
-                                    //         .currentInspectionId.isNotEmpty) {
-                                    //       Log.rl(Constants.currentInspectionId)
-                                    //           .then((log) {
-                                    //         String syncLog = log ?? '';
+                                      const SizedBox(width: 10),
 
-                                    //         if (syncLog.isNotEmpty) {
-                                    //           // Get.defaultDialog(
-                                    //           //     title: syncStatus
-                                    //           //         .replaceAll('_', ' ')
-                                    //           //         .toTitleCase(),
-                                    //           //     content: Text(syncLog));
-                                    //           Get.dialog(AlertDialog(
-                                    //             title: Text(
-                                    //               syncLog,
-                                    //               style: const TextStyle(
-                                    //                   fontSize: 14),
-                                    //             ),
-                                    //           ));
-                                    //         } else {
-                                    //           Get.dialog(const AlertDialog(
-                                    //             title: Text("No Sync Running"),
-                                    //           ));
-                                    //         }
-                                    //       });
-                                    //     }
-                                    //   },
-                                    //   child: Container(
-                                    //     width: MediaQuery.of(context)
-                                    //                 .size
-                                    //                 .shortestSide <
-                                    //             600
-                                    //         ? 0.1 * screenWidth
-                                    //         : 0.05 * screenWidth,
-                                    //     height: (MediaQuery.of(context)
-                                    //                 .size
-                                    //                 .shortestSide <
-                                    //             600)
-                                    //         ? 0.03 * screenWidth
-                                    //         : 0.2 * screenWidth,
-                                    //     decoration: BoxDecoration(
-                                    //       borderRadius:
-                                    //           BorderRadius.circular(5),
-                                    //       color: AppColors.primary
-                                    //           .withOpacity(0.1),
-                                    //     ),
-                                    //     child: Center(
-                                    //       child: Text(
-                                    //         "Log",
-                                    //         style: TextConstants
-                                    //             .headingTextStyle5
-                                    //             .copyWith(
-                                    //           fontSize: MediaQuery.of(context)
-                                    //                       .size
-                                    //                       .shortestSide <
-                                    //                   600
-                                    //               ? 0.011 * screenWidth
-                                    //               : 0.05 * screenWidth,
-                                    //         ),
-                                    //       ),
-                                    //     ),
-                                    //   ),
-                                    // ),
+                                      GestureDetector(
+                                        onTap: () async {
+                                          Constants.currentInspectionId =
+                                              progressItem.sId ?? '';
 
-                                    const SizedBox(width: 10),
-                                    // syncButtonPress.contains(progressItem.sId)
-                                    syncPercentage[progressItem.sId] != null &&
-                                            syncPercentage[progressItem.sId] !=
-                                                0
-                                        ? Center(
-                                            child: CircularPercentIndicator(
-                                            radius: 12.0,
-                                            lineWidth: 2.0,
-                                            percent: syncPercentage[
-                                                    progressItem.sId] /
-                                                100,
-                                            center: Text(
-                                                syncPercentage[progressItem.sId]
-                                                    .floor()
-                                                    .toString(),
-                                                style: const TextStyle(
-                                                    fontSize: 10)),
-                                            progressColor: AppColors.primary,
-                                          ))
-                                        : InkWell(
-                                            onTap: () async {
-                                              // Debug("checkoutinspectiondata",
-                                              //     progressItem.toJson());
-                                              // return;
-                                              await syncInspection(
-                                                  progressItem);
-                                            },
-                                            child: Container(
-                                              width: MediaQuery.of(context)
-                                                          .size
-                                                          .shortestSide <
-                                                      600
-                                                  ? 0.07 * screenWidth
-                                                  : 0.05 * screenWidth,
-                                              height: (MediaQuery.of(context)
-                                                          .size
-                                                          .shortestSide <
-                                                      600)
-                                                  ? 0.03 * screenWidth
-                                                  : 0.2 * screenWidth,
-                                              // width: 50,
-                                              // height: 24,
-                                              decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(5),
-                                                color: AppColors.edit
-                                                    .withOpacity(0.2),
+                                          Constants.inspection = Inspection();
+                                          await Case.prefs.reload();
+                                          final inspectionUpTime = await Hand.get(
+                                              '${Constants.currentInspectionId}_up_time'); // last sync upload time
+                                          final inspectionDownTime = await Hand.get(
+                                              '${Constants.currentInspectionId}_down_time'); // last sync download time
+
+                                          if ((progressItem.type ==
+                                                      'check-out' &&
+                                                  inspectionDownTime == null) ||
+                                              (progressItem.type ==
+                                                      'conference' &&
+                                                  inspectionDownTime == null) ||
+                                              (progressItem.type ==
+                                                      'additional' &&
+                                                  inspectionDownTime == null)) {
+                                            Get.dialog(const AlertDialog(
+                                              title: Text(
+                                                "Please sync before edit",
+                                                style: TextStyle(fontSize: 14),
                                               ),
-                                              child: Center(
-                                                child: Text(
-                                                  'Sync',
-                                                  style: TextConstants
-                                                      .headingTextStyle5
-                                                      .copyWith(
-                                                    fontSize: MediaQuery.of(
-                                                                    context)
-                                                                .size
-                                                                .shortestSide <
-                                                            600
-                                                        ? 0.011 * screenWidth
-                                                        : 0.05 * screenWidth,
-                                                  ),
+                                            ));
+                                            return;
+                                          }
+
+                                          if (progressItem.type ==
+                                                  'check-out' ||
+                                              progressItem.type ==
+                                                  'conference' ||
+                                              progressItem.type ==
+                                                  'additional') {
+                                            final inspectionInCase = Hand.get(
+                                                Constants.currentInspectionId);
+                                            final inspectionInHive = Constants
+                                                .myLocalDB
+                                                .get(Constants
+                                                    .currentInspectionId);
+                                            Debug("inspectionInCase", [
+                                              Constants.currentInspectionId,
+                                              inspectionInCase
+                                            ]);
+                                            if (inspectionInHive == null &&
+                                                inspectionInCase != null) {
+                                              Constants.myLocalDB.put(
+                                                  Constants.currentInspectionId,
+                                                  inspectionInCase);
+                                            }
+                                            // await Hand.del(
+                                            //     Constants.currentInspectionId);
+                                            // await Constants.myLocalDB.delete(
+                                            //     Constants.currentInspectionId);
+                                          }
+                                          if (Constants.myLocalDB.keys
+                                              .contains(progressItem.sId)) {
+                                            Constants.inspection =
+                                                Inspection.fromJson(Constants
+                                                    .myLocalDB
+                                                    .get(progressItem.sId));
+                                          }
+                                          DependenciesTypes().items = [];
+                                          if (Constants.myLocalDB.containsKey(
+                                              'dependenciesType')) {
+                                            for (var item in jsonDecode(
+                                                (Constants.myLocalDB.get(
+                                                    'dependenciesType')))) {
+                                              DependenciesTypes().items.add(
+                                                  DependenciesItems.fromJson(
+                                                      item));
+                                            }
+                                          }
+                                          debugPrint(
+                                              'material 12 ! ${(Constants.currentInspectionId)}');
+                                          debugPrint(
+                                              'material 12 ! ${(Constants.myLocalDB.keys)}');
+                                          debugPrint(
+                                              'material 123 ${Constants.myLocalDB.get('dependenciesType')}');
+                                          debugPrint(
+                                              'material 12 ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                          print("**********************");
+                                          // debugPrint(
+                                          //     jsonEncode(
+                                          //         Constants.inspection.toJson()),
+                                          //     wrapWidth: 1000);
+                                          debugPrint(
+                                              jsonEncode(Constants.myLocalDB
+                                                  .get(Constants
+                                                      .currentInspectionId)),
+                                              wrapWidth: 1000);
+                                          print("**********************");
+                                          // Constants.inspection.dependencyPhotos = [];
+                                          // Constants.inspection.dependencies?[1].nonConformities?.removeAt(5);
+                                          // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+                                          controller.setCurrentInspection(
+                                              progressItem.sId);
+                                          Debug.info("edit_screen");
+                                          Get.to(EditScreen());
+                                        },
+                                        child: Container(
+                                          width: MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600
+                                              ? 0.07 * screenWidth
+                                              : 0.05 * screenWidth,
+                                          height: (MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600)
+                                              ? 0.03 * screenWidth
+                                              : 0.2 * screenWidth,
+                                          // width: 50,
+                                          // height: 24,
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            color:
+                                                AppColors.edit.withOpacity(0.2),
+                                          ),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Text(
+                                                "Edit",
+                                                style: TextConstants
+                                                    .headingTextStyle5
+                                                    .copyWith(
+                                                  fontSize: MediaQuery.of(
+                                                                  context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600
+                                                      ? 0.01 * screenWidth
+                                                      : 0.05 * screenWidth,
                                                 ),
                                               ),
-                                            ),
-                                          ),
-                                    const SizedBox(width: 10),
-                                    InkWell(
-                                      onTap: () async {
-                                        progressItem.status = "Finalized";
-                                        Debug("finalized_status",
-                                            progressItem.status);
-                                        await syncInspection(progressItem);
-
-                                        // inspectionController
-                                        //     .inspectionStatusUpdate(
-                                        //         context,
-                                        //         progressItem.sId,
-                                        //         {"status": "Finalized"});
-                                      },
-                                      child: Container(
-                                        width: MediaQuery.of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                600
-                                            ? 0.1 * screenWidth
-                                            : 0.05 * screenWidth,
-                                        height: (MediaQuery.of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                600)
-                                            ? 0.03 * screenWidth
-                                            : 0.2 * screenWidth,
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(5),
-                                          color: AppColors.primary
-                                              .withOpacity(0.1),
-                                        ),
-                                        child: Center(
-                                          child: Text(
-                                            "Finalize",
-                                            style: TextConstants
-                                                .headingTextStyle5
-                                                .copyWith(
-                                              fontSize: MediaQuery.of(context)
-                                                          .size
-                                                          .shortestSide <
-                                                      600
-                                                  ? 0.011 * screenWidth
-                                                  : 0.05 * screenWidth,
-                                            ),
+                                            ],
                                           ),
                                         ),
                                       ),
-                                    ),
-                                    const SizedBox(width: 10),
-
+                                    ],
+                                  ),
+                                if (progressItem.status == 'Finalized')
+                                  Row(children: [
                                     GestureDetector(
-                                      onTap: () async {
-                                        Constants.currentInspectionId =
-                                            progressItem.sId ?? '';
-
-                                        Constants.inspection = Inspection();
-                                        await Case.prefs.reload();
-                                        final inspectionUpTime = await Hand.get(
-                                            '${Constants.currentInspectionId}_up_time'); // last sync upload time
-                                        final inspectionDownTime = await Hand.get(
-                                            '${Constants.currentInspectionId}_down_time'); // last sync download time
-
-                                        if ((progressItem.type == 'check-out' &&
-                                                inspectionDownTime == null) ||
-                                            (progressItem.type ==
-                                                    'conference' &&
-                                                inspectionDownTime == null) ||
-                                            (progressItem.type ==
-                                                    'additional' &&
-                                                inspectionDownTime == null)) {
-                                          Get.dialog(const AlertDialog(
-                                            title: Text(
-                                              "Please sync before edit",
-                                              style: TextStyle(fontSize: 14),
-                                            ),
-                                          ));
-                                          return;
-                                        }
-
-                                        if (progressItem.type == 'check-out' ||
-                                            progressItem.type == 'conference' ||
-                                            progressItem.type == 'additional') {
-                                          final inspectionInCase = Hand.get(
-                                              Constants.currentInspectionId);
-                                          final inspectionInHive =
-                                              Constants.myLocalDB.get(Constants
-                                                  .currentInspectionId);
-                                          Debug("inspectionInCase", [
-                                            Constants.currentInspectionId,
-                                            inspectionInCase
-                                          ]);
-                                          if (inspectionInHive == null &&
-                                              inspectionInCase != null) {
-                                            Constants.myLocalDB.put(
-                                                Constants.currentInspectionId,
-                                                inspectionInCase);
+                                      onTap: () {
+                                        Sync.createFolderInAppDocDir(
+                                                Constants.currentInspectionId)
+                                            .then((inspectionDirPath) {
+                                          Constants.currentInspectionId =
+                                              progressItem.sId ?? '';
+                                          Constants.inspection = Inspection();
+                                          if (Constants.myLocalDB.keys
+                                              .contains(progressItem.sId)) {
+                                            Constants.inspection =
+                                                Inspection.fromJson(Constants
+                                                    .myLocalDB
+                                                    .get(progressItem.sId));
                                           }
-                                          // await Hand.del(
-                                          //     Constants.currentInspectionId);
-                                          // await Constants.myLocalDB.delete(
-                                          //     Constants.currentInspectionId);
-                                        }
-                                        if (Constants.myLocalDB.keys
-                                            .contains(progressItem.sId)) {
-                                          Constants.inspection =
-                                              Inspection.fromJson(Constants
-                                                  .myLocalDB
-                                                  .get(progressItem.sId));
-                                        }
-                                        DependenciesTypes().items = [];
-                                        if (Constants.myLocalDB
-                                            .containsKey('dependenciesType')) {
-                                          for (var item in jsonDecode((Constants
-                                              .myLocalDB
-                                              .get('dependenciesType')))) {
-                                            DependenciesTypes().items.add(
-                                                DependenciesItems.fromJson(
-                                                    item));
+                                          DependenciesTypes().items = [];
+                                          if (Constants.myLocalDB.containsKey(
+                                              'dependenciesType')) {
+                                            for (var item in jsonDecode(
+                                                (Constants.myLocalDB.get(
+                                                    'dependenciesType')))) {
+                                              DependenciesTypes().items.add(
+                                                  DependenciesItems.fromJson(
+                                                      item));
+                                            }
                                           }
-                                        }
-                                        debugPrint(
-                                            'material 12 ! ${(Constants.currentInspectionId)}');
-                                        debugPrint(
-                                            'material 12 ! ${(Constants.myLocalDB.keys)}');
-                                        debugPrint(
-                                            'material 123 ${Constants.myLocalDB.get('dependenciesType')}');
-                                        debugPrint(
-                                            'material 12 ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                        print("**********************");
-                                        // debugPrint(
-                                        //     jsonEncode(
-                                        //         Constants.inspection.toJson()),
-                                        //     wrapWidth: 1000);
-                                        debugPrint(
-                                            jsonEncode(Constants.myLocalDB.get(
-                                                Constants.currentInspectionId)),
-                                            wrapWidth: 1000);
-                                        print("**********************");
-                                        // Constants.inspection.dependencyPhotos = [];
-                                        // Constants.inspection.dependencies?[1].nonConformities?.removeAt(5);
-                                        // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
-                                        controller.setCurrentInspection(
-                                            progressItem.sId);
-                                        Debug.info("edit_screen");
-                                        Get.to(EditScreen());
+                                          debugPrint(
+                                              'material 12 ! ${(Constants.currentInspectionId)}');
+                                          debugPrint(
+                                              'material 12 ! ${(Constants.myLocalDB.keys)}');
+                                          debugPrint(
+                                              'material 123 ${Constants.myLocalDB.get('dependenciesType')}');
+                                          debugPrint(
+                                              'material 12 ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                          Debug("test_inspection",
+                                              Constants.inspection);
+                                          // Constants.inspection.dependencyPhotos = [];
+                                          // Constants.inspection.dependencies?[1].nonConformities?.removeAt(5);
+                                          // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+                                          controller.setCurrentInspection(
+                                              progressItem.sId);
+                                          Debug.info("edit_screen");
+                                          Get.to(EditScreen());
+                                        });
                                       },
                                       child: Container(
                                         width: MediaQuery.of(context)
@@ -1358,108 +1473,20 @@ class _InProgressState extends State<InProgress> {
                                         ),
                                       ),
                                     ),
-                                  ],
-                                ),
-                              if (progressItem.status == 'Finalized')
-                                Row(children: [
-                                  GestureDetector(
-                                    onTap: () {
-                                      Sync.createFolderInAppDocDir(
-                                              Constants.currentInspectionId)
-                                          .then((inspectionDirPath) {
-                                        Constants.currentInspectionId =
-                                            progressItem.sId ?? '';
-                                        Constants.inspection = Inspection();
-                                        if (Constants.myLocalDB.keys
-                                            .contains(progressItem.sId)) {
-                                          Constants.inspection =
-                                              Inspection.fromJson(Constants
-                                                  .myLocalDB
-                                                  .get(progressItem.sId));
-                                        }
-                                        DependenciesTypes().items = [];
-                                        if (Constants.myLocalDB
-                                            .containsKey('dependenciesType')) {
-                                          for (var item in jsonDecode((Constants
-                                              .myLocalDB
-                                              .get('dependenciesType')))) {
-                                            DependenciesTypes().items.add(
-                                                DependenciesItems.fromJson(
-                                                    item));
-                                          }
-                                        }
-                                        debugPrint(
-                                            'material 12 ! ${(Constants.currentInspectionId)}');
-                                        debugPrint(
-                                            'material 12 ! ${(Constants.myLocalDB.keys)}');
-                                        debugPrint(
-                                            'material 123 ${Constants.myLocalDB.get('dependenciesType')}');
-                                        debugPrint(
-                                            'material 12 ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                        Debug("test_inspection",
-                                            Constants.inspection);
-                                        // Constants.inspection.dependencyPhotos = [];
-                                        // Constants.inspection.dependencies?[1].nonConformities?.removeAt(5);
-                                        // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
-                                        controller.setCurrentInspection(
-                                            progressItem.sId);
-                                        Debug.info("edit_screen");
-                                        Get.to(EditScreen());
-                                      });
-                                    },
-                                    child: Container(
-                                      width: MediaQuery.of(context)
-                                                  .size
-                                                  .shortestSide <
-                                              600
-                                          ? 0.07 * screenWidth
-                                          : 0.05 * screenWidth,
-                                      height: (MediaQuery.of(context)
-                                                  .size
-                                                  .shortestSide <
-                                              600)
-                                          ? 0.03 * screenWidth
-                                          : 0.2 * screenWidth,
-                                      // width: 50,
-                                      // height: 24,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(5),
-                                        color: AppColors.edit.withOpacity(0.2),
-                                      ),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Text(
-                                            "Edit",
-                                            style: TextConstants
-                                                .headingTextStyle5
-                                                .copyWith(
-                                              fontSize: MediaQuery.of(context)
-                                                          .size
-                                                          .shortestSide <
-                                                      600
-                                                  ? 0.01 * screenWidth
-                                                  : 0.05 * screenWidth,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 10),
-                                ])
-                            ],
+                                    const SizedBox(width: 10),
+                                  ])
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       );
     });
   }
