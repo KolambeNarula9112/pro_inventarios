@@ -250,6 +250,7 @@ void callbackDispatcher() {
       // Debug.info("openBox");
       // await box.delete(inspectionId);
       // await Sync.clearInspection(inspectionId);
+      jsonStore.deleteItem(inspectionId);
     } catch (error) {
       Log.ws(inspectionId, "error");
       Log.wcs(inspectionId, "sync_failure");

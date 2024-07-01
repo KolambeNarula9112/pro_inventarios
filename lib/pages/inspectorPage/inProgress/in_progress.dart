@@ -158,19 +158,21 @@ class _InProgressState extends State<InProgress> {
             //         .myLocalDB
             //         .get(Constants
             //             .currentInspectionId));
-
-            await jsonStore
-                .setItem(
-                    'inspectionData',
-                    Inspection.fromJson(Constants.myLocalDB
-                            .get(Constants.currentInspectionId))
-                        .toJson())
-                .onError((error, stackTrace) => Debug("storage_exception", [
-                      (error as StorageException).message,
-                      error.causedBy,
-                      error.stackTrace,
-                      stackTrace,
-                    ]));
+            try {
+              await jsonStore.setItem(
+                  'inspectionData',
+                  Inspection.fromJson(Constants.myLocalDB
+                          .get(Constants.currentInspectionId))
+                      .toJson());
+              Constants.myLocalDB.delete(Constants.currentInspectionId);
+            } catch (error, stackTrace) {
+              Debug("storage_exception", [
+                (error as StorageException).message,
+                error.causedBy,
+                error.stackTrace,
+                stackTrace,
+              ]);
+            }
           }
 
           Workmanager().registerOneOffTask(
