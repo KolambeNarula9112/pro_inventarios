@@ -42,9 +42,14 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
   void initState() {
     super.initState();
     descriptionController.text = widget.nonConf.description ?? '';
-
+    nonConformities?.description = widget.nonConf.description ?? '';
     costController.text =
         widget.nonConf.cost == null ? '' : widget.nonConf.cost.toString();
+    if (widget.nonConf.dependenciesConformitiesPhotos != null &&
+        widget.nonConf.dependenciesConformitiesPhotos!.isNotEmpty) {
+      capturedFilesForLocalDB = widget.nonConf.dependenciesConformitiesPhotos!;
+    }
+
     if (widget.nonConfPhoto.isNotEmpty) {
       nonConformities?.type = 'Owner Responsible';
       capturedFilesForLocalDB = [widget.nonConfPhoto];
@@ -114,6 +119,7 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
                 )
               else
                 CameraModule2(
+                  initPhotos: widget.nonConf.dependenciesConformitiesPhotos,
                   callback: callback,
                 ),
               const SizedBox(height: 10),
@@ -189,6 +195,17 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
               nonConformities?.dependenciesConformitiesPhotos =
                   capturedFilesForLocalDB;
             }
+            if (costController.text.isNotEmpty) {
+              final int? costInt = int.tryParse(costController.text);
+              final double? costDouble = double.tryParse(costController.text);
+              if (costInt != null) {
+                nonConformities?.cost = costInt;
+              } else {
+                if (costDouble != null) {
+                  nonConformities?.cost = costDouble.floor();
+                }
+              }
+            }
             nonConformities?.resolved = false;
             nonConformities?.checkout =
                 widget.nonConfPhoto.isNotEmpty ? true : false;
@@ -212,11 +229,11 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
                       nonConformities!;
                 }
 
-                Constants
-                    .inspection
-                    .dependencies?[widget.dependencyCurrentIndex]
-                    .nonConformities!
-                    .add(nonConformities!);
+                // Constants
+                //     .inspection
+                //     .dependencies?[widget.dependencyCurrentIndex]
+                //     .nonConformities!
+                //     .add(nonConformities!);
                 Constants.myLocalDB.put(Constants.currentInspectionId,
                     Constants.inspection.toJson());
               }
@@ -266,8 +283,9 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
 }
 
 class CameraModule2 extends StatefulWidget {
+  final List<String>? initPhotos;
   final Function callback;
-  const CameraModule2({super.key, required this.callback});
+  const CameraModule2({super.key, this.initPhotos, required this.callback});
 
   @override
   State<CameraModule2> createState() => _CameraModule2State();
@@ -276,6 +294,17 @@ class CameraModule2 extends StatefulWidget {
 class _CameraModule2State extends State<CameraModule2> {
   List<XFile?> capturedFiles = [];
   List<String> capturedFilesForLocalDB = [];
+
+  @override
+  void initState() {
+    if (widget.initPhotos != null && widget.initPhotos!.isNotEmpty) {
+      capturedFilesForLocalDB = widget.initPhotos!;
+      widget.initPhotos!.map((e) {
+        capturedFiles.add(XFile(e));
+      }).toList();
+    }
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
