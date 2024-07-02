@@ -278,7 +278,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                       scale: 2.2,
                                     ),
                               const SizedBox(width: 5),
-                              const Text('Characteristics'),
+                              const Text('Char.'),
                             ],
                           ),
                         ),
@@ -296,7 +296,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                       scale: 2.2,
                                     ),
                               const SizedBox(width: 5),
-                              const Text('Non-Conformities'),
+                              const Text('Non-Conf.'),
                             ],
                           ),
                         ),
@@ -465,8 +465,8 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(5)),
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 60, vertical: 10),
+                                  // padding: const EdgeInsets.symmetric(
+                                  //     horizontal: 60, vertical: 10),
                                   child: Text(
                                     'Add',
                                     style: TextConstants.bodyTextStyle4
@@ -840,8 +840,8 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                 ),
                                 Positioned(
                                   bottom: 10,
-                                  left: 125,
-                                  right: 125,
+                                  left: screenWidth * 0.10,
+                                  right: screenWidth * 0.10,
                                   child: MaterialButton(
                                     onPressed: () {
                                       showDialog(

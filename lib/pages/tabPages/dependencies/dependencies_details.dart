@@ -1099,8 +1099,8 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                 ),
                                 Positioned(
                                   bottom: 10,
-                                  left: 125,
-                                  right: 125,
+                                  left: screenWidth * 0.10,
+                                  right: screenWidth * 0.10,
                                   child: MaterialButton(
                                     onPressed: () {
                                       showDialog(
@@ -1118,8 +1118,8 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                     elevation: 0,
                                     shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(5)),
-                                    // padding: const EdgeInsets.symmetric(
-                                    //     horizontal: 60, vertical: 10),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 60, vertical: 10),
                                     child: Text(
                                       'Add',
                                       style: TextConstants.bodyTextStyle4

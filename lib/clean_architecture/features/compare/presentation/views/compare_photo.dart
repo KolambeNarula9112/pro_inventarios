@@ -81,111 +81,114 @@ class _ComparePhoto extends State<ComparePhoto> {
       //     ),
       //   ],
       // ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Stack(
-              children: [
-                Container(
-                  width: compareScreenWidth,
-                  height: compareScreenHeight,
-                  color: const Color(0xff232323),
-                  child: BeforeAfter(
+      body: SingleChildScrollView(
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Stack(
+                children: [
+                  Container(
                     width: compareScreenWidth,
                     height: compareScreenHeight,
-                    value: value,
-                    before: Image.file(File(widget.firstPhotoPath),
-                        width: compareScreenWidth,
-                        height: compareScreenHeight,
-                        fit: BoxFit.contain),
-                    // Image.asset(
-                    //   'assets/after.jpg',
-                    // ),
-                    after: Image.file(File(widget.secondPhotoPath),
-                        width: compareScreenWidth,
-                        height: compareScreenHeight,
-                        fit: BoxFit.contain),
-                    // Image.asset(
-                    //   'assets/before.jpeg',
-                    // ),
-                    onValueChanged: (value) {
-                      setState(() => this.value = value);
-                    },
+                    color: const Color(0xff232323),
+                    child: BeforeAfter(
+                      width: compareScreenWidth,
+                      height: compareScreenHeight,
+                      value: value,
+                      before: Image.file(File(widget.firstPhotoPath),
+                          width: compareScreenWidth,
+                          height: compareScreenHeight,
+                          fit: BoxFit.contain),
+                      // Image.asset(
+                      //   'assets/after.jpg',
+                      // ),
+                      after: Image.file(File(widget.secondPhotoPath),
+                          width: compareScreenWidth,
+                          height: compareScreenHeight,
+                          fit: BoxFit.contain),
+                      // Image.asset(
+                      //   'assets/before.jpeg',
+                      // ),
+                      onValueChanged: (value) {
+                        setState(() => this.value = value);
+                      },
+                    ),
                   ),
-                ),
-                SizedBox(
-                    width: compareScreenWidth,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.all(25.0),
-                          child: InkWell(
-                            onTap: () => Navigator.pop(context),
-                            child: Container(
-                              // padding: const EdgeInsets.all(25),
-                              width: 30,
-                              height: 30,
-                              decoration: const BoxDecoration(
-                                color: Colors.white,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(
-                                Icons.arrow_back,
-                                color: Colors.black,
-                              ),
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(25.0),
-                          child: InkWell(
-                            onTap: () => showDialog(
-                                context: context,
-                                builder: (context) {
-                                  return AddNonConformities(
-                                    dependencyCurrentIndex:
-                                        widget.dependencyCurrentIndex,
-                                    areaCurrentIndex: widget.areaCurrentIndex,
-                                    nonConfPhoto: widget.secondPhotoPath,
-                                  );
-                                }).whenComplete(() {
-                              setState(() {});
-                              Navigator.of(context).pop();
-                              Navigator.of(context).pop();
-                            }),
-                            child: Container(
-                              width: 30,
-                              height: 30,
-                              decoration: const BoxDecoration(
-                                color: Colors.white,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(
-                                Icons.check,
-                                color: Colors.green,
+                  SizedBox(
+                      width: compareScreenWidth,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(25.0),
+                            child: InkWell(
+                              onTap: () => Navigator.pop(context),
+                              child: Container(
+                                // padding: const EdgeInsets.all(25),
+                                width: 30,
+                                height: 30,
+                                decoration: const BoxDecoration(
+                                  color: Colors.white,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.arrow_back,
+                                  color: Colors.black,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      ],
-                    )),
-                Positioned(
-                  bottom: 20,
-                  left: 20,
-                  child: Container(
-                      width: 100,
-                      height: 30,
-                      decoration: const BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.rectangle,
-                          borderRadius: BorderRadius.all(Radius.circular(20))),
-                      child: Center(child: Text(photoDate))),
-                ),
-              ],
-            ),
-          ],
+                          Padding(
+                            padding: const EdgeInsets.all(25.0),
+                            child: InkWell(
+                              onTap: () => showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AddNonConformities(
+                                      dependencyCurrentIndex:
+                                          widget.dependencyCurrentIndex,
+                                      areaCurrentIndex: widget.areaCurrentIndex,
+                                      nonConfPhoto: widget.secondPhotoPath,
+                                    );
+                                  }).whenComplete(() {
+                                setState(() {});
+                                Navigator.of(context).pop();
+                                Navigator.of(context).pop();
+                              }),
+                              child: Container(
+                                width: 30,
+                                height: 30,
+                                decoration: const BoxDecoration(
+                                  color: Colors.white,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.check,
+                                  color: Colors.green,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      )),
+                  Positioned(
+                    bottom: 20,
+                    left: 20,
+                    child: Container(
+                        width: 100,
+                        height: 30,
+                        decoration: const BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.rectangle,
+                            borderRadius:
+                                BorderRadius.all(Radius.circular(20))),
+                        child: Center(child: Text(photoDate))),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -158,6 +158,7 @@ void callbackDispatcher() {
           Debug("inspection_data_after", inspectionData);
           counter++;
           int percentage = (counter * 100 / total).floor();
+          Debug("sync_percentage_background", percentage);
           ref.child("sync_percentage").set({inspectionId: percentage});
         }));
 
@@ -206,6 +207,7 @@ void callbackDispatcher() {
           syncObj.urlDataKeys.add({e.keys.first: response.url});
           Debug("file_upload_response", response.url);
           int percentage = (counter * 100 / total).floor();
+          Debug("sync_percentage_background", percentage);
           ref.child("sync_percentage").set({inspectionId: percentage});
           counter++;
         }).toList());

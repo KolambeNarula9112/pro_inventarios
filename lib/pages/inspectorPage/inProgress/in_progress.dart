@@ -146,12 +146,8 @@ class _InProgressState extends State<InProgress> {
                   inspectionDownTime == null)) {
             await jsonStore
                 .setItem('inspectionData', progressItem.toJson())
-                .onError((error, stackTrace) => Debug("storage_exception", [
-                      (error as StorageException).message,
-                      error.causedBy,
-                      error.stackTrace,
-                      stackTrace,
-                    ]));
+                .onError((error, stackTrace) =>
+                    Debug("storage_exception", [error, stackTrace]));
           } else {
             // inspectionData =
             //     jsonEncode(Constants
@@ -167,9 +163,7 @@ class _InProgressState extends State<InProgress> {
               Constants.myLocalDB.delete(Constants.currentInspectionId);
             } catch (error, stackTrace) {
               Debug("storage_exception", [
-                (error as StorageException).message,
-                error.causedBy,
-                error.stackTrace,
+                error,
                 stackTrace,
               ]);
             }

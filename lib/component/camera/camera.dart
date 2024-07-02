@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:camera/camera.dart';
+import 'package:fabioo/clean_architecture/core/utils/ss.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/utils/sync.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 import 'package:flutter/foundation.dart';
@@ -157,6 +158,7 @@ class _CameraPageState extends State<CameraPage>
 
   @override
   Widget build(BuildContext context) {
+    Ss ss = Ss(context);
     return Scaffold(
       body: Row(
         children: <Widget>[
@@ -300,7 +302,7 @@ class _CameraPageState extends State<CameraPage>
                     ),
                     Positioned(
                       top: 34,
-                      left: 400.0,
+                      left: ss.width! * 0.50,
                       child: GestureDetector(
                         onTap: changeTextUpward,
                         child: Container(
@@ -322,7 +324,7 @@ class _CameraPageState extends State<CameraPage>
                     ),
                     Positioned(
                       top: 90,
-                      left: 400.0,
+                      left: ss.width! * 0.50,
                       child: Container(
                         width: 40,
                         height: 220,
@@ -349,7 +351,7 @@ class _CameraPageState extends State<CameraPage>
                       ),
                     ),
                     Positioned(
-                      left: 400.0,
+                      left: ss.width! * 0.50,
                       top: 330,
                       child: GestureDetector(
                         onTap: changeTextDownward,

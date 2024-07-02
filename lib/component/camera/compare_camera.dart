@@ -13,6 +13,8 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:video_player/video_player.dart';
 import 'dart:math';
 
+import '../../clean_architecture/core/utils/ss.dart';
+
 class CompareCameraPage extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
   final String imagePathToCompare;
@@ -166,6 +168,7 @@ class _CameraPageState extends State<CompareCameraPage>
 
   @override
   Widget build(BuildContext context) {
+    Ss s = Ss(context);
     return Scaffold(
       body: Row(
         children: <Widget>[
@@ -436,50 +439,52 @@ class _CameraPageState extends State<CompareCameraPage>
                     height: 75,
                   ),
                   // Adjust the spacing between buttons
-                  InkWell(
-                    onTap: () {
-                      if (controller != null &&
-                          controller!.value.isInitialized) {
-                        if (currentMode == CameraMode.photo) {
-                          onTakePictureButtonPressed();
-                        } else if (currentMode == CameraMode.video) {
-                          // Check if not recording, start recording
-                          if (!controller!.value.isRecordingVideo) {
-                            onVideoRecordButtonPressed();
-                          } else {
-                            // If recording, stop recording
-                            onStopButtonPressed();
-                          }
-                          setState(() {
-                            isRecording = !isRecording;
-                          });
-                        }
-                      }
-                    },
-                    child: Container(
-                      width: 67,
-                      height: 67,
-                      decoration: BoxDecoration(
-                        shape: currentMode == CameraMode.photo
-                            ? BoxShape.circle
-                            : isRecording
-                                ? BoxShape.rectangle
-                                : BoxShape.circle,
-                        color: currentMode == CameraMode.photo
-                            ? Colors.white
-                            : isRecording
-                                ? Colors.red
-                                : Colors.white,
-                        border: Border.all(color: Colors.grey, width: 3),
-                      ),
-                      child: Center(
-                        child: Icon(
-                          isRecording ? Icons.stop : Icons.circle,
-                          color: Colors.white,
+                  (controller != null && controller!.value.isTakingPicture)
+                      ? const CircularProgressIndicator()
+                      : InkWell(
+                          onTap: () {
+                            if (controller != null &&
+                                controller!.value.isInitialized) {
+                              if (currentMode == CameraMode.photo) {
+                                onTakePictureButtonPressed();
+                              } else if (currentMode == CameraMode.video) {
+                                // Check if not recording, start recording
+                                if (!controller!.value.isRecordingVideo) {
+                                  onVideoRecordButtonPressed();
+                                } else {
+                                  // If recording, stop recording
+                                  onStopButtonPressed();
+                                }
+                                setState(() {
+                                  isRecording = !isRecording;
+                                });
+                              }
+                            }
+                          },
+                          child: Container(
+                            width: 67,
+                            height: 67,
+                            decoration: BoxDecoration(
+                              shape: currentMode == CameraMode.photo
+                                  ? BoxShape.circle
+                                  : isRecording
+                                      ? BoxShape.rectangle
+                                      : BoxShape.circle,
+                              color: currentMode == CameraMode.photo
+                                  ? Colors.white
+                                  : isRecording
+                                      ? Colors.red
+                                      : Colors.white,
+                              border: Border.all(color: Colors.grey, width: 3),
+                            ),
+                            child: Center(
+                              child: Icon(
+                                isRecording ? Icons.stop : Icons.circle,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                  ),
                   // const SizedBox(height: 75,),
                   Container(
                     child: _thumbnailWidget(),
