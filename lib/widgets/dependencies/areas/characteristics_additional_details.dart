@@ -20,7 +20,7 @@ class CharacteristicsAdditionalDetails extends StatefulWidget {
       required this.indexOfCharacteristics,
       required this.dependencyCurrentIndex,
       required this.areaCurrentIndex,
-        required this.callBack});
+      required this.callBack});
 
   @override
   State<CharacteristicsAdditionalDetails> createState() =>
@@ -161,6 +161,9 @@ class _CharacteristicsAdditionalDetailsState
                               Constants.myLocalDB.put(
                                   Constants.currentInspectionId,
                                   Constants.inspection.toJson());
+                              Get.back();
+                              Get.back();
+                              widget.callBack.call();
                             }),
                         const SizedBox(width: 10),
                         Text(e, style: setTextStyle(15, FontWeight.w600))
