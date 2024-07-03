@@ -457,6 +457,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                               widget.dependencyCurrentIndex,
                                           areaCurrentIndex:
                                               widget.areaCurrentIndex,
+                                            callBack: () => setState(() {}),
                                         );
                                       },
                                     );

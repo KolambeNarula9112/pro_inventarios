@@ -14,12 +14,13 @@ import '../../../utility/constants.dart';
 
 class CharacteristicsAdditionalDetails extends StatefulWidget {
   final int indexOfCharacteristics, dependencyCurrentIndex, areaCurrentIndex;
-
+  final Function callBack;
   const CharacteristicsAdditionalDetails(
       {super.key,
       required this.indexOfCharacteristics,
       required this.dependencyCurrentIndex,
-      required this.areaCurrentIndex});
+      required this.areaCurrentIndex,
+        required this.callBack});
 
   @override
   State<CharacteristicsAdditionalDetails> createState() =>
