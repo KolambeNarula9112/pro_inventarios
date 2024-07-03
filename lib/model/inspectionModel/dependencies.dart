@@ -84,7 +84,7 @@ class NonConformities {
     description = json['description'];
     type = json['type'];
     cost = json['cost'];
-    resolved = json['Resolved'] ?? json['resolved'];
+    resolved = json['resolved'];
     checkout = json['checkout'];
     id = const Uuid().v1();
   }
