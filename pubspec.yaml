@@ -74,6 +74,7 @@ dependencies:
   firebase_messaging: ^15.0.1
   firebase_database: ^11.0.2
   percent_indicator: ^4.2.3
+  device_info_plus: ^10.1.0
 
 dev_dependencies:
   flutter_test:
