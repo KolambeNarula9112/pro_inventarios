@@ -1,4 +1,5 @@
 import 'package:expandable/expandable.dart';
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/widgets/common_drawer.dart';
 import 'package:fabioo/widgets/tags.dart';
 import 'package:fabioo/widgets/text_style.dart';
@@ -105,9 +106,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                       borderRadius: tapMode
                           ? const BorderRadius.all(Radius.circular(5))
                           : const BorderRadius.all(Radius.zero),
-                      color: tapMode
-                          ? AppColors.primary.withOpacity(0.3)
-                          : Colors.transparent,
+                      color: tapMode ? Bw.deepBlue : Colors.transparent,
                     ),
                     child: Padding(
                       padding: const EdgeInsets.only(
@@ -118,12 +117,12 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                             ? const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.primary,
+                                color: Bw.pureWhite,
                               )
                             : const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w400,
-                              ),
+                                color: Bw.deepBlue),
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -140,9 +139,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                   },
                   child: Container(
                     decoration: BoxDecoration(
-                        color: tapMode
-                            ? Colors.transparent
-                            : AppColors.primary.withOpacity(0.3),
+                        color: tapMode ? Colors.transparent : Bw.deepBlue,
                         borderRadius: tapMode
                             ? const BorderRadius.all(Radius.zero)
                             : const BorderRadius.all(Radius.circular(5))),
@@ -152,9 +149,8 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                       child: Text(
                         "Contacts",
                         style: tapMode
-                            ? setTextStyle(16, FontWeight.w400)
-                            : setTextStyle(
-                                16, FontWeight.w700, AppColors.primary),
+                            ? setTextStyle(16, FontWeight.w400, Bw.deepBlue)
+                            : setTextStyle(16, FontWeight.w700, Bw.pureWhite),
                       ),
                     ),
                   ),
@@ -309,7 +305,7 @@ class _SupportState extends State<Support> with SingleTickerProviderStateMixin {
                       border: Border.all(
                         color: AppColors.line,
                       ),
-                      color: AppColors.container,
+                      color: Bw.lightBlue2,
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
