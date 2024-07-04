@@ -1,3 +1,4 @@
+import 'package:deepcopy/deepcopy.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/pages/inspectorPage/inProgress/in_progress.dart';
 import 'package:fabioo/theme/color.dart';
@@ -13,6 +14,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:fabioo/routes.dart';
+import '../../model/inspectionModel/inspections_model.dart';
 import 'inspection_controller.dart';
 
 class Inspector extends StatefulWidget {
@@ -29,13 +31,23 @@ class _InspectorState extends State<Inspector> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     if (controller.getInspections() == null) {
-      print("test_init");
-      controller.fetchInspections();
+      controller.fetchInspections().then((val) {
+        controller.inspections = controller.getInspections()!;
+        controller.filteredItems = controller.getInspections()!;
+      });
     }
     controller.fetchTemplate();
+    Debug.info("inspection_page_init");
+  }
+
+  @override
+  void dispose() {
+    // Clean up the controller when the widget is disposed
+    templateNameController.dispose();
+    controller.dispose();
+    super.dispose();
   }
 
   AlertDialog createTemplateDialog() {
@@ -205,6 +217,8 @@ class _InspectorState extends State<Inspector> {
                     left: 0.02 * screenWidth,
                   ),
                   child: TextFormField(
+                    //controller: searchController,
+                    onChanged: (value) => controller.filterSearchResults(value),
                     decoration: InputDecoration(
                       hintText: "Search.....",
                       suffixIcon: Image.asset(

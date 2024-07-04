@@ -50,6 +50,27 @@ class InspectorController extends GetxController {
   String? get selectedInspection => _selectedInspection;
 
   void setCurrentInspection(String? s) => _selectedInspection = s;
+  List<Inspection> filteredItems = [];
+  List<Inspection> inspections = [];
+
+  void filterSearchResults(String query) {
+    List<Inspection> searchList = [];
+    searchList = inspections;
+    if (query.isNotEmpty) {
+      List<Inspection> tempList = [];
+      for (Inspection item in searchList) {
+        if (item.uniqueId!.toLowerCase().contains(query.toLowerCase())) {
+          tempList.add(item);
+        }
+      }
+      filteredItems.clear();
+      filteredItems.addAll(tempList);
+    } else {
+      filteredItems.clear();
+      filteredItems.addAll(inspections);
+    }
+    update();
+  }
 
   @override
   void onInit() {

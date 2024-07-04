@@ -555,9 +555,9 @@ class _InProgressState extends State<InProgress> {
         },
         child: ListView.builder(
           shrinkWrap: true,
-          itemCount: controller.getInspections()!.length,
+          itemCount: controller.filteredItems.length,
           itemBuilder: (context, index) {
-            final progressItem = controller.getInspections()![index];
+            final progressItem = controller.filteredItems[index];
             Sync.createFolderInAppDocDir(progressItem.sId!);
             return Padding(
               padding: EdgeInsets.only(
