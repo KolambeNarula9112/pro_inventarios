@@ -8,6 +8,7 @@ import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:flutter/material.dart';
+import 'package:storage_space/storage_space.dart';
 
 import '../clean_architecture/features/calendar/presentation/views/pi_calendar.dart';
 
@@ -26,6 +27,22 @@ class _CommonDrawerState extends State<CommonDrawer> {
     {'item_name': "Settings", 'image': "assets/settings.png"},
     {'item_name': "Reset Password", 'image': "assets/resetpassword.png"},
   ];
+  StorageSpace? _storageSpace;
+  @override
+  void initState() {
+    initStorageSpace();
+    super.initState();
+  }
+
+  void initStorageSpace() async {
+    StorageSpace storageSpace = await getStorageSpace(
+      lowOnSpaceThreshold: 2 * 1024 * 1024 * 1024, // 2GB
+      fractionDigits: 1,
+    );
+    setState(() {
+      _storageSpace = storageSpace;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -147,26 +164,36 @@ class _CommonDrawerState extends State<CommonDrawer> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            '1.5 GB',
-                            style: TextConstants.headingTextStyle2.copyWith(
-                              fontSize: 0.011 * screenWidth,
-                            ),
-                          ),
-                          Text(
-                            '7 GB',
-                            style: TextConstants.headingTextStyle2.copyWith(
-                              fontSize: 0.011 * screenWidth,
-                            ),
-                          ),
+                          _storageSpace != null &&
+                                  _storageSpace?.freeSize != null
+                              ? Text(
+                                  _storageSpace!.freeSize.toString(),
+                                  style:
+                                      TextConstants.headingTextStyle2.copyWith(
+                                    fontSize: 0.011 * screenWidth,
+                                  ),
+                                )
+                              : const SizedBox(),
+                          _storageSpace != null &&
+                                  _storageSpace?.totalSize != null
+                              ? Text(
+                                  _storageSpace!.totalSize,
+                                  style:
+                                      TextConstants.headingTextStyle2.copyWith(
+                                    fontSize: 0.011 * screenWidth,
+                                  ),
+                                )
+                              : const SizedBox()
                         ],
                       ),
                       LinearProgressIndicator(
                         borderRadius: BorderRadius.circular(5),
-                        value: .5,
+                        value: _storageSpace?.usageValue,
                         backgroundColor: AppColors.lineargradient,
-                        valueColor: const AlwaysStoppedAnimation<Color>(
-                          AppColors.primary,
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          (_storageSpace?.lowOnSpace ?? false)
+                              ? Colors.red
+                              : AppColors.primary,
                         ),
                       ),
                       SizedBox(
