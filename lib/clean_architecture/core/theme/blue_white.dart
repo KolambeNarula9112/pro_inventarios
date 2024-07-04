@@ -1,0 +1,9 @@
+import 'dart:ui';
+
+class Bw {
+  static const deepBlue = Color(0xFF192F54);
+  static const pureWhite = Color(0xFFFFFFFF);
+  static const lightBlue = Color(0xFF377EB4);
+  static const skyBlue = Color(0xFF9BBFDA);
+  static const labelBlack = Color(0xFF232323);
+}
