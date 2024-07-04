@@ -171,6 +171,7 @@ class _InspectorState extends State<Inspector> {
     );
   }
 
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -178,7 +179,17 @@ class _InspectorState extends State<Inspector> {
     return Scaffold(
       // drawer:  MyDrawer(),
       drawer: const CommonDrawer(),
+      key: _scaffoldKey,
       appBar: AppBar(
+        leading: InkWell(
+          onTap: () => _scaffoldKey.currentState!.openDrawer(),
+          child: const Padding(
+            padding: EdgeInsets.all(14.0),
+            child: Image(
+              image: AssetImage('assets/menu_icon.png'),
+            ),
+          ),
+        ),
         title: SizedBox(
           width: screenWidth * 0.825,
           child: Row(
