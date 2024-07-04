@@ -165,9 +165,9 @@ class _CommonDrawerState extends State<CommonDrawer> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           _storageSpace != null &&
-                                  _storageSpace?.freeSize != null
+                                  _storageSpace?.usedSize != null
                               ? Text(
-                                  _storageSpace!.freeSize.toString(),
+                                  _storageSpace!.usedSize.toString(),
                                   style:
                                       TextConstants.headingTextStyle2.copyWith(
                                     fontSize: 0.011 * screenWidth,
