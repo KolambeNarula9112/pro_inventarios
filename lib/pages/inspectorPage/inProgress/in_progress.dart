@@ -226,9 +226,10 @@ class _InProgressState extends State<InProgress> {
           },
           child: ListView.builder(
               shrinkWrap: true,
-              itemCount: controller.getTemplates!.length,
+              itemCount: controller.templateFilteredItems.length,
               itemBuilder: (context, index) {
-                TemplateModel template = controller.getTemplates![index];
+                TemplateModel template =
+                    controller.templateFilteredItems[index];
 
                 return Padding(
                   padding: EdgeInsets.only(

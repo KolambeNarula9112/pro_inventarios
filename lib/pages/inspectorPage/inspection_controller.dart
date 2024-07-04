@@ -52,23 +52,39 @@ class InspectorController extends GetxController {
   void setCurrentInspection(String? s) => _selectedInspection = s;
   List<Inspection> filteredItems = [];
   List<Inspection> inspections = [];
+  List<TemplateModel> templateFilteredItems = [];
 
   void filterSearchResults(String query) {
     List<Inspection> searchList = [];
+    List<TemplateModel> templateSearchList = [];
     searchList = inspections;
+    templateSearchList = templates ?? [];
     if (query.isNotEmpty) {
       List<Inspection> tempList = [];
+      List<TemplateModel> templateTempList = [];
       for (Inspection item in searchList) {
         if (item.uniqueId!.toLowerCase().contains(query.toLowerCase())) {
           tempList.add(item);
         }
       }
+      for (TemplateModel item in templateSearchList) {
+        if (item.name!.toLowerCase().contains(query.toLowerCase())) {
+          templateTempList.add(item);
+        }
+      }
+      templateFilteredItems.clear();
+      templateFilteredItems.addAll(templateTempList);
+
       filteredItems.clear();
       filteredItems.addAll(tempList);
     } else {
+      templateFilteredItems.clear();
+      templateFilteredItems.addAll(templates ?? []);
+
       filteredItems.clear();
       filteredItems.addAll(inspections);
     }
+    Debug('test_temp', templates);
     update();
   }
 
@@ -280,7 +296,7 @@ class InspectorController extends GetxController {
                 'addedAt': DateTime.parse(e['addedAt'])
               })))
           .toList();
-      templates = temp;
+
       return temp;
     }
     return temp;

@@ -38,7 +38,9 @@ class _InspectorState extends State<Inspector> {
         controller.filteredItems = controller.getInspections()!;
       });
     }
-    controller.fetchTemplate();
+
+    controller.templates = controller.fetchTemplate();
+    controller.templateFilteredItems = controller.fetchTemplate();
     Debug.info("inspection_page_init");
   }
 
