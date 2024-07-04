@@ -3,6 +3,7 @@ import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../clean_architecture/core/theme/blue_white.dart';
 import '../../theme/color.dart';
 import '../../component/quarter.dart';
 import 'reset_controller.dart';
@@ -34,7 +35,7 @@ class ResetPage extends StatelessWidget {
                         height: (MediaQuery.of(context).size.shortestSide < 600)
                             ? 0.15 * screenWidth
                             : 0.2 * screenWidth,
-                        color: AppColors.primary,
+                        color: Bw.deepBlue,
                       ),
                     ),
                     SizedBox(
@@ -52,8 +53,8 @@ class ResetPage extends StatelessWidget {
                             ? 0.1 * screenWidth
                             : 0.2 * screenWidth,
                         height: MediaQuery.of(context).size.shortestSide < 600
-                            ? 0.05 * screenHeight
-                            : 0.3 * screenHeight,
+                            ? 0.04 * screenHeight
+                            : 0.2 * screenHeight,
                       ),
                     ),
                     Padding(
@@ -61,14 +62,15 @@ class ResetPage extends StatelessWidget {
                         left: MediaQuery.of(context).size.shortestSide < 600
                             ? 100
                             : 0.25 * screenWidth,
-                        top: screenHeight < 600 ? 0.05 : 0.01 * screenHeight,
+                        //top: screenHeight < 600 ? 0.04 : 0.005 * screenHeight,
                       ),
                       child: Text(
                         "Reset Your Password",
                         style: TextConstants.bodyTextStyle3.copyWith(
-                          fontSize: MediaQuery.of(context).size.shortestSide < 600
-                              ? 0.026 * screenWidth
-                              : 0.03 * screenWidth,
+                          fontSize:
+                              MediaQuery.of(context).size.shortestSide < 600
+                                  ? 0.025 * screenWidth
+                                  : 0.02 * screenWidth,
                         ),
                         // style: TextStyle(
                         // fontSize: MediaQuery.of(context).size.shortestSide < 600
@@ -131,9 +133,9 @@ class ResetPage extends StatelessWidget {
                               ? -30.0
                               : 0.0,
                         ),
-                        child: Container(
+                        child: SizedBox(
                           width: passwordfieldContainerwidth - 30,
-                          height: passwordfieldContainerheight + 10,
+                          height: passwordfieldContainerheight,
                           child: TextFormField(
                             controller: controller.newPasswordController,
                             obscureText: !controller.isPasswordVisible,
@@ -152,21 +154,25 @@ class ResetPage extends StatelessWidget {
                               ),
                               contentPadding: EdgeInsets.symmetric(
                                 horizontal:
-                                    MediaQuery.of(context).size.shortestSide < 600
+                                    MediaQuery.of(context).size.shortestSide <
+                                            600
                                         ? 0.02 * screenWidth
                                         : 0.03 * screenWidth,
                                 vertical:
-                                    MediaQuery.of(context).size.shortestSide < 600
+                                    MediaQuery.of(context).size.shortestSide <
+                                            600
                                         ? 0.02 * screenWidth
                                         : 0.03 * screenWidth,
                               ),
                               hintText: "New Password",
-                              hintStyle: TextConstants.headingTextStyle1.copyWith(
+                              hintStyle:
+                                  TextConstants.headingTextStyle1.copyWith(
                                 color: AppColors.text.withOpacity(
                                   0.5,
                                 ),
                                 fontSize:
-                                    MediaQuery.of(context).size.shortestSide < 600
+                                    MediaQuery.of(context).size.shortestSide <
+                                            600
                                         ? 0.02 * screenWidth
                                         : 0.03 * screenWidth,
                               ),
@@ -267,21 +273,25 @@ class ResetPage extends StatelessWidget {
                               ),
                               contentPadding: EdgeInsets.symmetric(
                                 horizontal:
-                                    MediaQuery.of(context).size.shortestSide < 600
+                                    MediaQuery.of(context).size.shortestSide <
+                                            600
                                         ? 0.01 * screenWidth
                                         : 0.03 * screenWidth,
                                 vertical:
-                                    MediaQuery.of(context).size.shortestSide < 600
+                                    MediaQuery.of(context).size.shortestSide <
+                                            600
                                         ? 0.02 * screenWidth
                                         : 0.03 * screenWidth,
                               ),
                               hintText: 'Confirm Password',
-                              hintStyle: TextConstants.headingTextStyle1.copyWith(
+                              hintStyle:
+                                  TextConstants.headingTextStyle1.copyWith(
                                 color: AppColors.text.withOpacity(
                                   0.5,
                                 ),
                                 fontSize:
-                                    MediaQuery.of(context).size.shortestSide < 600
+                                    MediaQuery.of(context).size.shortestSide <
+                                            600
                                         ? 0.02 * screenWidth
                                         : 0.03 * screenWidth,
                               ),
@@ -322,22 +332,21 @@ class ResetPage extends StatelessWidget {
                           height: passwordfieldContainerheight + 10,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(10),
-                            color: AppColors.primary,
+                            color: Bw.lightBlue,
                           ),
                           child: GestureDetector(
-                  
-                                onTap: controller.resetPassword,
-                     
+                            onTap: controller.resetPassword,
                             child: Center(
                               child: Text(
                                 "Reset Password",
                                 style: TextConstants.headingTextStyle5.copyWith(
-                                  fontSize:
-                                      MediaQuery.of(context).size.shortestSide <
-                                              600
-                                          ? 0.023 * screenWidth
-                                          : 0.035 * screenWidth,
-                                ),
+                                    fontSize: MediaQuery.of(context)
+                                                .size
+                                                .shortestSide <
+                                            600
+                                        ? 0.023 * screenWidth
+                                        : 0.035 * screenWidth,
+                                    color: Bw.pureWhite),
                                 // style: TextStyle(
                                 // fontSize:
                                 //     MediaQuery.of(context).size.shortestSide < 600
@@ -387,7 +396,7 @@ class ResetPage extends StatelessWidget {
                 //     ),
                 //   ],
                 // ),
-        
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
