@@ -108,32 +108,39 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ? 0.3 * screenWidth
                 : 0.05 * screenWidth,
           ),
-          Container(
+          SizedBox(
             width: MediaQuery.of(context).size.shortestSide < 600
                 ? 0.09 * screenWidth
                 : 0.05 * screenWidth,
-            height: MediaQuery.of(context).size.shortestSide < 600
-                ? 0.06 * screenHeight
-                : 0.05 * screenHeight,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(
-                5,
-              ),
-              color: AppColors.primary.withOpacity(
-                0.2,
-              ),
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              "Finalize",
-              style: TextStyle(
-                fontSize: MediaQuery.of(context).size.shortestSide < 600
-                    ? 0.012 * screenWidth
-                    : 0.05 * screenWidth,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
           ),
+          //
+          // Container(
+          //   width: MediaQuery.of(context).size.shortestSide < 600
+          //       ? 0.09 * screenWidth
+          //       : 0.05 * screenWidth,
+          //   height: MediaQuery.of(context).size.shortestSide < 600
+          //       ? 0.06 * screenHeight
+          //       : 0.05 * screenHeight,
+          //   decoration: BoxDecoration(
+          //     borderRadius: BorderRadius.circular(
+          //       5,
+          //     ),
+          //     color: AppColors.primary.withOpacity(
+          //       0.2,
+          //     ),
+          //   ),
+          //   alignment: Alignment.center,
+          //   child: Text(
+          //     "Finalize",
+          //     style: TextStyle(
+          //       fontSize: MediaQuery.of(context).size.shortestSide < 600
+          //           ? 0.012 * screenWidth
+          //           : 0.05 * screenWidth,
+          //       fontWeight: FontWeight.w700,
+          //     ),
+          //   ),
+          // ),
+          //
           SizedBox(
             width: MediaQuery.of(context).size.shortestSide < 600
                 ? 0.02 * screenWidth

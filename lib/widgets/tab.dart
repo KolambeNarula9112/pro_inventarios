@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/pages/tabPages/basic/basic.dart';
 import 'package:fabioo/pages/tabPages/general/general.dart';
 import 'package:fabioo/pages/tabPages/nonConformities/non_conformities.dart';
@@ -102,8 +103,8 @@ class _TabContentState extends State<TabContent>
                   : 0.2 * screenWidth,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(5),
-                color: AppColors.primary.withOpacity(0.2),
-                border: Border.all(color: AppColors.primary),
+                color: Bw.skyBlue2,
+                border: Border.all(color: Bw.lightBlue),
               ),
               child: GestureDetector(
                 onHorizontalDragEnd: (details) {
@@ -113,17 +114,20 @@ class _TabContentState extends State<TabContent>
                   }
                 },
                 child: TabBar(
+                  // labelPadding: EdgeInsets.only(right: 5, left: 5),
+                  padding:
+                      EdgeInsets.only(top: 5, bottom: 5, right: 10, left: 10),
                   indicatorSize: TabBarIndicatorSize.tab,
                   controller: _tabController,
                   indicator: BoxDecoration(
-                    color: AppColors.primary,
+                    color: Bw.deepBlue,
                     borderRadius: BorderRadius.circular(5),
                   ),
                   // indicatorPadding: const EdgeInsets.symmetric(
                   //   vertical: 5,
                   //   horizontal: 5,
                   // ),
-                  labelPadding: const EdgeInsets.symmetric(horizontal: 10),
+                  //labelPadding: const EdgeInsets.symmetric(horizontal: 5),
                   labelStyle: TextConstants.headingTextStyle5.copyWith(
                     fontSize: MediaQuery.of(context).size.shortestSide < 600
                         ? 0.014 * screenWidth
@@ -147,7 +151,8 @@ class _TabContentState extends State<TabContent>
                   //       : 0.05 * screenWidth,
                   //   fontWeight: FontWeight.w400,
                   // ),
-                  labelColor: AppColors.searchfield,
+                  labelColor: Bw.pureWhite,
+
                   unselectedLabelColor: AppColors.text,
                   onTap: _onTabTapped,
                   tabs: const [
