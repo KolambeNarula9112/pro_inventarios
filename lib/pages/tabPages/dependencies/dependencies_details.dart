@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
@@ -488,87 +489,96 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              color: AppColors.dependency,
-              // width: 180,
-              width: MediaQuery.of(context).size.shortestSide < 600
-                  ? 0.235 * screenWidth
-                  : 0.05 * screenWidth,
-              child: ListView(
-                // shrinkWrap: true,
-                children: [
-                  GestureDetector(
-                    onTap: () {},
-                    child: ListTile(
-                      contentPadding: EdgeInsetsDirectional.symmetric(
-                        horizontal: 0.02 * screenWidth,
-                        vertical: -0.2 * screenHeight,
-                      ),
-                      visualDensity: const VisualDensity(
-                        horizontal: 0,
-                        vertical: -4,
-                      ),
-                      title: Text(
-                        'Dependencies',
-                        style: TextConstants.headingTextStyle3.copyWith(
-                          fontSize: 0.018 * screenWidth,
-                          color: AppColors.white,
-                        ),
-                      ),
-                      trailing: Image.asset(
-                        "assets/navigation.png",
-                        height: 0.1 * screenHeight,
-                        width: 0.02 * screenWidth,
-                      ),
-                    ),
-                  ),
-                  const Divider(
-                    color: AppColors.white,
-                    height: 0,
-                  ),
-                  for (int i = 0;
-                      i < (Constants.inspection.dependencies ?? []).length;
-                      i++)
-                    Column(
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            currentIndex = i;
-                            initializeControllers();
-                            setState(() {});
-                          },
-                          child: ListTile(
-                            visualDensity: const VisualDensity(
-                              horizontal: 0,
-                              vertical: -4,
-                            ),
-                            title: Text(
-                              Constants.inspection.dependencies?[i].name ?? '',
-                              style: TextConstants.subheadingTextStyle1
-                                  .copyWith(
-                                      color: i == currentIndex
-                                          ? AppColors.primary
-                                          : AppColors.white,
-                                      fontSize: 0.015 * screenWidth),
-                            ),
-                            trailing: Icon(
-                              Icons.arrow_forward_ios,
-                              size: 0.015 * screenWidth,
-                              color: i == currentIndex
-                                  ? AppColors.primary
-                                  : AppColors.white,
+            Card(
+              child: Container(
+                color: Colors.transparent,
+                // width: 180,
+                width: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.235 * screenWidth
+                    : 0.05 * screenWidth,
+                child: ListView(
+                  // shrinkWrap: true,
+                  children: [
+                    GestureDetector(
+                      onTap: () {},
+                      child: Padding(
+                        padding: EdgeInsets.only(left: 1),
+                        child: ListTile(
+                          tileColor: Bw.deepBlue,
+                          shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(Radius.circular(7))
+                              // only(
+                              //     topRight: Radius.circular(10),
+                              //     bottomRight: Radius.circular(10))
+                              ),
+                          contentPadding: EdgeInsetsDirectional.symmetric(
+                            horizontal: 0.02 * screenWidth,
+                            vertical: -0.2 * screenHeight,
+                          ),
+                          visualDensity: const VisualDensity(
+                            horizontal: 0,
+                            vertical: -4,
+                          ),
+                          title: Text(
+                            'Dependencies',
+                            style: TextConstants.headingTextStyle3.copyWith(
+                              fontSize: 0.018 * screenWidth,
+                              color: AppColors.white,
                             ),
                           ),
+                          trailing: Image.asset(
+                            "assets/navigation.png",
+                            height: 0.1 * screenHeight,
+                            width: 0.02 * screenWidth,
+                          ),
                         ),
-                        if (i + 1 !=
-                            (Constants.inspection.dependencies ?? []).length)
-                          const Divider(
-                            color: AppColors.white,
+                      ),
+                    ),
+                    for (int i = 0;
+                        i < (Constants.inspection.dependencies ?? []).length;
+                        i++)
+                      Column(
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              currentIndex = i;
+                              initializeControllers();
+                              setState(() {});
+                            },
+                            child: ListTile(
+                              visualDensity: const VisualDensity(
+                                horizontal: 0,
+                                vertical: -4,
+                              ),
+                              title: Text(
+                                Constants.inspection.dependencies?[i].name ??
+                                    '',
+                                style: TextConstants.subheadingTextStyle1
+                                    .copyWith(
+                                        color: i == currentIndex
+                                            ? AppColors.primary
+                                            : AppColors.white,
+                                        fontSize: 0.015 * screenWidth),
+                              ),
+                              trailing: Icon(
+                                Icons.arrow_forward_ios,
+                                size: 0.015 * screenWidth,
+                                color: i == currentIndex
+                                    ? AppColors.primary
+                                    : AppColors.white,
+                              ),
+                            ),
+                          ),
+                          // if (i + 1 !=
+                          //     (Constants.inspection.dependencies ?? []).length)
+                          Divider(
+                            color: Colors.grey[350],
                             height: 0,
                           )
-                      ],
-                    ),
-                ],
+                        ],
+                      ),
+                  ],
+                ),
               ),
             ),
             Expanded(
