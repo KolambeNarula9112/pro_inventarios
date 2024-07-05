@@ -34,7 +34,8 @@ class _TabContentState extends State<TabContent>
         _tabController.animateTo(3);
       }
     });
-    Constants.myLocalDB.put('summary', Constants.myLocalDB.get('summary') ??{});
+    Constants.myLocalDB
+        .put('summary', Constants.myLocalDB.get('summary') ?? {});
   }
 
   // void _scrollListener() {
@@ -56,7 +57,10 @@ class _TabContentState extends State<TabContent>
         // Navigating to the third tab/page
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => Dependencies(inspection: widget.inspection,)),
+          MaterialPageRoute(
+              builder: (context) => Dependencies(
+                    inspection: widget.inspection,
+                  )),
         ).then((_) {
           // When returning from the third page, set the tab index back to 1
           _tabController.animateTo(1);
@@ -76,8 +80,6 @@ class _TabContentState extends State<TabContent>
 //   }
 // }
 
-
-
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -86,9 +88,10 @@ class _TabContentState extends State<TabContent>
     return DefaultTabController(
       length: 5,
       child: Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+        padding:
+            EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
         child: Column(
-         // mainAxisSize: MainAxisSize.min,
+          // mainAxisSize: MainAxisSize.min,
           children: [
             Container(
               width: MediaQuery.of(context).size.shortestSide < 600
@@ -126,7 +129,8 @@ class _TabContentState extends State<TabContent>
                         ? 0.014 * screenWidth
                         : 0.05 * screenWidth,
                   ),
-                  unselectedLabelStyle: TextConstants.headingTextStyle2.copyWith(
+                  unselectedLabelStyle:
+                      TextConstants.headingTextStyle2.copyWith(
                     fontSize: MediaQuery.of(context).size.shortestSide < 600
                         ? 0.014 * screenWidth
                         : 0.05 * screenWidth,
@@ -166,15 +170,24 @@ class _TabContentState extends State<TabContent>
                 ),
               ),
             ),
-            SizedBox(height: 10,),
+            SizedBox(
+              height: 10,
+            ),
             Flexible(
               child: TabBarView(
                 controller: _tabController,
                 physics: const NeverScrollableScrollPhysics(),
-                children:  [
-                  GeneralInformation(inspection: widget.inspection,),
-                  Basic(basicinformation: basicInfo,id: widget.inspection.sId.toString(),),
-                  Dependencies(inspection: widget.inspection,),
+                children: [
+                  GeneralInformation(
+                    inspection: widget.inspection,
+                  ),
+                  Basic(
+                    basicinformation: basicInfo,
+                    id: widget.inspection.sId.toString(),
+                  ),
+                  Dependencies(
+                    inspection: widget.inspection,
+                  ),
                   Summary(),
                   NonConformities(),
                   // Container(

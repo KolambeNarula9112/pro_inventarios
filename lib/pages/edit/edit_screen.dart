@@ -19,7 +19,6 @@ class _EditScreenState extends State<EditScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
-
   final InspectorController inspectionController = Get.find();
   late Inspection inspectionData;
 
@@ -33,12 +32,14 @@ class _EditScreenState extends State<EditScreen>
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
-    inspectionData = inspectionController.allInspections!.firstWhere((element) => element.sId == inspectionController.selectedInspection);
+    inspectionData = inspectionController.allInspections!.firstWhere(
+        (element) => element.sId == inspectionController.selectedInspection);
 
     return Scaffold(
-      drawer:  MyDrawer(),
+      drawer: MyDrawer(),
       appBar: MyAppBar(
-        title: "", inspection: inspectionData,
+        title: "",
+        inspection: inspectionData,
       ),
       drawerScrimColor: Colors.black.withOpacity(0.4),
       body: Column(
@@ -53,11 +54,12 @@ class _EditScreenState extends State<EditScreen>
             color: AppColors.line,
           ),
           Expanded(
-            child: TabContent(inspection: inspectionData,),
+            child: TabContent(
+              inspection: inspectionData,
+            ),
           )
         ],
       ),
     );
   }
-
 }
