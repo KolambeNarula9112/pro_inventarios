@@ -506,11 +506,8 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                         child: ListTile(
                           tileColor: Bw.deepBlue,
                           shape: const RoundedRectangleBorder(
-                              borderRadius: BorderRadius.all(Radius.circular(7))
-                              // only(
-                              //     topRight: Radius.circular(10),
-                              //     bottomRight: Radius.circular(10))
-                              ),
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(7))),
                           contentPadding: EdgeInsetsDirectional.symmetric(
                             horizontal: 0.02 * screenWidth,
                             vertical: -0.2 * screenHeight,
@@ -546,14 +543,15 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                               setState(() {});
                             },
                             child: Container(
-                              margin: EdgeInsets.all(10),
+                              margin: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
                                   color: i == currentIndex
                                       ? Bw.lightBlue
                                       : Colors.transparent,
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(7))),
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(7))),
                               child: ListTile(
+                                minTileHeight: 10,
                                 visualDensity: const VisualDensity(
                                   horizontal: 0,
                                   vertical: -4,
@@ -567,7 +565,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                               ? Bw.pureWhite
                                               : Bw.lightBlue,
                                           fontSize: 0.015 * screenWidth,
-                                          fontWeight: FontWeight.w800),
+                                          fontWeight: FontWeight.w700),
                                 ),
                                 trailing: Icon(
                                   weight: 5,
@@ -632,8 +630,8 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                     TabBar(
                       controller: tabController,
                       dividerHeight: 0,
-                      labelColor: AppColors.primary,
-                      indicatorColor: AppColors.primary,
+                      labelColor: Bw.deepBlue,
+                      indicatorColor: Bw.deepBlue,
                       labelStyle: const TextStyle(
                           fontSize: 15, fontWeight: FontWeight.w700),
                       unselectedLabelStyle: const TextStyle(
@@ -1158,143 +1156,159 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                 ),
               ),
             ),
-            Container(
-              color: AppColors.dependency,
-              width: 163,
-              height: 410,
-              child: ListView(
-                children: [
-                  ListTile(
-                    contentPadding: const EdgeInsetsDirectional.symmetric(
-                      horizontal: 12,
-                      vertical: -10,
-                    ),
-                    visualDensity: const VisualDensity(
-                      horizontal: 0,
-                      vertical: -4,
-                    ),
-                    title: const Padding(
-                      padding: EdgeInsets.only(left: 30),
-                      child: Center(
-                        child: Text(
-                          'Items',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
+            Card(
+              child: Container(
+                color: Colors.transparent,
+                width: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.235 * screenWidth
+                    : 0.05 * screenWidth,
+                child: ListView(
+                  children: [
+                    ListTile(
+                      tileColor: Bw.deepBlue,
+                      shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(7))),
+                      contentPadding: const EdgeInsetsDirectional.symmetric(
+                        horizontal: 12,
+                        vertical: -10,
+                      ),
+                      visualDensity: const VisualDensity(
+                        horizontal: 0,
+                        vertical: -4,
+                      ),
+                      title: const Padding(
+                        padding: EdgeInsets.only(left: 30),
+                        child: Center(
+                          child: Text(
+                            'Items',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                       ),
+                      trailing: Image.asset(
+                        "assets/navigation.png",
+                        height: 0.1 * screenHeight,
+                        width: 0.02 * screenWidth,
+                      ),
                     ),
-                    trailing: Image.asset(
-                      "assets/navigation.png",
-                      height: 32,
-                      width: 32,
-                    ),
-                  ),
-                  const Divider(
-                    color: Colors.white,
-                    height: 0,
-                  ),
-                  for (int i = 0;
-                      i <
-                          (Constants.inspection.dependencies?[currentIndex]
-                                      .areas ??
-                                  [])
-                              .length;
-                      i++)
-                    Column(
-                      children: [
-                        GestureDetector(
-                          onLongPress: () {
-                            showDialog(
-                                context: context,
-                                builder: (context) => EditDialog(
-                                    type: 'area',
-                                    value: Constants
-                                            .inspection
-                                            .dependencies?[currentIndex]
-                                            .areas?[i]
-                                            .name ??
-                                        '',
-                                    onSave: (String updatedValue) {
-                                      setState(() {
-                                        Characteristics newCharacteristic =
-                                            Characteristics.fromJson(
-                                                {'name': updatedValue});
-                                        Constants
-                                            .inspection
-                                            .dependencies?[currentIndex]
-                                            .areas?[Constants
-                                                .inspection
-                                                .dependencies![currentIndex]
-                                                .areas!
-                                                .indexWhere((element) =>
-                                                    element.name ==
-                                                    Constants
-                                                        .inspection
-                                                        .dependencies?[
-                                                            currentIndex]
-                                                        .areas?[i]
-                                                        .name)]
-                                            .name = updatedValue;
-
-                                        Constants.myLocalDB.put(
-                                            Constants.currentInspectionId,
-                                            Constants.inspection.toJson());
-                                      });
-
-                                      popScreen(context);
-                                    }));
-                          },
-                          onTap: () {
-                            nextScreen(
-                                context,
-                                areas.Areas(
-                                    dependencyCurrentIndex: currentIndex,
-                                    areaCurrentIndex: i));
-                          },
-                          child: ListTile(
-                            visualDensity: const VisualDensity(
-                              horizontal: 0,
-                              vertical: -4,
-                            ),
-                            title: Text(
-                              Constants.inspection.dependencies?[currentIndex]
-                                      .areas?[i].name ??
-                                  '',
-                              style: TextConstants.subheadingTextStyle1
-                                  .copyWith(
-                                      color: AppColors.white,
-                                      fontSize: 0.015 * screenWidth),
-                            ),
-                            trailing: Icon(
-                              Icons.arrow_forward_ios,
-                              size: 0.015 * screenWidth,
-                              color: AppColors.white,
-                            ),
-                          ),
-                        ),
-                        if (i + 1 !=
+                    for (int i = 0;
+                        i <
                             (Constants.inspection.dependencies?[currentIndex]
                                         .areas ??
                                     [])
-                                .length)
+                                .length;
+                        i++)
+                      Column(
+                        children: [
+                          GestureDetector(
+                            onLongPress: () {
+                              showDialog(
+                                  context: context,
+                                  builder: (context) => EditDialog(
+                                      type: 'area',
+                                      value: Constants
+                                              .inspection
+                                              .dependencies?[currentIndex]
+                                              .areas?[i]
+                                              .name ??
+                                          '',
+                                      onSave: (String updatedValue) {
+                                        setState(() {
+                                          Characteristics newCharacteristic =
+                                              Characteristics.fromJson(
+                                                  {'name': updatedValue});
+                                          Constants
+                                              .inspection
+                                              .dependencies?[currentIndex]
+                                              .areas?[Constants
+                                                  .inspection
+                                                  .dependencies![currentIndex]
+                                                  .areas!
+                                                  .indexWhere((element) =>
+                                                      element.name ==
+                                                      Constants
+                                                          .inspection
+                                                          .dependencies?[
+                                                              currentIndex]
+                                                          .areas?[i]
+                                                          .name)]
+                                              .name = updatedValue;
+
+                                          Constants.myLocalDB.put(
+                                              Constants.currentInspectionId,
+                                              Constants.inspection.toJson());
+                                        });
+
+                                        popScreen(context);
+                                      }));
+                            },
+                            onTap: () {
+                              nextScreen(
+                                  context,
+                                  areas.Areas(
+                                      dependencyCurrentIndex: currentIndex,
+                                      areaCurrentIndex: i));
+                            },
+                            child: Container(
+                              margin: const EdgeInsets.all(10),
+                              decoration: const BoxDecoration(
+                                  // color: i == currentIndex
+                                  //     ? Bw.lightBlue
+                                  //     : Colors.transparent,
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(7))),
+                              child: ListTile(
+                                minTileHeight: 10,
+                                visualDensity: const VisualDensity(
+                                  horizontal: 0,
+                                  vertical: -4,
+                                ),
+                                title: Text(
+                                  Constants
+                                          .inspection
+                                          .dependencies?[currentIndex]
+                                          .areas?[i]
+                                          .name ??
+                                      '',
+                                  style: TextConstants.subheadingTextStyle1
+                                      .copyWith(
+                                          color: Bw.lightBlue,
+                                          fontSize: 0.015 * screenWidth,
+                                          fontWeight: FontWeight.w700),
+                                ),
+                                trailing: Icon(
+                                  Icons.arrow_forward_ios,
+                                  size: 0.015 * screenWidth,
+                                  color: Bw.lightBlue,
+                                ),
+                              ),
+                            ),
+                          ),
+                          // if (i + 1 !=
+                          //     (Constants.inspection.dependencies?[currentIndex]
+                          //                 .areas ??
+                          //             [])
+                          //         .length)
                           Divider(
-                            color: Colors.white.withOpacity(0.5),
+                            color: Colors.grey[350],
                             height: 0,
                           ),
-                      ],
-                    ),
-                ],
+                        ],
+                      ),
+                  ],
+                ),
               ),
             ),
           ],
         ),
       ),
       floatingActionButton: SizedBox(
-        height: 34,
-        width: 34,
+        height: 40,
+        width: 40,
         child: FloatingActionButton(
           onPressed: () {
             nextScreen(
@@ -1306,12 +1320,14 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                             '',
                     currentIndex: currentIndex));
           },
-          backgroundColor: AppColors.primary,
+          backgroundColor: Bw.lightBlue,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(100.0),
           ),
           child: const Icon(
+            size: 35,
             Icons.add,
+            color: Bw.pureWhite,
           ), // Set the desired color
         ),
       ),
