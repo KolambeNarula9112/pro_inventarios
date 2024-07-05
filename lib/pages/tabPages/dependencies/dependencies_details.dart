@@ -502,7 +502,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                     GestureDetector(
                       onTap: () {},
                       child: Padding(
-                        padding: EdgeInsets.only(left: 1),
+                        padding: const EdgeInsets.only(left: 1),
                         child: ListTile(
                           tileColor: Bw.deepBlue,
                           shape: const RoundedRectangleBorder(
@@ -545,27 +545,38 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                               initializeControllers();
                               setState(() {});
                             },
-                            child: ListTile(
-                              visualDensity: const VisualDensity(
-                                horizontal: 0,
-                                vertical: -4,
-                              ),
-                              title: Text(
-                                Constants.inspection.dependencies?[i].name ??
-                                    '',
-                                style: TextConstants.subheadingTextStyle1
-                                    .copyWith(
-                                        color: i == currentIndex
-                                            ? AppColors.primary
-                                            : AppColors.white,
-                                        fontSize: 0.015 * screenWidth),
-                              ),
-                              trailing: Icon(
-                                Icons.arrow_forward_ios,
-                                size: 0.015 * screenWidth,
-                                color: i == currentIndex
-                                    ? AppColors.primary
-                                    : AppColors.white,
+                            child: Container(
+                              margin: EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                  color: i == currentIndex
+                                      ? Bw.lightBlue
+                                      : Colors.transparent,
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(7))),
+                              child: ListTile(
+                                visualDensity: const VisualDensity(
+                                  horizontal: 0,
+                                  vertical: -4,
+                                ),
+                                title: Text(
+                                  Constants.inspection.dependencies?[i].name ??
+                                      '',
+                                  style: TextConstants.subheadingTextStyle1
+                                      .copyWith(
+                                          color: i == currentIndex
+                                              ? Bw.pureWhite
+                                              : Bw.lightBlue,
+                                          fontSize: 0.015 * screenWidth,
+                                          fontWeight: FontWeight.w800),
+                                ),
+                                trailing: Icon(
+                                  weight: 5,
+                                  Icons.arrow_forward_ios,
+                                  size: 0.015 * screenWidth,
+                                  color: i == currentIndex
+                                      ? Bw.pureWhite
+                                      : Bw.lightBlue,
+                                ),
                               ),
                             ),
                           ),
