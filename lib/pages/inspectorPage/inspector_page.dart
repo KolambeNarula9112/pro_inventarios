@@ -1,4 +1,5 @@
 import 'package:deepcopy/deepcopy.dart';
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/pages/inspectorPage/inProgress/in_progress.dart';
 import 'package:fabioo/theme/color.dart';
@@ -286,7 +287,7 @@ class _InspectorState extends State<Inspector> {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(5),
-                    color: AppColors.primary,
+                    color: Bw.lightBlue,
                   ),
                   child: InkWell(
                       onTap: () {
@@ -295,11 +296,11 @@ class _InspectorState extends State<Inspector> {
                       child: Text(
                         "Create New",
                         style: TextConstants.headingTextStyle4.copyWith(
-                          fontSize:
-                              MediaQuery.of(context).size.shortestSide < 600
-                                  ? 0.015 * screenWidth
-                                  : 0.05 * screenWidth,
-                        ),
+                            fontSize:
+                                MediaQuery.of(context).size.shortestSide < 600
+                                    ? 0.015 * screenWidth
+                                    : 0.05 * screenWidth,
+                            color: Bw.pureWhite),
                       )),
                 ),
               ),
@@ -351,16 +352,18 @@ class _InspectorState extends State<Inspector> {
                     ? 0.83 * screenWidth
                     : 0.05 * screenWidth,
                 height: (MediaQuery.of(context).size.shortestSide < 600)
-                    ? 0.05 * screenWidth
-                    : 0.2 * screenWidth,
+                    ? 0.06 * screenWidth
+                    : 0.3 * screenWidth,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(5),
-                  color: AppColors.primary.withOpacity(0.2),
-                  border: Border.all(color: AppColors.primary),
+                  color: Bw.skyBlue2,
+                  border: Border.all(color: Bw.lightBlue),
                 ),
                 child: TabBar(
+                  indicatorPadding:
+                      EdgeInsets.only(top: 5, bottom: 5, left: 15, right: 15),
                   indicator: BoxDecoration(
-                    color: AppColors.primary,
+                    color: Bw.deepBlue,
                     borderRadius: BorderRadius.circular(5),
                   ),
                   onTap: (i) {
