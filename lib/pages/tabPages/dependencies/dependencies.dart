@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/component/popupmenu/popup_dependency.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
@@ -299,8 +300,8 @@ class _DependenciesState extends State<Dependencies> {
         ),
       ),
       floatingActionButton: SizedBox(
-        height: 0.09 * screenHeight,
-        width: 0.045 * screenWidth,
+        height: 40,
+        width: 40,
         child: FloatingActionButton(
           onPressed: () {
             nextScreen(
@@ -310,12 +311,14 @@ class _DependenciesState extends State<Dependencies> {
                   callback: callbackFunction,
                 ));
           },
-          backgroundColor: AppColors.primary,
+          backgroundColor: Bw.lightBlue,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(100.0),
           ),
           child: const Icon(
+            size: 35,
             Icons.add,
+            color: Bw.pureWhite,
           ),
         ),
       ),
