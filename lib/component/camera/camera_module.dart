@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 import 'package:camera/camera.dart';
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/log.dart';
 import 'package:fabioo/component/camera/camera.dart';
@@ -146,11 +147,12 @@ class CameraModuleState extends State<CameraModule> {
                           height: 85,
                           width: 112,
                           decoration: BoxDecoration(
-                            color: AppColors.imagebox,
+                            color: Bw.deepBlue,
                             borderRadius: BorderRadius.circular(3),
                           ),
-                          child: Image.asset(
-                            "assets/camera.png",
+                          child: Padding(
+                            padding: EdgeInsets.all(25.0),
+                            child: Image.asset("assets/camera.png"),
                           ),
                         ),
                       ],

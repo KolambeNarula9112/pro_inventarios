@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/tabPages/basic/garage.dart';
 import 'package:fabioo/pages/tabPages/basic/gas.dart';
@@ -15,9 +16,10 @@ import 'keys.dart';
 import 'water.dart';
 
 class Basic extends StatefulWidget {
-  final List <BasicInformation> basicinformation;
+  final List<BasicInformation> basicinformation;
   final String id;
-  const Basic({Key? key, required this.basicinformation, required this.id} ) : super(key: key);
+  const Basic({Key? key, required this.basicinformation, required this.id})
+      : super(key: key);
 
   @override
   State<Basic> createState() => _BasicState();
@@ -38,14 +40,14 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
 
   final InspectorController controller = Get.put(InspectorController());
 
-  final BasicInformationController basicInfo = Get.put(BasicInformationController());
-
-
+  final BasicInformationController basicInfo =
+      Get.put(BasicInformationController());
 
   @override
   void initState() {
     super.initState();
-    Constants.myLocalDB.put('basicinformation', Constants.myLocalDB.get('basicinformation') ??[]);
+    Constants.myLocalDB.put(
+        'basicinformation', Constants.myLocalDB.get('basicinformation') ?? []);
     tabController = TabController(length: 7, vsync: this);
     tabController.addListener(() {
       setState(() {
@@ -121,9 +123,9 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
         ),
         Expanded(
           child: Container(
-             height: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.9 * screenHeight
-                      : 0.05 * screenHeight,
+            height: MediaQuery.of(context).size.shortestSide < 600
+                ? 0.9 * screenHeight
+                : 0.05 * screenHeight,
             // /color: Colors.blue,
             child: _buildTabViewContent(selectedTabIndex),
           ),
@@ -149,37 +151,37 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(5),
             border: Border.all(
-              color: selectedTabIndex == index
-                  ? AppColors.primary
-                  : AppColors.container,
+              color: selectedTabIndex == index ? Bw.deepBlue : Bw.borderColor,
             ),
-            color: selectedTabIndex == index
-                ? AppColors.primary
-                : AppColors.container,
+            color:
+                selectedTabIndex == index ? Bw.deepBlue : AppColors.container,
           ),
           child: Row(
             children: [
               Padding(
-                padding:  EdgeInsets.only(left: 0.02*screenWidth),
+                padding: EdgeInsets.only(left: 0.02 * screenWidth),
                 child: Text(
                   tabNames.isNotEmpty && index < tabNames.length
                       ? tabNames[index]
                       : 'Tab $index',
                   style: TextStyle(
-                    fontSize: 0.02*screenWidth,
+                    fontSize: 0.02 * screenWidth,
                     fontWeight: selectedTabIndex == index
                         ? FontWeight.w500
                         : FontWeight.w400,
-                    color: AppColors.text,
+                    color: selectedTabIndex == index
+                        ? Bw.pureWhite
+                        : Bw.labelBlack,
                   ),
                 ),
               ),
               const Spacer(),
               Padding(
-                padding:  EdgeInsets.only(top: 0.01*screenHeight, right: 0.01*screenWidth),
+                padding: EdgeInsets.only(
+                    top: 0.01 * screenHeight, right: 0.01 * screenWidth),
                 child: Icon(
                   Icons.arrow_forward_ios,
-                  size: 0.02*screenWidth,
+                  size: 0.02 * screenWidth,
                   color: Colors.black.withOpacity(0.7),
                 ),
               ),
@@ -190,30 +192,39 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
     );
   }
 
-
-
   Widget _buildTabViewContent(int index) {
-
-    if(widget.basicinformation.any((element) => element.metertype == 'Fascade')){
-      basicInfo.setUpdatedFascade(widget.basicinformation.firstWhere((element) => element.metertype == 'Fascade'));
+    if (widget.basicinformation
+        .any((element) => element.metertype == 'Fascade')) {
+      basicInfo.setUpdatedFascade(widget.basicinformation
+          .firstWhere((element) => element.metertype == 'Fascade'));
     }
-    if(widget.basicinformation.any((element) => element.metertype == 'Keys')){
-      basicInfo.setUpdatedKeys(widget.basicinformation.firstWhere((element) => element.metertype == 'Keys'));
+    if (widget.basicinformation.any((element) => element.metertype == 'Keys')) {
+      basicInfo.setUpdatedKeys(widget.basicinformation
+          .firstWhere((element) => element.metertype == 'Keys'));
     }
-    if(widget.basicinformation.any((element) => element.metertype == 'Electricity')){
-      basicInfo.setUpdatedElectricity(widget.basicinformation.firstWhere((element) => element.metertype == 'Electricity'));
+    if (widget.basicinformation
+        .any((element) => element.metertype == 'Electricity')) {
+      basicInfo.setUpdatedElectricity(widget.basicinformation
+          .firstWhere((element) => element.metertype == 'Electricity'));
     }
-    if(widget.basicinformation.any((element) => element.metertype == 'Water')){
-      basicInfo.setUpdatedWater(widget.basicinformation.firstWhere((element) => element.metertype == 'Water'));
+    if (widget.basicinformation
+        .any((element) => element.metertype == 'Water')) {
+      basicInfo.setUpdatedWater(widget.basicinformation
+          .firstWhere((element) => element.metertype == 'Water'));
     }
-    if(widget.basicinformation.any((element) => element.metertype == 'Gas')){
-      basicInfo.setUpdatedGas(widget.basicinformation.firstWhere((element) => element.metertype == 'Gas'));
+    if (widget.basicinformation.any((element) => element.metertype == 'Gas')) {
+      basicInfo.setUpdatedGas(widget.basicinformation
+          .firstWhere((element) => element.metertype == 'Gas'));
     }
-    if(widget.basicinformation.any((element) => element.metertype == 'LetterBox')){
-      basicInfo.setUpdatedLetterBox(widget.basicinformation.firstWhere((element) => element.metertype == 'LetterBox'));
+    if (widget.basicinformation
+        .any((element) => element.metertype == 'LetterBox')) {
+      basicInfo.setUpdatedLetterBox(widget.basicinformation
+          .firstWhere((element) => element.metertype == 'LetterBox'));
     }
-    if(widget.basicinformation.any((element) => element.metertype == 'Garage')){
-      basicInfo.setUpdatedGarage(widget.basicinformation.firstWhere((element) => element.metertype == 'Garage'));
+    if (widget.basicinformation
+        .any((element) => element.metertype == 'Garage')) {
+      basicInfo.setUpdatedGarage(widget.basicinformation
+          .firstWhere((element) => element.metertype == 'Garage'));
     }
 
     switch (index) {
@@ -238,14 +249,20 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
         return Garage(id: widget.id);
 
       default:
-        return Container(color: Colors.red,); // Return an empty container for unknown index
+        return Container(
+          color: Colors.red,
+        ); // Return an empty container for unknown index
     }
   }
 
-  bool setBasicInfoId(String tab){
+  bool setBasicInfoId(String tab) {
     return controller.allInspections != null &&
         controller.selectedInspectionIndex != null &&
-        controller.allInspections![controller.selectedInspectionIndex!].basicInformation != null &&
-        controller.allInspections![controller.selectedInspectionIndex!].basicInformation!.any((element) => element.metertype == tab);
+        controller.allInspections![controller.selectedInspectionIndex!]
+                .basicInformation !=
+            null &&
+        controller.allInspections![controller.selectedInspectionIndex!]
+            .basicInformation!
+            .any((element) => element.metertype == tab);
   }
 }

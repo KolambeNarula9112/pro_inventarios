@@ -8,4 +8,5 @@ class Bw {
   static const skyBlue = Color(0xFF9BBFDA);
   static const skyBlue2 = Color(0xFFE9F5FF);
   static const labelBlack = Color(0xFF232323);
+  static const borderColor = Color(0xFF2323231A);
 }
