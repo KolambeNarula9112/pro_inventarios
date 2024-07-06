@@ -17,6 +17,7 @@ class AddTemplateCharacteristics extends StatefulWidget {
   final String templateDependencyName, templateAreaName;
   final int templateDependencyCurrentIndex, templateAreaCurrentIndex;
   final Function callBack;
+
   const AddTemplateCharacteristics(
       {super.key,
       required this.templateDependencyName,
@@ -35,6 +36,7 @@ class _AddTemplateCharacteristics extends State<AddTemplateCharacteristics> {
   int itemCount = 0;
   int totalItems = 0;
   final CharacteristicsMasterController charMasterController = Get.find();
+
   @override
   void initState() {
     super.initState();
@@ -61,10 +63,36 @@ class _AddTemplateCharacteristics extends State<AddTemplateCharacteristics> {
             'Characteristics Details',
             style: TextConstants.bodyTextStyle4.copyWith(fontSize: 18),
           ),
+          InkWell(
+              onTap: () {
+                Get.back();
 
-          InkWell(onTap: (){Get.back();}, child: Icon(Icons.add_circle_outline,color: Colors.blue[800],))
-
-
+                showDialog(
+                    context: context,
+                    builder: (context) {
+                      return Padding(
+                        padding: EdgeInsets.only(
+                            bottom: MediaQuery.of(context).viewInsets.bottom),
+                        child: AlertDialog(
+                            content: SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              TextFormField(
+                                  decoration:
+                                      InputDecoration(hintText: "KeyKey")),
+                              TextFormField(
+                                  decoration:
+                                      InputDecoration(hintText: "ValueValue"))
+                            ],
+                          ),
+                        )),
+                      );
+                    });
+              },
+              child: Icon(
+                Icons.add_circle_outline,
+                color: Colors.blue[800],
+              ))
         ],
       ),
       content: SizedBox(
