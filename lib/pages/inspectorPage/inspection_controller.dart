@@ -216,7 +216,7 @@ class InspectorController extends GetxController {
   List<Inspection>? get inProgressInspections {
     return _inspectionData?.inspection
         ?.where((element) =>
-            element.status == 'Assigned' || element.status == 'Accepted')
+            element.status == 'Assigned' || element.status == 'Accepted'|| element.status == 'Created')
         .toList();
   }
 
@@ -345,6 +345,8 @@ class InspectorController extends GetxController {
       }
     }, endpoint,
         authToken: authService.authToken.value, responseDataKey: 'inspection');
+    // inspections.add(inspection);
+    // filteredItems.add(inspection);
     return inspection;
   }
 
@@ -364,6 +366,7 @@ class InspectorController extends GetxController {
     print("after_get${response.toString()}");
     if (response != null) {
       _inspectionData = InspectionModels.fromJson(response);
+      Debug("inspection_created",_inspectionData?.inspection?.firstWhere((e)=> e.uniqueId == "INV0112"));
       inspectionModelError = null;
       inspectionModelLoading = false;
       update();

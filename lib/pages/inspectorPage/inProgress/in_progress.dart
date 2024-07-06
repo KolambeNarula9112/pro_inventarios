@@ -1069,7 +1069,8 @@ class _InProgressState extends State<InProgress> {
                                     ],
                                   ),
                                 if (progressItem.status ==
-                                    'Accepted') // Widgets for odd indices
+                                    'Accepted' || progressItem.status ==
+                                    'Created') // Widgets for odd indices
                                   Row(
                                     children: [
                                       // InkWell(
