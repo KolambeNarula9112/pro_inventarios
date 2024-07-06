@@ -621,7 +621,7 @@ class _DependenciesState extends State<Dependencies> {
                     characteristics!.isNotEmpty
                         ? Container(
                             padding: const EdgeInsets.only(right: 15, left: 15),
-                            height: screenHeight * 0.47,
+                            height: screenWidth * 0.47,
                             width: screenWidth * 0.55,
                             child: ListView.builder(
                                 shrinkWrap: true,
@@ -652,7 +652,7 @@ class _DependenciesState extends State<Dependencies> {
                                   );
                                 }))
                         : SizedBox(
-                            height: screenHeight * 0.50,
+                            height: screenHeight * 0.40,
                             width: screenWidth * 0.55,
                             child: Center(
                               child: Text(

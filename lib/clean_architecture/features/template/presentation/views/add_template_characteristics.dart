@@ -54,9 +54,18 @@ class _AddTemplateCharacteristics extends State<AddTemplateCharacteristics> {
       surfaceTintColor: Colors.white,
       scrollable: true,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      title: Text(
-        'Characteristics Details',
-        style: TextConstants.bodyTextStyle4.copyWith(fontSize: 18),
+      title: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            'Characteristics Details',
+            style: TextConstants.bodyTextStyle4.copyWith(fontSize: 18),
+          ),
+
+          InkWell(onTap: (){Get.back();}, child: Icon(Icons.add_circle_outline,color: Colors.blue[800],))
+
+
+        ],
       ),
       content: SizedBox(
         width: 0.75 * MediaQuery.of(context).size.width,

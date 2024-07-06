@@ -325,6 +325,7 @@ class InspectorController extends GetxController {
     persistTemplate(map);
 
     templates?.add(template);
+    templateFilteredItems.add(template);
     Debug("template_list", templates);
     update();
     return templates;

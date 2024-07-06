@@ -59,55 +59,57 @@ class _InspectorState extends State<Inspector> {
         surfaceTintColor: Colors.transparent,
         shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(5))),
-        content: SizedBox(
-            width: 489,
-            height: 187,
-            child: Column(children: [
-              const Row(
-                children: [Text("Template", style: black17w600)],
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              TextField(
-                controller: templateNameController,
-                cursorColor: Colors.black,
-                decoration: InputDecoration(
-                  labelText: 'Name',
-                  labelStyle: black14w500,
-                  hintText: 'Enter template Name',
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 14),
-                  enabledBorder: OutlineInputBorder(
-                      borderSide:
-                          BorderSide(color: Colors.grey.withOpacity(.5))),
-                  focusedBorder: OutlineInputBorder(
-                      borderSide:
-                          BorderSide(color: Colors.grey.withOpacity(.5))),
+        content: SingleChildScrollView(
+          child: SizedBox(
+              width: 489,
+              height: 187,
+              child: Column(children: [
+                const Row(
+                  children: [Text("Template", style: black17w600)],
                 ),
-                maxLines: 1,
-              ),
-              const Spacer(),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  InkWell(
-                      onTap: () => Get.back(),
-                      child: const Text("Cancel", style: black14w500)),
-                  const SizedBox(width: 50),
-                  InkWell(
-                      onTap: () {
-                        if (templateNameController.text.isNotEmpty) {
-                          controller.createTemplate(
-                              templateNameController.text, DateTime.now());
-                          templateNameController.text = "";
-                          controller.setTabIndex(2);
-                          Get.back();
-                        }
-                      },
-                      child: Text("Save", style: purple14w500))
-                ],
-              )
-            ])));
+                const SizedBox(
+                  height: 20,
+                ),
+                TextField(
+                  controller: templateNameController,
+                  cursorColor: Colors.black,
+                  decoration: InputDecoration(
+                    labelText: 'Name',
+                    labelStyle: black14w500,
+                    hintText: 'Enter template Name',
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+                    enabledBorder: OutlineInputBorder(
+                        borderSide:
+                            BorderSide(color: Colors.grey.withOpacity(.5))),
+                    focusedBorder: OutlineInputBorder(
+                        borderSide:
+                            BorderSide(color: Colors.grey.withOpacity(.5))),
+                  ),
+                  maxLines: 1,
+                ),
+                const Spacer(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    InkWell(
+                        onTap: () => Get.back(),
+                        child: const Text("Cancel", style: black14w500)),
+                    const SizedBox(width: 50),
+                    InkWell(
+                        onTap: () {
+                          if (templateNameController.text.isNotEmpty) {
+                            controller.createTemplate(
+                                templateNameController.text, DateTime.now());
+                            templateNameController.text = "";
+                            controller.setTabIndex(2);
+                            Get.back();
+                          }
+                        },
+                        child: Text("Save", style: purple14w500))
+                  ],
+                )
+              ])),
+        ));
   }
 
   AlertDialog chooseOptionDialog() {
