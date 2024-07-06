@@ -74,16 +74,47 @@ class _InProgressState extends State<InProgress> {
 
   Map<String, dynamic> syncPercentage = {};
 
+  sequenceCheck(Inspection progressItem, {String type = 'edit'}) async{
+    Constants.currentInspectionId =
+        progressItem.sId ?? '';
+
+    Constants.inspection = Inspection();
+    await Case.prefs.reload();
+    final inspectionUpTime = await Hand.get(
+        '${Constants.currentInspectionId}_up_time'); // last sync upload time
+    final inspectionDownTime = await Hand.get(
+        '${Constants.currentInspectionId}_down_time'); // last sync download time
+
+    if ((progressItem.type ==
+        'check-out' &&
+        inspectionDownTime == null) ||
+        (progressItem.type ==
+            'conference' &&
+            inspectionDownTime == null) ||
+        (progressItem.type ==
+            'additional' &&
+            inspectionDownTime == null)) {
+      Get.dialog( AlertDialog(
+        title: Text(
+          "Please sync before $type",
+          style: const TextStyle(fontSize: 14),
+        ),
+      ));
+      return;
+    }
+  }
+
   syncInspection(Inspection progressItem) async {
     Constants.currentInspectionId = progressItem.sId ?? '';
+    setState(() {
+      syncButtonPress.add(Constants.currentInspectionId);
+    });
     await Case.prefs.reload();
     final inspectionUpTime = Hand.get(
         '${Constants.currentInspectionId}_up_time'); // last sync upload time
     final inspectionDownTime = Hand.get(
         '${Constants.currentInspectionId}_down_time'); // last sync download time
-    setState(() {
-      syncButtonPress.add(Constants.currentInspectionId);
-    });
+
     if (Constants.currentInspectionId.isNotEmpty) {
       /**************************/
       // Log.reset(Constants
@@ -160,7 +191,10 @@ class _InProgressState extends State<InProgress> {
                   Inspection.fromJson(Constants.myLocalDB
                           .get(Constants.currentInspectionId))
                       .toJson());
-              Constants.myLocalDB.delete(Constants.currentInspectionId);
+
+              if(progressItem.status != null && progressItem.status == "Finalized") {
+                Constants.myLocalDB.delete(Constants.currentInspectionId);
+              }
             } catch (error, stackTrace) {
               Debug("storage_exception", [
                 error,
@@ -1196,8 +1230,40 @@ class _InProgressState extends State<InProgress> {
                                                   ),
                                                 ),
                                       const SizedBox(width: 10),
-                                      InkWell(
+                                      syncPercentage[progressItem.sId] !=
+                                          null &&
+                                          syncPercentage[
+                                          progressItem.sId] !=
+                                              0
+                                          ? Center(
+                                          child: CircularPercentIndicator(
+                                            radius: 12.0,
+                                            lineWidth: 2.0,
+                                            percent: syncPercentage[
+                                            progressItem.sId] /
+                                                100,
+                                            center: Text(
+                                                syncPercentage[
+                                                progressItem.sId]
+                                                    .floor()
+                                                    .toString(),
+                                                style: const TextStyle(
+                                                    fontSize: 10)),
+                                            progressColor: AppColors.primary,
+                                          ))
+                                          : syncButtonPress
+                                          .contains(progressItem.sId)
+                                          ? const Center(
+                                          child: SizedBox(
+                                              height: 20,
+                                              width: 20,
+                                              child:
+                                              CircularProgressIndicator(
+                                                  color: AppColors
+                                                      .primary)))
+                                          : InkWell(
                                         onTap: () async {
+                                          sequenceCheck(progressItem,type: 'finalize');
                                           progressItem.status = "Finalized";
                                           Debug("finalized_status",
                                               progressItem.status);
