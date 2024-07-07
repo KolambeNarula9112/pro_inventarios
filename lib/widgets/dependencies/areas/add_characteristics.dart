@@ -22,7 +22,7 @@ class AddCharacteristics extends StatefulWidget {
       required this.areaName,
       required this.dependencyCurrentIndex,
       required this.areaCurrentIndex,
-        required this.callBack});
+      required this.callBack});
 
   @override
   State<AddCharacteristics> createState() => _AddCharacteristicsState();
@@ -52,9 +52,49 @@ class _AddCharacteristicsState extends State<AddCharacteristics> {
       surfaceTintColor: Colors.white,
       scrollable: true,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      title: Text(
-        'Characteristics Details',
-        style: TextConstants.bodyTextStyle4.copyWith(fontSize: 18),
+      title: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            'Characteristics Details',
+            style: TextConstants.bodyTextStyle4.copyWith(fontSize: 18),
+          ),
+          InkWell(
+              onTap: () {
+                showDialog(
+                    context: context,
+                    builder: (context) {
+                      // return CharacteristicsAdditionalDetailsKv(
+                      // dependencyCurrentIndex:
+                      // widget.templateDependencyCurrentIndex,
+                      // areaCurrentIndex: widget.templateAreaCurrentIndex,
+                      // callBack: widget.callBack);
+                      // });
+
+                      return Padding(
+                        padding: EdgeInsets.only(
+                            bottom: MediaQuery.of(context).viewInsets.bottom),
+                        child: AlertDialog(
+                            content: SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              TextFormField(
+                                  decoration:
+                                      InputDecoration(hintText: "KeyKey")),
+                              TextFormField(
+                                  decoration:
+                                      InputDecoration(hintText: "ValueValue"))
+                            ],
+                          ),
+                        )),
+                      );
+                    });
+              },
+              child: Icon(
+                Icons.add_circle_outline,
+                color: Colors.blue[800],
+              ))
+        ],
       ),
       content: SizedBox(
         width: 0.75 * MediaQuery.of(context).size.width,
@@ -76,13 +116,12 @@ class _AddCharacteristicsState extends State<AddCharacteristics> {
                               context: context,
                               builder: (context) {
                                 return CharacteristicsAdditionalDetails(
-                                  indexOfCharacteristics:
-                                      indexOfCharacteristics,
-                                  dependencyCurrentIndex:
-                                      widget.dependencyCurrentIndex,
-                                  areaCurrentIndex: widget.areaCurrentIndex,
-                                    callBack: widget.callBack
-                                );
+                                    indexOfCharacteristics:
+                                        indexOfCharacteristics,
+                                    dependencyCurrentIndex:
+                                        widget.dependencyCurrentIndex,
+                                    areaCurrentIndex: widget.areaCurrentIndex,
+                                    callBack: widget.callBack);
                               });
                         },
                         child: Row(
