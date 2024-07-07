@@ -5,6 +5,7 @@ import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/dependencies/areas/characteristics_additional_details.dart';
+import 'package:fabioo/widgets/dependencies/areas/characteristics_additional_details_kv.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
@@ -64,30 +65,28 @@ class _AddCharacteristicsState extends State<AddCharacteristics> {
                 showDialog(
                     context: context,
                     builder: (context) {
-                      // return CharacteristicsAdditionalDetailsKv(
-                      // dependencyCurrentIndex:
-                      // widget.templateDependencyCurrentIndex,
-                      // areaCurrentIndex: widget.templateAreaCurrentIndex,
-                      // callBack: widget.callBack);
-                      // });
+                      return CharacteristicsAdditionalDetailsKv(
+                          dependencyCurrentIndex: widget.dependencyCurrentIndex,
+                          areaCurrentIndex: widget.areaCurrentIndex,
+                          callBack: widget.callBack);
 
-                      return Padding(
-                        padding: EdgeInsets.only(
-                            bottom: MediaQuery.of(context).viewInsets.bottom),
-                        child: AlertDialog(
-                            content: SingleChildScrollView(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                  decoration:
-                                      InputDecoration(hintText: "KeyKey")),
-                              TextFormField(
-                                  decoration:
-                                      InputDecoration(hintText: "ValueValue"))
-                            ],
-                          ),
-                        )),
-                      );
+                      // return Padding(
+                      //   padding: EdgeInsets.only(
+                      //       bottom: MediaQuery.of(context).viewInsets.bottom),
+                      //   child: AlertDialog(
+                      //       content: SingleChildScrollView(
+                      //     child: Column(
+                      //       children: [
+                      //         TextFormField(
+                      //             decoration:
+                      //                 InputDecoration(hintText: "KeyKey")),
+                      //         TextFormField(
+                      //             decoration:
+                      //                 InputDecoration(hintText: "ValueValue"))
+                      //       ],
+                      //     ),
+                      //   )),
+                      // );
                     });
               },
               child: Icon(
