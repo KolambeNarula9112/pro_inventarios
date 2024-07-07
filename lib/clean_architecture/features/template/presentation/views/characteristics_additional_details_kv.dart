@@ -14,12 +14,11 @@ import '../../../../../utility/constants.dart';
 import '../../../../core/utils/debugger.dart';
 
 class CharacteristicsAdditionalDetailsKv extends StatefulWidget {
-  final int indexOfCharacteristics, dependencyCurrentIndex, areaCurrentIndex;
+  final int dependencyCurrentIndex, areaCurrentIndex;
   final Function callBack;
 
   const CharacteristicsAdditionalDetailsKv(
       {super.key,
-      required this.indexOfCharacteristics,
       required this.dependencyCurrentIndex,
       required this.areaCurrentIndex,
       required this.callBack});
@@ -79,7 +78,7 @@ class _CharacteristicsAdditionalDetailsKv
               controller: textEditingControllerKey,
               cursorColor: Colors.black,
               decoration: InputDecoration(
-                hintText: 'Add New Characteristic',
+                hintText: 'Add Characteristic',
                 hintStyle: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w400,
@@ -112,7 +111,7 @@ class _CharacteristicsAdditionalDetailsKv
               controller: textEditingControllerValue,
               cursorColor: Colors.black,
               decoration: InputDecoration(
-                hintText: 'Add New Detail',
+                hintText: 'Add Detail',
                 hintStyle: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w400,
@@ -270,7 +269,7 @@ class _CharacteristicsAdditionalDetailsKv
             textEditingControllerValue.text = "";
             Debug("template_character",
                 [Constants.currentTemplateId, Constants.template.toJson()]);
-
+            Get.back();
             Get.back();
             widget.callBack.call();
           },

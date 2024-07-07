@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../characteristics_master/presentation/controllers/characteristics_master.dart';
+import 'characteristics_additional_details_kv.dart';
 
 class AddTemplateCharacteristics extends StatefulWidget {
   final String templateDependencyName, templateAreaName;
@@ -65,29 +66,36 @@ class _AddTemplateCharacteristics extends State<AddTemplateCharacteristics> {
           ),
           InkWell(
               onTap: () {
-                Get.back();
-
                 showDialog(
                     context: context,
                     builder: (context) {
-                      return Padding(
-                        padding: EdgeInsets.only(
-                            bottom: MediaQuery.of(context).viewInsets.bottom),
-                        child: AlertDialog(
-                            content: SingleChildScrollView(
-                          child: Column(
-                            children: [
-                              TextFormField(
-                                  decoration:
-                                      InputDecoration(hintText: "KeyKey")),
-                              TextFormField(
-                                  decoration:
-                                      InputDecoration(hintText: "ValueValue"))
-                            ],
-                          ),
-                        )),
-                      );
+                      return CharacteristicsAdditionalDetailsKv(
+                          dependencyCurrentIndex:
+                              widget.templateDependencyCurrentIndex,
+                          areaCurrentIndex: widget.templateAreaCurrentIndex,
+                          callBack: widget.callBack);
                     });
+                // showDialog(
+                //     context: context,
+                //     builder: (context) {
+                //       return Padding(
+                //         padding: EdgeInsets.only(
+                //             bottom: MediaQuery.of(context).viewInsets.bottom),
+                //         child: AlertDialog(
+                //             content: SingleChildScrollView(
+                //           child: Column(
+                //             children: [
+                //               TextFormField(
+                //                   decoration:
+                //                       InputDecoration(hintText: "KeyKey")),
+                //               TextFormField(
+                //                   decoration:
+                //                       InputDecoration(hintText: "ValueValue"))
+                //             ],
+                //           ),
+                //         )),
+                //       );
+                //     });
               },
               child: Icon(
                 Icons.add_circle_outline,
