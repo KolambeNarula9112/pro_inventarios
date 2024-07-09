@@ -5,6 +5,7 @@ import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
+import 'package:fabioo/component/file_upload.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/pages/tabPages/Dependencies/add_new.dart';
 import 'package:fabioo/pages/tabPages/dependencies/areas.dart' as areas;
@@ -626,64 +627,8 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                               showDialog(
                                   context: context,
                                   builder: (context) {
-                                    if (Constants.inspection.attachment !=
-                                            null &&
-                                        Constants.inspection.attachment!
-                                            .isNotEmpty) {
-                                      attachment =
-                                          Constants.inspection.attachment;
-                                    }
-                                    return AlertDialog(
-                                      backgroundColor: Bw.pureWhite,
-                                      content: SizedBox(
-                                          height: 50,
-                                          width: 100,
-                                          child: Center(
-                                              child: InkWell(
-                                            onTap: () async {
-                                              FilePickerResult? result =
-                                                  await FilePicker.platform
-                                                      .pickFiles();
-
-                                              if (result != null) {
-                                                Debug("file_path",
-                                                    result.files.single.path!);
-                                                File file = File(
-                                                    result.files.single.path!);
-
-                                                Sync.moveFileToUploadDirectory(
-                                                        result
-                                                            .files.single.path!,
-                                                        Constants
-                                                            .currentInspectionId)
-                                                    .then((newFile) {
-                                                  if (newFile != null) {
-                                                    setState(() {
-                                                      attachment = newFile.path;
-                                                    });
-                                                    Constants.inspection
-                                                            .attachment =
-                                                        newFile.path;
-                                                    Constants.myLocalDB.put(
-                                                        Constants
-                                                            .currentInspectionId,
-                                                        Constants.inspection
-                                                            .toJson());
-                                                  }
-                                                });
-                                              } else {
-                                                // User canceled the picker
-                                              }
-                                            },
-                                            child: attachment != null &&
-                                                    attachment != ""
-                                                ? Text(attachment!)
-                                                : const Text("Upload"),
-                                          ))),
-                                    );
-                                  }).whenComplete(() {
-                                //setState(() {});
-                              });
+                                    return const FileUpload();
+                                  });
                             },
                             icon: Image.asset(
                               "assets/attachment.png",
