@@ -140,19 +140,29 @@ class _DependenciesState extends State<Dependencies> {
                             ),
                           ),
                         ),
-                        Padding(
-                          padding: EdgeInsets.only(
-                            left: 0.09 * screenWidth,
-                            top: 0.005 * screenHeight,
-                          ),
-                          child: SizedBox(
-                            width:
-                                MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.625 * screenWidth
-                                    : 0.05 * screenWidth,
-                            child: CameraModule(tabName: 'Dependencies'),
-                          ),
-                        ),
+
+                        SizedBox(
+                          width: 0.69 * screenWidth,
+                          child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(children: <Widget>[
+                                SizedBox(width: 0.09 * screenWidth),
+                                const CameraModule(tabName: 'Dependencies')
+                              ])),
+                        )
+                        // Padding(
+                        //   padding: EdgeInsets.only(
+                        //     left: 0.09 * screenWidth,
+                        //     top: 0.005 * screenHeight,
+                        //   ),
+                        //   child: SizedBox(
+                        //     width:
+                        //         MediaQuery.of(context).size.shortestSide < 600
+                        //             ? 0.625 * screenWidth
+                        //             : 0.05 * screenWidth,
+                        //     child: CameraModule(tabName: 'Dependencies'),
+                        //   ),
+                        // ),
                       ],
                     ),
                     SizedBox(
