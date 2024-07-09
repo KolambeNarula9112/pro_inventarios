@@ -144,8 +144,8 @@ class CameraModuleState extends State<CameraModule> {
                           ),
                         ),
                         Container(
-                          height: 85,
-                          width: 112,
+                          height: 77,
+                          width: 105,
                           decoration: BoxDecoration(
                             color: Bw.deepBlue,
                             borderRadius: BorderRadius.circular(3),
@@ -262,8 +262,8 @@ class CameraModuleState extends State<CameraModule> {
       child: Column(
         children: [
           SizedBox(
-            height: 95,
-            width: 122,
+            height: 85,
+            width: 115,
             child: capturedFiles[index] != null
                 ? capturedFiles[index]!.path.endsWith('.mp4')
                     ? GestureDetector(
