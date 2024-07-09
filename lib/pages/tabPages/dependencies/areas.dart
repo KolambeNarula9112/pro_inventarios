@@ -457,7 +457,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                               widget.dependencyCurrentIndex,
                                           areaCurrentIndex:
                                               widget.areaCurrentIndex,
-                                            callBack: () => setState(() {}),
+                                          callBack: () => setState(() {}),
                                         );
                                       },
                                     );
@@ -545,59 +545,6 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.start,
                                                   children: [
-                                                    if (Constants
-                                                            .inspection.type ==
-                                                        "conference")
-                                                      Checkbox(
-                                                          visualDensity:
-                                                              const VisualDensity(
-                                                                  horizontal:
-                                                                      -4),
-                                                          value:
-                                                              item.resolved ??
-                                                                  false,
-                                                          onChanged:
-                                                              (bool? val) {
-                                                            final index = Constants
-                                                                .inspection
-                                                                .dependencies![
-                                                                    dependencyCurrentIndex]
-                                                                .areas![
-                                                                    areaCurrentIndex]
-                                                                .nonConformities!
-                                                                .indexOf(item);
-
-                                                            Constants
-                                                                .inspection
-                                                                .dependencies![
-                                                                    dependencyCurrentIndex]
-                                                                .areas![
-                                                                    areaCurrentIndex]
-                                                                .nonConformities![
-                                                                    index]
-                                                                .resolved = item
-                                                                        .resolved ==
-                                                                    null
-                                                                ? true
-                                                                : !item
-                                                                    .resolved!;
-
-                                                            Constants.myLocalDB
-                                                                .put(
-                                                                    Constants
-                                                                        .currentInspectionId,
-                                                                    Constants
-                                                                        .inspection
-                                                                        .toJson())
-                                                                .then((value) =>
-                                                                    setState(
-                                                                        () {}))
-                                                                .onError((error,
-                                                                        stackTrace) =>
-                                                                    Debug(
-                                                                        "area_non_conformity_resolved_save_error",
-                                                                        error));
-                                                          }),
                                                     if ((item.dependenciesConformitiesPhotos ??
                                                             [])
                                                         .isNotEmpty)

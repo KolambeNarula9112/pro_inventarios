@@ -37,10 +37,12 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
   NonConformities? nonConformities = NonConformities();
   final TextEditingController descriptionController = TextEditingController();
   final TextEditingController costController = TextEditingController();
-
+  bool resolved = false;
   @override
   void initState() {
     super.initState();
+    Debug("conference_type", widget.nonConf.toJson());
+    resolved = widget.nonConf.resolved ?? false;
     descriptionController.text = widget.nonConf.description ?? '';
     nonConformities?.description = widget.nonConf.description ?? '';
     costController.text =
@@ -110,6 +112,50 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
                           width: 0.5, color: Color.fromRGBO(166, 166, 166, 1))),
                 ),
               ),
+              const SizedBox(height: 10),
+              if (Constants.inspection.type == "conference")
+                Row(
+                  children: [
+                    const Text("Resolved"),
+                    const SizedBox(width: 5),
+                    Checkbox(
+                        visualDensity: const VisualDensity(horizontal: -4),
+                        value: resolved ?? false,
+                        onChanged: (bool? val) => setState(() {
+                              resolved = !resolved;
+                            })
+                        //{
+                        // if (widget.areaCurrentIndex == -1) {
+                        // } else {
+                        //   final index = Constants
+                        //       .inspection
+                        //       .dependencies![widget.dependencyCurrentIndex]
+                        //       .areas![widget.areaCurrentIndex]
+                        //       .nonConformities!
+                        //       .indexOf(widget.nonConf);
+                        //
+                        //   Constants
+                        //       .inspection
+                        //       .dependencies![widget.dependencyCurrentIndex]
+                        //       .areas![widget.areaCurrentIndex]
+                        //       .nonConformities![index]
+                        //       .resolved = widget.nonConf.resolved ==
+                        //           null
+                        //       ? true
+                        //       : !widget.nonConf.resolved!;
+                        //
+                        //   Constants.myLocalDB
+                        //       .put(Constants.currentInspectionId,
+                        //           Constants.inspection.toJson())
+                        //       .then((value) => setState(() {}))
+                        //       .onError((error, stackTrace) => Debug(
+                        //           "area_non_conformity_resolved_save_error",
+                        //           error));
+                        // }
+                        //}
+                        ),
+                  ],
+                ),
               const SizedBox(height: 10),
               if (widget.nonConfPhoto.isNotEmpty)
                 Image.file(
@@ -206,7 +252,10 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
                 }
               }
             }
-            nonConformities?.resolved = false;
+
+            nonConformities?.resolved =
+                Constants.inspection.type == 'conference' ? resolved : false;
+
             nonConformities?.checkout =
                 widget.nonConfPhoto.isNotEmpty ? true : false;
             if (widget.areaCurrentIndex == -1) {

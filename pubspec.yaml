@@ -75,6 +75,8 @@ dependencies:
   firebase_database: ^11.0.2
   percent_indicator: ^4.2.3
   storage_space: ^1.1.0
+  file_picker: ^8.0.6
+  easy_pdf_viewer: ^1.0.8
 
 dev_dependencies:
   flutter_test:

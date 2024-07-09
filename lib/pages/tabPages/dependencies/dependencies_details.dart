@@ -15,10 +15,12 @@ import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/dependencies/areas/add_non_conformities.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../../../clean_architecture/core/utils/debugger.dart';
 import '../../../clean_architecture/features/dependency/edit_non_conformities.dart';
+import '../../../clean_architecture/features/media_upload/utils/sync.dart';
 import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
 
 const testData = {
@@ -476,6 +478,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
     }
   }
 
+  String? attachment;
   @override
   Widget build(BuildContext context) {
     // debugPrint(
@@ -619,7 +622,69 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                         ),
                         const Expanded(child: SizedBox()),
                         IconButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    if (Constants.inspection.attachment !=
+                                            null &&
+                                        Constants.inspection.attachment!
+                                            .isNotEmpty) {
+                                      attachment =
+                                          Constants.inspection.attachment;
+                                    }
+                                    return AlertDialog(
+                                      backgroundColor: Bw.pureWhite,
+                                      content: SizedBox(
+                                          height: 50,
+                                          width: 100,
+                                          child: Center(
+                                              child: InkWell(
+                                            onTap: () async {
+                                              FilePickerResult? result =
+                                                  await FilePicker.platform
+                                                      .pickFiles();
+
+                                              if (result != null) {
+                                                Debug("file_path",
+                                                    result.files.single.path!);
+                                                File file = File(
+                                                    result.files.single.path!);
+
+                                                Sync.moveFileToUploadDirectory(
+                                                        result
+                                                            .files.single.path!,
+                                                        Constants
+                                                            .currentInspectionId)
+                                                    .then((newFile) {
+                                                  if (newFile != null) {
+                                                    setState(() {
+                                                      attachment = newFile.path;
+                                                    });
+                                                    Constants.inspection
+                                                            .attachment =
+                                                        newFile.path;
+                                                    Constants.myLocalDB.put(
+                                                        Constants
+                                                            .currentInspectionId,
+                                                        Constants.inspection
+                                                            .toJson());
+                                                  }
+                                                });
+                                              } else {
+                                                // User canceled the picker
+                                              }
+                                            },
+                                            child: attachment != null &&
+                                                    attachment != ""
+                                                ? Text(attachment!)
+                                                : const Text("Upload"),
+                                          ))),
+                                    );
+                                  }).whenComplete(() {
+                                //setState(() {});
+                              });
+                            },
                             icon: Image.asset(
                               "assets/attachment.png",
                               height: 0.045 * screenHeight,
@@ -636,8 +701,8 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                           fontSize: 15, fontWeight: FontWeight.w700),
                       unselectedLabelStyle: const TextStyle(
                           fontSize: 15, fontWeight: FontWeight.w400),
-                      tabs: [
-                        const Tab(
+                      tabs: const [
+                        Tab(
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -654,17 +719,21 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              tabIndex == 1
-                                  ? Image.asset(
-                                      "assets/non_conformities_selected.png",
-                                      scale: 2.2,
-                                    )
-                                  : Image.asset(
-                                      "assets/non_conformities_unselected.png",
-                                      scale: 2.2,
-                                    ),
-                              const SizedBox(width: 5),
-                              const Text('Non-Conformities'),
+                              Icon(
+                                Icons.note_alt,
+                                size: 25,
+                              ),
+                              // tabIndex == 1
+                              //     ? Image.asset(
+                              //         "assets/non_conformities_selected.png",
+                              //         scale: 2.2,
+                              //       )
+                              //     : Image.asset(
+                              //         "assets/non_conformities_unselected.png",
+                              //         scale: 2.2,
+                              //       ),
+                              SizedBox(width: 5),
+                              Text('Non-Conformities'),
                             ],
                           ),
                         ),
@@ -761,14 +830,19 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                               [])
                                           .isEmpty)
                                         Center(
-                                          child: Text(
-                                            'No Data Available',
-                                            style: TextConstants
-                                                .headingTextStyle1
-                                                .copyWith(
-                                                    fontSize: 34,
-                                                    color: const Color.fromRGBO(
-                                                        35, 35, 35, 0.2)),
+                                          child: Padding(
+                                            padding: EdgeInsets.only(
+                                                top: screenHeight * 0.10),
+                                            child: Text(
+                                              'No Data Available',
+                                              style: TextConstants
+                                                  .headingTextStyle1
+                                                  .copyWith(
+                                                      fontSize: 34,
+                                                      color:
+                                                          const Color.fromRGBO(
+                                                              35, 35, 35, 0.2)),
+                                            ),
                                           ),
                                         )
                                       else
@@ -806,75 +880,76 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.start,
                                                   children: [
-                                                    if (Constants
-                                                            .inspection.type ==
-                                                        "conference")
-                                                      Checkbox(
-                                                          visualDensity:
-                                                              const VisualDensity(
-                                                                  horizontal:
-                                                                      -4),
-                                                          value:
-                                                              item.resolved ??
-                                                                  false,
-                                                          onChanged:
-                                                              (bool? val) {
-                                                            final index = Constants
-                                                                .inspection
-                                                                .dependencies![
-                                                                    currentIndex]
-                                                                .nonConformities!
-                                                                .indexOf(item);
-
-                                                            // Constants.inspection
-                                                            //             .dependencies![currentIndex].nonConformities![
-                                                            //         index] =
-                                                            //     NonConformities(
-                                                            //         dependenciesConformitiesPhotos:
-                                                            //             item
-                                                            //                 .dependenciesConformitiesPhotos,
-                                                            //         description: item
-                                                            //             .description,
-                                                            //         type: item.type,
-                                                            //         cost: item.cost,
-                                                            //         resolved:
-                                                            //             item.resolved ==
-                                                            //                     null
-                                                            //                 ? true
-                                                            //                 : !item
-                                                            //                     .resolved!,
-                                                            //         checkout: item
-                                                            //             .checkout);
-
-                                                            Constants
-                                                                .inspection
-                                                                .dependencies![
-                                                                    currentIndex]
-                                                                .nonConformities![
-                                                                    index]
-                                                                .resolved = item
-                                                                        .resolved ==
-                                                                    null
-                                                                ? true
-                                                                : !item
-                                                                    .resolved!;
-
-                                                            Constants.myLocalDB
-                                                                .put(
-                                                                    Constants
-                                                                        .currentInspectionId,
-                                                                    Constants
-                                                                        .inspection
-                                                                        .toJson())
-                                                                .then((value) =>
-                                                                    setState(
-                                                                        () {}))
-                                                                .onError((error,
-                                                                        stackTrace) =>
-                                                                    Debug(
-                                                                        "dependency_non_conformity_resolved_save_error",
-                                                                        error));
-                                                          }),
+                                                    // if (Constants
+                                                    //         .inspection.type ==
+                                                    //     "conference")
+                                                    //   Checkbox(
+                                                    //       visualDensity:
+                                                    //           const VisualDensity(
+                                                    //               horizontal:
+                                                    //                   -4),
+                                                    //       value:
+                                                    //           item.resolved ??
+                                                    //               false,
+                                                    //       onChanged:
+                                                    //           (bool? val) {
+                                                    //         final index = Constants
+                                                    //             .inspection
+                                                    //             .dependencies![
+                                                    //                 currentIndex]
+                                                    //             .nonConformities!
+                                                    //             .indexOf(item);
+                                                    //
+                                                    //         // Constants.inspection
+                                                    //         //             .dependencies![currentIndex].nonConformities![
+                                                    //         //         index] =
+                                                    //         //     NonConformities(
+                                                    //         //         dependenciesConformitiesPhotos:
+                                                    //         //             item
+                                                    //         //                 .dependenciesConformitiesPhotos,
+                                                    //         //         description: item
+                                                    //         //             .description,
+                                                    //         //         type: item.type,
+                                                    //         //         cost: item.cost,
+                                                    //         //         resolved:
+                                                    //         //             item.resolved ==
+                                                    //         //                     null
+                                                    //         //                 ? true
+                                                    //         //                 : !item
+                                                    //         //                     .resolved!,
+                                                    //         //         checkout: item
+                                                    //         //             .checkout);
+                                                    //
+                                                    //         Constants
+                                                    //             .inspection
+                                                    //             .dependencies![
+                                                    //                 currentIndex]
+                                                    //             .nonConformities![
+                                                    //                 index]
+                                                    //             .resolved = item
+                                                    //                     .resolved ==
+                                                    //                 null
+                                                    //             ? true
+                                                    //             : !item
+                                                    //                 .resolved!;
+                                                    //
+                                                    //         Constants.myLocalDB
+                                                    //             .put(
+                                                    //                 Constants
+                                                    //                     .currentInspectionId,
+                                                    //                 Constants
+                                                    //                     .inspection
+                                                    //                     .toJson())
+                                                    //             .then((value) =>
+                                                    //                 setState(
+                                                    //                     () {}))
+                                                    //             .onError((error,
+                                                    //                     stackTrace) =>
+                                                    //                 Debug(
+                                                    //                     "dependency_non_conformity_resolved_save_error",
+                                                    //                     error));
+                                                    //       }),
+                                                    //
                                                     if ((item.dependenciesConformitiesPhotos ??
                                                             [])
                                                         .isNotEmpty)
@@ -1133,7 +1208,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                         setState(() {});
                                       });
                                     },
-                                    color: AppColors.primary,
+                                    color: Bw.lightBlue,
                                     elevation: 0,
                                     shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(5)),
@@ -1142,7 +1217,9 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                     child: Text(
                                       'Add',
                                       style: TextConstants.bodyTextStyle4
-                                          .copyWith(fontSize: 18),
+                                          .copyWith(
+                                              fontSize: 18,
+                                              color: Bw.pureWhite),
                                     ),
                                   ),
                                 )
