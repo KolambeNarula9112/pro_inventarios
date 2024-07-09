@@ -74,9 +74,8 @@ class _InProgressState extends State<InProgress> {
 
   Map<String, dynamic> syncPercentage = {};
 
-  sequenceCheck(Inspection progressItem, {String type = 'edit'}) async{
-    Constants.currentInspectionId =
-        progressItem.sId ?? '';
+  sequenceCheck(Inspection progressItem, {String type = 'edit'}) async {
+    Constants.currentInspectionId = progressItem.sId ?? '';
 
     Constants.inspection = Inspection();
     await Case.prefs.reload();
@@ -85,16 +84,10 @@ class _InProgressState extends State<InProgress> {
     final inspectionDownTime = await Hand.get(
         '${Constants.currentInspectionId}_down_time'); // last sync download time
 
-    if ((progressItem.type ==
-        'check-out' &&
-        inspectionDownTime == null) ||
-        (progressItem.type ==
-            'conference' &&
-            inspectionDownTime == null) ||
-        (progressItem.type ==
-            'additional' &&
-            inspectionDownTime == null)) {
-      Get.dialog( AlertDialog(
+    if ((progressItem.type == 'check-out' && inspectionDownTime == null) ||
+        (progressItem.type == 'conference' && inspectionDownTime == null) ||
+        (progressItem.type == 'additional' && inspectionDownTime == null)) {
+      Get.dialog(AlertDialog(
         title: Text(
           "Please sync before $type",
           style: const TextStyle(fontSize: 14),
@@ -192,7 +185,8 @@ class _InProgressState extends State<InProgress> {
                           .get(Constants.currentInspectionId))
                       .toJson());
 
-              if(progressItem.status != null && progressItem.status == "Finalized") {
+              if (progressItem.status != null &&
+                  progressItem.status == "Finalized") {
                 Constants.myLocalDB.delete(Constants.currentInspectionId);
               }
             } catch (error, stackTrace) {
@@ -747,6 +741,7 @@ class _InProgressState extends State<InProgress> {
                                         builder: (context) {
                                           List<TemplateModel>? templateList =
                                               controller.getTemplates;
+                                          Debug("template_list", templateList);
                                           if (controller.getTemplates == null ||
                                               controller
                                                   .getTemplates!.isEmpty) {
@@ -1068,9 +1063,9 @@ class _InProgressState extends State<InProgress> {
                                       ),
                                     ],
                                   ),
-                                if (progressItem.status ==
-                                    'Accepted' || progressItem.status ==
-                                    'Created') // Widgets for odd indices
+                                if (progressItem.status == 'Accepted' ||
+                                    progressItem.status ==
+                                        'Created') // Widgets for odd indices
                                   Row(
                                     children: [
                                       // InkWell(
@@ -1232,86 +1227,95 @@ class _InProgressState extends State<InProgress> {
                                                 ),
                                       const SizedBox(width: 10),
                                       syncPercentage[progressItem.sId] !=
-                                          null &&
-                                          syncPercentage[
-                                          progressItem.sId] !=
-                                              0
+                                                  null &&
+                                              syncPercentage[
+                                                      progressItem.sId] !=
+                                                  0
                                           ? Center(
-                                          child: CircularPercentIndicator(
-                                            radius: 12.0,
-                                            lineWidth: 2.0,
-                                            percent: syncPercentage[
-                                            progressItem.sId] /
-                                                100,
-                                            center: Text(
-                                                syncPercentage[
-                                                progressItem.sId]
-                                                    .floor()
-                                                    .toString(),
-                                                style: const TextStyle(
-                                                    fontSize: 10)),
-                                            progressColor: AppColors.primary,
-                                          ))
+                                              child: CircularPercentIndicator(
+                                              radius: 12.0,
+                                              lineWidth: 2.0,
+                                              percent: syncPercentage[
+                                                      progressItem.sId] /
+                                                  100,
+                                              center: Text(
+                                                  syncPercentage[
+                                                          progressItem.sId]
+                                                      .floor()
+                                                      .toString(),
+                                                  style: const TextStyle(
+                                                      fontSize: 10)),
+                                              progressColor: AppColors.primary,
+                                            ))
                                           : syncButtonPress
-                                          .contains(progressItem.sId)
-                                          ? const Center(
-                                          child: SizedBox(
-                                              height: 20,
-                                              width: 20,
-                                              child:
-                                              CircularProgressIndicator(
-                                                  color: AppColors
-                                                      .primary)))
-                                          : InkWell(
-                                        onTap: () async {
-                                          sequenceCheck(progressItem,type: 'finalize');
-                                          progressItem.status = "Finalized";
-                                          Debug("finalized_status",
-                                              progressItem.status);
-                                          await syncInspection(progressItem);
+                                                  .contains(progressItem.sId)
+                                              ? const Center(
+                                                  child: SizedBox(
+                                                      height: 20,
+                                                      width: 20,
+                                                      child:
+                                                          CircularProgressIndicator(
+                                                              color: AppColors
+                                                                  .primary)))
+                                              : InkWell(
+                                                  onTap: () async {
+                                                    sequenceCheck(progressItem,
+                                                        type: 'finalize');
+                                                    progressItem.status =
+                                                        "Finalized";
+                                                    Debug("finalized_status",
+                                                        progressItem.status);
+                                                    await syncInspection(
+                                                        progressItem);
 
-                                          // inspectionController
-                                          //     .inspectionStatusUpdate(
-                                          //         context,
-                                          //         progressItem.sId,
-                                          //         {"status": "Finalized"});
-                                        },
-                                        child: Container(
-                                          width: MediaQuery.of(context)
-                                                      .size
-                                                      .shortestSide <
-                                                  600
-                                              ? 0.1 * screenWidth
-                                              : 0.05 * screenWidth,
-                                          height: (MediaQuery.of(context)
-                                                      .size
-                                                      .shortestSide <
-                                                  600)
-                                              ? 0.03 * screenWidth
-                                              : 0.2 * screenWidth,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                            color: AppColors.primary
-                                                .withOpacity(0.1),
-                                          ),
-                                          child: Center(
-                                            child: Text(
-                                              "Finalize",
-                                              style: TextConstants
-                                                  .headingTextStyle5
-                                                  .copyWith(
-                                                fontSize: MediaQuery.of(context)
-                                                            .size
-                                                            .shortestSide <
-                                                        600
-                                                    ? 0.011 * screenWidth
-                                                    : 0.05 * screenWidth,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
+                                                    // inspectionController
+                                                    //     .inspectionStatusUpdate(
+                                                    //         context,
+                                                    //         progressItem.sId,
+                                                    //         {"status": "Finalized"});
+                                                  },
+                                                  child: Container(
+                                                    width: MediaQuery.of(
+                                                                    context)
+                                                                .size
+                                                                .shortestSide <
+                                                            600
+                                                        ? 0.1 * screenWidth
+                                                        : 0.05 * screenWidth,
+                                                    height: (MediaQuery.of(
+                                                                    context)
+                                                                .size
+                                                                .shortestSide <
+                                                            600)
+                                                        ? 0.03 * screenWidth
+                                                        : 0.2 * screenWidth,
+                                                    decoration: BoxDecoration(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              5),
+                                                      color: AppColors.primary
+                                                          .withOpacity(0.1),
+                                                    ),
+                                                    child: Center(
+                                                      child: Text(
+                                                        "Finalize",
+                                                        style: TextConstants
+                                                            .headingTextStyle5
+                                                            .copyWith(
+                                                          fontSize: MediaQuery.of(
+                                                                          context)
+                                                                      .size
+                                                                      .shortestSide <
+                                                                  600
+                                                              ? 0.011 *
+                                                                  screenWidth
+                                                              : 0.05 *
+                                                                  screenWidth,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
                                       const SizedBox(width: 10),
 
                                       GestureDetector(

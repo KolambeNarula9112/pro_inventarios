@@ -7,6 +7,7 @@ import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class SelectTemplate extends StatefulWidget {
   final List<TemplateModel> templateList;
@@ -76,6 +77,7 @@ class _CharacteristicsAdditionalDetailsState extends State<SelectTemplate> {
             templateSelectionStatusList.map((e) {
               if (e['status']) {
                 dynamic temp = Constants.myLocalDB.get(e['templateId']);
+                Debug("template_to_be_assigned", temp);
                 if (temp != null) {
                   temp['id'] = e['id'];
                   temp['name'] = e['name'];
@@ -94,7 +96,21 @@ class _CharacteristicsAdditionalDetailsState extends State<SelectTemplate> {
                         Constants.inspection.toJson());
                     Debug("assigned_template",
                         [Constants.inspection, dependencyList]);
+                    Get.back();
+                    Get.dialog(const AlertDialog(
+                      title: Text(
+                        "Template Assigned Successfully",
+                        style: TextStyle(fontSize: 14),
+                      ),
+                    ));
                   }
+                } else {
+                  Get.dialog(const AlertDialog(
+                    title: Text(
+                      "Empty Template",
+                      style: TextStyle(fontSize: 14),
+                    ),
+                  ));
                 }
               }
             }).toList();
