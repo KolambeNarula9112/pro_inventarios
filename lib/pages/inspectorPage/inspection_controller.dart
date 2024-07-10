@@ -216,7 +216,9 @@ class InspectorController extends GetxController {
   List<Inspection>? get inProgressInspections {
     return _inspectionData?.inspection
         ?.where((element) =>
-            element.status == 'Assigned' || element.status == 'Accepted'|| element.status == 'Created')
+            element.status == 'Assigned' ||
+            element.status == 'Accepted' ||
+            element.status == 'Created')
         .toList();
   }
 
@@ -339,6 +341,7 @@ class InspectorController extends GetxController {
     final dto = GenericRemoteDatasourceImplementation(client: client);
     final inspection = await dto.createRequest<Inspection>({
       'type': 'check-in',
+      'status': 'Created',
       'approvalstatus': 'Pending',
       'surveyor': {
         'userId': authService.authUserId.value,
@@ -367,7 +370,11 @@ class InspectorController extends GetxController {
     print("after_get${response.toString()}");
     if (response != null) {
       _inspectionData = InspectionModels.fromJson(response);
-      Debug("inspection_created",_inspectionData?.inspection?.firstWhere((e)=> e.uniqueId == "INV0112"));
+      Debug(
+          "inspection_created",
+          _inspectionData?.inspection
+              ?.firstWhere((e) => e.uniqueId == "INV0125")
+              .sId);
       inspectionModelError = null;
       inspectionModelLoading = false;
       update();

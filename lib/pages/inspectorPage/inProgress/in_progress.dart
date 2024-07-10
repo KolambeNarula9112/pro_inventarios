@@ -580,7 +580,10 @@ class _InProgressState extends State<InProgress> {
       }
       return RefreshIndicator(
         onRefresh: () async {
-          controller.fetchInspections();
+          controller.fetchInspections().then((response) {
+            controller.inspections = controller.getInspections()!;
+            controller.filteredItems = controller.getInspections()!;
+          });
         },
         child: ListView.builder(
           shrinkWrap: true,
