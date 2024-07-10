@@ -1,11 +1,9 @@
-import 'dart:convert';
 import 'dart:io';
-
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
-import 'package:fabioo/component/file_upload.dart';
+import 'package:fabioo/component/attachment_view.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/pages/tabPages/Dependencies/add_new.dart';
 import 'package:fabioo/pages/tabPages/dependencies/areas.dart' as areas;
@@ -16,12 +14,8 @@ import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/dependencies/areas/add_non_conformities.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-
-import '../../../clean_architecture/core/utils/debugger.dart';
 import '../../../clean_architecture/features/dependency/edit_non_conformities.dart';
-import '../../../clean_architecture/features/media_upload/utils/sync.dart';
 import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
 
 const testData = {
@@ -627,7 +621,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                               showDialog(
                                   context: context,
                                   builder: (context) {
-                                    return const FileUpload();
+                                    return const AttachmentView();
                                   });
                             },
                             icon: Image.asset(

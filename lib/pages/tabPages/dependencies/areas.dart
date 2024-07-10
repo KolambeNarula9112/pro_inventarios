@@ -16,6 +16,7 @@ import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/theme/color.dart';
 
 import '../../../clean_architecture/core/utils/debugger.dart';
+import '../../../component/attachment_view.dart';
 
 class Areas extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
@@ -230,7 +231,13 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                         ),
                         const Expanded(child: SizedBox()),
                         IconButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return const AttachmentView();
+                                  });
+                            },
                             icon: Image.asset(
                               "assets/attachment.png",
                               height: 0.045 * screenHeight,

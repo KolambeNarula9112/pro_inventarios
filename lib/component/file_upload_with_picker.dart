@@ -1,7 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:get/get.dart';
-
 import '../clean_architecture/core/utils/ss.dart';
 import '../utility/constants.dart';
 import 'package:flutter/material.dart';
@@ -11,15 +9,15 @@ import '../clean_architecture/core/theme/blue_white.dart';
 import '../clean_architecture/features/media_upload/utils/sync.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 
-class FileUpload extends StatefulWidget {
+class FileUploadWithPicker extends StatefulWidget {
   final Function? callback;
 
-  const FileUpload({super.key, this.callback});
+  const FileUploadWithPicker({super.key, this.callback});
   @override
-  State<FileUpload> createState() => _FileUpload();
+  State<FileUploadWithPicker> createState() => _FileUploadWithPicker();
 }
 
-class _FileUpload extends State<FileUpload> {
+class _FileUploadWithPicker extends State<FileUploadWithPicker> {
   String? attachment;
   @override
   void initState() {
@@ -95,108 +93,6 @@ class _FileUpload extends State<FileUpload> {
           //   filePath: attachment,
           // ), child: Text("View"))
         ],
-      ),
-    );
-  }
-}
-
-class PDFScreen extends StatefulWidget {
-  final String? path;
-
-  PDFScreen({Key? key, this.path}) : super(key: key);
-
-  _PDFScreenState createState() => _PDFScreenState();
-}
-
-class _PDFScreenState extends State<PDFScreen> with WidgetsBindingObserver {
-  final Completer<PDFViewController> _controller =
-      Completer<PDFViewController>();
-  int? pages = 0;
-  int? currentPage = 0;
-  bool isReady = false;
-  String errorMessage = '';
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("Document"),
-        actions: <Widget>[
-          IconButton(
-            icon: Icon(Icons.share),
-            onPressed: () {},
-          ),
-        ],
-      ),
-      body: Stack(
-        children: <Widget>[
-          PDFView(
-            filePath: widget.path,
-            enableSwipe: true,
-            swipeHorizontal: true,
-            autoSpacing: false,
-            pageFling: true,
-            pageSnap: true,
-            defaultPage: currentPage!,
-            fitPolicy: FitPolicy.BOTH,
-            preventLinkNavigation:
-                false, // if set to true the link is handled in flutter
-            onRender: (_pages) {
-              setState(() {
-                pages = _pages;
-                isReady = true;
-              });
-            },
-            onError: (error) {
-              setState(() {
-                errorMessage = error.toString();
-              });
-              print(error.toString());
-            },
-            onPageError: (page, error) {
-              setState(() {
-                errorMessage = '$page: ${error.toString()}';
-              });
-              print('$page: ${error.toString()}');
-            },
-            onViewCreated: (PDFViewController pdfViewController) {
-              _controller.complete(pdfViewController);
-            },
-            onLinkHandler: (String? uri) {
-              print('goto uri: $uri');
-            },
-            onPageChanged: (int? page, int? total) {
-              print('page change: $page/$total');
-              setState(() {
-                currentPage = page;
-              });
-            },
-          ),
-          errorMessage.isEmpty
-              ? !isReady
-                  ? Center(
-                      child: CircularProgressIndicator(),
-                    )
-                  : Container()
-              : Center(
-                  child: Text(errorMessage),
-                )
-        ],
-      ),
-      floatingActionButton: FutureBuilder<PDFViewController>(
-        future: _controller.future,
-        builder: (context, AsyncSnapshot<PDFViewController> snapshot) {
-          if (snapshot.hasData) {
-            return FloatingActionButton.extended(
-              label: Text("Go to ${pages! ~/ 2}"),
-              onPressed: () async {
-                await snapshot.data!.setPage(pages! ~/ 2);
-              },
-            );
-          }
-
-          return Container();
-        },
       ),
     );
   }
