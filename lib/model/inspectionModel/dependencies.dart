@@ -59,7 +59,7 @@ class Dependencies {
 }
 
 class NonConformities {
-  List<String>? dependenciesConformitiesPhotos;
+  List<ConformityPhotos>? dependenciesConformitiesPhotos;
   String? description;
   String? type;
   int? cost;
@@ -77,9 +77,17 @@ class NonConformities {
       : id = const Uuid().v1();
 
   NonConformities.fromJson(Map<dynamic, dynamic> json) {
+    // if (json['dependencies_conformities_photos'] != null) {
+    //   dependenciesConformitiesPhotos =
+    //       json['dependencies_conformities_photos'].cast<String>();
+    // }
     if (json['dependencies_conformities_photos'] != null) {
-      dependenciesConformitiesPhotos =
-          json['dependencies_conformities_photos'].cast<String>();
+      dependenciesConformitiesPhotos = <ConformityPhotos>[];
+      json['dependencies_conformities_photos'].forEach((v) {
+        dependenciesConformitiesPhotos!.add(ConformityPhotos.fromJson(v));
+      });
+    } else {
+      dependenciesConformitiesPhotos = <ConformityPhotos>[];
     }
     description = json['description'];
     type = json['type'];
@@ -169,6 +177,32 @@ class Characteristics {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['name'] = name;
     data['value'] = value;
+    return data;
+  }
+}
+
+class ConformityPhotos {
+  String? id;
+  String? image;
+  DateTime? dateTime;
+  String? referenceImage;
+
+  ConformityPhotos({this.id, this.image, this.dateTime, this.referenceImage});
+
+  ConformityPhotos.fromJson(Map<dynamic, dynamic> json) {
+    id = json['_id'];
+    image = json['image'];
+    dateTime =
+        json['dateTime'] != null ? DateTime.parse(json['dateTime']) : null;
+    referenceImage = json['referenceImage'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final data = <String, dynamic>{};
+    data['_id'] = id;
+    data['image'] = image;
+    data['dateTime'] = dateTime;
+    data['referenceImage'] = referenceImage;
     return data;
   }
 }

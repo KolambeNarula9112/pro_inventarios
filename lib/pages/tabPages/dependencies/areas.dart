@@ -563,6 +563,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                             child: item
                                                                     .dependenciesConformitiesPhotos![
                                                                         0]
+                                                                    .image!
                                                                     .endsWith(
                                                                         '.mp4')
                                                                 ? GestureDetector(
@@ -574,7 +575,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                                           builder: (context) =>
                                                                               VideoPlayerWidget(
                                                                             videoPath:
-                                                                                item.dependenciesConformitiesPhotos![0],
+                                                                                item.dependenciesConformitiesPhotos![0].image!,
                                                                           ),
                                                                         ),
                                                                       );
@@ -583,8 +584,9 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                                         Stack(
                                                                       children: [
                                                                         VideoPlayerWidget(
-                                                                          videoPath:
-                                                                              item.dependenciesConformitiesPhotos![0],
+                                                                          videoPath: item
+                                                                              .dependenciesConformitiesPhotos![0]
+                                                                              .image!,
                                                                           aspectRatio:
                                                                               1.0,
                                                                         ),
@@ -610,7 +612,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                                           builder: (context) =>
                                                                               ImagePreview(
                                                                             imagePath:
-                                                                                item.dependenciesConformitiesPhotos![0],
+                                                                                item.dependenciesConformitiesPhotos![0].image!,
                                                                           ),
                                                                         ),
                                                                       );
@@ -618,7 +620,9 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                                     child: Image
                                                                         .file(
                                                                       File(item
-                                                                          .dependenciesConformitiesPhotos![0]),
+                                                                          .dependenciesConformitiesPhotos![
+                                                                              0]
+                                                                          .image!),
                                                                       fit: BoxFit
                                                                           .cover,
                                                                     ),
@@ -638,6 +642,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                         child: item
                                                                 .dependenciesConformitiesPhotos![
                                                                     1]
+                                                                .image!
                                                                 .endsWith(
                                                                     '.mp4')
                                                             ? GestureDetector(
@@ -649,8 +654,9 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                                       builder:
                                                                           (context) =>
                                                                               VideoPlayerWidget(
-                                                                        videoPath:
-                                                                            item.dependenciesConformitiesPhotos![1],
+                                                                        videoPath: item
+                                                                            .dependenciesConformitiesPhotos![1]
+                                                                            .image!,
                                                                       ),
                                                                     ),
                                                                   );
@@ -658,9 +664,10 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                                 child: Stack(
                                                                   children: [
                                                                     VideoPlayerWidget(
-                                                                      videoPath:
-                                                                          item.dependenciesConformitiesPhotos![
-                                                                              1],
+                                                                      videoPath: item
+                                                                          .dependenciesConformitiesPhotos![
+                                                                              1]
+                                                                          .image!,
                                                                       aspectRatio:
                                                                           1.0,
                                                                     ),
@@ -687,8 +694,9 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                                       builder:
                                                                           (context) =>
                                                                               ImagePreview(
-                                                                        imagePath:
-                                                                            item.dependenciesConformitiesPhotos![1],
+                                                                        imagePath: item
+                                                                            .dependenciesConformitiesPhotos![1]
+                                                                            .image!,
                                                                       ),
                                                                     ),
                                                                   );
@@ -696,7 +704,9 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                                 child:
                                                                     Image.file(
                                                                   File(item
-                                                                      .dependenciesConformitiesPhotos![1]),
+                                                                      .dependenciesConformitiesPhotos![
+                                                                          1]
+                                                                      .image!),
                                                                   fit: BoxFit
                                                                       .cover,
                                                                 ),
@@ -708,11 +718,24 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                         2)
                                                       GestureDetector(
                                                         onTap: () {
+                                                          List<String> img = [];
+                                                          if (item.dependenciesConformitiesPhotos !=
+                                                              null) {
+                                                            item.dependenciesConformitiesPhotos!
+                                                                .map((e) {
+                                                              if (e.image !=
+                                                                  null) {
+                                                                img.add(
+                                                                    e.image!);
+                                                              }
+                                                            }).toList();
+                                                          }
+
                                                           nextScreen(
                                                               context,
                                                               ViewGallery(
                                                                   galleryPaths:
-                                                                      item.dependenciesConformitiesPhotos!));
+                                                                      img));
                                                         },
                                                         child: Stack(
                                                           alignment:
@@ -726,13 +749,14 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                                 child: item
                                                                         .dependenciesConformitiesPhotos![
                                                                             1]
+                                                                        .image!
                                                                         .endsWith(
                                                                             '.mp4')
                                                                     ? Stack(
                                                                         children: [
                                                                           VideoPlayerWidget(
                                                                             videoPath:
-                                                                                item.dependenciesConformitiesPhotos![1],
+                                                                                item.dependenciesConformitiesPhotos![1].image!,
                                                                             aspectRatio:
                                                                                 1.0,
                                                                           ),
@@ -749,7 +773,8 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                                     : Image
                                                                         .file(
                                                                         File(item
-                                                                            .dependenciesConformitiesPhotos![1]),
+                                                                            .dependenciesConformitiesPhotos![1]
+                                                                            .image!),
                                                                         fit: BoxFit
                                                                             .cover,
                                                                       ),

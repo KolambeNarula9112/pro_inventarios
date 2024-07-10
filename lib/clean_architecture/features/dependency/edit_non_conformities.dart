@@ -49,7 +49,14 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
         widget.nonConf.cost == null ? '' : widget.nonConf.cost.toString();
     if (widget.nonConf.dependenciesConformitiesPhotos != null &&
         widget.nonConf.dependenciesConformitiesPhotos!.isNotEmpty) {
-      capturedFilesForLocalDB = widget.nonConf.dependenciesConformitiesPhotos!;
+      List<String> img = [];
+      widget.nonConf.dependenciesConformitiesPhotos =
+          widget.nonConf.dependenciesConformitiesPhotos ?? [];
+      widget.nonConf.dependenciesConformitiesPhotos!.map((e) {
+        if (e.image != null) img.add(e.image!);
+      }).toList();
+
+      capturedFilesForLocalDB = img;
     }
 
     if (widget.nonConfPhoto.isNotEmpty) {
@@ -67,6 +74,12 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
 
   @override
   Widget build(BuildContext context) {
+    List<String> img = [];
+    widget.nonConf.dependenciesConformitiesPhotos =
+        widget.nonConf.dependenciesConformitiesPhotos ?? [];
+    widget.nonConf.dependenciesConformitiesPhotos!.map((e) {
+      if (e.image != null) img.add(e.image!);
+    }).toList();
     return AlertDialog(
       surfaceTintColor: Colors.white,
       scrollable: true,
@@ -165,7 +178,7 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
                 )
               else
                 CameraModule2(
-                  initPhotos: widget.nonConf.dependenciesConformitiesPhotos,
+                  initPhotos: img,
                   callback: callback,
                 ),
               const SizedBox(height: 10),
@@ -238,8 +251,12 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
           onTap: () {
             if (capturedFilesForLocalDB.isNotEmpty) {
               nonConformities?.dependenciesConformitiesPhotos ??= [];
-              nonConformities?.dependenciesConformitiesPhotos =
-                  capturedFilesForLocalDB;
+              capturedFilesForLocalDB.map((e) {
+                nonConformities?.dependenciesConformitiesPhotos!
+                    .add(ConformityPhotos(image: e));
+              }).toList();
+              // nonConformities?.dependenciesConformitiesPhotos =
+              //     capturedFilesForLocalDB;
             }
             if (costController.text.isNotEmpty) {
               final int? costInt = int.tryParse(costController.text);

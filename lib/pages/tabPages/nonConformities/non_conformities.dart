@@ -87,6 +87,7 @@ class _NonConformitiesState extends State<NonConformities> {
                                     height: 70,
                                     child: item
                                             .dependenciesConformitiesPhotos![0]
+                                            .image!
                                             .endsWith('.mp4')
                                         ? GestureDetector(
                                             onTap: () {
@@ -96,7 +97,9 @@ class _NonConformitiesState extends State<NonConformities> {
                                                   builder: (context) =>
                                                       VideoPlayerWidget(
                                                     videoPath: item
-                                                        .dependenciesConformitiesPhotos![0],
+                                                        .dependenciesConformitiesPhotos![
+                                                            0]
+                                                        .image!,
                                                   ),
                                                 ),
                                               );
@@ -105,7 +108,9 @@ class _NonConformitiesState extends State<NonConformities> {
                                               children: [
                                                 VideoPlayerWidget(
                                                   videoPath: item
-                                                      .dependenciesConformitiesPhotos![0],
+                                                      .dependenciesConformitiesPhotos![
+                                                          0]
+                                                      .image!,
                                                   aspectRatio: 1.0,
                                                 ),
                                                 const Center(
@@ -126,14 +131,18 @@ class _NonConformitiesState extends State<NonConformities> {
                                                   builder: (context) =>
                                                       ImagePreview(
                                                     imagePath: item
-                                                        .dependenciesConformitiesPhotos![0],
+                                                        .dependenciesConformitiesPhotos![
+                                                            0]
+                                                        .image!,
                                                   ),
                                                 ),
                                               );
                                             },
                                             child: Image.file(
                                               dio.File(item
-                                                  .dependenciesConformitiesPhotos![0]),
+                                                  .dependenciesConformitiesPhotos![
+                                                      0]
+                                                  .image!),
                                               fit: BoxFit.cover,
                                             ),
                                           ),
@@ -148,6 +157,7 @@ class _NonConformitiesState extends State<NonConformities> {
                                 width: 70,
                                 height: 70,
                                 child: item.dependenciesConformitiesPhotos![1]
+                                        .image!
                                         .endsWith('.mp4')
                                     ? GestureDetector(
                                         onTap: () {
@@ -157,7 +167,9 @@ class _NonConformitiesState extends State<NonConformities> {
                                               builder: (context) =>
                                                   VideoPlayerWidget(
                                                 videoPath: item
-                                                    .dependenciesConformitiesPhotos![1],
+                                                    .dependenciesConformitiesPhotos![
+                                                        1]
+                                                    .image!,
                                               ),
                                             ),
                                           );
@@ -166,7 +178,9 @@ class _NonConformitiesState extends State<NonConformities> {
                                           children: [
                                             VideoPlayerWidget(
                                               videoPath: item
-                                                  .dependenciesConformitiesPhotos![1],
+                                                  .dependenciesConformitiesPhotos![
+                                                      1]
+                                                  .image!,
                                               aspectRatio: 1.0,
                                             ),
                                             const Center(
@@ -187,14 +201,18 @@ class _NonConformitiesState extends State<NonConformities> {
                                               builder: (context) =>
                                                   ImagePreview(
                                                 imagePath: item
-                                                    .dependenciesConformitiesPhotos![1],
+                                                    .dependenciesConformitiesPhotos![
+                                                        1]
+                                                    .image!,
                                               ),
                                             ),
                                           );
                                         },
                                         child: Image.file(
                                           dio.File(item
-                                              .dependenciesConformitiesPhotos![1]),
+                                              .dependenciesConformitiesPhotos![
+                                                  1]
+                                              .image!),
                                           fit: BoxFit.cover,
                                         ),
                                       ),
@@ -204,11 +222,12 @@ class _NonConformitiesState extends State<NonConformities> {
                                 2)
                               GestureDetector(
                                 onTap: () {
+                                  List<String> img = [];
+                                  item.dependenciesConformitiesPhotos!.map((e) {
+                                    if (e.image != null) img.add(e.image!);
+                                  }).toList();
                                   nextScreen(
-                                      context,
-                                      ViewGallery(
-                                          galleryPaths: item
-                                              .dependenciesConformitiesPhotos!));
+                                      context, ViewGallery(galleryPaths: img));
                                 },
                                 child: Stack(
                                   alignment: Alignment.center,
@@ -221,12 +240,15 @@ class _NonConformitiesState extends State<NonConformities> {
                                         child: item
                                                 .dependenciesConformitiesPhotos![
                                                     1]
+                                                .image!
                                                 .endsWith('.mp4')
                                             ? Stack(
                                                 children: [
                                                   VideoPlayerWidget(
                                                     videoPath: item
-                                                        .dependenciesConformitiesPhotos![1],
+                                                        .dependenciesConformitiesPhotos![
+                                                            1]
+                                                        .image!,
                                                     aspectRatio: 1.0,
                                                   ),
                                                   const Center(
@@ -240,7 +262,9 @@ class _NonConformitiesState extends State<NonConformities> {
                                               )
                                             : Image.file(
                                                 dio.File(item
-                                                    .dependenciesConformitiesPhotos![1]),
+                                                    .dependenciesConformitiesPhotos![
+                                                        1]
+                                                    .image!),
                                                 fit: BoxFit.cover,
                                               ),
                                       ),

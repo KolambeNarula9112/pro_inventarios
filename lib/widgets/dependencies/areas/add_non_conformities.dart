@@ -178,8 +178,14 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
           onTap: () {
             if (capturedFilesForLocalDB.isNotEmpty) {
               nonConformities?.dependenciesConformitiesPhotos ??= [];
-              nonConformities?.dependenciesConformitiesPhotos =
-                  capturedFilesForLocalDB;
+
+              capturedFilesForLocalDB.map((e) {
+                nonConformities?.dependenciesConformitiesPhotos!
+                    .add(ConformityPhotos(image: e));
+              }).toList();
+
+              // nonConformities?.dependenciesConformitiesPhotos =
+              //     capturedFilesForLocalDB;
             }
             nonConformities?.resolved = false;
             nonConformities?.checkout =

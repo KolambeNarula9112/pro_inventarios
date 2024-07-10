@@ -7,6 +7,7 @@ import 'package:fabioo/clean_architecture/core/utils/log.dart';
 import 'package:fabioo/component/camera/camera.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
+import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/cupertino.dart';
@@ -214,8 +215,19 @@ class CameraModuleState extends State<CameraModule> {
         break;
 
       case 'DependencyCamera':
+        // capturedFilesForLocalDB.map((e) {
+        //   Constants.inspection.dependencies?[dependencyCurrentIndex]
+        //       .dependenciesPhotos = Constants.inspection
+        //           .dependencies?[dependencyCurrentIndex].dependenciesPhotos ??
+        //       [];
+        //   Constants.inspection.dependencies?[dependencyCurrentIndex]
+        //       .dependenciesPhotos!
+        //       .add(ConformityPhotos(image: e));
+        // }).toList();
+
         Constants.inspection.dependencies?[dependencyCurrentIndex]
             .dependenciesPhotos = capturedFilesForLocalDB;
+
         Constants.myLocalDB
             .put(Constants.currentInspectionId, Constants.inspection.toJson());
         break;
