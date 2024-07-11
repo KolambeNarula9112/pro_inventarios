@@ -181,7 +181,10 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
 
               capturedFilesForLocalDB.map((e) {
                 nonConformities?.dependenciesConformitiesPhotos!
-                    .add(ConformityPhotos(image: e));
+                    .add(ConformityPhotos(
+                  image: e,
+                  dateTime: DateTime.now(),
+                ));
               }).toList();
 
               // nonConformities?.dependenciesConformitiesPhotos =

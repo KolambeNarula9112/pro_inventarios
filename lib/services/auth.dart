@@ -52,6 +52,7 @@ class Auth {
       authService.setAuthToken(jsonData['accessToken']);
       authService.setIsAuthenticated(true);
       authService.setAuthUserId(user.id);
+      authService.setAuthUserEntityId(user.entityId);
       return user;
     } on ApiException {
       rethrow;

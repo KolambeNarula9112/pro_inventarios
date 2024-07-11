@@ -11,13 +11,17 @@ class AuthService extends GetxService {
   Future<AuthService> init() async {
     String? token = StorageService.get().authToken;
     String? userId = StorageService.get().authUserId;
+    String? entityId = StorageService.get().authUserEntityId;
     if (token != null &&
         token.isNotEmpty &&
         userId != null &&
-        userId.isNotEmpty) {
+        userId.isNotEmpty &&
+        entityId != null &&
+        entityId.isNotEmpty) {
       setIsAuthenticated(true);
       setAuthToken(token);
       setAuthUserId(userId);
+      setAuthUserId(entityId);
     }
     return this;
   }
@@ -25,6 +29,7 @@ class AuthService extends GetxService {
   final RxBool isAuthenticated = false.obs;
   final RxString authToken = ''.obs;
   final RxString authUserId = ''.obs;
+  final RxString authEntityId = ''.obs;
 
   void setIsAuthenticated(bool newValue) {
     isAuthenticated.value = newValue;
@@ -38,5 +43,10 @@ class AuthService extends GetxService {
   void setAuthToken(String token) {
     authToken.value = token;
     StorageService.get().authToken = token;
+  }
+
+  void setAuthUserEntityId(String entityId) {
+    authEntityId.value = entityId;
+    StorageService.get().authUserEntityId = entityId;
   }
 }

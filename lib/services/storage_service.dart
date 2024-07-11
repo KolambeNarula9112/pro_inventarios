@@ -7,6 +7,7 @@ import 'package:get_storage/get_storage.dart';
 abstract class _Keys {
   static const String authToken = 'auth_token';
   static const String authUserId = 'auth_user_id';
+  static const String authUserEntityId = 'auth_user_entity_id';
   // static const String bgLog = 'bg_log';
   // static const String syncStatus = 'sync_status';
   // static const String syncCurrentStatus = 'sync_current_status';
@@ -38,6 +39,9 @@ class StorageService extends GetxService {
 
   String? get authUserId => _box.read(_Keys.authUserId);
   set authUserId(String? value) => _write(_Keys.authUserId, value);
+
+  String? get authUserEntityId => _box.read(_Keys.authUserEntityId);
+  set authUserEntityId(String? value) => _write(_Keys.authUserEntityId, value);
 
   // String? get syncStatus => _box.read(_Keys.syncStatus);
   // set syncStatus(String? value) => _write(_Keys.syncStatus, value);

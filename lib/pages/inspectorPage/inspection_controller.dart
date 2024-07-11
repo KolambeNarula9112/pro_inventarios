@@ -342,6 +342,7 @@ class InspectorController extends GetxController {
     final inspection = await dto.createRequest<Inspection>({
       'type': 'check-in',
       'status': 'Created',
+      'entityId': authService.authEntityId.value,
       'approvalstatus': 'Pending',
       'surveyor': {
         'userId': authService.authUserId.value,
@@ -401,6 +402,8 @@ class InspectorController extends GetxController {
       // showSnackbar(context, response['message']);
       print('INSPECTION UPDATED: CALLING GETINSPECTIONS()');
       await fetchInspections().then((value) {
+        inspections = getInspections()!;
+        filteredItems = getInspections()!;
         inspectionModelError = null;
         inspectionModelLoading = false;
         update();
