@@ -1,10 +1,11 @@
+import 'package:fabioo/model/photos_model.dart';
 import 'package:uuid/uuid.dart';
 
 class Dependencies {
   String? name;
   int? priorityOrder;
   String? description;
-  List<String>? dependenciesPhotos;
+  List<PhotosModel>? dependenciesPhotos;
   List<NonConformities>? nonConformities;
   List<Areas>? areas;
 
@@ -20,9 +21,19 @@ class Dependencies {
     name = json['name'];
     priorityOrder = json['priorityorder'];
     description = json['description'];
-    dependenciesPhotos = json['dependencies_photos'] != null
-        ? json['dependencies_photos'].cast<String>()
-        : <String>[];
+    // dependenciesPhotos = json['dependencies_photos'] != null
+    //     ? json['dependencies_photos'].cast<String>()
+    //     : <String>[];
+
+    if (json['dependencies_photos'] != null) {
+      dependenciesPhotos = <PhotosModel>[];
+      json['dependencies_photos'].forEach((v) {
+        dependenciesPhotos!.add(PhotosModel.fromJson(v));
+      });
+    } else {
+      dependenciesPhotos = <PhotosModel>[];
+    }
+
     if (json['nonconformities'] != null) {
       nonConformities = <NonConformities>[];
       json['nonconformities'].forEach((v) {
@@ -46,7 +57,11 @@ class Dependencies {
     data['name'] = name;
     data['priorityorder'] = priorityOrder;
     data['description'] = description;
-    data['dependencies_photos'] = dependenciesPhotos;
+    //data['dependencies_photos'] = dependenciesPhotos;
+    if (dependenciesPhotos != null) {
+      data['dependencies_photos'] =
+          dependenciesPhotos!.map((v) => v.toJson()).toList();
+    }
     if (nonConformities != null) {
       data['nonconformities'] =
           nonConformities!.map((v) => v.toJson()).toList();
@@ -59,7 +74,7 @@ class Dependencies {
 }
 
 class NonConformities {
-  List<ConformityPhotos>? dependenciesConformitiesPhotos;
+  List<PhotosModel>? dependenciesConformitiesPhotos;
   String? description;
   String? type;
   int? cost;
@@ -82,12 +97,12 @@ class NonConformities {
     //       json['dependencies_conformities_photos'].cast<String>();
     // }
     if (json['dependencies_conformities_photos'] != null) {
-      dependenciesConformitiesPhotos = <ConformityPhotos>[];
+      dependenciesConformitiesPhotos = <PhotosModel>[];
       json['dependencies_conformities_photos'].forEach((v) {
-        dependenciesConformitiesPhotos!.add(ConformityPhotos.fromJson(v));
+        dependenciesConformitiesPhotos!.add(PhotosModel.fromJson(v));
       });
     } else {
-      dependenciesConformitiesPhotos = <ConformityPhotos>[];
+      dependenciesConformitiesPhotos = <PhotosModel>[];
     }
     description = json['description'];
     type = json['type'];
@@ -111,7 +126,7 @@ class Areas {
   String? name;
   String? condition;
   String? description;
-  List<String>? areasPhotos;
+  List<PhotosModel>? areasPhotos;
   List<Characteristics>? characteristics;
   List<NonConformities>? nonConformities;
 
@@ -127,9 +142,17 @@ class Areas {
     name = json['name'];
     condition = json['condition'];
     description = json['description'];
-    areasPhotos = json['areas_photos'] != null
-        ? json['areas_photos'].cast<String>()
-        : <String>[];
+    // areasPhotos = json['areas_photos'] != null
+    //     ? json['areas_photos'].cast<String>()
+    //     : <String>[];
+    if (json['areas_photos'] != null) {
+      areasPhotos = <PhotosModel>[];
+      json['areas_photos'].forEach((v) {
+        areasPhotos!.add(PhotosModel.fromJson(v));
+      });
+    } else {
+      areasPhotos = <PhotosModel>[];
+    }
     if (json['characteristics'] != null) {
       characteristics = <Characteristics>[];
       json['characteristics'].forEach((v) {
@@ -149,7 +172,10 @@ class Areas {
     data['name'] = name;
     data['condition'] = condition;
     data['description'] = description;
-    data['areas_photos'] = areasPhotos;
+    // data['areas_photos'] = areasPhotos;
+    if (areasPhotos != null) {
+      data['areas_photos'] = areasPhotos!.map((v) => v.toJson()).toList();
+    }
     if (characteristics != null) {
       data['characteristics'] =
           characteristics!.map((v) => v.toJson()).toList();
@@ -177,32 +203,6 @@ class Characteristics {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['name'] = name;
     data['value'] = value;
-    return data;
-  }
-}
-
-class ConformityPhotos {
-  String? id;
-  String? image;
-  DateTime? dateTime;
-  String? referenceImage;
-
-  ConformityPhotos({this.id, this.image, this.dateTime, this.referenceImage});
-
-  ConformityPhotos.fromJson(Map<dynamic, dynamic> json) {
-    id = json['_id'];
-    image = json['image'];
-    dateTime =
-        json['dateTime'] != null ? DateTime.parse(json['dateTime']) : null;
-    referenceImage = json['referenceImage'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final data = <String, dynamic>{};
-    data['_id'] = id;
-    data['image'] = image;
-    data['dateTime'] = dateTime;
-    data['referenceImage'] = referenceImage;
     return data;
   }
 }

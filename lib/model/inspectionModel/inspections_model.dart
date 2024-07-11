@@ -1,4 +1,5 @@
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
+import 'package:fabioo/model/photos_model.dart';
 
 import '../../clean_architecture/core/utils/debugger.dart';
 import '../../clean_architecture/core/utils/generic_remote_datasource.dart';
@@ -76,7 +77,7 @@ class Inspection {
   List<People>? people;
   String? entityId, dependencyDescription;
   List<BasicInformation>? basicInformation;
-  List<String>? dependencyPhotos;
+  List<PhotosModel>? dependencyPhotos;
   List<Dependencies>? dependencies;
   SummaryTab? summaryTab;
   String? createdAt;
@@ -135,9 +136,13 @@ class Inspection {
               json['basicinformation'].map((x) => BasicInformation.fromJson(x)))
           : <BasicInformation>[],
       dependencyDescription: json['dependencydescription'],
-      dependencyPhotos: json['dependencyphotos'] != null
-          ? List<String>.from(json['dependencyphotos'].map((x) => x.toString()))
-          : [],
+      dependencyPhotos: json['dependencyPhotos'] != null
+          ? List<PhotosModel>.from((json['dependencyPhotos'] as List)
+              .map((x) => PhotosModel.fromJson(x)))
+          : <PhotosModel>[],
+      // dependencyPhotos: json['dependencyphotos'] != null
+      //     ? List<String>.from(json['dependencyphotos'].map((x) => x.toString()))
+      //     : [],
       dependencies: json['dependencies'] != null
           ? List<Dependencies>.from(
               json['dependencies'].map((e) => Dependencies.fromJson(e)))
@@ -472,7 +477,7 @@ class BasicInformation {
   String? reading2;
   bool? noTableToAccess;
   String? description;
-  List<String>? basicPhotos;
+  List<PhotosModel>? basicPhotos;
   String? sId;
 
   BasicInformation(
@@ -491,9 +496,13 @@ class BasicInformation {
     noTableToAccess = json['notabletoaccess'];
     description = json['description'];
     // basicPhotos = json['basic_photos'].cast<String>();
+    // basicPhotos = json['basic_photos'] != null
+    //     ? List<String>.from(json['basic_photos'].map((x) => x.toString()))
+    //     : null;
     basicPhotos = json['basic_photos'] != null
-        ? List<String>.from(json['basic_photos'].map((x) => x.toString()))
-        : null;
+        ? List<PhotosModel>.from(
+            (json['basic_photos'] as List).map((x) => PhotosModel.fromJson(x)))
+        : <PhotosModel>[];
     sId = json['_id'];
   }
 
@@ -515,7 +524,7 @@ class BasicInformation {
     String? reading2,
     bool? noTableToAccess,
     String? description,
-    List<String>? basicPhotos,
+    List<PhotosModel>? basicPhotos,
     String? sId,
   }) {
     return BasicInformation(

@@ -20,19 +20,22 @@ import 'compare_camera.dart';
 class CameraModule extends StatefulWidget {
   final String tabName, sideTabName;
   final int dependencyCurrentIndex, areaCurrentIndex;
+  final String? id;
 
   const CameraModule(
       {super.key,
       this.dependencyCurrentIndex = -1,
       this.areaCurrentIndex = -1,
       this.tabName = '',
-      this.sideTabName = ''});
+      this.sideTabName = '',
+      this.id});
 
   @override
   CameraModuleState createState() => CameraModuleState();
 }
 
 class CameraModuleState extends State<CameraModule> {
+  List<String> photoIds = [];
   List<XFile?> capturedFiles = [];
   List<String> capturedFilesForLocalDB = [];
   bool dataFetched = false;
