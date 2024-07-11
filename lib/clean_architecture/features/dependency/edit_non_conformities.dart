@@ -5,6 +5,7 @@ import 'package:fabioo/component/camera/camera.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
+import 'package:fabioo/model/photos_model.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
@@ -253,7 +254,7 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
               nonConformities?.dependenciesConformitiesPhotos ??= [];
               capturedFilesForLocalDB.map((e) {
                 nonConformities?.dependenciesConformitiesPhotos!
-                    .add(ConformityPhotos(image: e));
+                    .add(PhotosModel(image: e));
               }).toList();
               // nonConformities?.dependenciesConformitiesPhotos =
               //     capturedFilesForLocalDB;

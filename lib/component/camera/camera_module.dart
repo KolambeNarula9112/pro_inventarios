@@ -9,6 +9,7 @@ import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
+import 'package:fabioo/model/photos_model.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -59,33 +60,34 @@ class CameraModuleState extends State<CameraModule> {
     capturedFiles = [];
     switch (widget.tabName) {
       case 'Dependencies':
-        for (var path in (Constants.inspection.dependencyPhotos ?? [])) {
-          capturedFiles.add(XFile(path));
+        for (PhotosModel path
+            in (Constants.inspection.dependencyPhotos ?? [])) {
+          capturedFiles.add(XFile(path.image!));
         }
         break;
       case 'DependencyCamera':
-        for (var path in (Constants.inspection
+        for (PhotosModel path in (Constants.inspection
                 .dependencies?[dependencyCurrentIndex].dependenciesPhotos ??
             [])) {
-          capturedFiles.add(XFile(path));
+          capturedFiles.add(XFile(path.image!));
         }
         break;
       case 'AreaCamera':
-        for (var path in (Constants
+        for (PhotosModel path in (Constants
                 .inspection
                 .dependencies?[dependencyCurrentIndex]
                 .areas?[areaCurrentIndex]
                 .areasPhotos ??
             [])) {
-          capturedFiles.add(XFile(path));
+          capturedFiles.add(XFile(path.image!));
         }
         break;
       case 'Basics':
         for (BasicInformation basicInfo
             in Constants.inspection.basicInformation ?? []) {
           if (basicInfo.metertype == widget.sideTabName) {
-            for (var path in basicInfo.basicPhotos ?? []) {
-              capturedFiles.add(XFile(path));
+            for (PhotosModel path in basicInfo.basicPhotos ?? []) {
+              capturedFiles.add(XFile(path.image!));
             }
             break;
           }
@@ -212,7 +214,11 @@ class CameraModuleState extends State<CameraModule> {
 
     switch (widget.tabName) {
       case 'Dependencies':
-        Constants.inspection.dependencyPhotos = capturedFilesForLocalDB;
+        capturedFilesForLocalDB
+            .map((e) => Constants.inspection.dependencyPhotos!
+                .add(PhotosModel(image: e, dateTime: DateTime.now())))
+            .toList();
+        //Constants.inspection.dependencyPhotos = capturedFilesForLocalDB;
         Constants.myLocalDB
             .put(Constants.currentInspectionId, Constants.inspection.toJson());
         break;
@@ -227,17 +233,29 @@ class CameraModuleState extends State<CameraModule> {
         //       .dependenciesPhotos!
         //       .add(ConformityPhotos(image: e));
         // }).toList();
-
-        Constants.inspection.dependencies?[dependencyCurrentIndex]
-            .dependenciesPhotos = capturedFilesForLocalDB;
+        capturedFilesForLocalDB
+            .map((e) => Constants.inspection
+                .dependencies?[dependencyCurrentIndex].dependenciesPhotos!
+                .add(PhotosModel(image: e, dateTime: DateTime.now())))
+            .toList();
+        // Constants.inspection.dependencies?[dependencyCurrentIndex]
+        //     .dependenciesPhotos = capturedFilesForLocalDB;
 
         Constants.myLocalDB
             .put(Constants.currentInspectionId, Constants.inspection.toJson());
         break;
 
       case 'AreaCamera':
-        Constants.inspection.dependencies?[dependencyCurrentIndex]
-            .areas?[areaCurrentIndex].areasPhotos = capturedFilesForLocalDB;
+        // Constants.inspection.dependencies?[dependencyCurrentIndex]
+        //     .areas?[areaCurrentIndex].areasPhotos = capturedFilesForLocalDB;
+        capturedFilesForLocalDB
+            .map((e) => Constants
+                .inspection
+                .dependencies?[dependencyCurrentIndex]
+                .areas?[areaCurrentIndex]
+                .areasPhotos!
+                .add(PhotosModel(image: e, dateTime: DateTime.now())))
+            .toList();
         Constants.myLocalDB
             .put(Constants.currentInspectionId, Constants.inspection.toJson());
         break;
@@ -248,14 +266,24 @@ class CameraModuleState extends State<CameraModule> {
         for (BasicInformation basicInfo
             in Constants.inspection.basicInformation ?? []) {
           if (basicInfo.metertype == widget.sideTabName) {
-            basicInfo.basicPhotos = capturedFilesForLocalDB;
+            //basicInfo.basicPhotos = capturedFilesForLocalDB;
+            capturedFilesForLocalDB.map((e) {
+              basicInfo.basicPhotos ??= [];
+              basicInfo.basicPhotos!
+                  .add(PhotosModel(image: e, dateTime: DateTime.now()));
+            }).toList();
             found = true;
           }
           debugPrint('@@1 $basicInfo');
         }
         if (!found) {
           info.metertype = widget.sideTabName;
-          info.basicPhotos = capturedFilesForLocalDB;
+          //info.basicPhotos = capturedFilesForLocalDB;
+          capturedFilesForLocalDB.map((e) {
+            info.basicPhotos ??= [];
+            info.basicPhotos!
+                .add(PhotosModel(image: e, dateTime: DateTime.now()));
+          }).toList();
           (Constants.inspection.basicInformation ??= []).add(info);
           debugPrint('@@2 ${info.metertype}');
         }

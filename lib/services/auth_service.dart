@@ -21,7 +21,7 @@ class AuthService extends GetxService {
       setIsAuthenticated(true);
       setAuthToken(token);
       setAuthUserId(userId);
-      setAuthUserId(entityId);
+      setAuthUserEntityId(entityId);
     }
     return this;
   }

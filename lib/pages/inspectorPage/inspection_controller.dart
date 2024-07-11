@@ -370,11 +370,11 @@ class InspectorController extends GetxController {
     print("after_get${response.toString()}");
     if (response != null) {
       _inspectionData = InspectionModels.fromJson(response);
-      Debug(
-          "inspection_created",
-          _inspectionData?.inspection
-              ?.firstWhere((e) => e.uniqueId == "INV0125")
-              .sId);
+      // Debug(
+      //     "inspection_created",
+      //     _inspectionData?.inspection
+      //         ?.firstWhere((e) => e.uniqueId == "INV0125")
+      //         .sId);
       inspectionModelError = null;
       inspectionModelLoading = false;
       update();
