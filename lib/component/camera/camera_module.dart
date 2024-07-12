@@ -34,7 +34,7 @@ class CameraModuleState extends State<CameraModule> {
   List<String> photoIds = [];
   //List<XFile?> capturedFiles = [];
   List<PhotosModel> capturedPhotoFiles = [];
-  List<String> capturedFilesForLocalDB = [];
+  List<PhotosModel> capturedFilesForLocalDB = [];
   bool dataFetched = false;
   late int dependencyCurrentIndex, areaCurrentIndex;
 
@@ -128,14 +128,16 @@ class CameraModuleState extends State<CameraModule> {
                                 // Add the captured image file
                                 if (capturedImage != null) {
                                   //capturedFiles.add(capturedImage);
-                                  capturedPhotoFiles.add(
-                                      PhotosModel(image: capturedImage.path));
+                                  capturedPhotoFiles.add(PhotosModel(
+                                      image: capturedImage.path,
+                                      dateTime: DateTime.now()));
                                 }
                                 // Add the captured video file
                                 if (capturedVideo != null) {
                                   //capturedFiles.add(capturedVideo);
-                                  capturedPhotoFiles.add(
-                                      PhotosModel(image: capturedVideo.path));
+                                  capturedPhotoFiles.add(PhotosModel(
+                                      image: capturedVideo.path,
+                                      dateTime: DateTime.now()));
                                 }
                               });
                             },
@@ -161,7 +163,7 @@ class CameraModuleState extends State<CameraModule> {
                             borderRadius: BorderRadius.circular(3),
                           ),
                           child: Padding(
-                            padding: EdgeInsets.all(25.0),
+                            padding: const EdgeInsets.all(25.0),
                             child: Image.asset("assets/camera.png"),
                           ),
                         ),
@@ -216,16 +218,16 @@ class CameraModuleState extends State<CameraModule> {
         : (isSecondColumn ? 15.0 : (isThirdColumn ? 15.0 : 0.0));
     double rightPadding = isFourthColumn ? 1.0 : 0.0;
 
-    capturedFilesForLocalDB.add(capturedPhotoFiles[index].image!);
+    capturedFilesForLocalDB.add(capturedPhotoFiles[index]);
 
     switch (widget.tabName) {
       case 'Dependencies':
-        Constants.inspection.dependencyPhotos = [];
-        capturedFilesForLocalDB
-            .map((e) => Constants.inspection.dependencyPhotos!
-                .add(PhotosModel(image: e, dateTime: DateTime.now())))
-            .toList();
-        //Constants.inspection.dependencyPhotos = capturedFilesForLocalDB;
+        // Constants.inspection.dependencyPhotos = [];
+        // capturedFilesForLocalDB
+        //     .map((e) => Constants.inspection.dependencyPhotos!
+        //         .add(PhotosModel(image: e., dateTime: DateTime.now())))
+        //     .toList();
+        Constants.inspection.dependencyPhotos = capturedFilesForLocalDB;
         Debug("const_insp", Constants.inspection.toJson());
         Constants.myLocalDB
             .put(Constants.currentInspectionId, Constants.inspection.toJson());
@@ -241,33 +243,33 @@ class CameraModuleState extends State<CameraModule> {
         //       .dependenciesPhotos!
         //       .add(ConformityPhotos(image: e));
         // }).toList();
-        Constants.inspection.dependencies?[dependencyCurrentIndex]
-            .dependenciesPhotos = [];
-        capturedFilesForLocalDB
-            .map((e) => Constants.inspection
-                .dependencies?[dependencyCurrentIndex].dependenciesPhotos!
-                .add(PhotosModel(image: e, dateTime: DateTime.now())))
-            .toList();
         // Constants.inspection.dependencies?[dependencyCurrentIndex]
-        //     .dependenciesPhotos = capturedFilesForLocalDB;
+        //     .dependenciesPhotos = [];
+        // capturedFilesForLocalDB
+        //     .map((e) => Constants.inspection
+        //         .dependencies?[dependencyCurrentIndex].dependenciesPhotos!
+        //         .add(PhotosModel(image: e, dateTime: DateTime.now())))
+        //     .toList();
+        Constants.inspection.dependencies?[dependencyCurrentIndex]
+            .dependenciesPhotos = capturedFilesForLocalDB;
         Debug("dep_camera_inspection", Constants.inspection.toJson());
         Constants.myLocalDB
             .put(Constants.currentInspectionId, Constants.inspection.toJson());
         break;
 
       case 'AreaCamera':
-        // Constants.inspection.dependencies?[dependencyCurrentIndex]
-        //     .areas?[areaCurrentIndex].areasPhotos = capturedFilesForLocalDB;
         Constants.inspection.dependencies?[dependencyCurrentIndex]
-            .areas?[areaCurrentIndex].areasPhotos = [];
-        capturedFilesForLocalDB
-            .map((e) => Constants
-                .inspection
-                .dependencies?[dependencyCurrentIndex]
-                .areas?[areaCurrentIndex]
-                .areasPhotos!
-                .add(PhotosModel(image: e, dateTime: DateTime.now())))
-            .toList();
+            .areas?[areaCurrentIndex].areasPhotos = capturedFilesForLocalDB;
+        // Constants.inspection.dependencies?[dependencyCurrentIndex]
+        //     .areas?[areaCurrentIndex].areasPhotos = [];
+        // capturedFilesForLocalDB
+        //     .map((e) => Constants
+        //         .inspection
+        //         .dependencies?[dependencyCurrentIndex]
+        //         .areas?[areaCurrentIndex]
+        //         .areasPhotos!
+        //         .add(PhotosModel(image: e, dateTime: DateTime.now())))
+        //     .toList();
         Constants.myLocalDB
             .put(Constants.currentInspectionId, Constants.inspection.toJson());
         break;
@@ -278,24 +280,24 @@ class CameraModuleState extends State<CameraModule> {
         for (BasicInformation basicInfo
             in Constants.inspection.basicInformation ?? []) {
           if (basicInfo.metertype == widget.sideTabName) {
-            //basicInfo.basicPhotos = capturedFilesForLocalDB;
-            basicInfo.basicPhotos = [];
-            capturedFilesForLocalDB.map((e) {
-              basicInfo.basicPhotos!
-                  .add(PhotosModel(image: e, dateTime: DateTime.now()));
-            }).toList();
+            basicInfo.basicPhotos = capturedFilesForLocalDB;
+            // basicInfo.basicPhotos = [];
+            // capturedFilesForLocalDB.map((e) {
+            //   basicInfo.basicPhotos!
+            //       .add(PhotosModel(image: e, dateTime: DateTime.now()));
+            // }).toList();
             found = true;
           }
           debugPrint('@@1 $basicInfo');
         }
         if (!found) {
           info.metertype = widget.sideTabName;
-          //info.basicPhotos = capturedFilesForLocalDB;
-          info.basicPhotos = [];
-          capturedFilesForLocalDB.map((e) {
-            info.basicPhotos!
-                .add(PhotosModel(image: e, dateTime: DateTime.now()));
-          }).toList();
+          info.basicPhotos = capturedFilesForLocalDB;
+          // info.basicPhotos = [];
+          // capturedFilesForLocalDB.map((e) {
+          //   info.basicPhotos!
+          //       .add(PhotosModel(image: e, dateTime: DateTime.now()));
+          // }).toList();
           (Constants.inspection.basicInformation ??= []).add(info);
           debugPrint('@@2 ${info.metertype}');
         }

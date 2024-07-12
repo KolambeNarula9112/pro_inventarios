@@ -177,7 +177,7 @@ void callbackDispatcher() {
 
         //final insp = Hand.get(inspectionId);
 
-        Debug("inspectionInCase", [inspectionId]);
+        Debug("inspectionInCase", [inspectionId, dataCopy]);
 
         Log.ws(inspectionId, "complete");
         Log.wcs(inspectionId, "inspection_update_done");
