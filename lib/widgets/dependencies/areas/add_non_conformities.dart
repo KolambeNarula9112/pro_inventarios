@@ -17,20 +17,22 @@ import 'package:image_picker/image_picker.dart';
 
 class AddNonConformities extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
-  final String nonConfPhoto;
+  final PhotosModel? nonConfPhoto1;
+  final PhotosModel? nonConfPhoto2;
 
   const AddNonConformities(
       {super.key,
       this.dependencyCurrentIndex = -1,
       this.areaCurrentIndex = -1,
-      this.nonConfPhoto = ""});
+      this.nonConfPhoto1,
+      this.nonConfPhoto2});
 
   @override
   State<AddNonConformities> createState() => _AddNonConformitiesState();
 }
 
 class _AddNonConformitiesState extends State<AddNonConformities> {
-  List<String> capturedFilesForLocalDB = [];
+  List<PhotosModel> capturedFilesForLocalDB = [];
   NonConformities? nonConformities = NonConformities();
   final TextEditingController descriptionController = TextEditingController();
   final TextEditingController costController = TextEditingController();
@@ -38,9 +40,9 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
   @override
   void initState() {
     super.initState();
-    if (widget.nonConfPhoto.isNotEmpty) {
+    if (widget.nonConfPhoto2 != null) {
       nonConformities?.type = 'Owner Responsible';
-      capturedFilesForLocalDB = [widget.nonConfPhoto];
+      capturedFilesForLocalDB = [widget.nonConfPhoto2!];
     }
   }
 
@@ -99,9 +101,9 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                 ),
               ),
               const SizedBox(height: 10),
-              if (widget.nonConfPhoto.isNotEmpty)
+              if (widget.nonConfPhoto2 != null)
                 Image.file(
-                  File(widget.nonConfPhoto),
+                  File(widget.nonConfPhoto2!.image!),
                   width: 100,
                   height: 100,
                 )
@@ -110,7 +112,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                   callback: callback,
                 ),
               const SizedBox(height: 10),
-              widget.nonConfPhoto.isEmpty
+              widget.nonConfPhoto2 == null
                   ? SizedBox()
                   : Column(
                       children: [
@@ -183,8 +185,8 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
               capturedFilesForLocalDB.map((e) {
                 nonConformities?.dependenciesConformitiesPhotos!
                     .add(PhotosModel(
-                  image: e,
-                  dateTime: DateTime.now(),
+                  image: e.image,
+                  dateTime: e.dateTime,
                 ));
               }).toList();
 
@@ -193,7 +195,20 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
             }
             nonConformities?.resolved = false;
             nonConformities?.checkout =
-                widget.nonConfPhoto.isNotEmpty ? true : false;
+                widget.nonConfPhoto2 != null ? true : false;
+
+            if (widget.nonConfPhoto1!.id != null) {
+              widget.nonConfPhoto2!.referenceImageId = widget.nonConfPhoto1!.id;
+            }
+            if (widget.nonConfPhoto1!.image != null) {
+              widget.nonConfPhoto2!.referenceImage =
+                  widget.nonConfPhoto1!.image;
+            }
+            if (widget.nonConfPhoto1!.dateTime != null) {
+              widget.nonConfPhoto1!.referenceImageDateTime =
+                  widget.nonConfPhoto1!.dateTime;
+            }
+
             if (costController.text.isNotEmpty) {
               final int? costInt = int.tryParse(costController.text);
               final double? costDouble = double.tryParse(costController.text);
@@ -262,7 +277,7 @@ class CameraModule2 extends StatefulWidget {
 }
 
 class _CameraModule2State extends State<CameraModule2> {
-  List<XFile?> capturedFiles = [];
+  List<PhotosModel> capturedPhotoFiles = [];
   List<String> capturedFilesForLocalDB = [];
 
   @override
@@ -292,12 +307,16 @@ class _CameraModule2State extends State<CameraModule2> {
                         setState(() {
                           // Add the captured image file
                           if (capturedImage != null) {
-                            capturedFiles.add(capturedImage);
+                            //capturedPhotoFiles.add(capturedImage);
+                            capturedPhotoFiles
+                                .add(PhotosModel(image: capturedImage.path));
                             capturedFilesForLocalDB.add(capturedImage.path);
                           }
                           // Add the captured video file
                           if (capturedVideo != null) {
-                            capturedFiles.add(capturedVideo);
+                            //capturedFiles.add(capturedVideo);
+                            capturedPhotoFiles
+                                .add(PhotosModel(image: capturedVideo.path));
                             capturedFilesForLocalDB.add(capturedVideo.path);
                           }
                           widget.callback(capturedFilesForLocalDB);
@@ -319,8 +338,8 @@ class _CameraModule2State extends State<CameraModule2> {
                 ),
               ),
             ),
-            for (var file in capturedFiles)
-              file!.path.endsWith('.mp4')
+            for (PhotosModel file in capturedPhotoFiles)
+              file.image!.endsWith('.mp4')
                   ? SizedBox(
                       height: 85,
                       width: 112,
@@ -330,7 +349,7 @@ class _CameraModule2State extends State<CameraModule2> {
                             context,
                             MaterialPageRoute(
                               builder: (context) => VideoPlayerWidget(
-                                videoPath: file.path,
+                                videoPath: file.image!,
                               ),
                             ),
                           );
@@ -338,7 +357,7 @@ class _CameraModule2State extends State<CameraModule2> {
                         child: Stack(
                           children: [
                             VideoPlayerWidget(
-                              videoPath: file.path,
+                              videoPath: file.image!,
                               aspectRatio: 112 / 85,
                             ),
                             const Center(
@@ -361,13 +380,13 @@ class _CameraModule2State extends State<CameraModule2> {
                             context,
                             MaterialPageRoute(
                               builder: (context) => ImagePreview(
-                                imagePath: file.path,
+                                imagePath: file.image!,
                               ),
                             ),
                           );
                         },
                         child: Image.file(
-                          File(file.path),
+                          File(file.image!),
                         ),
                       ),
                     )

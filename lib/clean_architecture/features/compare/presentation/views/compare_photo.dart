@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:fabioo/clean_architecture/core/utils/ss.dart';
+import 'package:fabioo/model/photos_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:before_after/before_after.dart';
@@ -14,13 +15,13 @@ import '../../../../core/utils/debugger.dart';
 
 class ComparePhoto extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
-  final String firstPhotoPath;
-  final String secondPhotoPath;
+  final PhotosModel firstPhoto;
+  final PhotosModel secondPhoto;
 
   const ComparePhoto(
       {super.key,
-      required this.firstPhotoPath,
-      required this.secondPhotoPath,
+      required this.firstPhoto,
+      required this.secondPhoto,
       required this.dependencyCurrentIndex,
       required this.areaCurrentIndex});
 
@@ -30,15 +31,15 @@ class ComparePhoto extends StatefulWidget {
 
 class _ComparePhoto extends State<ComparePhoto> {
   var value = 0.5;
-  String photoDate = "";
-  @override
-  void initState() {
-    Exif.fromPath(widget.firstPhotoPath)
-        .then((exif) => exif.getOriginalDate().then((value) => setState(() {
-              photoDate = DateFormat("dd/MM/yyyy").format(value!);
-            })));
-    super.initState();
-  }
+  //String photoDate = "";
+  // @override
+  // void initState() {
+  //   Exif.fromPath(widget.firstPhoto.image!)
+  //       .then((exif) => exif.getOriginalDate().then((value) => setState(() {
+  //             photoDate = DateFormat("dd/MM/yyyy").format(value!);
+  //           })));
+  //   super.initState();
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -96,14 +97,14 @@ class _ComparePhoto extends State<ComparePhoto> {
                       width: compareScreenWidth,
                       height: compareScreenHeight,
                       value: value,
-                      before: Image.file(File(widget.firstPhotoPath),
+                      before: Image.file(File(widget.firstPhoto.image!),
                           width: compareScreenWidth,
                           height: compareScreenHeight,
                           fit: BoxFit.contain),
                       // Image.asset(
                       //   'assets/after.jpg',
                       // ),
-                      after: Image.file(File(widget.secondPhotoPath),
+                      after: Image.file(File(widget.secondPhoto.image!),
                           width: compareScreenWidth,
                           height: compareScreenHeight,
                           fit: BoxFit.contain),
@@ -149,7 +150,8 @@ class _ComparePhoto extends State<ComparePhoto> {
                                       dependencyCurrentIndex:
                                           widget.dependencyCurrentIndex,
                                       areaCurrentIndex: widget.areaCurrentIndex,
-                                      nonConfPhoto: widget.secondPhotoPath,
+                                      nonConfPhoto1: widget.firstPhoto,
+                                      nonConfPhoto2: widget.secondPhoto,
                                     );
                                   }).whenComplete(() {
                                 setState(() {});
@@ -176,14 +178,43 @@ class _ComparePhoto extends State<ComparePhoto> {
                     bottom: 20,
                     left: 20,
                     child: Container(
+                        padding: const EdgeInsets.all(5),
                         width: 100,
-                        height: 30,
+                        height: 50,
                         decoration: const BoxDecoration(
                             color: Colors.white,
                             shape: BoxShape.rectangle,
                             borderRadius:
                                 BorderRadius.all(Radius.circular(20))),
-                        child: Center(child: Text(photoDate))),
+                        child: Column(
+                          children: [
+                            Text(DateFormat('dd-MM-yyyy')
+                                .format(widget.firstPhoto.dateTime!)),
+                            Text(DateFormat('hh:mm a')
+                                .format(widget.firstPhoto.dateTime!)),
+                          ],
+                        )),
+                  ),
+                  Positioned(
+                    bottom: 20,
+                    right: 20,
+                    child: Container(
+                        padding: const EdgeInsets.all(5),
+                        width: 100,
+                        height: 50,
+                        decoration: const BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.rectangle,
+                            borderRadius:
+                                BorderRadius.all(Radius.circular(20))),
+                        child: Column(
+                          children: [
+                            Text(DateFormat('dd-MM-yyyy')
+                                .format(widget.secondPhoto.dateTime!)),
+                            Text(DateFormat('hh:mm a')
+                                .format(widget.secondPhoto.dateTime!)),
+                          ],
+                        )),
                   ),
                 ],
               ),

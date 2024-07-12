@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:fabioo/clean_architecture/features/compare/presentation/views/compare_photo.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/utils/sync.dart';
+import 'package:fabioo/model/photos_model.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -17,13 +18,13 @@ import '../../clean_architecture/core/utils/ss.dart';
 
 class CompareCameraPage extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
-  final String imagePathToCompare;
+  final PhotosModel imageToCompare;
   final Function(XFile? imageFile, XFile? videoFile) onCapture;
 
   const CompareCameraPage(
       {Key? key,
       required this.onCapture,
-      required this.imagePathToCompare,
+      required this.imageToCompare,
       required this.dependencyCurrentIndex,
       required this.areaCurrentIndex})
       : super(key: key);
@@ -316,7 +317,7 @@ class _CameraPageState extends State<CompareCameraPage>
                           // Image.file(
                           //   File(widget.imagePathToCompare),
                           // )
-                          Image.file(File(widget.imagePathToCompare),
+                          Image.file(File(widget.imageToCompare.image!),
                               fit: BoxFit.cover,
                               opacity: const AlwaysStoppedAnimation(.5)),
                     )
@@ -661,8 +662,10 @@ class _CameraPageState extends State<CompareCameraPage>
                             dependencyCurrentIndex:
                                 widget.dependencyCurrentIndex,
                             areaCurrentIndex: widget.areaCurrentIndex,
-                            firstPhotoPath: widget.imagePathToCompare,
-                            secondPhotoPath: newFile.path)));
+                            firstPhoto: widget.imageToCompare,
+                            secondPhoto: PhotosModel(
+                                image: newFile.path,
+                                dateTime: DateTime.now()))));
               }
               widget.onCapture(imageFile, null);
               setFlashMode(FlashMode.off);

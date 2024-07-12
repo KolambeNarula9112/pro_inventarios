@@ -390,10 +390,9 @@ class CameraModuleState extends State<CameraModule> {
                                                                   .dependencyCurrentIndex,
                                                           areaCurrentIndex: widget
                                                               .areaCurrentIndex,
-                                                          imagePathToCompare:
+                                                          imageToCompare:
                                                               capturedPhotoFiles[
-                                                                      index]
-                                                                  .image!,
+                                                                  index],
                                                           onCapture: (XFile?
                                                                   capturedImage,
                                                               XFile?

@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'dart:math';
-
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:image_picker/image_picker.dart';
