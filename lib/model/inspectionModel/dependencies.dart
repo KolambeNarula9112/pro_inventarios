@@ -114,7 +114,8 @@ class NonConformities {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['dependencies_conformities_photos'] = dependenciesConformitiesPhotos;
+    data['dependencies_conformities_photos'] =
+        dependenciesConformitiesPhotos!.map((v) => v.toJson()).toList();
     data['description'] = description;
     data['checkout'] = checkout;
     data['resolved'] = resolved;

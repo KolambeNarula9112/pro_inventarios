@@ -132,8 +132,8 @@ class Inspection {
           : null,
       entityId: json['entityId'],
       basicInformation: json['basicinformation'] != null
-          ? List<BasicInformation>.from(
-              json['basicinformation'].map((x) => BasicInformation.fromJson(x)))
+          ? List<BasicInformation>.from((json['basicinformation'] as List)
+              .map((x) => BasicInformation.fromJson(x)))
           : <BasicInformation>[],
       dependencyDescription: json['dependencydescription'],
       dependencyPhotos: json['dependencyPhotos'] != null
@@ -181,7 +181,8 @@ class Inspection {
         basicInformation?.map((v) => v.toJson()).toList();
     data['dependencydescription'] = dependencyDescription;
     if (dependencyPhotos != null) {
-      data['dependencyphotos'] = dependencyPhotos;
+      data['dependencyphotos'] =
+          dependencyPhotos!.map((v) => v.toJson()).toList();
     }
     data['dependencies'] = dependencies?.map((e) => e.toJson()).toList();
     data['summary'] = summaryTab?.toJson();
@@ -513,7 +514,9 @@ class BasicInformation {
     data['reading2'] = reading2;
     data['notabletoaccess'] = noTableToAccess;
     data['description'] = description;
-    data['basic_photos'] = basicPhotos;
+    if (basicPhotos != null) {
+      data['basic_photos'] = basicPhotos!.map((e) => e.toJson()).toList();
+    }
     data['_id'] = sId;
     return data;
   }

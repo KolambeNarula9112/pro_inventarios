@@ -712,6 +712,9 @@ class _InProgressState extends State<InProgress> {
                               showPopupMenu(context, (String type) {
                                 Get.back();
                                 switch (type) {
+                                  case 'Delete':
+                                    Constants.myLocalDB
+                                        .delete(progressItem.sId);
                                   case 'Sync Log':
                                     Constants.currentInspectionId =
                                         progressItem.sId ?? '';
@@ -1409,6 +1412,10 @@ class _InProgressState extends State<InProgress> {
                                           //     jsonEncode(
                                           //         Constants.inspection.toJson()),
                                           //     wrapWidth: 1000);
+                                          Debug(
+                                              "_debugPrint",
+                                              Constants.myLocalDB.get(Constants
+                                                  .currentInspectionId));
                                           debugPrint(
                                               jsonEncode(Constants.myLocalDB
                                                   .get(Constants
