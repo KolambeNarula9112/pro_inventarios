@@ -136,8 +136,8 @@ class Inspection {
               .map((x) => BasicInformation.fromJson(x)))
           : <BasicInformation>[],
       dependencyDescription: json['dependencydescription'],
-      dependencyPhotos: json['dependencyPhotos'] != null
-          ? List<PhotosModel>.from((json['dependencyPhotos'] as List)
+      dependencyPhotos: json['dependencyphotos'] != null
+          ? List<PhotosModel>.from((json['dependencyphotos'] as List)
               .map((x) => PhotosModel.fromJson(x)))
           : <PhotosModel>[],
       // dependencyPhotos: json['dependencyphotos'] != null

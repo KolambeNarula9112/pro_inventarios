@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 import 'package:camera/camera.dart';
@@ -45,8 +46,10 @@ class CameraModuleState extends State<CameraModule> {
       widget.dependencyCurrentIndex,
       widget.areaCurrentIndex,
       widget.tabName,
-      widget.sideTabName
+      widget.sideTabName,
+      Constants.myLocalDB.get(Constants.currentInspectionId),
     ]);
+    Debug("camera_module_type_2", Constants.inspection.toJson());
     dependencyCurrentIndex = widget.dependencyCurrentIndex;
     areaCurrentIndex = widget.areaCurrentIndex;
     getPhotos();
@@ -61,6 +64,8 @@ class CameraModuleState extends State<CameraModule> {
           //capturedFiles.add(XFile(path.image!));
           capturedPhotoFiles.add(path);
         }
+        Debug("camera_module_type_1",
+            [Constants.inspection.dependencyPhotos, capturedPhotoFiles]);
         break;
       case 'DependencyCamera':
         for (PhotosModel path in (Constants.inspection
@@ -231,6 +236,9 @@ class CameraModuleState extends State<CameraModule> {
         Debug("const_insp", Constants.inspection.toJson());
         Constants.myLocalDB
             .put(Constants.currentInspectionId, Constants.inspection.toJson());
+        debugPrint(
+            jsonEncode(Constants.myLocalDB.get(Constants.currentInspectionId)),
+            wrapWidth: 1000);
         break;
 
       case 'DependencyCamera':
@@ -304,8 +312,8 @@ class CameraModuleState extends State<CameraModule> {
         Constants.myLocalDB.put(
             Constants.currentInspectionId, (Constants.inspection.toJson()));
         debugPrint(
-            '%^&*&^(*^( ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-
+            '%^&*&^(*^( ${Constants.myLocalDB.get(Constants.currentInspectionId)}',
+            wrapWidth: 1000);
         break;
       default:
     }

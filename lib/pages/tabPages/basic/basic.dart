@@ -8,7 +8,6 @@ import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 import 'electricity.dart';
 import 'fascade.dart';

@@ -40,6 +40,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
   @override
   void initState() {
     super.initState();
+    Debug("noconf_parent", widget.nonConfPhoto1?.toJson());
     if (widget.nonConfPhoto2 != null) {
       nonConformities?.type = 'Owner Responsible';
       capturedFilesForLocalDB = [widget.nonConfPhoto2!];
@@ -182,13 +183,23 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
             if (capturedFilesForLocalDB.isNotEmpty) {
               nonConformities?.dependenciesConformitiesPhotos ??= [];
 
-              capturedFilesForLocalDB.map((e) {
-                nonConformities?.dependenciesConformitiesPhotos!
-                    .add(PhotosModel(
-                  image: e.image,
-                  dateTime: e.dateTime,
-                ));
-              }).toList();
+              if (widget.nonConfPhoto1 != null) {
+                capturedFilesForLocalDB.map((e) {
+                  nonConformities?.dependenciesConformitiesPhotos!.add(
+                      PhotosModel(
+                          image: e.image,
+                          dateTime: e.dateTime,
+                          referenceImage: widget.nonConfPhoto1!.image,
+                          referenceImageId: widget.nonConfPhoto1!.id,
+                          referenceImageDateTime:
+                              widget.nonConfPhoto1!.dateTime));
+                }).toList();
+              } else {
+                capturedFilesForLocalDB.map((e) {
+                  nonConformities?.dependenciesConformitiesPhotos!
+                      .add(PhotosModel(image: e.image, dateTime: e.dateTime));
+                }).toList();
+              }
 
               // nonConformities?.dependenciesConformitiesPhotos =
               //     capturedFilesForLocalDB;
@@ -197,17 +208,20 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
             nonConformities?.checkout =
                 widget.nonConfPhoto2 != null ? true : false;
 
-            if (widget.nonConfPhoto1!.id != null) {
-              widget.nonConfPhoto2!.referenceImageId = widget.nonConfPhoto1!.id;
-            }
-            if (widget.nonConfPhoto1!.image != null) {
-              widget.nonConfPhoto2!.referenceImage =
-                  widget.nonConfPhoto1!.image;
-            }
-            if (widget.nonConfPhoto1!.dateTime != null) {
-              widget.nonConfPhoto1!.referenceImageDateTime =
-                  widget.nonConfPhoto1!.dateTime;
-            }
+            // if (widget.nonConfPhoto1 != null &&
+            //     widget.nonConfPhoto1!.id != null) {
+            //   widget.nonConfPhoto2!.referenceImageId = widget.nonConfPhoto1!.id;
+            // }
+            // if (widget.nonConfPhoto1 != null &&
+            //     widget.nonConfPhoto1!.image != null) {
+            //   widget.nonConfPhoto2!.referenceImage =
+            //       widget.nonConfPhoto1!.image;
+            // }
+            // if (widget.nonConfPhoto1 != null &&
+            //     widget.nonConfPhoto1!.dateTime != null) {
+            //   widget.nonConfPhoto1!.referenceImageDateTime =
+            //       widget.nonConfPhoto1!.dateTime;
+            // }
 
             if (costController.text.isNotEmpty) {
               final int? costInt = int.tryParse(costController.text);
@@ -278,7 +292,7 @@ class CameraModule2 extends StatefulWidget {
 
 class _CameraModule2State extends State<CameraModule2> {
   List<PhotosModel> capturedPhotoFiles = [];
-  List<String> capturedFilesForLocalDB = [];
+  List<PhotosModel> capturedFilesForLocalDB = [];
 
   @override
   Widget build(BuildContext context) {
@@ -308,16 +322,20 @@ class _CameraModule2State extends State<CameraModule2> {
                           // Add the captured image file
                           if (capturedImage != null) {
                             //capturedPhotoFiles.add(capturedImage);
-                            capturedPhotoFiles
-                                .add(PhotosModel(image: capturedImage.path));
-                            capturedFilesForLocalDB.add(capturedImage.path);
+                            PhotosModel capturedPhoto = PhotosModel(
+                                image: capturedImage.path,
+                                dateTime: DateTime.now());
+                            capturedPhotoFiles.add(capturedPhoto);
+                            capturedFilesForLocalDB.add(capturedPhoto);
                           }
                           // Add the captured video file
                           if (capturedVideo != null) {
                             //capturedFiles.add(capturedVideo);
-                            capturedPhotoFiles
-                                .add(PhotosModel(image: capturedVideo.path));
-                            capturedFilesForLocalDB.add(capturedVideo.path);
+                            PhotosModel capturedVideoObj = PhotosModel(
+                                image: capturedVideo.path,
+                                dateTime: DateTime.now());
+                            capturedPhotoFiles.add(capturedVideoObj);
+                            capturedFilesForLocalDB.add(capturedVideoObj);
                           }
                           widget.callback(capturedFilesForLocalDB);
                         });

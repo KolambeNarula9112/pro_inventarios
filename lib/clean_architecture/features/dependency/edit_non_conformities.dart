@@ -18,7 +18,9 @@ import 'package:image_picker/image_picker.dart';
 class EditNonConformities extends StatefulWidget {
   final NonConformities nonConf;
   final int dependencyCurrentIndex, areaCurrentIndex;
-  final String nonConfPhoto;
+  //final String nonConfPhoto;
+  final PhotosModel? nonConfPhoto1;
+  final PhotosModel? nonConfPhoto2;
   final bool isCheckin;
 
   const EditNonConformities(
@@ -26,7 +28,9 @@ class EditNonConformities extends StatefulWidget {
       required this.nonConf,
       this.dependencyCurrentIndex = -1,
       this.areaCurrentIndex = -1,
-      this.nonConfPhoto = "",
+      //this.nonConfPhoto = "",
+      this.nonConfPhoto1,
+      this.nonConfPhoto2,
       this.isCheckin = false});
 
   @override
@@ -34,7 +38,7 @@ class EditNonConformities extends StatefulWidget {
 }
 
 class _EditNonConformitiesState extends State<EditNonConformities> {
-  List<String> capturedFilesForLocalDB = [];
+  List<PhotosModel> capturedFilesForLocalDB = [];
   NonConformities? nonConformities = NonConformities();
   final TextEditingController descriptionController = TextEditingController();
   final TextEditingController costController = TextEditingController();
@@ -48,21 +52,23 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
     nonConformities?.description = widget.nonConf.description ?? '';
     costController.text =
         widget.nonConf.cost == null ? '' : widget.nonConf.cost.toString();
-    if (widget.nonConf.dependenciesConformitiesPhotos != null &&
-        widget.nonConf.dependenciesConformitiesPhotos!.isNotEmpty) {
-      List<String> img = [];
-      widget.nonConf.dependenciesConformitiesPhotos =
-          widget.nonConf.dependenciesConformitiesPhotos ?? [];
-      widget.nonConf.dependenciesConformitiesPhotos!.map((e) {
-        if (e.image != null) img.add(e.image!);
-      }).toList();
 
-      capturedFilesForLocalDB = img;
-    }
+    capturedFilesForLocalDB =
+        widget.nonConf.dependenciesConformitiesPhotos ?? [];
+    // if (widget.nonConf.dependenciesConformitiesPhotos != null &&
+    //     widget.nonConf.dependenciesConformitiesPhotos!.isNotEmpty) {
+    //   List<String> img = [];
+    //   widget.nonConf.dependenciesConformitiesPhotos =
+    //       widget.nonConf.dependenciesConformitiesPhotos ?? [];
+    //   widget.nonConf.dependenciesConformitiesPhotos!.map((e) {
+    //     if (e.image != null) img.add(e.image!);
+    //   }).toList();
+    //   capturedFilesForLocalDB = img;
+    //}
 
-    if (widget.nonConfPhoto.isNotEmpty) {
+    if (widget.nonConfPhoto2 != null) {
       nonConformities?.type = 'Owner Responsible';
-      capturedFilesForLocalDB = [widget.nonConfPhoto];
+      capturedFilesForLocalDB = [widget.nonConfPhoto2!];
     }
   }
 
@@ -75,12 +81,13 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
 
   @override
   Widget build(BuildContext context) {
-    List<String> img = [];
-    widget.nonConf.dependenciesConformitiesPhotos =
-        widget.nonConf.dependenciesConformitiesPhotos ?? [];
-    widget.nonConf.dependenciesConformitiesPhotos!.map((e) {
-      if (e.image != null) img.add(e.image!);
-    }).toList();
+    // List<String> img = [];
+    // widget.nonConf.dependenciesConformitiesPhotos =
+    //     widget.nonConf.dependenciesConformitiesPhotos ?? [];
+    // widget.nonConf.dependenciesConformitiesPhotos!.map((e) {
+    //   if (e.image != null) img.add(e.image!);
+    // }).toList();
+    List<PhotosModel> img = widget.nonConf.dependenciesConformitiesPhotos ?? [];
     return AlertDialog(
       surfaceTintColor: Colors.white,
       scrollable: true,
@@ -171,9 +178,9 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
                   ],
                 ),
               const SizedBox(height: 10),
-              if (widget.nonConfPhoto.isNotEmpty)
+              if (widget.nonConfPhoto2 != null)
                 Image.file(
-                  File(widget.nonConfPhoto),
+                  File(widget.nonConfPhoto2!.image!),
                   width: 100,
                   height: 100,
                 )
@@ -183,7 +190,7 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
                   callback: callback,
                 ),
               const SizedBox(height: 10),
-              widget.nonConfPhoto.isEmpty
+              widget.nonConfPhoto2 == null
                   ? SizedBox()
                   : Column(
                       children: [
@@ -252,12 +259,12 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
           onTap: () {
             if (capturedFilesForLocalDB.isNotEmpty) {
               nonConformities?.dependenciesConformitiesPhotos ??= [];
-              capturedFilesForLocalDB.map((e) {
-                nonConformities?.dependenciesConformitiesPhotos!
-                    .add(PhotosModel(image: e));
-              }).toList();
-              // nonConformities?.dependenciesConformitiesPhotos =
-              //     capturedFilesForLocalDB;
+              // capturedFilesForLocalDB.map((e) {
+              //   nonConformities?.dependenciesConformitiesPhotos!
+              //       .add(PhotosModel(image: e));
+              // }).toList();
+              nonConformities?.dependenciesConformitiesPhotos =
+                  capturedFilesForLocalDB;
             }
             if (costController.text.isNotEmpty) {
               final int? costInt = int.tryParse(costController.text);
@@ -275,7 +282,8 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
                 Constants.inspection.type == 'conference' ? resolved : false;
 
             nonConformities?.checkout =
-                widget.nonConfPhoto.isNotEmpty ? true : false;
+                widget.nonConfPhoto2 != null ? true : false;
+
             if (widget.areaCurrentIndex == -1) {
               if (nonConformities?.description != null ||
                   nonConformities?.dependenciesConformitiesPhotos != null) {
@@ -350,7 +358,7 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
 }
 
 class CameraModule2 extends StatefulWidget {
-  final List<String>? initPhotos;
+  final List<PhotosModel>? initPhotos;
   final Function callback;
   const CameraModule2({super.key, this.initPhotos, required this.callback});
 
@@ -359,17 +367,19 @@ class CameraModule2 extends StatefulWidget {
 }
 
 class _CameraModule2State extends State<CameraModule2> {
-  List<XFile?> capturedFiles = [];
-  List<String> capturedFilesForLocalDB = [];
+  List<PhotosModel> capturedPhotoFiles = [];
+  List<PhotosModel> capturedFilesForLocalDB = [];
 
   @override
   void initState() {
-    if (widget.initPhotos != null && widget.initPhotos!.isNotEmpty) {
-      capturedFilesForLocalDB = widget.initPhotos!;
-      widget.initPhotos!.map((e) {
-        capturedFiles.add(XFile(e));
-      }).toList();
-    }
+    // if (widget.initPhotos != null && widget.initPhotos!.isNotEmpty) {
+    //   capturedFilesForLocalDB = widget.initPhotos!;
+    //   widget.initPhotos!.map((e) {
+    //     capturedFiles.add(XFile(e));
+    //   }).toList();
+    // }
+    capturedFilesForLocalDB = widget.initPhotos!;
+    capturedPhotoFiles = widget.initPhotos!;
     super.initState();
   }
 
@@ -400,13 +410,24 @@ class _CameraModule2State extends State<CameraModule2> {
                         setState(() {
                           // Add the captured image file
                           if (capturedImage != null) {
-                            capturedFiles.add(capturedImage);
-                            capturedFilesForLocalDB.add(capturedImage.path);
+                            // capturedFiles.add(capturedImage);
+                            // capturedFilesForLocalDB.add(capturedImage.path);
+
+                            PhotosModel capturedPhoto = PhotosModel(
+                                image: capturedImage.path,
+                                dateTime: DateTime.now());
+                            capturedPhotoFiles.add(capturedPhoto);
+                            capturedFilesForLocalDB.add(capturedPhoto);
                           }
                           // Add the captured video file
                           if (capturedVideo != null) {
-                            capturedFiles.add(capturedVideo);
-                            capturedFilesForLocalDB.add(capturedVideo.path);
+                            // capturedFiles.add(capturedVideo);
+                            // capturedFilesForLocalDB.add(capturedVideo.path);
+                            PhotosModel capturedVideoObj = PhotosModel(
+                                image: capturedVideo.path,
+                                dateTime: DateTime.now());
+                            capturedPhotoFiles.add(capturedVideoObj);
+                            capturedFilesForLocalDB.add(capturedVideoObj);
                           }
                           widget.callback(capturedFilesForLocalDB);
                         });
@@ -427,8 +448,8 @@ class _CameraModule2State extends State<CameraModule2> {
                 ),
               ),
             ),
-            for (var file in capturedFiles)
-              file!.path.endsWith('.mp4')
+            for (PhotosModel file in capturedPhotoFiles)
+              file.image!.endsWith('.mp4')
                   ? SizedBox(
                       height: 85,
                       width: 112,
@@ -438,7 +459,7 @@ class _CameraModule2State extends State<CameraModule2> {
                             context,
                             MaterialPageRoute(
                               builder: (context) => VideoPlayerWidget(
-                                videoPath: file.path,
+                                videoPath: file.image!,
                               ),
                             ),
                           );
@@ -446,7 +467,7 @@ class _CameraModule2State extends State<CameraModule2> {
                         child: Stack(
                           children: [
                             VideoPlayerWidget(
-                              videoPath: file.path,
+                              videoPath: file.image!,
                               aspectRatio: 112 / 85,
                             ),
                             const Center(
@@ -469,13 +490,13 @@ class _CameraModule2State extends State<CameraModule2> {
                             context,
                             MaterialPageRoute(
                               builder: (context) => ImagePreview(
-                                imagePath: file.path,
+                                imagePath: file.image!,
                               ),
                             ),
                           );
                         },
                         child: Image.file(
-                          File(file.path),
+                          File(file.image!),
                         ),
                       ),
                     )
