@@ -219,8 +219,8 @@ class CameraModuleState extends State<CameraModule> {
 
     // Determine the left and right padding based on the column index
     double leftPadding = isFirstColumn
-        ? 15.0
-        : (isSecondColumn ? 15.0 : (isThirdColumn ? 15.0 : 0.0));
+        ? 5.0
+        : (isSecondColumn ? 5.0 : (isThirdColumn ? 5.0 : 0.0));
     double rightPadding = isFourthColumn ? 1.0 : 0.0;
 
     capturedFilesForLocalDB.add(capturedPhotoFiles[index]);
