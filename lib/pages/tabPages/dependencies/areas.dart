@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/features/dependency/edit_non_conformities.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
@@ -469,7 +470,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                       },
                                     );
                                   },
-                                  color: AppColors.primary,
+                                  color: Bw.lightBlue,
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(5)),
@@ -478,7 +479,8 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                   child: Text(
                                     'Add',
                                     style: TextConstants.bodyTextStyle4
-                                        .copyWith(fontSize: 18),
+                                        .copyWith(
+                                            fontSize: 18, color: Bw.pureWhite),
                                   ),
                                 ),
                                 const SizedBox(height: 10)
@@ -837,16 +839,18 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                         setState(() {});
                                       });
                                     },
-                                    color: AppColors.primary,
+                                    color: Bw.lightBlue,
                                     elevation: 0,
                                     shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(5)),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 60, vertical: 10),
+                                    // padding: const EdgeInsets.symmetric(
+                                    //     horizontal: 60, vertical: 10),
                                     child: Text(
                                       'Add',
                                       style: TextConstants.bodyTextStyle4
-                                          .copyWith(fontSize: 18),
+                                          .copyWith(
+                                              fontSize: 18,
+                                              color: Bw.pureWhite),
                                     ),
                                   ),
                                 ),

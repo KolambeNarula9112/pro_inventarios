@@ -9,8 +9,9 @@ class CharacteristicsMasterModel extends CharacteristicsMaster {
       : this(
             id: map['_id'],
             name: map['name'],
-            values: (map['values'] as List<dynamic>)
+            values: map['values'] == null
+                ? []
+                : (map['values'] as List<dynamic>)
                     .map((e) => e.toString())
-                    .toList() ??
-                []);
+                    .toList());
 }
