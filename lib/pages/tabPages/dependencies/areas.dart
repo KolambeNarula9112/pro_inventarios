@@ -391,109 +391,258 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                 ],
                               ),
                             ),
-                            Column(
+                            //
+                            // Column(
+                            //   children: [
+                            //     characteristics!.isNotEmpty
+                            //         ? Container(
+                            //             padding: const EdgeInsets.only(
+                            //                 right: 5, left: 5),
+                            //             height: screenHeight * 0.47,
+                            //             child: ListView.builder(
+                            //                 shrinkWrap: true,
+                            //                 itemCount: characteristics!.length,
+                            //                 itemBuilder: (context, index) {
+                            //                   return Row(
+                            //                     mainAxisAlignment:
+                            //                         MainAxisAlignment
+                            //                             .spaceBetween,
+                            //                     children: [
+                            //                       Row(
+                            //                         children: [
+                            //                           const Icon(
+                            //                             Icons.check,
+                            //                             size: 15,
+                            //                           ),
+                            //                           const SizedBox(width: 5),
+                            //                           Text(
+                            //                             characteristics![index]
+                            //                                 .name!,
+                            //                             style: black14w500,
+                            //                           )
+                            //                         ],
+                            //                       ),
+                            //                       Text(
+                            //                         characteristics![index]
+                            //                             .value!,
+                            //                         style: black14w200,
+                            //                       )
+                            //                     ],
+                            //                   );
+                            //                 }))
+                            //         : Expanded(
+                            //             child: Center(
+                            //               child: Text(
+                            //                 'No Data Available',
+                            //                 style: TextConstants
+                            //                     .headingTextStyle1
+                            //                     .copyWith(
+                            //                         fontSize: 34,
+                            //                         color: const Color.fromRGBO(
+                            //                             35, 35, 35, 0.2)),
+                            //               ),
+                            //             ),
+                            //           ),
+                            //     MaterialButton(
+                            //       onPressed: () {
+                            //         showDialog(
+                            //           context: context,
+                            //           builder: (context) {
+                            //             return AddCharacteristics(
+                            //               dependencyName: Constants
+                            //                       .inspection
+                            //                       .dependencies?[
+                            //                           dependencyCurrentIndex]
+                            //                       .name ??
+                            //                   '',
+                            //               areaName: Constants
+                            //                       .inspection
+                            //                       .dependencies?[
+                            //                           dependencyCurrentIndex]
+                            //                       .areas?[areaCurrentIndex]
+                            //                       .name ??
+                            //                   '',
+                            //               dependencyCurrentIndex:
+                            //                   widget.dependencyCurrentIndex,
+                            //               areaCurrentIndex:
+                            //                   widget.areaCurrentIndex,
+                            //               callBack: () {
+                            //                 characteristics = Constants
+                            //                     .inspection
+                            //                     .dependencies?[
+                            //                         dependencyCurrentIndex]
+                            //                     .areas?[areaCurrentIndex]
+                            //                     .characteristics;
+                            //                 setState(() {});
+                            //               },
+                            //             );
+                            //           },
+                            //         );
+                            //       },
+                            //       color: Bw.lightBlue,
+                            //       elevation: 0,
+                            //       shape: RoundedRectangleBorder(
+                            //           borderRadius: BorderRadius.circular(5)),
+                            //       // padding: const EdgeInsets.symmetric(
+                            //       //     horizontal: 60, vertical: 10),
+                            //       child: Text(
+                            //         'Add',
+                            //         style: TextConstants.bodyTextStyle4
+                            //             .copyWith(
+                            //                 fontSize: 18, color: Bw.pureWhite),
+                            //       ),
+                            //     ),
+                            //     const SizedBox(height: 10)
+                            //   ],
+                            // ),
+                            //
+
+                            Stack(
                               children: [
-                                characteristics!.isNotEmpty
-                                    ? Container(
-                                        padding: const EdgeInsets.only(
-                                            right: 5, left: 5),
-                                        height: screenHeight * 0.47,
-                                        child: ListView.builder(
-                                            shrinkWrap: true,
-                                            itemCount: characteristics!.length,
-                                            itemBuilder: (context, index) {
-                                              return Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Row(
+                                SingleChildScrollView(
+                                  child: Column(
+                                    children: [
+                                      if (characteristics == null ||
+                                          characteristics!.isEmpty)
+                                        Padding(
+                                          padding: EdgeInsets.only(
+                                              top: screenHeight * 0.15),
+                                          child: Center(
+                                            child: Text(
+                                              'No Data Available',
+                                              style: TextConstants
+                                                  .headingTextStyle1
+                                                  .copyWith(
+                                                      fontSize: 34,
+                                                      color:
+                                                          const Color.fromRGBO(
+                                                              35, 35, 35, 0.2)),
+                                            ),
+                                          ),
+                                        )
+                                      else
+                                        for (Characteristics item
+                                            in characteristics!)
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                                bottom: 10),
+                                            child: InkWell(
+                                              onLongPress: () {
+                                                // showDialog(
+                                                //     context: context,
+                                                //     builder: (context) {
+                                                //       return EditNonConformities(
+                                                //         nonConf: item,
+                                                //         dependencyCurrentIndex:
+                                                //         dependencyCurrentIndex,
+                                                //         areaCurrentIndex:
+                                                //         areaCurrentIndex,
+                                                //       );
+                                                //     }).whenComplete(() {
+                                                //   setState(() {});
+                                                // });
+                                              },
+                                              child: Container(
+                                                  decoration: BoxDecoration(
+                                                      color:
+                                                          const Color.fromRGBO(
+                                                              166,
+                                                              166,
+                                                              166,
+                                                              0.1),
+                                                      border: Border.all(
+                                                          color: Colors
+                                                              .transparent)),
+                                                  padding:
+                                                      const EdgeInsets.all(5),
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
                                                     children: [
-                                                      const Icon(
-                                                        Icons.check,
-                                                        size: 15,
+                                                      Row(
+                                                        children: [
+                                                          const Icon(
+                                                            Icons.check,
+                                                            size: 15,
+                                                          ),
+                                                          const SizedBox(
+                                                              width: 5),
+                                                          Text(
+                                                            item.name!,
+                                                            style: black14w500,
+                                                          )
+                                                        ],
                                                       ),
-                                                      const SizedBox(width: 5),
                                                       Text(
-                                                        characteristics![index]
-                                                            .name!,
-                                                        style: black14w500,
+                                                        item.value!,
+                                                        style: black14w200,
                                                       )
                                                     ],
-                                                  ),
-                                                  Text(
-                                                    characteristics![index]
-                                                        .value!,
-                                                    style: black14w200,
-                                                  )
-                                                ],
-                                              );
-                                            }))
-                                    : Expanded(
-                                        child: Center(
-                                          child: Text(
-                                            'No Data Available',
-                                            style: TextConstants
-                                                .headingTextStyle1
-                                                .copyWith(
-                                                    fontSize: 34,
-                                                    color: const Color.fromRGBO(
-                                                        35, 35, 35, 0.2)),
+                                                  )),
+                                            ),
                                           ),
-                                        ),
-                                      ),
-                                MaterialButton(
-                                  onPressed: () {
-                                    showDialog(
-                                      context: context,
-                                      builder: (context) {
-                                        return AddCharacteristics(
-                                          dependencyName: Constants
-                                                  .inspection
-                                                  .dependencies?[
-                                                      dependencyCurrentIndex]
-                                                  .name ??
-                                              '',
-                                          areaName: Constants
+                                    ],
+                                  ),
+                                ),
+                                Positioned(
+                                  bottom: 10,
+                                  left: screenWidth * 0.10,
+                                  right: screenWidth * 0.10,
+                                  child: MaterialButton(
+                                    onPressed: () {
+                                      showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          return AddCharacteristics(
+                                            dependencyName: Constants
+                                                    .inspection
+                                                    .dependencies?[
+                                                        dependencyCurrentIndex]
+                                                    .name ??
+                                                '',
+                                            areaName: Constants
+                                                    .inspection
+                                                    .dependencies?[
+                                                        dependencyCurrentIndex]
+                                                    .areas?[areaCurrentIndex]
+                                                    .name ??
+                                                '',
+                                            dependencyCurrentIndex:
+                                                widget.dependencyCurrentIndex,
+                                            areaCurrentIndex:
+                                                widget.areaCurrentIndex,
+                                            callBack: () {
+                                              characteristics = Constants
                                                   .inspection
                                                   .dependencies?[
                                                       dependencyCurrentIndex]
                                                   .areas?[areaCurrentIndex]
-                                                  .name ??
-                                              '',
-                                          dependencyCurrentIndex:
-                                              widget.dependencyCurrentIndex,
-                                          areaCurrentIndex:
-                                              widget.areaCurrentIndex,
-                                          callBack: () {
-                                            characteristics = Constants
-                                                .inspection
-                                                .dependencies?[
-                                                    dependencyCurrentIndex]
-                                                .areas?[areaCurrentIndex]
-                                                .characteristics;
-                                            setState(() {});
-                                          },
-                                        );
-                                      },
-                                    );
-                                  },
-                                  color: Bw.lightBlue,
-                                  elevation: 0,
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(5)),
-                                  // padding: const EdgeInsets.symmetric(
-                                  //     horizontal: 60, vertical: 10),
-                                  child: Text(
-                                    'Add',
-                                    style: TextConstants.bodyTextStyle4
-                                        .copyWith(
-                                            fontSize: 18, color: Bw.pureWhite),
+                                                  .characteristics;
+                                              setState(() {});
+                                            },
+                                          );
+                                        },
+                                      );
+                                    },
+                                    color: Bw.lightBlue,
+                                    elevation: 0,
+                                    shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(5)),
+                                    // padding: const EdgeInsets.symmetric(
+                                    //     horizontal: 60, vertical: 10),
+                                    child: Text(
+                                      'Add',
+                                      style: TextConstants.bodyTextStyle4
+                                          .copyWith(
+                                              fontSize: 18,
+                                              color: Bw.pureWhite),
+                                    ),
                                   ),
                                 ),
-                                const SizedBox(height: 10)
                               ],
                             ),
+
                             Stack(
                               children: [
                                 SingleChildScrollView(
