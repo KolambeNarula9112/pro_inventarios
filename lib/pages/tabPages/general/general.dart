@@ -59,6 +59,11 @@ class GeneralInformation extends StatelessWidget {
         inspection.propertyId!.state != null
             ? inspection.propertyId!.state!
             : '';
+    inspectionController.pinCodeController.text = inspection.propertyId == null
+        ? ''
+        : inspection.propertyId!.pincode == null
+            ? ''
+            : inspection.propertyId!.pincode!;
     inspectionController.neighborhoodController.text =
         inspection.propertyId!.neighborhood != null
             ? inspection.propertyId!.neighborhood!
@@ -318,6 +323,8 @@ class GeneralInformation extends StatelessWidget {
                                 Expanded(
                                   flex: 2,
                                   child: TextFormField(
+                                    controller:
+                                        inspectionController.pinCodeController,
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     decoration: const InputDecoration(

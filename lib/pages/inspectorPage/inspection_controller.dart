@@ -34,6 +34,7 @@ class InspectorController extends GetxController {
   TextEditingController stateController = TextEditingController();
   TextEditingController neighborhoodController = TextEditingController();
   TextEditingController countryController = TextEditingController();
+  TextEditingController pinCodeController = TextEditingController();
   TextEditingController dependencyDescriptionController =
       TextEditingController();
 
