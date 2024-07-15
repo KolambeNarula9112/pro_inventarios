@@ -1169,8 +1169,8 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                     elevation: 0,
                                     shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(5)),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 60, vertical: 10),
+                                    // padding: const EdgeInsets.symmetric(
+                                    //     horizontal: 60, vertical: 10),
                                     child: Text(
                                       'Add',
                                       style: TextConstants.bodyTextStyle4
