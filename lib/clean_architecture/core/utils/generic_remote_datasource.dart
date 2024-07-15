@@ -188,24 +188,31 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
   }
 
   @override
-  Future<T> createRequestMultipart<T>(
-      DataMapString data, String endpoint) async {
+  Future<T> createRequestMultipart<T>(DataMapString data, String endpoint,
+      {String? authToken,
+      type = "POST",
+      fileFieldName = "file",
+      fileDataFieldName = "file",
+      String responseDataKey = 'file'}) async {
+    String token = '';
     try {
       Debug("generic_data", [data, endpoint]);
-
+      token = authToken ?? '';
       final headers = {
         "Content-Type": "multipart/form-data",
+        'Authorization': 'Bearer $token',
       };
 
-      var request = http.MultipartRequest('POST', Uri.parse(endpoint))
+      var request = http.MultipartRequest(type, Uri.parse(endpoint))
         ..fields.addAll(data);
 
-      if (data['file'] != null && data['file']!.isNotEmpty) {
-        if (data['file']!.startsWith("http")) {
-          request.fields['file'] = data['file']!;
+      if (data[fileDataFieldName] != null &&
+          data[fileDataFieldName]!.isNotEmpty) {
+        if (data[fileDataFieldName]!.startsWith("http")) {
+          request.fields[fileFieldName] = data[fileDataFieldName]!;
         } else {
-          request.files
-              .add(await http.MultipartFile.fromPath("file", data['file']!));
+          request.files.add(await http.MultipartFile.fromPath(
+              fileFieldName, data[fileDataFieldName]!));
         }
       }
 
@@ -219,7 +226,7 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
             statusCode: response.statusCode, message: response.body);
       }
       final DataMap responseBody = jsonDecode(response.body);
-      final dynamic responseData = responseBody['file'];
+      final dynamic responseData = responseBody[responseDataKey];
       Debug("generic_api_response", responseData);
       Debug("classType", T);
       return Generic.fromMap<T>(responseData);

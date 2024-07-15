@@ -51,7 +51,7 @@ class User {
       profilepic: json['profilepic'] ?? '',
     );
   }
-
+  Map<String, dynamic> toEmptyJson() => {};
   Map<String, dynamic> toJson() => {
         "_id": id,
         'name': name,

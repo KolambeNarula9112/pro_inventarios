@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:convert';
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/pages/settings/settings_controller.dart';
 import 'package:fabioo/utility/constants.dart';
@@ -550,17 +551,40 @@ class _Settings extends State<Settings> {
                   Align(
                     alignment: Alignment.center,
                     child: GestureDetector(
-                      onTap: () {},
+                      onTap: () {
+                        Map<String, String> data = {};
+
+                        if (fNController.text.isNotEmpty) {
+                          data['fname'] = fNController.text;
+                        }
+                        if (lNController.text.isNotEmpty) {
+                          data['lname'] = lNController.text;
+                        }
+                        if (image != null) {
+                          data['profilepic'] = image!.path;
+                        }
+
+                        settingsController.updateUserProfile(data).then((val) {
+                          Get.dialog(const AlertDialog(
+                              content: Text("Profile updated successfully")));
+                        }).onError((error, stackTrace) {
+                          Debug("profile_update_error", error);
+                          Get.dialog(const AlertDialog(
+                              content: Text("Error updating Profile")));
+                        });
+
+                        //Debug.info("Save");
+                      },
                       child: Container(
                         padding: const EdgeInsets.only(
                             top: 10, bottom: 10, left: 30, right: 30),
-                        decoration: BoxDecoration(
-                            borderRadius:
-                                const BorderRadius.all(Radius.circular(5)),
-                            color: appColorYellow),
+                        decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(5)),
+                            color: Bw.lightBlue),
                         child: Text(
                           'Save',
-                          style: setTextStyle(18, FontWeight.w700),
+                          style:
+                              setTextStyle(18, FontWeight.w700, Bw.pureWhite),
                         ),
                       ),
                     ),

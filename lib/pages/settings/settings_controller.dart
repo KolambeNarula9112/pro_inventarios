@@ -29,4 +29,19 @@ class SettingsController extends GetxController {
         authToken: authService.authToken.value, responseDataKey: 'user');
     return user;
   }
+
+  Future<User> updateUserProfile(Map<String, String> data) async {
+    final authService = Get.find<AuthService>();
+    final String endpoint =
+        '${Constants.proInventariosBaseAPI}${APIPath.updateUserProfile}/${authService.authUserId}';
+    http.Client client = http.Client();
+    final dto = GenericRemoteDatasourceImplementation(client: client);
+    final response = await dto.createRequestMultipart<User>(data, endpoint,
+        type: "PUT",
+        authToken: authService.authToken.value,
+        responseDataKey: 'user',
+        fileDataFieldName: 'profilepic',
+        fileFieldName: 'profilepic');
+    return response;
+  }
 }
