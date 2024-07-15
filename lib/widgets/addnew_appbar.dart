@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +41,7 @@ class AddnewAppBar extends StatelessWidget implements PreferredSizeWidget {
                   title,
                   style: TextConstants.bodyTextStyle4.copyWith(
                     fontSize: 14,
-                    color: AppColors.primary,
+                    color: Bw.deepBlue,
                   ),
                 ),
                 const SizedBox(
@@ -85,17 +86,19 @@ class AddnewAppBar extends StatelessWidget implements PreferredSizeWidget {
                       decoration: InputDecoration(
                         hintText: "",
                         border: const UnderlineInputBorder(
-                          borderSide:
-                          BorderSide(width: 1), // Adjust border width as needed
+                          borderSide: BorderSide(
+                              width: 1), // Adjust border width as needed
                         ),
                         contentPadding: EdgeInsets.symmetric(
                           // horizontal: 5, vertical: 5
-                          horizontal: MediaQuery.of(context).size.shortestSide < 600
-                              ? 0.001 * screenWidth
-                              : 0.03 * screenWidth,
-                          vertical: MediaQuery.of(context).size.shortestSide < 600
-                              ? 0.009 * screenWidth
-                              : 0.03 * screenWidth,
+                          horizontal:
+                              MediaQuery.of(context).size.shortestSide < 600
+                                  ? 0.001 * screenWidth
+                                  : 0.03 * screenWidth,
+                          vertical:
+                              MediaQuery.of(context).size.shortestSide < 600
+                                  ? 0.009 * screenWidth
+                                  : 0.03 * screenWidth,
                         ),
                         suffixIcon: IconButton(
                           visualDensity: const VisualDensity(
@@ -118,7 +121,6 @@ class AddnewAppBar extends StatelessWidget implements PreferredSizeWidget {
                     ),
                   ),
                 ),
-
                 const SizedBox(
                   width: 30,
                 ),
@@ -135,7 +137,6 @@ class AddnewAppBar extends StatelessWidget implements PreferredSizeWidget {
             //   width: 250,
             // ),
             //Spacer(),
-
           ],
         ),
       ),

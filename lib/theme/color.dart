@@ -2,13 +2,16 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
+import '../clean_architecture/core/theme/blue_white.dart';
+
 Color appColorPurple = const Color.fromRGBO(99, 112, 223, 1);
 Color appColorYellow = const Color.fromRGBO(255, 198, 12, 1);
 Color appColorGrey = const Color.fromRGBO(166, 166, 166, 1);
 Color appColorBlackLight = const Color.fromRGBO(35, 35, 35, 1);
 
 class AppColors {
-  static const Color primary = Color(0xffFFC60C);
+  //static const Color primary = Color(0xffFFC60C);
+  static const Color primary = Bw.deepBlue;
   static const Color text = Color(0xff232323);
   static const Color searchfield = Color(0xff151617);
   static const Color reject = Color(0xffF35815);

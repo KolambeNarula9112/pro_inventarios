@@ -32,6 +32,11 @@ class _AttachmentView extends State<AttachmentView> {
 
   @override
   Widget build(BuildContext context) {
+    if (attachment == null) {
+      return const AlertDialog(
+          backgroundColor: Bw.pureWhite,
+          content: Center(child: Text("No Attachment")));
+    }
     Ss s = Ss(context);
     String filename = attachment != null && attachment != ""
         ? attachment!.split("/").last
