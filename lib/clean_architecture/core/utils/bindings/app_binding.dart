@@ -1,3 +1,4 @@
+import 'package:fabioo/pages/settings/settings_controller.dart';
 import 'package:fabioo/services/connectivity_service.dart';
 import 'package:get/get.dart';
 
@@ -11,5 +12,6 @@ class AppBinding extends Bindings {
 
   void injectService() {
     Get.put(CharacteristicsMasterController());
+    Get.put(SettingsController());
   }
 }

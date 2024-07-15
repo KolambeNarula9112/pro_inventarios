@@ -13,6 +13,7 @@ class User {
   final int v;
   final String profilepic;
   final String fname;
+  final String lname;
 
   User(
       {required this.id,
@@ -28,6 +29,7 @@ class User {
       required this.updatedAt,
       required this.v,
       required this.fname,
+      required this.lname,
       required this.profilepic});
 
   factory User.fromJson(Map<String, dynamic> json) {
@@ -45,13 +47,16 @@ class User {
       updatedAt: json['updatedAt'] ?? '',
       v: json['__v'] ?? 0,
       fname: json['fname'] ?? '',
-      profilepic: json['profile_pic'] ?? '',
+      lname: json['lname'] ?? '',
+      profilepic: json['profilepic'] ?? '',
     );
   }
 
   Map<String, dynamic> toJson() => {
         "_id": id,
         'name': name,
+        'fname': lname,
+        'lname': lname,
         'email': email,
         "status": status,
         "password": password,
@@ -61,6 +66,7 @@ class User {
         "entityId": entityId,
         "createdAt": createdAt,
         "updatedAt": updatedAt,
+        "profilepic": profilepic,
         "__v": v,
       };
 }

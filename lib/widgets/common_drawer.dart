@@ -1,5 +1,5 @@
-import 'package:fabioo/model/login.dart';
-import 'package:fabioo/pages/createProfile/create_profile.dart';
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
+import 'package:fabioo/pages/settings/settings.dart';
 import 'package:fabioo/pages/inspectorPage/inspector_page.dart';
 import 'package:fabioo/pages/resetpage/reset_page.dart';
 import 'package:fabioo/pages/support/support.dart';
@@ -60,7 +60,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                     children: [
                       GestureDetector(
                         onTap: () {
-                          nextScreen(context, const CreateProfile());
+                          //nextScreen(context, const CreateProfile());
                         },
                         child: const CircleAvatar(
                           radius: 25,
@@ -106,6 +106,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                               nextScreen(context, const Support());
                               break;
                             case 3:
+                              nextScreen(context, const Settings());
                               break;
                             case 4:
                               nextScreen(context, ResetPage());
@@ -193,7 +194,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                         valueColor: AlwaysStoppedAnimation<Color>(
                           (_storageSpace?.lowOnSpace ?? false)
                               ? Colors.red
-                              : AppColors.primary,
+                              : Bw.deepBlue,
                         ),
                       ),
                       SizedBox(
@@ -232,7 +233,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                           "Log Out",
                           style: TextConstants.headingTextStyle4.copyWith(
                             fontSize: 0.013 * screenWidth,
-                            color: AppColors.primary,
+                            color: Bw.deepBlue,
                           ),
                         )
                       ],

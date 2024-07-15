@@ -17,12 +17,6 @@ class PhotosModel {
       this.referenceImageDateTime});
 
   PhotosModel.fromJson(Map<dynamic, dynamic> json) {
-    Debug("date_time_type", [
-      (json['dateTime']).runtimeType,
-      (json['referenceImageDateTime']).runtimeType,
-      json['dateTime'],
-      json['referenceImageDateTime']
-    ]);
     id = json['_id'];
     image = json['image'];
     //dateTime = DateTime.now();

@@ -101,6 +101,7 @@ class Auth {
           updatedAt: '',
           v: 0,
           fname: '',
+          lname: '',
           profilepic: '',
         );
       } else {

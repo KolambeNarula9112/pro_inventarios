@@ -155,12 +155,18 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
   }
 
   @override
-  Future<T> getRequestObj<T>(String endpoint, String userId) async {
+  Future<T> getRequestObj<T>(String endpoint, String userId,
+      {String? authToken, String responseDataKey = 'data'}) async {
     Debug("endpoint", '$endpoint/$userId');
+    String token = '';
     Uri uri = Uri.parse(endpoint);
     if (userId.isNotEmpty) uri = Uri.parse('$endpoint/$userId');
     try {
-      final response = await _client.get(uri);
+      token = authToken ?? '';
+      final response = await _client.get(uri, headers: <String, String>{
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Authorization': 'Bearer $token',
+      });
       Debug("__status", {response.statusCode, response.body});
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw ApiException(
@@ -169,7 +175,7 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
 
       DataMap responseBody = jsonDecode(response.body);
       Debug("__status_data", {response.statusCode, response.body});
-      dynamic bodyData = responseBody['data'];
+      dynamic bodyData = responseBody[responseDataKey];
 
       final T responseObj = Generic.fromMap<T>(bodyData);
 
@@ -226,7 +232,7 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
 
   @override
   Future<T> createRequest<T>(DataMap data, String endpoint,
-      {String? authToken,String responseDataKey = 'data' }) async {
+      {String? authToken, String responseDataKey = 'data'}) async {
     String token = '';
     try {
       token = authToken ?? '';

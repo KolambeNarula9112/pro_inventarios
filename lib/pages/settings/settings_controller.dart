@@ -1,0 +1,32 @@
+import 'package:fabioo/model/user.dart';
+import 'package:get/get.dart';
+import '../../api_path.dart';
+import '../../clean_architecture/core/utils/generic_remote_datasource.dart';
+import '../../services/auth_service.dart';
+import '../../utility/constants.dart';
+import 'package:http/http.dart' as http;
+
+class SettingsController extends GetxController {
+  bool isLoading = false;
+  User? userProfile;
+  @override
+  void onInit() {
+    isLoading = true;
+    getUserProfile().then((val) {
+      userProfile = val;
+      isLoading = false;
+    });
+    super.onInit();
+  }
+
+  Future<User> getUserProfile() async {
+    final authService = Get.find<AuthService>();
+    final String endpoint =
+        '${Constants.proInventariosBaseAPI}${APIPath.getUserProfile}?user=${authService.authUserId}';
+    http.Client client = http.Client();
+    final dto = GenericRemoteDatasourceImplementation(client: client);
+    final user = await dto.getRequestObj<User>(endpoint, '',
+        authToken: authService.authToken.value, responseDataKey: 'user');
+    return user;
+  }
+}
