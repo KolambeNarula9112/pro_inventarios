@@ -223,6 +223,13 @@ class InspectorController extends GetxController {
   }
 
   List<Inspection>? get finalizedInspections {
+    // Debug(
+    //     "inspection_data",
+    //     _inspectionData?.inspection
+    //         ?.where((toElement) => toElement.status == 'Finalized')
+    //         .toList()
+    //         .first
+    //         .uniqueId);
     return _inspectionData?.inspection
         ?.where((element) => element.status == 'Finalized')
         .toList();
@@ -236,8 +243,12 @@ class InspectorController extends GetxController {
 
   List<Inspection>? getInspections() {
     if (_tabIndex == 0) {
+      inspections = inProgressInspections ?? [];
+      filteredItems = inProgressInspections ?? [];
       return inProgressInspections;
     } else if (_tabIndex == 1) {
+      inspections = finalizedInspections ?? [];
+      filteredItems = finalizedInspections ?? [];
       return finalizedInspections;
     } else if (_tabIndex == 2) {
       return templates;
