@@ -146,16 +146,16 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
           //
           SizedBox(
             width: MediaQuery.of(context).size.shortestSide < 600
-                ? 0.02 * screenWidth
-                : 0.05 * screenWidth,
+                ? 0.01 * screenWidth
+                : 0.04 * screenWidth,
           ),
-          Icon(
-            Icons.more_vert,
-            size: MediaQuery.of(context).size.shortestSide < 600
-                ? 0.035 * screenWidth
-                : 0.05 * screenWidth,
-            // size: 30,
-          ),
+          // Icon(
+          //   Icons.more_vert,
+          //   size: MediaQuery.of(context).size.shortestSide < 600
+          //       ? 0.035 * screenWidth
+          //       : 0.05 * screenWidth,
+          //   // size: 30,
+          // ),
         ],
       ),
     );

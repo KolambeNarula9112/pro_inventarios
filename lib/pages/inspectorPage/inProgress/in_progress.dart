@@ -315,7 +315,7 @@ class _InProgressState extends State<InProgress> {
                                 top: 0.005 * screenWidth,
                               ),
                               child: SizedBox(
-                                height: 20,
+                                height: 30,
                                 child: PopupMenuButton<String>(
                                   iconSize: 20,
                                   onSelected: (value) {

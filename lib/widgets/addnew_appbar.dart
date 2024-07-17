@@ -25,13 +25,16 @@ class AddnewAppBar extends StatelessWidget implements PreferredSizeWidget {
                 const SizedBox(
                   width: 20,
                 ),
-                GestureDetector(
+                InkWell(
                   onTap: Navigator.of(context).pop,
-                  child: Image.asset(
-                    "assets/back_arrow.png",
-                    width: 17,
-                    height: 12,
-                    color: AppColors.text,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Image.asset(
+                      "assets/back_arrow.png",
+                      width: 17,
+                      height: 12,
+                      color: AppColors.text,
+                    ),
                   ),
                 ),
                 const SizedBox(
