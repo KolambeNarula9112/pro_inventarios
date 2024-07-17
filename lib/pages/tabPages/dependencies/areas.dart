@@ -1040,7 +1040,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                       padding: EdgeInsets.only(left: 30),
                       child: Center(
                         child: Text(
-                          'House ',
+                          'Status ',
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 16,
@@ -1185,14 +1185,14 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                 ),
               ),
               const Spacer(),
-              const Padding(
-                padding: EdgeInsets.only(right: 20),
-                child: Icon(
-                  Icons.arrow_forward_ios,
-                  size: 12,
-                  color: AppColors.white,
-                ),
-              ),
+              // const Padding(
+              //   padding: EdgeInsets.only(right: 20),
+              //   child: Icon(
+              //     Icons.arrow_forward_ios,
+              //     size: 12,
+              //     color: AppColors.white,
+              //   ),
+              // ),
             ],
           ),
         ),

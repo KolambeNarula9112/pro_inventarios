@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../theme/color.dart';
+import '../clean_architecture/core/theme/blue_white.dart';
 
 class CameraModule extends StatefulWidget {
   final List<File?> selectedImages;
@@ -80,13 +81,15 @@ class _CameraModuleState extends State<CameraModule> {
                 _getImage();
               },
               child: Container(
-                height: 101,
+                height: 77,
                 width: 105,
                 decoration: BoxDecoration(
-                    color: AppColors.imagebox,
-                    borderRadius: BorderRadius.circular(3)),
-                child: Image.asset(
-                  "assets/camera.png",
+                  color: Bw.deepBlue,
+                  borderRadius: BorderRadius.circular(3),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(25.0),
+                  child: Image.asset("assets/camera.png"),
                 ),
               ),
             ),

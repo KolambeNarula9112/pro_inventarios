@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
 import 'package:fabioo/theme/color.dart';
@@ -78,10 +79,11 @@ class MyPopupContent extends StatelessWidget {
             child: Container(
               width: 234,
               height: 32,
-              color: AppColors.primary,
+              color: Bw.lightBlue,
               child: const Center(
                 child: Text(
                   "Add",
+                  style: TextStyle(color: Bw.pureWhite),
                 ),
               ),
             ),

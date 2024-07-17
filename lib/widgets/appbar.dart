@@ -27,14 +27,17 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
             onTap: () {
               Get.back(); // Use Get.back() to navigate back
             },
-            child: Image.asset(
-              "assets/back_arrow.png",
-              width: MediaQuery.of(context).size.shortestSide < 600
-                  ? 0.04 * screenWidth
-                  : 0.05 * screenWidth,
-              height: MediaQuery.of(context).size.shortestSide < 600
-                  ? 0.04 * screenHeight
-                  : 0.05 * screenHeight,
+            child: Container(
+              padding: const EdgeInsets.all(5),
+              child: Image.asset(
+                "assets/back_arrow.png",
+                width: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.04 * screenWidth
+                    : 0.05 * screenWidth,
+                height: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.04 * screenHeight
+                    : 0.05 * screenHeight,
+              ),
             ),
           ),
           const Spacer(),

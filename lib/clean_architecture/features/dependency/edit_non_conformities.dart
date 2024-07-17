@@ -15,6 +15,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../core/theme/blue_white.dart';
+
 class EditNonConformities extends StatefulWidget {
   final NonConformities nonConf;
   final int dependencyCurrentIndex, areaCurrentIndex;
@@ -437,14 +439,15 @@ class _CameraModule2State extends State<CameraModule2> {
                 );
               },
               child: Container(
-                height: 85,
-                width: 112,
+                height: 77,
+                width: 105,
                 decoration: BoxDecoration(
-                  color: AppColors.imagebox,
+                  color: Bw.deepBlue,
                   borderRadius: BorderRadius.circular(3),
                 ),
-                child: Image.asset(
-                  "assets/camera.png",
+                child: Padding(
+                  padding: const EdgeInsets.all(25.0),
+                  child: Image.asset("assets/camera.png"),
                 ),
               ),
             ),
