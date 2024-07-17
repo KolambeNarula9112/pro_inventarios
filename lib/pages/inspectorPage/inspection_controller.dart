@@ -49,6 +49,15 @@ class InspectorController extends GetxController {
 
   String? get selectedInspection => _selectedInspection;
 
+  String? _searchQuery;
+
+  String get searchQuery => _searchQuery ?? "";
+
+  set searchQuery(String query) {
+    _searchQuery = query;
+    update();
+  }
+
   void setCurrentInspection(String? s) => _selectedInspection = s;
   List<Inspection> filteredItems = [];
   List<Inspection> inspections = [];
@@ -85,7 +94,7 @@ class InspectorController extends GetxController {
       filteredItems.addAll(inspections);
     }
     Debug('test_temp', templates);
-    update();
+    //update();
   }
 
   @override
@@ -242,13 +251,16 @@ class InspectorController extends GetxController {
   List<TemplateModel>? templates = [];
 
   List<Inspection>? getInspections() {
+    Debug("search_query", searchQuery);
     if (_tabIndex == 0) {
       inspections = inProgressInspections ?? [];
-      filteredItems = inProgressInspections ?? [];
+      //edItems = inProgressInspections ?? [];
+      filterSearchResults(searchQuery);
       return inProgressInspections;
     } else if (_tabIndex == 1) {
       inspections = finalizedInspections ?? [];
-      filteredItems = finalizedInspections ?? [];
+      //filteredItems = finalizedInspections ?? [];
+      filterSearchResults(searchQuery);
       return finalizedInspections;
     } else if (_tabIndex == 2) {
       return templates;
@@ -268,6 +280,7 @@ class InspectorController extends GetxController {
   }
 
   List<TemplateModel>? get getTemplates {
+    filterSearchResults(searchQuery);
     return templates;
   }
 

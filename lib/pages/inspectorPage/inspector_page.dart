@@ -234,7 +234,8 @@ class _InspectorState extends State<Inspector> {
                   ),
                   child: TextFormField(
                     //controller: searchController,
-                    onChanged: (value) => controller.filterSearchResults(value),
+                    onChanged: (value) => (controller.searchQuery = value),
+                    //onChanged: (value) => controller.filterSearchResults(value),
                     decoration: InputDecoration(
                       hintText: "Search.....",
                       suffixIcon: Image.asset(
