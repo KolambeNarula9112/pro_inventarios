@@ -329,7 +329,7 @@ class GeneralInformation extends StatelessWidget {
                                     textDirection: ui.TextDirection.rtl,
                                     decoration: const InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Location",
+                                      hintText: "Pin-code",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
