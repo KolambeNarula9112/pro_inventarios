@@ -181,7 +181,9 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
                 child: Icon(
                   Icons.arrow_forward_ios,
                   size: 0.02 * screenWidth,
-                  color: Colors.black.withOpacity(0.7),
+                  color: selectedTabIndex == index
+                      ? Bw.pureWhite.withOpacity(0.7)
+                      : Bw.labelBlack.withOpacity(0.7),
                 ),
               ),
             ],
