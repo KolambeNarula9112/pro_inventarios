@@ -166,7 +166,7 @@ class _AddNewState extends State<AddNew> {
                                 Constants.myLocalDB.put(
                                     Constants.currentTemplateId,
                                     Constants.template.toJson());
-                                widget.callback();
+                                widget.callback.call();
                               });
                             },
                             child: Container(

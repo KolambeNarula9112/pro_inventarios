@@ -112,7 +112,7 @@ class _DependenciesState extends State<Dependencies> {
                         i++)
                       Column(
                         children: [
-                          GestureDetector(
+                          InkWell(
                             onLongPress: () {
                               showDialog(
                                   context: context,
@@ -275,7 +275,7 @@ class _DependenciesState extends State<Dependencies> {
                         i++)
                       Column(
                         children: [
-                          GestureDetector(
+                          InkWell(
                             onLongPress: () {
                               showDialog(
                                   context: context,
@@ -330,7 +330,7 @@ class _DependenciesState extends State<Dependencies> {
                             child: Container(
                               margin: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                  color: i == currentIndex
+                                  color: i == areaCurrentIndex
                                       ? Bw.lightBlue
                                       : Colors.transparent,
                                   borderRadius: const BorderRadius.all(
@@ -357,7 +357,7 @@ class _DependenciesState extends State<Dependencies> {
                                   weight: 5,
                                   Icons.arrow_forward_ios,
                                   size: 0.015 * screenWidth,
-                                  color: i == currentIndex
+                                  color: i == areaCurrentIndex
                                       ? Bw.pureWhite
                                       : Bw.lightBlue,
                                 ),
@@ -669,7 +669,7 @@ class _DependenciesState extends State<Dependencies> {
                               padding:
                                   const EdgeInsets.only(right: 15, left: 15),
                               height: screenWidth * 0.47,
-                              width: screenWidth * 0.55,
+                              width: screenWidth * 0.5,
                               child: ListView.builder(
                                   shrinkWrap: true,
                                   itemCount: characteristics!.length,
@@ -758,7 +758,15 @@ class _DependenciesState extends State<Dependencies> {
                                             currentIndex,
                                         templateAreaCurrentIndex:
                                             areaCurrentIndex,
-                                        callBack: () => setState(() {}));
+                                        callBack: () {
+                                          characteristics = Constants
+                                                  .template
+                                                  .dependencies?[currentIndex]
+                                                  .areas?[areaCurrentIndex]
+                                                  .characteristics ??
+                                              [];
+                                          setState(() {});
+                                        });
                                   },
                                 );
                         },
