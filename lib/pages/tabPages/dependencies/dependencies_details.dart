@@ -15,6 +15,7 @@ import 'package:fabioo/widgets/dependencies/areas/add_non_conformities.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
+import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../clean_architecture/features/dependency/edit_non_conformities.dart';
 import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
 
@@ -705,14 +706,21 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                     cursorColor: Colors.black,
                                     minLines: 4,
                                     maxLines: 4,
-                                    onChanged: (val) {
-                                      Constants
-                                          .inspection
-                                          .dependencies?[currentIndex]
-                                          .description = val;
-                                      Constants.myLocalDB.put(
-                                          Constants.currentInspectionId,
-                                          Constants.inspection.toJson());
+                                    showCursor: true,
+                                    readOnly: true,
+                                    onTap: () {
+                                      fullScreenKeyboard(context,
+                                          cameraDescriptionController.text,
+                                          (text) {
+                                        cameraDescriptionController.text = text;
+                                        Constants
+                                            .inspection
+                                            .dependencies?[currentIndex]
+                                            .description = text;
+                                        Constants.myLocalDB.put(
+                                            Constants.currentInspectionId,
+                                            Constants.inspection.toJson());
+                                      });
                                     },
                                     decoration: InputDecoration(
                                       hintText: 'Write Description',

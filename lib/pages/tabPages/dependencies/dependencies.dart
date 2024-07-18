@@ -13,6 +13,7 @@ import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/widgets/appbar.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
 
+import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
 
 class Dependencies extends StatefulWidget {
@@ -112,6 +113,26 @@ class _DependenciesState extends State<Dependencies> {
                             child: TextField(
                               maxLines: 4,
                               minLines: 3,
+                              showCursor: true,
+                              readOnly: true,
+                              onTap: () {
+                                fullScreenKeyboard(
+                                    context,
+                                    inspectorController
+                                        .dependencyDescriptionController
+                                        .text, (text) {
+                                  inspectorController
+                                      .dependencyDescriptionController
+                                      .text = text;
+                                  Constants.inspection.dependencyDescription =
+                                      text;
+                                  debugPrint(
+                                      'inspection: ${Constants.inspection.dependencyDescription}');
+                                  Constants.myLocalDB.put(
+                                      Constants.currentInspectionId,
+                                      (Constants.inspection.toJson()));
+                                });
+                              },
                               controller: inspectorController
                                   .dependencyDescriptionController,
                               decoration: InputDecoration(
@@ -124,19 +145,6 @@ class _DependenciesState extends State<Dependencies> {
                                   border: InputBorder.none,
                                   contentPadding: const EdgeInsets.symmetric(
                                       horizontal: 10, vertical: 5)),
-                              onChanged: (val) {
-                                Constants.inspection.dependencyDescription =
-                                    val;
-                                debugPrint(
-                                    'inspection: ${Constants.inspection.dependencyDescription}');
-                                Constants.myLocalDB.put(
-                                    Constants.currentInspectionId,
-                                    (Constants.inspection.toJson()));
-                                debugPrint(
-                                    'inspection 12: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                // Constants.myLocalDB.put('dependencydescription', val);
-                                // inspectorController.dependencyDescriptionController.text = Constants.myLocalDB.get('dependencydescription');
-                              },
                             ),
                           ),
                         ),

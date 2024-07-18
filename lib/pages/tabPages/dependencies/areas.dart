@@ -17,6 +17,7 @@ import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/theme/color.dart';
 
 import '../../../clean_architecture/core/utils/debugger.dart';
+import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../component/attachment_view.dart';
 
 class Areas extends StatefulWidget {
@@ -337,15 +338,23 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                     cursorColor: Colors.black,
                                     minLines: 4,
                                     maxLines: 4,
-                                    onChanged: (val) {
-                                      Constants
-                                          .inspection
-                                          .dependencies?[dependencyCurrentIndex]
-                                          .areas?[areaCurrentIndex]
-                                          .description = val;
-                                      Constants.myLocalDB.put(
-                                          Constants.currentInspectionId,
-                                          Constants.inspection.toJson());
+                                    showCursor: true,
+                                    readOnly: true,
+                                    onTap: () {
+                                      fullScreenKeyboard(context,
+                                          cameraDescriptionController.text,
+                                          (text) {
+                                        cameraDescriptionController.text = text;
+                                        Constants
+                                            .inspection
+                                            .dependencies?[
+                                                dependencyCurrentIndex]
+                                            .areas?[areaCurrentIndex]
+                                            .description = text;
+                                        Constants.myLocalDB.put(
+                                            Constants.currentInspectionId,
+                                            Constants.inspection.toJson());
+                                      });
                                     },
                                     decoration: InputDecoration(
                                       hintText: 'Write Description',
