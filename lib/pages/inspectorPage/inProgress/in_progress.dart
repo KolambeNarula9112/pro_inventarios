@@ -261,9 +261,10 @@ class _InProgressState extends State<InProgress> {
 
                 return Padding(
                   padding: EdgeInsets.only(
-                    left: 0.088 * screenWidth,
+                    // left: 0.088 * screenWidth,
+                    // right: 0.078 * screenWidth,
                     top: 0.01 * screenWidth,
-                    right: 0.078 * screenWidth,
+
                     bottom: 0.01 * screenWidth,
                   ),
                   child: Container(
@@ -578,6 +579,12 @@ class _InProgressState extends State<InProgress> {
           child: Text('No data available'),
         );
       }
+      Debug("calc_calc", [
+        0.088 * screenWidth,
+        screenWidth - 0.83 * screenWidth,
+        0.83 * screenWidth,
+        screenWidth
+      ]);
       return RefreshIndicator(
         onRefresh: () async {
           controller.fetchInspections().then((response) {
@@ -593,9 +600,9 @@ class _InProgressState extends State<InProgress> {
             Sync.createFolderInAppDocDir(progressItem.sId!);
             return Padding(
               padding: EdgeInsets.only(
-                left: 0.088 * screenWidth,
+                // left: 0.088 * screenWidth,
+                // right: 0.088 * screenWidth,
                 top: 0.01 * screenWidth,
-                right: 0.078 * screenWidth,
                 bottom: 0.01 * screenWidth,
               ),
               child: Container(

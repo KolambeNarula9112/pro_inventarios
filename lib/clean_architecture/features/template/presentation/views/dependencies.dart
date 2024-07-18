@@ -392,7 +392,7 @@ class _DependenciesState extends State<Dependencies> {
               //crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Padding(
-                  padding: EdgeInsets.only(left: 20, top: 15, bottom: 15),
+                  padding: EdgeInsets.only(left: 20, top: 15),
                   child: Text(
                     "Characteristics",
                     style: black12w500,

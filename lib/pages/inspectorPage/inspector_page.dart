@@ -340,56 +340,69 @@ class _InspectorState extends State<Inspector> {
           ),
         ),
       ),
-      body: DefaultTabController(
-        length: 3,
-        child: Column(
-          children: [
-            Padding(
-              padding: EdgeInsets.only(
-                left: 0.01 * screenWidth,
-                top: 0.02 * screenWidth,
-                bottom: 0.01 * screenWidth,
-              ),
-              child: Container(
-                width: MediaQuery.of(context).size.shortestSide < 600
-                    ? 0.83 * screenWidth
-                    : 0.05 * screenWidth,
-                height: (MediaQuery.of(context).size.shortestSide < 600)
-                    ? 0.06 * screenWidth
-                    : 0.3 * screenWidth,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  color: Bw.skyBlue2,
-                  border: Border.all(color: Bw.lightBlue),
+      body: Padding(
+        padding: EdgeInsets.only(
+          left: 0.088 * screenWidth,
+          right: 0.088 * screenWidth,
+        ),
+        child: DefaultTabController(
+          length: 3,
+          child: Column(
+            children: [
+              Padding(
+                padding: EdgeInsets.only(
+                  //left: 0.01 * screenWidth,
+                  top: 0.02 * screenWidth,
+                  bottom: 0.01 * screenWidth,
                 ),
-                child: TabBar(
-                  indicatorPadding:
-                      EdgeInsets.only(top: 5, bottom: 5, left: 15, right: 15),
-                  indicator: BoxDecoration(
-                    color: Bw.deepBlue,
+                child: Container(
+                  width: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.83 * screenWidth
+                      : 0.05 * screenWidth,
+                  height: (MediaQuery.of(context).size.shortestSide < 600)
+                      ? 0.06 * screenWidth
+                      : 0.3 * screenWidth,
+                  decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(5),
+                    color: Bw.skyBlue2,
+                    border: Border.all(color: Bw.lightBlue),
                   ),
-                  onTap: (i) {
-                    controller.setTabIndex(i);
-                  },
-                  labelStyle: const TextStyle(color: Colors.white),
-                  indicatorSize: TabBarIndicatorSize.tab,
-                  tabs: const [
-                    Tab(
-                      text: "In Progress",
+                  child: TabBar(
+                    indicatorPadding:
+                        EdgeInsets.only(top: 5, bottom: 5, left: 15, right: 15),
+                    indicator: BoxDecoration(
+                      color: Bw.deepBlue,
+                      borderRadius: BorderRadius.circular(5),
                     ),
-                    Tab(
-                      text: "Finalized",
-                    ),
-                    Tab(
-                      text: "Templates",
-                    ),
-                  ],
+                    onTap: (i) {
+                      controller.setTabIndex(i);
+                    },
+                    labelStyle: const TextStyle(color: Colors.white),
+                    indicatorSize: TabBarIndicatorSize.tab,
+                    tabs: const [
+                      Tab(
+                        text: "In Progress",
+                      ),
+                      Tab(
+                        text: "Finalized",
+                      ),
+                      Tab(
+                        text: "Templates",
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            const Expanded(child: InProgress()),
-          ],
+              Expanded(
+                child: SizedBox(
+                    width: MediaQuery.of(context).size.shortestSide < 600
+                        ? 0.83 * screenWidth
+                        : 0.05 * screenWidth,
+                    //height: screenWidth *,
+                    child: InProgress()),
+              ),
+            ],
+          ),
         ),
       ),
     );
