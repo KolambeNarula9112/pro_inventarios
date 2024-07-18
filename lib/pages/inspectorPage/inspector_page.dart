@@ -15,6 +15,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:fabioo/routes.dart';
+import '../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../model/inspectionModel/inspections_model.dart';
 import 'inspection_controller.dart';
 
@@ -71,6 +72,14 @@ class _InspectorState extends State<Inspector> {
                   height: 20,
                 ),
                 TextField(
+                  showCursor: true,
+                  readOnly: true,
+                  onTap: () {
+                    fullScreenKeyboard(context, templateNameController.text,
+                        (text) {
+                      templateNameController.text = text;
+                    });
+                  },
                   controller: templateNameController,
                   cursorColor: Colors.black,
                   decoration: InputDecoration(
