@@ -94,13 +94,14 @@ class _TabContentState extends State<TabContent>
         child: Column(
           // mainAxisSize: MainAxisSize.min,
           children: [
+            SizedBox(height: 10),
             Container(
               width: MediaQuery.of(context).size.shortestSide < 600
                   ? 0.83 * screenWidth
                   : 0.05 * screenWidth,
               height: (MediaQuery.of(context).size.shortestSide < 600)
-                  ? 0.05 * screenWidth
-                  : 0.2 * screenWidth,
+                  ? 0.06 * screenWidth
+                  : 0.3 * screenWidth,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(5),
                 color: Bw.skyBlue2,

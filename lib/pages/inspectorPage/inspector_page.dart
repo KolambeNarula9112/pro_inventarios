@@ -399,7 +399,7 @@ class _InspectorState extends State<Inspector> {
                         ? 0.83 * screenWidth
                         : 0.05 * screenWidth,
                     //height: screenWidth *,
-                    child: InProgress()),
+                    child: const InProgress()),
               ),
             ],
           ),
