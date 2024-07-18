@@ -117,8 +117,8 @@ class _TabContentState extends State<TabContent>
                 child: TabBar(
                   dividerColor: Colors.transparent,
                   // labelPadding: EdgeInsets.only(right: 5, left: 5),
-                  padding:
-                      EdgeInsets.only(top: 5, bottom: 5, right: 10, left: 10),
+                  padding: const EdgeInsets.only(
+                      top: 5, bottom: 5, right: 10, left: 10),
                   indicatorSize: TabBarIndicatorSize.tab,
                   controller: _tabController,
                   indicator: BoxDecoration(

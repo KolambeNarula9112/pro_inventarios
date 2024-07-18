@@ -68,8 +68,16 @@ class GeneralInformation extends StatelessWidget {
         inspection.propertyId!.neighborhood != null
             ? inspection.propertyId!.neighborhood!
             : '';
-    inspectionController.countryController.text =
-        (inspection.surveyor?.userId?.email) ?? '';
+
+    inspectionController.streetController.text =
+        inspection.propertyId != null && inspection.propertyId!.street != null
+            ? inspection.propertyId!.street!
+            : '';
+    inspectionController.complementController.text =
+        inspection.propertyId != null &&
+                inspection.propertyId!.complement != null
+            ? inspection.propertyId!.complement!
+            : '';
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -311,7 +319,7 @@ class GeneralInformation extends StatelessWidget {
                                 const Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Cep",
+                                    "Street",
                                     style: TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
@@ -324,12 +332,12 @@ class GeneralInformation extends StatelessWidget {
                                   flex: 2,
                                   child: TextFormField(
                                     controller:
-                                        inspectionController.pinCodeController,
+                                        inspectionController.streetController,
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     decoration: const InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Pin-code",
+                                      hintText: "Street",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
@@ -364,7 +372,7 @@ class GeneralInformation extends StatelessWidget {
                                 const Expanded(
                                   flex: 2,
                                   child: Text(
-                                    "Street Number",
+                                    "Complement",
                                     style: TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
@@ -379,10 +387,10 @@ class GeneralInformation extends StatelessWidget {
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     controller: inspectionController
-                                        .streetNumberController,
+                                        .complementController,
                                     decoration: const InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Street No",
+                                      hintText: "Complement",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
@@ -417,7 +425,7 @@ class GeneralInformation extends StatelessWidget {
                                 const Expanded(
                                   flex: 2,
                                   child: Text(
-                                    "Neighborhood",
+                                    "City",
                                     style: TextStyle(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 14,
@@ -432,11 +440,11 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
-                                    controller: inspectionController
-                                        .neighborhoodController,
+                                    controller:
+                                        inspectionController.cityController,
                                     decoration: const InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Area",
+                                      hintText: "City",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
@@ -778,7 +786,7 @@ class GeneralInformation extends StatelessWidget {
                                 const Expanded(
                                   flex: 2,
                                   child: Text(
-                                    "Real Time",
+                                    "Area Code",
                                     style: TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
@@ -790,10 +798,12 @@ class GeneralInformation extends StatelessWidget {
                                 Expanded(
                                   flex: 3,
                                   child: TextFormField(
+                                    controller:
+                                        inspectionController.areaController,
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     decoration: const InputDecoration(
-                                      hintText: "08:30PM",
+                                      hintText: "Area Code",
                                       hintTextDirection: ui.TextDirection.rtl,
                                       hintStyle: TextStyle(
                                         fontSize: 12,
@@ -803,17 +813,17 @@ class GeneralInformation extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                                Expanded(
-                                  flex: 1,
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(top: 5),
-                                    child: Image.asset(
-                                      "assets/forwardbutton.png",
-                                      width: 16,
-                                      height: 16,
-                                    ),
-                                  ),
-                                ),
+                                // Expanded(
+                                //   flex: 1,
+                                //   child: Padding(
+                                //     padding: const EdgeInsets.only(top: 5),
+                                //     child: Image.asset(
+                                //       "assets/forwardbutton.png",
+                                //       width: 16,
+                                //       height: 16,
+                                //     ),
+                                //   ),
+                                // ),
                                 // Expanded(
                                 //   flex: 2,
                                 //   child: Row(
@@ -849,7 +859,7 @@ class GeneralInformation extends StatelessWidget {
                                 const Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "City",
+                                    "Street No.",
                                     style: TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
@@ -863,11 +873,11 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
-                                    controller:
-                                        inspectionController.cityController,
+                                    controller: inspectionController
+                                        .streetNumberController,
                                     decoration: const InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Sao Paulo",
+                                      hintText: "Street Number",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
@@ -888,7 +898,7 @@ class GeneralInformation extends StatelessWidget {
                       ),
                     ),
                     //street no
-                    SizedBox(
+                    Container(
                       //  width: 320,
                       height: 60,
                       //color: Colors.green,
@@ -902,25 +912,22 @@ class GeneralInformation extends StatelessWidget {
                                 const Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "State",
+                                    "Neighbourhood",
                                     style: TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
                                   ),
-                                ),
-                                const SizedBox(
-                                  width: 50,
                                 ),
                                 Expanded(
                                   flex: 2,
                                   child: TextFormField(
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
-                                    controller:
-                                        inspectionController.stateController,
+                                    controller: inspectionController
+                                        .neighborhoodController,
                                     decoration: const InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Residential ",
+                                      hintText: "Neighbourhood ",
                                       hintStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
@@ -955,7 +962,7 @@ class GeneralInformation extends StatelessWidget {
                                 const Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Country",
+                                    "State",
                                     style: TextStyle(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 14,
@@ -968,10 +975,12 @@ class GeneralInformation extends StatelessWidget {
                                 Expanded(
                                   flex: 2,
                                   child: TextFormField(
+                                    controller:
+                                        inspectionController.stateController,
                                     readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     decoration: const InputDecoration(
-                                      hintText: "Country",
+                                      hintText: "State",
                                       hintTextDirection: ui.TextDirection.rtl,
                                       hintStyle: TextStyle(
                                         fontSize: 12,
