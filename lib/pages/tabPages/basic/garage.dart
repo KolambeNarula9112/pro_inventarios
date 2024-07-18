@@ -6,6 +6,8 @@ import 'package:get/get.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/theme/color.dart';
 
+import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
+
 class Garage extends StatefulWidget {
   // Basicinformation? garageList;
   final String id;
@@ -133,26 +135,35 @@ class _GarageState extends State<Garage> {
                       maxLines: 4,
                       minLines: 3,
                       controller: descriptionsController,
-                      onChanged: (s) {
-                        basicInformation.description = s;
-                        Constants.inspection.basicInformation ?? [];
-                        bool found = false;
-                        for (BasicInformation item
-                            in Constants.inspection.basicInformation ?? []) {
-                          if (item.metertype == 'Garage') {
-                            item.description = s;
-                            found = true;
+                      showCursor: true,
+                      readOnly: true,
+                      onTap: () {
+                        fullScreenKeyboard(context, descriptionsController.text,
+                            (text) {
+                          descriptionsController.text = text;
+                          basicInformation.description = text;
+                          Constants.inspection.basicInformation ?? [];
+                          bool found = false;
+                          for (BasicInformation item
+                              in Constants.inspection.basicInformation ?? []) {
+                            if (item.metertype == 'Garage') {
+                              item.description = text;
+                              found = true;
+                            }
                           }
-                        }
-                        if (!found) {
-                          Constants.inspection.basicInformation
-                              ?.add(basicInformation);
-                        }
-                        Constants.myLocalDB.put(Constants.currentInspectionId,
-                            (Constants.inspection.toJson()));
-                        debugPrint(
-                            '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                          if (!found) {
+                            Constants.inspection.basicInformation
+                                ?.add(basicInformation);
+                          }
+                          Constants.myLocalDB.put(Constants.currentInspectionId,
+                              (Constants.inspection.toJson()));
+                        });
                       },
+                      // onChanged: (s) {
+                      //
+                      //   debugPrint(
+                      //       '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                      // },
                       // onChanged: (s){
                       //   basicinformation.description = s;
                       //   basicInfooo.addAll({'description': descriptionsController.text});

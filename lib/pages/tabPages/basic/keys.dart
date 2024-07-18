@@ -8,6 +8,7 @@ import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
 
 import '../../../clean_architecture/core/utils/debugger.dart';
+import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../utility/constants.dart';
 
 class Keys extends StatefulWidget {
@@ -98,37 +99,44 @@ class _KeysState extends State<Keys> {
                       ),
                     ),
                     child: TextFormField(
+                      onTap: () {
+                        fullScreenKeyboard(context, descriptionController.text,
+                            (text) {
+                          descriptionController.text = text;
+                          basicInformation.description = text;
+
+                          //Constants.inspection.basicInformation ?? [];
+                          bool found = false;
+                          for (BasicInformation item
+                              in Constants.inspection.basicInformation ?? []) {
+                            if (item.metertype == 'Keys') {
+                              item.description = text;
+                              found = true;
+                            }
+                          }
+                          if (!found) {
+                            Constants.inspection.basicInformation
+                                ?.add(basicInformation);
+                          }
+                          //Constants.inspection.basicInformation = null;
+                          Constants.myLocalDB.put(Constants.currentInspectionId,
+                              (Constants.inspection.toJson()));
+                          Debug("keys_desc", [
+                            Constants.currentInspectionId,
+                            found,
+                            Constants.inspection.toJson()
+                          ]);
+                          //Debug("init_inspection", Inspection().toJson());
+                          Debug.info(
+                              '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                        });
+                      },
+                      showCursor: true,
+                      readOnly: true,
                       maxLines: 4,
                       minLines: 3,
                       controller: descriptionController,
-                      onChanged: (s) {
-                        basicInformation.description = s;
-
-                        //Constants.inspection.basicInformation ?? [];
-                        bool found = false;
-                        for (BasicInformation item
-                            in Constants.inspection.basicInformation ?? []) {
-                          if (item.metertype == 'Keys') {
-                            item.description = s;
-                            found = true;
-                          }
-                        }
-                        if (!found) {
-                          Constants.inspection.basicInformation
-                              ?.add(basicInformation);
-                        }
-                        //Constants.inspection.basicInformation = null;
-                        Constants.myLocalDB.put(Constants.currentInspectionId,
-                            (Constants.inspection.toJson()));
-                        Debug("keys_desc", [
-                          Constants.currentInspectionId,
-                          found,
-                          Constants.inspection.toJson()
-                        ]);
-                        //Debug("init_inspection", Inspection().toJson());
-                        Debug.info(
-                            '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                      },
+                      onChanged: (s) {},
                       decoration: InputDecoration(
                         hintText: 'Write Your Text',
                         hintStyle: TextStyle(

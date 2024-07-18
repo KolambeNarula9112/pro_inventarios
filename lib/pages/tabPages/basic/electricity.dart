@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/theme/color.dart';
 
+import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
+
 class Electricity extends StatefulWidget {
   final String id;
   const Electricity({super.key, required this.id});
@@ -123,86 +125,114 @@ class _ElectricityState extends State<Electricity> {
                           child: Padding(
                             padding: const EdgeInsets.only(left: 5),
                             child: TextFormField(
-                              controller: reading1Controller,
-                              onChanged: (s) {
-                                info.reading1 = s;
-                                //Constants.inspection.basicInformation ?? [];
-                                bool found = false;
-                                for (BasicInformation item
-                                    in Constants.inspection.basicInformation ??
-                                        []) {
-                                  if (item.metertype == 'Electricity') {
-                                    item.reading1 = s;
-                                    found = true;
+                              showCursor: true,
+                              readOnly: true,
+                              onTap: () {
+                                fullScreenKeyboard(
+                                    context, reading1Controller.text, (text) {
+                                  reading1Controller.text = text;
+                                  info.reading1 = text;
+                                  //Constants.inspection.basicInformation ?? [];
+                                  bool found = false;
+                                  for (BasicInformation item in Constants
+                                          .inspection.basicInformation ??
+                                      []) {
+                                    if (item.metertype == 'Electricity') {
+                                      item.reading1 = text;
+                                      found = true;
+                                    }
                                   }
-                                }
-                                if (!found) {
-                                  Constants.inspection.basicInformation
-                                      ?.add(info);
-                                }
-                                Constants.myLocalDB.put(
-                                    Constants.currentInspectionId,
-                                    (Constants.inspection.toJson()));
-                                debugPrint(
-                                    '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                // debugPrint('!@# 0');
-                                // if(Constants.inspection.basicInformation != null){
-                                //   debugPrint('!@# 1');
-                                //
-                                //   for(int i=0; i<(Constants.inspection.basicInformation ?? []).length; i++){
-                                //     if(Constants.inspection.basicInformation?[i].metertype == 'Electricity'){
-                                //       Constants.inspection.basicInformation?[i].reading1 = s;
-                                //     } else {
-                                //
-                                //       info.metertype = 'Electricity';
-                                //       info.reading1 = s;
-                                //       Constants.inspection.basicInformation?.add(info);
-                                //       Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                //     }
-                                //     debugPrint('Basic inspection: ${Constants.inspection.basicInformation}');
-                                //     Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                //     debugPrint('inspection 12: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                //   }
-                                //
-                                // }
-                                // else{
-                                //   debugPrint('!@# -1');
-                                //
-                                //   Constants.inspection.basicInformation = [];
-                                //   BasicInformation info = BasicInformation();
-                                //   info.metertype = 'Electricity';
-                                //   info.reading1 = s;
-                                //   Constants.inspection.basicInformation?.add(info);
-                                //   Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                //   debugPrint('inspection: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                // }
-
-                                // basicinformation.reading1 = s;
-                                // basicInfooo.addAll({'reading1': reading1Controller.text});
-                                //
-                                // List items = Constants.myLocalDB.get('basicinformation');
-                                // bool found = false;
-                                // for(var item in items) {
-                                //   if(item['metertype'] == 'Electricity') {
-                                //     int index = items.indexOf(item);
-                                //     Constants.myLocalDB.get('basicinformation')[index]['reading1'] = s;
-                                //     found = true;
-                                //     break;
-                                //   }
-                                // }
-                                // if(!found) {
-                                //   Constants.myLocalDB.get('basicinformation').add(basicInfooo);
-                                // }
-                                // debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
-                                // if (basicInfo.updatedFascade == null){
-                                //   basicInfo.setUpdatedFascade(Basicinformation(
-                                //     metertype: 'Fascade',
-                                //     description: s,
-                                //   ));
-                                // }else {
-                                //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
-                                // }
+                                  if (!found) {
+                                    Constants.inspection.basicInformation
+                                        ?.add(info);
+                                  }
+                                  Constants.myLocalDB.put(
+                                      Constants.currentInspectionId,
+                                      (Constants.inspection.toJson()));
+                                  debugPrint(
+                                      '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                });
                               },
+                              controller: reading1Controller,
+                              //onChanged: (s) {
+                              // info.reading1 = s;
+                              // //Constants.inspection.basicInformation ?? [];
+                              // bool found = false;
+                              // for (BasicInformation item
+                              //     in Constants.inspection.basicInformation ??
+                              //         []) {
+                              //   if (item.metertype == 'Electricity') {
+                              //     item.reading1 = s;
+                              //     found = true;
+                              //   }
+                              // }
+                              // if (!found) {
+                              //   Constants.inspection.basicInformation
+                              //       ?.add(info);
+                              // }
+                              // Constants.myLocalDB.put(
+                              //     Constants.currentInspectionId,
+                              //     (Constants.inspection.toJson()));
+                              // debugPrint(
+                              //     '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                              // debugPrint('!@# 0');
+                              // if(Constants.inspection.basicInformation != null){
+                              //   debugPrint('!@# 1');
+                              //
+                              //   for(int i=0; i<(Constants.inspection.basicInformation ?? []).length; i++){
+                              //     if(Constants.inspection.basicInformation?[i].metertype == 'Electricity'){
+                              //       Constants.inspection.basicInformation?[i].reading1 = s;
+                              //     } else {
+                              //
+                              //       info.metertype = 'Electricity';
+                              //       info.reading1 = s;
+                              //       Constants.inspection.basicInformation?.add(info);
+                              //       Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                              //     }
+                              //     debugPrint('Basic inspection: ${Constants.inspection.basicInformation}');
+                              //     Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                              //     debugPrint('inspection 12: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                              //   }
+                              //
+                              // }
+                              // else{
+                              //   debugPrint('!@# -1');
+                              //
+                              //   Constants.inspection.basicInformation = [];
+                              //   BasicInformation info = BasicInformation();
+                              //   info.metertype = 'Electricity';
+                              //   info.reading1 = s;
+                              //   Constants.inspection.basicInformation?.add(info);
+                              //   Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                              //   debugPrint('inspection: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                              // }
+
+                              // basicinformation.reading1 = s;
+                              // basicInfooo.addAll({'reading1': reading1Controller.text});
+                              //
+                              // List items = Constants.myLocalDB.get('basicinformation');
+                              // bool found = false;
+                              // for(var item in items) {
+                              //   if(item['metertype'] == 'Electricity') {
+                              //     int index = items.indexOf(item);
+                              //     Constants.myLocalDB.get('basicinformation')[index]['reading1'] = s;
+                              //     found = true;
+                              //     break;
+                              //   }
+                              // }
+                              // if(!found) {
+                              //   Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+                              // }
+                              // debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
+                              // if (basicInfo.updatedFascade == null){
+                              //   basicInfo.setUpdatedFascade(Basicinformation(
+                              //     metertype: 'Fascade',
+                              //     description: s,
+                              //   ));
+                              // }else {
+                              //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
+                              // }
+                              //},
                               decoration: InputDecoration(
                                 hintText: 'Write Reading',
                                 hintStyle: TextStyle(
@@ -243,27 +273,35 @@ class _ElectricityState extends State<Electricity> {
                           child: Padding(
                             padding: const EdgeInsets.only(left: 5),
                             child: TextFormField(
-                              controller: reading2Controller,
-                              onChanged: (s) {
-                                info.reading2 = s;
-                                Constants.inspection.basicInformation ?? [];
-                                bool found = false;
-                                for (BasicInformation item
-                                    in Constants.inspection.basicInformation ??
-                                        []) {
-                                  if (item.metertype == 'Electricity') {
-                                    item.reading2 = s;
-                                    found = true;
+                              showCursor: true,
+                              readOnly: true,
+                              onTap: () {
+                                fullScreenKeyboard(
+                                    context, reading2Controller.text, (text) {
+                                  reading2Controller.text = text;
+                                  info.reading2 = text;
+
+                                  Constants.inspection.basicInformation ?? [];
+                                  bool found = false;
+                                  for (BasicInformation item in Constants
+                                          .inspection.basicInformation ??
+                                      []) {
+                                    if (item.metertype == 'Electricity') {
+                                      item.reading2 = text;
+                                      found = true;
+                                    }
                                   }
-                                }
-                                if (!found) {
-                                  Constants.inspection.basicInformation
-                                      ?.add(info);
-                                }
-                                Constants.myLocalDB.put(
-                                    Constants.currentInspectionId,
-                                    (Constants.inspection.toJson()));
+                                  if (!found) {
+                                    Constants.inspection.basicInformation
+                                        ?.add(info);
+                                  }
+                                  Constants.myLocalDB.put(
+                                      Constants.currentInspectionId,
+                                      (Constants.inspection.toJson()));
+                                });
                               },
+                              controller: reading2Controller,
+                              onChanged: (s) {},
                               decoration: InputDecoration(
                                 hintText: 'Write Reading',
                                 hintStyle: TextStyle(
@@ -420,27 +458,37 @@ class _ElectricityState extends State<Electricity> {
                               bottom: 3,
                             ),
                             child: TextFormField(
-                              controller: descriptionsController,
-                              onChanged: (s) {
-                                info.description = s;
-                                Constants.inspection.basicInformation ?? [];
-                                bool found = false;
-                                for (BasicInformation item
-                                    in Constants.inspection.basicInformation ??
-                                        []) {
-                                  if (item.metertype == 'Electricity') {
-                                    item.description = s;
-                                    found = true;
+                              showCursor: true,
+                              readOnly: true,
+                              onTap: () {
+                                fullScreenKeyboard(
+                                    context, descriptionsController.text,
+                                    (text) {
+                                  descriptionsController.text = text;
+                                  info.description = text;
+                                  Constants.inspection.basicInformation ?? [];
+                                  bool found = false;
+                                  for (BasicInformation item in Constants
+                                          .inspection.basicInformation ??
+                                      []) {
+                                    if (item.metertype == 'Electricity') {
+                                      item.description = text;
+                                      found = true;
+                                    }
                                   }
-                                }
-                                if (!found) {
-                                  Constants.inspection.basicInformation
-                                      ?.add(info);
-                                }
-                                Constants.myLocalDB.put(
-                                    Constants.currentInspectionId,
-                                    (Constants.inspection.toJson()));
+                                  if (!found) {
+                                    Constants.inspection.basicInformation
+                                        ?.add(info);
+                                  }
+                                  Constants.myLocalDB.put(
+                                      Constants.currentInspectionId,
+                                      (Constants.inspection.toJson()));
+                                });
                               },
+                              controller: descriptionsController,
+                              // onChanged: (s) {
+                              //
+                              // },
                               decoration: InputDecoration(
                                 hintText: 'Observation',
                                 hintStyle: TextStyle(

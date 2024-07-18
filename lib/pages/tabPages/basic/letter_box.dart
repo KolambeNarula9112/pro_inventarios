@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 
+import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
+
 class LetterBox extends StatefulWidget {
   // Basicinformation? letterBoxList;
   final String id;
@@ -129,6 +131,30 @@ class _LetterBoxState extends State<LetterBox> {
                       ),
                     ),
                     child: TextFormField(
+                      showCursor: true,
+                      readOnly: true,
+                      onTap: () {
+                        fullScreenKeyboard(context, descriptionsController.text,
+                            (text) {
+                          descriptionsController.text = text;
+                          basicInformation.description = text;
+                          Constants.inspection.basicInformation ?? [];
+                          bool found = false;
+                          for (BasicInformation item
+                              in Constants.inspection.basicInformation ?? []) {
+                            if (item.metertype == 'LetterBox') {
+                              item.description = text;
+                              found = true;
+                            }
+                          }
+                          if (!found) {
+                            Constants.inspection.basicInformation
+                                ?.add(basicInformation);
+                          }
+                          Constants.myLocalDB.put(Constants.currentInspectionId,
+                              (Constants.inspection.toJson()));
+                        });
+                      },
                       maxLines: 4,
                       minLines: 3,
                       controller: descriptionsController,

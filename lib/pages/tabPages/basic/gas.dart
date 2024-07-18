@@ -7,6 +7,7 @@ import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/theme/color.dart';
 
 import '../../../clean_architecture/core/utils/debugger.dart';
+import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 
 class Gas extends StatefulWidget {
   // Basicinformation? gasList;
@@ -364,30 +365,36 @@ class _GasState extends State<Gas> {
                                 child: Padding(
                                   padding: const EdgeInsets.only(left: 5),
                                   child: TextFormField(
+                                    showCursor: true,
+                                    readOnly: true,
                                     controller: reading1Controller,
-                                    onChanged: (s) {
-                                      info.reading1 = s;
-                                      Constants.inspection.basicInformation ??
-                                          [];
-                                      bool found = false;
-                                      for (BasicInformation item in Constants
-                                              .inspection.basicInformation ??
-                                          []) {
-                                        if (item.metertype == 'Gas') {
-                                          item.reading1 = s;
-                                          found = true;
+                                    onTap: () {
+                                      fullScreenKeyboard(
+                                          context, reading1Controller.text,
+                                          (text) {
+                                        reading1Controller.text = text;
+                                        info.reading1 = text;
+                                        Constants.inspection.basicInformation ??
+                                            [];
+                                        bool found = false;
+                                        for (BasicInformation item in Constants
+                                                .inspection.basicInformation ??
+                                            []) {
+                                          if (item.metertype == 'Gas') {
+                                            item.reading1 = text;
+                                            found = true;
+                                          }
                                         }
-                                      }
-                                      if (!found) {
-                                        Constants.inspection.basicInformation
-                                            ?.add(info);
-                                      }
-                                      Constants.myLocalDB.put(
-                                          Constants.currentInspectionId,
-                                          (Constants.inspection.toJson()));
-                                      debugPrint(
-                                          '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                        if (!found) {
+                                          Constants.inspection.basicInformation
+                                              ?.add(info);
+                                        }
+                                        Constants.myLocalDB.put(
+                                            Constants.currentInspectionId,
+                                            (Constants.inspection.toJson()));
+                                      });
                                     },
+
                                     // onChanged: (s){
                                     //   basicinformation.reading1 = s;
                                     //   basicInfooo.addAll({'reading1': reading1Controller.text});
@@ -456,87 +463,97 @@ class _GasState extends State<Gas> {
                                 child: Padding(
                                   padding: const EdgeInsets.only(left: 5),
                                   child: TextFormField(
+                                    showCursor: true,
+                                    readOnly: true,
                                     controller: reading2Controller,
-                                    onChanged: (s) {
-                                      info.reading2 = s;
-                                      Constants.inspection.basicInformation ??
-                                          [];
-                                      bool found = false;
-                                      for (BasicInformation item in Constants
-                                              .inspection.basicInformation ??
-                                          []) {
-                                        if (item.metertype == 'Gas') {
-                                          item.reading2 = s;
-                                          found = true;
+                                    onTap: () {
+                                      fullScreenKeyboard(
+                                          context, reading2Controller.text,
+                                          (text) {
+                                        reading2Controller.text = text;
+                                        info.reading2 = text;
+                                        Constants.inspection.basicInformation ??
+                                            [];
+                                        bool found = false;
+                                        for (BasicInformation item in Constants
+                                                .inspection.basicInformation ??
+                                            []) {
+                                          if (item.metertype == 'Gas') {
+                                            item.reading2 = text;
+                                            found = true;
+                                          }
                                         }
-                                      }
-                                      if (!found) {
-                                        Constants.inspection.basicInformation
-                                            ?.add(info);
-                                      }
-                                      Constants.myLocalDB.put(
-                                          Constants.currentInspectionId,
-                                          (Constants.inspection.toJson()));
-                                      debugPrint(
-                                          '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                      // debugPrint('!@# 0');
-                                      // if(Constants.inspection.basicInformation != null){
-                                      //   debugPrint('!@# 1');
-                                      //
-                                      //   for(int i=0; i<(Constants.inspection.basicInformation ?? []).length; i++){
-                                      //     if(Constants.inspection.basicInformation?[i].metertype == 'Electricity'){
-                                      //       Constants.inspection.basicInformation?[i].reading1 = s;
-                                      //     } else {
-                                      //
-                                      //       info.metertype = 'Electricity';
-                                      //       info.reading1 = s;
-                                      //       Constants.inspection.basicInformation?.add(info);
-                                      //       Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                      //     }
-                                      //     debugPrint('Basic inspection: ${Constants.inspection.basicInformation}');
-                                      //     Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                      //     debugPrint('inspection 12: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                      //   }
-                                      //
-                                      // }
-                                      // else{
-                                      //   debugPrint('!@# -1');
-                                      //
-                                      //   Constants.inspection.basicInformation = [];
-                                      //   BasicInformation info = BasicInformation();
-                                      //   info.metertype = 'Electricity';
-                                      //   info.reading1 = s;
-                                      //   Constants.inspection.basicInformation?.add(info);
-                                      //   Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                      //   debugPrint('inspection: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                      // }
-
-                                      // basicinformation.reading1 = s;
-                                      // basicInfooo.addAll({'reading1': reading1Controller.text});
-                                      //
-                                      // List items = Constants.myLocalDB.get('basicinformation');
-                                      // bool found = false;
-                                      // for(var item in items) {
-                                      //   if(item['metertype'] == 'Electricity') {
-                                      //     int index = items.indexOf(item);
-                                      //     Constants.myLocalDB.get('basicinformation')[index]['reading1'] = s;
-                                      //     found = true;
-                                      //     break;
-                                      //   }
-                                      // }
-                                      // if(!found) {
-                                      //   Constants.myLocalDB.get('basicinformation').add(basicInfooo);
-                                      // }
-                                      // debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
-                                      // if (basicInfo.updatedFascade == null){
-                                      //   basicInfo.setUpdatedFascade(Basicinformation(
-                                      //     metertype: 'Fascade',
-                                      //     description: s,
-                                      //   ));
-                                      // }else {
-                                      //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
-                                      // }
+                                        if (!found) {
+                                          Constants.inspection.basicInformation
+                                              ?.add(info);
+                                        }
+                                        Constants.myLocalDB.put(
+                                            Constants.currentInspectionId,
+                                            (Constants.inspection.toJson()));
+                                      });
                                     },
+                                    // onChanged: (s) {
+                                    //
+                                    //   debugPrint(
+                                    //       '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                    // debugPrint('!@# 0');
+                                    // if(Constants.inspection.basicInformation != null){
+                                    //   debugPrint('!@# 1');
+                                    //
+                                    //   for(int i=0; i<(Constants.inspection.basicInformation ?? []).length; i++){
+                                    //     if(Constants.inspection.basicInformation?[i].metertype == 'Electricity'){
+                                    //       Constants.inspection.basicInformation?[i].reading1 = s;
+                                    //     } else {
+                                    //
+                                    //       info.metertype = 'Electricity';
+                                    //       info.reading1 = s;
+                                    //       Constants.inspection.basicInformation?.add(info);
+                                    //       Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                    //     }
+                                    //     debugPrint('Basic inspection: ${Constants.inspection.basicInformation}');
+                                    //     Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                    //     debugPrint('inspection 12: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                    //   }
+                                    //
+                                    // }
+                                    // else{
+                                    //   debugPrint('!@# -1');
+                                    //
+                                    //   Constants.inspection.basicInformation = [];
+                                    //   BasicInformation info = BasicInformation();
+                                    //   info.metertype = 'Electricity';
+                                    //   info.reading1 = s;
+                                    //   Constants.inspection.basicInformation?.add(info);
+                                    //   Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                    //   debugPrint('inspection: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                    // }
+
+                                    // basicinformation.reading1 = s;
+                                    // basicInfooo.addAll({'reading1': reading1Controller.text});
+                                    //
+                                    // List items = Constants.myLocalDB.get('basicinformation');
+                                    // bool found = false;
+                                    // for(var item in items) {
+                                    //   if(item['metertype'] == 'Electricity') {
+                                    //     int index = items.indexOf(item);
+                                    //     Constants.myLocalDB.get('basicinformation')[index]['reading1'] = s;
+                                    //     found = true;
+                                    //     break;
+                                    //   }
+                                    // }
+                                    // if(!found) {
+                                    //   Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+                                    // }
+                                    // debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
+                                    // if (basicInfo.updatedFascade == null){
+                                    //   basicInfo.setUpdatedFascade(Basicinformation(
+                                    //     metertype: 'Fascade',
+                                    //     description: s,
+                                    //   ));
+                                    // }else {
+                                    //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
+                                    // }
+                                    //},
                                     // onChanged: (s){
                                     //   basicinformation.reading2 = s;
                                     //   basicInfooo.addAll({'reading2': reading2Controller.text});
@@ -722,8 +739,36 @@ class _GasState extends State<Gas> {
                                     bottom: 3,
                                   ),
                                   child: TextFormField(
+                                    showCursor: true,
+                                    readOnly: true,
                                     controller: descriptionsController,
+                                    onTap: () {
+                                      fullScreenKeyboard(
+                                          context, descriptionsController.text,
+                                          (text) {
+                                        descriptionsController.text = text;
+                                        info.description = text;
 
+                                        Constants.inspection.basicInformation ??
+                                            [];
+                                        bool found = false;
+                                        for (BasicInformation item in Constants
+                                                .inspection.basicInformation ??
+                                            []) {
+                                          if (item.metertype == 'Gas') {
+                                            item.description = text;
+                                            found = true;
+                                          }
+                                        }
+                                        if (!found) {
+                                          Constants.inspection.basicInformation
+                                              ?.add(info);
+                                        }
+                                        Constants.myLocalDB.put(
+                                            Constants.currentInspectionId,
+                                            (Constants.inspection.toJson()));
+                                      });
+                                    },
                                     onChanged: (s) {
                                       info.description = s;
                                       Constants.inspection.basicInformation ??
@@ -800,11 +845,11 @@ class _GasState extends State<Gas> {
                     ),
                     Padding(
                       padding: const EdgeInsets.only(left: 15),
-                      child: Container(
+                      child: SizedBox(
                         width: MediaQuery.of(context).size.shortestSide < 600
                             ? 0.700 * screenWidth
                             : 0.05 * screenWidth,
-                        child: CameraModule(
+                        child: const CameraModule(
                           tabName: 'Basics',
                           sideTabName: 'Gas',
                         ),

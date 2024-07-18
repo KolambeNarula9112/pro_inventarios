@@ -1,10 +1,13 @@
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../../clean_architecture/core/utils/debugger.dart';
+import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 
 class Fascade extends StatefulWidget {
   Fascade({
@@ -91,37 +94,72 @@ class _FascadeState extends State<Fascade> {
                       ),
                     ),
                     child: TextFormField(
+                      onTap: () {
+                        fullScreenKeyboard(context, descriptionController.text,
+                            (text) {
+                          descriptionController.text = text;
+                          basicInformation.description = text;
+
+                          //Constants.inspection.basicInformation ?? [];
+                          bool found = false;
+                          for (BasicInformation item
+                              in Constants.inspection.basicInformation ?? []) {
+                            if (item.metertype == 'Fascade') {
+                              item.description = text;
+                              found = true;
+                            }
+                          }
+                          if (!found) {
+                            Constants.inspection.basicInformation
+                                ?.add(basicInformation);
+                          }
+                          //Constants.inspection.basicInformation = null;
+                          Constants.myLocalDB.put(Constants.currentInspectionId,
+                              (Constants.inspection.toJson()));
+                          Debug("fascasde_desc", [
+                            Constants.currentInspectionId,
+                            found,
+                            Constants.inspection.toJson()
+                          ]);
+                          //Debug("init_inspection", Inspection().toJson());
+                          Debug.info(
+                              '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                        });
+                      },
+                      showCursor: true,
+                      readOnly: true,
                       maxLines: 4,
                       minLines: 3,
                       controller: descriptionController,
-                      onChanged: (s) {
-                        basicInformation.description = s;
-
-                        //Constants.inspection.basicInformation ?? [];
-                        bool found = false;
-                        for (BasicInformation item
-                            in Constants.inspection.basicInformation ?? []) {
-                          if (item.metertype == 'Fascade') {
-                            item.description = s;
-                            found = true;
-                          }
-                        }
-                        if (!found) {
-                          Constants.inspection.basicInformation
-                              ?.add(basicInformation);
-                        }
-                        //Constants.inspection.basicInformation = null;
-                        Constants.myLocalDB.put(Constants.currentInspectionId,
-                            (Constants.inspection.toJson()));
-                        Debug("fascasde_desc", [
-                          Constants.currentInspectionId,
-                          found,
-                          Constants.inspection.toJson()
-                        ]);
-                        //Debug("init_inspection", Inspection().toJson());
-                        Debug.info(
-                            '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                      },
+                      // onChanged: (s) {
+                      //   Debug.info("on_change");
+                      //   basicInformation.description = s;
+                      //
+                      //   //Constants.inspection.basicInformation ?? [];
+                      //   bool found = false;
+                      //   for (BasicInformation item
+                      //       in Constants.inspection.basicInformation ?? []) {
+                      //     if (item.metertype == 'Fascade') {
+                      //       item.description = s;
+                      //       found = true;
+                      //     }
+                      //   }
+                      //   if (!found) {
+                      //     Constants.inspection.basicInformation
+                      //         ?.add(basicInformation);
+                      //   }
+                      //   //Constants.inspection.basicInformation = null;
+                      //   Constants.myLocalDB.put(Constants.currentInspectionId,
+                      //       (Constants.inspection.toJson()));
+                      //   Debug("fascasde_desc", [
+                      //     Constants.currentInspectionId,
+                      //     found,
+                      //     Constants.inspection.toJson()
+                      //   ]);
+                      //   //Debug("init_inspection", Inspection().toJson());
+                      //   Debug.info(
+                      //       '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                      // },
                       decoration: InputDecoration(
                         hintText: 'Write Your Text',
                         hintStyle: TextStyle(
@@ -156,7 +194,7 @@ class _FascadeState extends State<Fascade> {
                 ),
               ),
             ),
-
+//https://stackoverflow.com/questions/58308754/flutter-how-to-open-full-screen-keyboard-in-landscape-mode
             // GetBuilder<BasicInformationController>(
             //     builder: (bic) {
             //       //descriptionsController.text = bic.updatedFascade?.description??'';
