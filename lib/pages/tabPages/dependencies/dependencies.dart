@@ -178,134 +178,147 @@ class _DependenciesState extends State<Dependencies> {
                     ),
                     Column(
                       children: [
-                        Container(
-                          color: AppColors.dependency,
-                          // width: 180,
-                          width: MediaQuery.of(context).size.shortestSide < 600
-                              ? 0.235 * screenWidth
-                              : 0.05 * screenWidth,
-                          child: ListView(
-                            physics: const NeverScrollableScrollPhysics(),
-                            shrinkWrap: true,
-                            children: [
-                              GestureDetector(
-                                onTap: () {
-                                  PopupMenuWidget.showPopupMenu(context);
-                                },
-                                child: ListTile(
-                                  contentPadding:
-                                      EdgeInsetsDirectional.symmetric(
-                                    horizontal: 0.02 * screenWidth,
-                                    vertical: -0.2 * screenHeight,
-                                  ),
-                                  visualDensity: const VisualDensity(
-                                    horizontal: 0,
-                                    vertical: -4,
-                                  ),
-                                  title: Text(
-                                    'Dependencies',
-                                    style: TextConstants.headingTextStyle3
-                                        .copyWith(
-                                      fontSize: 0.018 * screenWidth,
-                                      color: AppColors.white,
-                                    ),
-                                  ),
-                                  trailing: Image.asset(
-                                    "assets/navigation.png",
-                                    height: 0.1 * screenHeight,
-                                    width: 0.02 * screenWidth,
-                                  ),
-                                ),
-                              ),
-                              const Divider(
-                                color: AppColors.white,
-                                height: 0,
-                              ),
-                              for (int i = 0;
-                                  i <
-                                      (Constants.inspection.dependencies ?? [])
-                                          .length;
-                                  i++)
-                                Column(
-                                  children: [
-                                    GestureDetector(
-                                      onLongPress: () {
-                                        showDialog(
-                                            context: context,
-                                            builder: (context) => EditDialog(
-                                                type: 'dependency',
-                                                value: Constants
-                                                        .inspection
-                                                        .dependencies?[i]
-                                                        .name ??
-                                                    '',
-                                                onSave: (String updatedValue) {
-                                                  setState(() {
-                                                    Constants
-                                                        .inspection
-                                                        .dependencies![Constants
-                                                            .inspection
-                                                            .dependencies!
-                                                            .indexWhere((element) =>
-                                                                element.name ==
-                                                                Constants
-                                                                    .inspection
-                                                                    .dependencies?[
-                                                                        i]
-                                                                    .name)]
-                                                        .name = updatedValue;
-
-                                                    Constants.myLocalDB.put(
-                                                        Constants
-                                                            .currentInspectionId,
-                                                        Constants.inspection
-                                                            .toJson());
-                                                  });
-
-                                                  popScreen(context);
-                                                }));
-                                      },
-                                      onTap: () {
-                                        // debugPrint('!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
-                                        nextScreen(
-                                            context,
-                                            DependenciesDetails(
-                                                currentIndex: i));
-                                      },
-                                      child: ListTile(
-                                        visualDensity: const VisualDensity(
-                                          horizontal: 0,
-                                          vertical: -4,
-                                        ),
-                                        title: Text(
-                                          Constants.inspection.dependencies?[i]
-                                                  .name ??
-                                              '',
-                                          style: TextConstants
-                                              .subheadingTextStyle1
-                                              .copyWith(
-                                                  color: AppColors.white,
-                                                  fontSize:
-                                                      0.015 * screenWidth),
-                                        ),
-                                        trailing: Icon(
-                                          Icons.arrow_forward_ios,
-                                          size: 0.015 * screenWidth,
+                        Card(
+                          child: Container(
+                            color: Colors.transparent,
+                            width:
+                                MediaQuery.of(context).size.shortestSide < 600
+                                    ? 0.235 * screenWidth
+                                    : 0.05 * screenWidth,
+                            child: ListView(
+                              physics: const NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+                                    //PopupMenuWidget.showPopupMenu(context);
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(left: 1),
+                                    child: ListTile(
+                                      tileColor: Bw.deepBlue,
+                                      shape: const RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.all(
+                                              Radius.circular(7))),
+                                      contentPadding:
+                                          EdgeInsetsDirectional.symmetric(
+                                        horizontal: 0.02 * screenWidth,
+                                        vertical: -0.2 * screenHeight,
+                                      ),
+                                      visualDensity: const VisualDensity(
+                                        horizontal: 0,
+                                        vertical: -4,
+                                      ),
+                                      title: Text(
+                                        'Dependencies',
+                                        style: TextConstants.headingTextStyle3
+                                            .copyWith(
+                                          fontSize: 0.018 * screenWidth,
                                           color: AppColors.white,
                                         ),
                                       ),
+                                      trailing: Image.asset(
+                                        "assets/navigation.png",
+                                        height: 0.1 * screenHeight,
+                                        width: 0.02 * screenWidth,
+                                      ),
                                     ),
-                                    if (i + 1 !=
+                                  ),
+                                ),
+                                // const Divider(
+                                //   color: AppColors.white,
+                                //   height: 0,
+                                // ),
+                                for (int i = 0;
+                                    i <
                                         (Constants.inspection.dependencies ??
                                                 [])
-                                            .length)
-                                      const Divider(
-                                        color: AppColors.white,
-                                        height: 0,
-                                      )
-                                  ],
-                                ),
-                            ],
+                                            .length;
+                                    i++)
+                                  Column(
+                                    children: [
+                                      GestureDetector(
+                                        onLongPress: () {
+                                          showDialog(
+                                              context: context,
+                                              builder: (context) => EditDialog(
+                                                  type: 'dependency',
+                                                  value: Constants
+                                                          .inspection
+                                                          .dependencies?[i]
+                                                          .name ??
+                                                      '',
+                                                  onSave:
+                                                      (String updatedValue) {
+                                                    setState(() {
+                                                      Constants
+                                                          .inspection
+                                                          .dependencies![Constants
+                                                              .inspection
+                                                              .dependencies!
+                                                              .indexWhere((element) =>
+                                                                  element
+                                                                      .name ==
+                                                                  Constants
+                                                                      .inspection
+                                                                      .dependencies?[
+                                                                          i]
+                                                                      .name)]
+                                                          .name = updatedValue;
+
+                                                      Constants.myLocalDB.put(
+                                                          Constants
+                                                              .currentInspectionId,
+                                                          Constants.inspection
+                                                              .toJson());
+                                                    });
+
+                                                    popScreen(context);
+                                                  }));
+                                        },
+                                        onTap: () {
+                                          // debugPrint('!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
+                                          nextScreen(
+                                              context,
+                                              DependenciesDetails(
+                                                  currentIndex: i));
+                                        },
+                                        child: ListTile(
+                                          visualDensity: const VisualDensity(
+                                            horizontal: 0,
+                                            vertical: -4,
+                                          ),
+                                          title: Text(
+                                            Constants.inspection
+                                                    .dependencies?[i].name ??
+                                                '',
+                                            style: TextConstants
+                                                .subheadingTextStyle1
+                                                .copyWith(
+                                                    fontWeight: FontWeight.w700,
+                                                    color: Bw.lightBlue,
+                                                    fontSize:
+                                                        0.015 * screenWidth),
+                                          ),
+                                          trailing: Icon(
+                                            Icons.arrow_forward_ios,
+                                            size: 0.015 * screenWidth,
+                                            color: AppColors.white,
+                                          ),
+                                        ),
+                                      ),
+                                      if (i + 1 !=
+                                          (Constants.inspection.dependencies ??
+                                                  [])
+                                              .length)
+                                        Divider(
+                                          color: Colors.grey[350],
+                                          height: 0,
+                                        )
+                                    ],
+                                  ),
+                              ],
+                            ),
                           ),
                         ),
                       ],
