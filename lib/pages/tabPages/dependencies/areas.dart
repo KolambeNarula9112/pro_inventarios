@@ -105,103 +105,116 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
     return Scaffold(
       body: SafeArea(
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              color: AppColors.dependency,
-              width: 163,
-              height: 410,
-              child: ListView(
-                children: [
-                  ListTile(
-                    contentPadding: const EdgeInsetsDirectional.symmetric(
-                      horizontal: 12,
-                      vertical: -10,
-                    ),
-                    visualDensity: const VisualDensity(
-                      horizontal: 0,
-                      vertical: -4,
-                    ),
-                    title: const Padding(
-                      padding: EdgeInsets.only(left: 30),
-                      child: Center(
-                        child: Text(
+            Card(
+              child: Container(
+                color: Colors.transparent,
+                width: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.235 * screenWidth
+                    : 0.05 * screenWidth,
+                child: ListView(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(left: 1),
+                      child: ListTile(
+                        tileColor: Bw.deepBlue,
+                        shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(7))),
+                        contentPadding: EdgeInsetsDirectional.symmetric(
+                          horizontal: 0.02 * screenWidth,
+                          vertical: -0.2 * screenHeight,
+                        ),
+                        visualDensity: const VisualDensity(
+                          horizontal: 0,
+                          vertical: -4,
+                        ),
+                        title: Text(
                           'Items',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
+                          style: TextConstants.headingTextStyle3.copyWith(
+                            fontSize: 0.018 * screenWidth,
+                            color: AppColors.white,
                           ),
+                        ),
+                        trailing: Image.asset(
+                          "assets/navigation.png",
+                          height: 0.1 * screenHeight,
+                          width: 0.02 * screenWidth,
                         ),
                       ),
                     ),
-                    trailing: Image.asset(
-                      "assets/navigation.png",
-                      height: 32,
-                      width: 32,
-                    ),
-                  ),
-                  const Divider(
-                    color: Colors.white,
-                    height: 0,
-                  ),
-                  for (int i = 0;
-                      i <
-                          (Constants
-                                      .inspection
-                                      .dependencies?[dependencyCurrentIndex]
-                                      .areas ??
-                                  [])
-                              .length;
-                      i++)
-                    Column(
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            areaCurrentIndex = i;
-                            initializeAreaCondition();
-                            initializeControllers();
-                            setState(() {});
-                          },
-                          child: ListTile(
-                            visualDensity: const VisualDensity(
-                              horizontal: 0,
-                              vertical: -4,
-                            ),
-                            title: Text(
-                              Constants
-                                      .inspection
-                                      .dependencies?[dependencyCurrentIndex]
-                                      .areas?[i]
-                                      .name ??
-                                  '',
-                              style: TextConstants.subheadingTextStyle1
-                                  .copyWith(
-                                      color: i == areaCurrentIndex
-                                          ? AppColors.primary
-                                          : AppColors.white,
-                                      fontSize: 0.015 * screenWidth),
-                            ),
-                            trailing: Icon(
-                              Icons.arrow_forward_ios,
-                              size: 0.015 * screenWidth,
-                              color: AppColors.white,
-                            ),
-                          ),
-                        ),
-                        if (i + 1 !=
+                    for (int i = 0;
+                        i <
                             (Constants
                                         .inspection
                                         .dependencies?[dependencyCurrentIndex]
                                         .areas ??
                                     [])
-                                .length)
-                          Divider(
-                            color: Colors.white.withOpacity(0.5),
-                            height: 0,
+                                .length;
+                        i++)
+                      Column(
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              areaCurrentIndex = i;
+                              initializeAreaCondition();
+                              initializeControllers();
+                              setState(() {});
+                            },
+                            child: Container(
+                              margin: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                  color: i == areaCurrentIndex
+                                      ? Bw.lightBlue
+                                      : Colors.transparent,
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(7))),
+                              child: ListTile(
+                                visualDensity: const VisualDensity(
+                                  horizontal: 0,
+                                  vertical: -4,
+                                ),
+                                title: Text(
+                                  Constants
+                                          .inspection
+                                          .dependencies?[dependencyCurrentIndex]
+                                          .areas?[i]
+                                          .name ??
+                                      '',
+                                  style: TextConstants.subheadingTextStyle1
+                                      .copyWith(
+                                          color: i == areaCurrentIndex
+                                              ? Bw.pureWhite
+                                              : Bw.lightBlue,
+                                          fontSize: 0.015 * screenWidth,
+                                          fontWeight: FontWeight.w700),
+                                ),
+                                trailing: Icon(
+                                  weight: 5,
+                                  Icons.arrow_forward_ios,
+                                  size: 0.015 * screenWidth,
+                                  color: i == areaCurrentIndex
+                                      ? Bw.pureWhite
+                                      : Bw.lightBlue,
+                                ),
+                              ),
+                            ),
                           ),
-                      ],
-                    ),
-                ],
+                          if (i + 1 !=
+                              (Constants
+                                          .inspection
+                                          .dependencies?[dependencyCurrentIndex]
+                                          .areas ??
+                                      [])
+                                  .length)
+                            Divider(
+                              color: Colors.grey[350],
+                              height: 0,
+                            ),
+                        ],
+                      ),
+                  ],
+                ),
               ),
             ),
             Expanded(
@@ -1030,65 +1043,68 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                 ),
               ),
             ),
-            Container(
-              color: AppColors.dependency,
-              width: 193,
-              height: 410,
-              child: ListView(
-                children: [
-                  ListTile(
-                    contentPadding: const EdgeInsetsDirectional.symmetric(
-                      horizontal: 12,
-                      vertical: -10,
-                    ),
-                    visualDensity: const VisualDensity(
-                      horizontal: 0,
-                      vertical: -4,
-                    ),
-                    title: const Padding(
-                      padding: EdgeInsets.only(left: 30),
-                      child: Center(
-                        child: Text(
+            Card(
+              child: Container(
+                color: Colors.transparent,
+                width: MediaQuery.of(context).size.shortestSide < 600
+                    ? 0.235 * screenWidth
+                    : 0.05 * screenWidth,
+                child: ListView(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(left: 1),
+                      child: ListTile(
+                        tileColor: Bw.deepBlue,
+                        shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(7))),
+                        contentPadding: EdgeInsetsDirectional.symmetric(
+                          horizontal: 0.02 * screenWidth,
+                          vertical: -0.2 * screenHeight,
+                        ),
+                        visualDensity: const VisualDensity(
+                          horizontal: 0,
+                          vertical: -4,
+                        ),
+                        title: Text(
                           'Status ',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
+                          style: TextConstants.headingTextStyle3.copyWith(
+                            fontSize: 0.018 * screenWidth,
+                            color: AppColors.white,
                           ),
+                        ),
+                        trailing: Image.asset(
+                          "assets/navigation.png",
+                          height: 0.1 * screenHeight,
+                          width: 0.02 * screenWidth,
                         ),
                       ),
                     ),
-                    trailing: Image.asset(
-                      "assets/navigation.png",
-                      height: 32,
-                      width: 32,
+                    Divider(
+                      color: Colors.white.withOpacity(0.5),
+                      height: 0,
                     ),
-                  ),
-                  Divider(
-                    color: Colors.white.withOpacity(0.5),
-                    height: 0,
-                  ),
-                  buildItems('New'),
-                  Divider(
-                    color: Colors.white.withOpacity(0.5),
-                    height: 0,
-                  ),
-                  buildItems('Good'),
-                  Divider(
-                    color: Colors.white.withOpacity(0.5),
-                    height: 0,
-                  ),
-                  buildItems('Regular'),
-                  Divider(
-                    color: Colors.white.withOpacity(0.5),
-                    height: 0,
-                  ),
-                  buildItems("Bad"),
-                  Divider(
-                    color: Colors.white.withOpacity(0.5),
-                    height: 0,
-                  ),
-                ],
+                    buildItems('New'),
+                    Divider(
+                      color: Colors.white.withOpacity(0.5),
+                      height: 0,
+                    ),
+                    buildItems('Good'),
+                    Divider(
+                      color: Colors.white.withOpacity(0.5),
+                      height: 0,
+                    ),
+                    buildItems('Regular'),
+                    Divider(
+                      color: Colors.white.withOpacity(0.5),
+                      height: 0,
+                    ),
+                    buildItems("Bad"),
+                    Divider(
+                      color: Colors.white.withOpacity(0.5),
+                      height: 0,
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -1188,7 +1204,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
               Text(
                 item,
                 style: const TextStyle(
-                  color: AppColors.white,
+                  color: Bw.lightBlue,
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
                 ),
