@@ -16,6 +16,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../clean_architecture/core/theme/blue_white.dart';
+import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 
 class AddNonConformities extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
@@ -77,7 +78,15 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
               ),
               const SizedBox(height: 10),
               TextFormField(
+                showCursor: true,
+                readOnly: true,
                 controller: descriptionController,
+                onTap: () {
+                  fullScreenKeyboard(context, descriptionController.text,
+                      (text) {
+                    descriptionController.text = text;
+                  });
+                },
                 cursorColor: Colors.black,
                 minLines: 1,
                 maxLines: 4,
@@ -137,7 +146,14 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                     ),
               TextFormField(
                 keyboardType: TextInputType.number,
+                showCursor: true,
+                readOnly: true,
                 controller: costController,
+                onTap: () {
+                  fullScreenKeyboard(context, costController.text, (text) {
+                    costController.text = text;
+                  });
+                },
                 cursorColor: Colors.black,
                 minLines: 1,
                 maxLines: 4,

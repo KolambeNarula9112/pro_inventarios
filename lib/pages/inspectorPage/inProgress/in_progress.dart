@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:deepcopy/deepcopy.dart';
 import 'package:fabioo/api_path.dart';
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/bindings/string.dart';
 import 'package:fabioo/clean_architecture/core/utils/case.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
@@ -377,13 +378,13 @@ class _InProgressState extends State<InProgress> {
                                             Widget cancelButton = TextButton(
                                               child: const Text("Cancel",
                                                   style: TextStyle(
-                                                      color: Colors.amber)),
+                                                      color: Bw.deepBlue)),
                                               onPressed: () {},
                                             );
                                             Widget continueButton = TextButton(
                                               child: const Text("Continue",
                                                   style: TextStyle(
-                                                      color: Colors.amber)),
+                                                      color: Bw.deepBlue)),
                                               onPressed: () {
                                                 controller.deleteTemplate(
                                                     template.id!);

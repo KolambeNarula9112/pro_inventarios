@@ -8,6 +8,7 @@ import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../clean_architecture/features/characteristics_master/presentation/controllers/characteristics_master.dart';
 import '../../../model/inspectionModel/dependencies.dart';
 import '../../../utility/constants.dart';
@@ -73,7 +74,15 @@ class _CharacteristicsAdditionalDetailsStateKv
         child: Column(
           children: [
             TextFormField(
+              showCursor: true,
+              readOnly: true,
               controller: textEditingControllerKey,
+              onTap: () {
+                fullScreenKeyboard(context, textEditingControllerKey.text,
+                    (text) {
+                  textEditingControllerKey.text = text;
+                });
+              },
               cursorColor: Colors.black,
               decoration: InputDecoration(
                 hintText: 'Add Characteristics',
@@ -106,7 +115,15 @@ class _CharacteristicsAdditionalDetailsStateKv
             ),
             const SizedBox(height: 10),
             TextFormField(
+              showCursor: true,
+              readOnly: true,
               controller: textEditingControllerValue,
+              onTap: () {
+                fullScreenKeyboard(context, textEditingControllerValue.text,
+                    (text) {
+                  textEditingControllerValue.text = text;
+                });
+              },
               cursorColor: Colors.black,
               decoration: InputDecoration(
                 hintText: 'Add Value',

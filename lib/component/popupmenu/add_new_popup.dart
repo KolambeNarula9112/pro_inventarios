@@ -8,6 +8,8 @@ import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/show_snackbar.dart';
 import 'package:flutter/material.dart';
 
+import '../../clean_architecture/core/utils/full_screen_keyboard.dart';
+
 class MyPopupContent extends StatelessWidget {
   final String title;
   final Function initializeItemsCallback;
@@ -32,7 +34,14 @@ class MyPopupContent extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           TextFormField(
+            showCursor: true,
+            readOnly: true,
             controller: textController,
+            onTap: () {
+              fullScreenKeyboard(context, textController.text, (text) {
+                textController.text = text;
+              });
+            },
             cursorColor: Colors.black,
             decoration: const InputDecoration(
               contentPadding: EdgeInsets.symmetric(horizontal: 14),
