@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -130,8 +131,9 @@ class _PICalendar extends State<PICalendar> {
                   }
                 },
                 headerStyle: const CalendarHeaderStyle(
+                    textStyle: TextStyle(color: Bw.pureWhite),
                     textAlign: TextAlign.center,
-                    backgroundColor: Colors.yellow),
+                    backgroundColor: Bw.deepBlue),
                 showNavigationArrow: true,
                 //scheduleViewSettings: ScheduleViewSettings(appointmentItemHeight:50) ,
 
@@ -188,13 +190,18 @@ class _PICalendar extends State<PICalendar> {
                     children: [
                       InkWell(
                           onTap: () => _controller.view = CalendarView.month,
-                          child: const Text("M")),
+                          child: const Text(
+                            "M",
+                            style: TextStyle(color: Bw.pureWhite),
+                          )),
                       InkWell(
                           onTap: () => _controller.view = CalendarView.week,
-                          child: const Text("W")),
+                          child: const Text("W",
+                              style: TextStyle(color: Bw.pureWhite))),
                       InkWell(
                           onTap: () => _controller.view = CalendarView.day,
-                          child: const Text("D")),
+                          child: const Text("D",
+                              style: TextStyle(color: Bw.pureWhite))),
                     ],
                   ),
                 )),
