@@ -26,7 +26,8 @@ class Inspector extends StatefulWidget {
   State<Inspector> createState() => _InspectorState();
 }
 
-class _InspectorState extends State<Inspector> {
+class _InspectorState extends State<Inspector>
+    with SingleTickerProviderStateMixin {
   final InspectorController controller = Get.put(InspectorController());
   final LocalStorage storage = LocalStorage('my_data');
   TextEditingController templateNameController = TextEditingController();
@@ -44,11 +45,14 @@ class _InspectorState extends State<Inspector> {
     controller.templates = controller.fetchTemplate();
     controller.templateFilteredItems = controller.fetchTemplate();
     Debug.info("inspection_page_init");
+    _tabController = TabController(length: 3, vsync: this);
   }
 
+  late TabController _tabController;
   @override
   void dispose() {
     // Clean up the controller when the widget is disposed
+    _tabController.dispose();
     templateNameController.dispose();
     controller.dispose();
     super.dispose();
@@ -111,6 +115,7 @@ class _InspectorState extends State<Inspector> {
                                 templateNameController.text, DateTime.now());
                             templateNameController.text = "";
                             controller.setTabIndex(2);
+                            _tabController.index = 2;
                             Get.back();
                           }
                         },
@@ -377,8 +382,9 @@ class _InspectorState extends State<Inspector> {
                     border: Border.all(color: Bw.lightBlue),
                   ),
                   child: TabBar(
-                    indicatorPadding:
-                        EdgeInsets.only(top: 5, bottom: 5, left: 15, right: 15),
+                    controller: _tabController,
+                    indicatorPadding: const EdgeInsets.only(
+                        top: 5, bottom: 5, left: 15, right: 15),
                     indicator: BoxDecoration(
                       color: Bw.deepBlue,
                       borderRadius: BorderRadius.circular(5),
