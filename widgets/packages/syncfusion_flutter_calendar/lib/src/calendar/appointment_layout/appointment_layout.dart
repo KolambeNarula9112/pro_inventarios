@@ -1956,7 +1956,12 @@ class _AppointmentRenderObject extends CustomCalendarRenderObject {
             textPadding
         : appointmentRect.left + backwardSpanIconSize + textPadding;
 
-    _textPainter.paint(canvas, Offset(xPosition, yPosition));
+    _textPainter.paint(
+        canvas,
+        Offset(
+            (((appointmentRect.right - appointmentRect.left) / 2) - 20) +
+                xPosition,
+            yPosition));
 
     if (backwardSpanIconSize != 0) {
       _drawBackwardSpanIconForMonth(canvas, style, textSize, appointmentRect,

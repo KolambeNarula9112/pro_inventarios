@@ -53,6 +53,7 @@ class _PICalendar extends State<PICalendar> {
         child: Stack(
           children: [
             SfCalendar(
+                todayHighlightColor: Bw.deepBlue,
                 //view: CalendarView.week,
                 controller: _controller,
                 onTap: (CalendarTapDetails details) async {
