@@ -18,7 +18,7 @@ class _ContactState extends State<Contact> {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
-      drawer:  MyDrawer(),
+      drawer: MyDrawer(),
       appBar: AppBar(
         title: Row(
           children: [
@@ -51,7 +51,7 @@ class _ContactState extends State<Contact> {
             ),
             GestureDetector(
               onTap: () {
-              //  Get.toNamed(RoutesClass.support);
+                //  Get.toNamed(RoutesClass.support);
               },
               child: Container(
                 width: 70,

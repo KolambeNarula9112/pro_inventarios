@@ -30,6 +30,21 @@ class _PICalendar extends State<PICalendar> {
     super.initState();
   }
 
+  Widget mwdButton(String char) {
+    return Container(
+        padding: const EdgeInsets.all(8),
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+
+          //border: Border.all(color: AppColors.line),
+          color: Colors.white24,
+        ),
+        child: Text(
+          char,
+          style: const TextStyle(color: Bw.pureWhite),
+        ));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -183,25 +198,22 @@ class _PICalendar extends State<PICalendar> {
                 top: 0,
                 right: 0,
                 child: Container(
-                  padding: EdgeInsets.only(top: 10, right: 15),
+                  padding: const EdgeInsets.only(top: 2, right: 15),
                   width: 120,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       InkWell(
                           onTap: () => _controller.view = CalendarView.month,
-                          child: const Text(
-                            "M",
-                            style: TextStyle(color: Bw.pureWhite),
-                          )),
+                          child: mwdButton("M")),
                       InkWell(
-                          onTap: () => _controller.view = CalendarView.week,
-                          child: const Text("W",
-                              style: TextStyle(color: Bw.pureWhite))),
+                        onTap: () => _controller.view = CalendarView.week,
+                        child: mwdButton("W"),
+                      ),
                       InkWell(
-                          onTap: () => _controller.view = CalendarView.day,
-                          child: const Text("D",
-                              style: TextStyle(color: Bw.pureWhite))),
+                        onTap: () => _controller.view = CalendarView.day,
+                        child: mwdButton("D"),
+                      ),
                     ],
                   ),
                 )),
