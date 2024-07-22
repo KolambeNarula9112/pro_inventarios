@@ -170,14 +170,13 @@ class _PICalendar extends State<PICalendar> {
                 //showNavigationArrow: true,
                 //timeSlotViewSettings : TimeSlotViewSettings()
 
-                appointmentTextStyle:
-                    TextStyle(fontSize: 20, color: Colors.black),
+                appointmentTextStyle: const TextStyle(color: Colors.white),
                 dataSource: InspectionDataSource(_getDataSource()),
                 // by default the month appointment display mode set as Indicator, we can
                 // change the display mode as appointment using the appointment display
                 // mode property
                 // resourceViewSettings: ResourceViewSettings(size:10),
-                todayTextStyle: TextStyle(fontSize: 10),
+                todayTextStyle: const TextStyle(fontSize: 10),
                 monthViewSettings: const MonthViewSettings(
                   agendaStyle: AgendaStyle(
                       dayTextStyle: TextStyle(fontSize: 2),
@@ -232,7 +231,7 @@ class _PICalendar extends State<PICalendar> {
         final startTime = DateTime.parse(e.surveyor!.surveyorDate!);
         final endTime = startTime.add(const Duration(hours: 1));
         iSurvey.add(InspectionSurvey(e.sId!, e.uniqueId!, e.uniqueId!, e.type!,
-            startTime, endTime, Colors.yellow, false));
+            startTime, endTime, Bw.lightBlue, false));
       }
     }).toList();
     return iSurvey;
