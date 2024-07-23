@@ -54,6 +54,7 @@ class _NonConformitiesState extends State<NonConformities> {
             padding: EdgeInsets.only(
               //    left: MediaQuery.of(context).size.width * .09,
               right: MediaQuery.of(context).size.width * .09,
+              top: MediaQuery.of(context).size.width * .07,
             ),
             child: Column(
               children: [
