@@ -8,9 +8,12 @@ import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:storage_space/storage_space.dart';
 
 import '../clean_architecture/features/calendar/presentation/views/pi_calendar.dart';
+import '../pages/settings/settings_controller.dart';
+import '../utility/constants.dart';
 
 class CommonDrawer extends StatefulWidget {
   const CommonDrawer({super.key});
@@ -28,8 +31,17 @@ class _CommonDrawerState extends State<CommonDrawer> {
     {'item_name': "Reset Password", 'image': "assets/resetpassword.png"},
   ];
   StorageSpace? _storageSpace;
+  TextEditingController userName = TextEditingController();
+  TextEditingController userProfilePic = TextEditingController();
   @override
   void initState() {
+    final SettingsController settingsController = Get.find();
+    if (settingsController.userProfile != null) {
+      String firstName = settingsController.userProfile!.fname ?? '';
+      String lastName = settingsController.userProfile!.lname ?? '';
+      userName.text = '$firstName $lastName';
+      userProfilePic.text = settingsController.userProfile!.profilepic ?? '';
+    }
     initStorageSpace();
     super.initState();
   }
@@ -62,16 +74,22 @@ class _CommonDrawerState extends State<CommonDrawer> {
                         onTap: () {
                           //nextScreen(context, const CreateProfile());
                         },
-                        child: const CircleAvatar(
-                          radius: 25,
-                          backgroundImage: AssetImage("assets/profile_pic.png"),
-                        ),
+                        child: userProfilePic.text.isNotEmpty
+                            ? CircleAvatar(
+                                radius: 25,
+                                foregroundImage: NetworkImage(
+                                    '${Constants.proInventariosUploadsBaseAPI}${userProfilePic.text}'))
+                            : const CircleAvatar(
+                                radius: 25,
+                                backgroundImage:
+                                    AssetImage("assets/profile_pic.png"),
+                              ),
                       ),
                       const SizedBox(
                         height: 2,
                       ),
                       Text(
-                        'Daniel Christiania',
+                        userName.text,
                         style: TextConstants.headingTextStyle4.copyWith(
                           fontSize: 12,
                         ),
