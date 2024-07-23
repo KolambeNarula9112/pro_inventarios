@@ -28,7 +28,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
     {'item_name': "Calendar", 'image': "assets/calendar.png"},
     {'item_name': "Support", 'image': "assets/support.png"},
     {'item_name': "Settings", 'image': "assets/settings.png"},
-    {'item_name': "Reset Password", 'image': "assets/resetpassword.png"},
+    {'item_name': "Change Password", 'image': "assets/resetpassword.png"},
   ];
   StorageSpace? _storageSpace;
   TextEditingController userName = TextEditingController();

@@ -65,7 +65,7 @@ class ResetPage extends StatelessWidget {
                         //top: screenHeight < 600 ? 0.04 : 0.005 * screenHeight,
                       ),
                       child: Text(
-                        "Reset Your Password",
+                        "Change Password",
                         style: TextConstants.bodyTextStyle3.copyWith(
                           fontSize:
                               MediaQuery.of(context).size.shortestSide < 600
@@ -338,7 +338,7 @@ class ResetPage extends StatelessWidget {
                             onTap: controller.resetPassword,
                             child: Center(
                               child: Text(
-                                "Reset Password",
+                                "Change Password",
                                 style: TextConstants.headingTextStyle5.copyWith(
                                     fontSize: MediaQuery.of(context)
                                                 .size
