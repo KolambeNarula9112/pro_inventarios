@@ -363,7 +363,8 @@ class _GasState extends State<Gas> {
                                   ),
                                 ),
                                 child: Padding(
-                                  padding: const EdgeInsets.only(left: 5),
+                                  padding:
+                                      const EdgeInsets.only(left: 5, bottom: 8),
                                   child: TextFormField(
                                     showCursor: true,
                                     readOnly: true,
@@ -461,7 +462,8 @@ class _GasState extends State<Gas> {
                                   ),
                                 ),
                                 child: Padding(
-                                  padding: const EdgeInsets.only(left: 5),
+                                  padding:
+                                      const EdgeInsets.only(left: 5, bottom: 8),
                                   child: TextFormField(
                                     showCursor: true,
                                     readOnly: true,
@@ -736,7 +738,7 @@ class _GasState extends State<Gas> {
                                 child: Padding(
                                   padding: const EdgeInsets.only(
                                     left: 5,
-                                    bottom: 3,
+                                    bottom: 12,
                                   ),
                                   child: TextFormField(
                                     showCursor: true,
