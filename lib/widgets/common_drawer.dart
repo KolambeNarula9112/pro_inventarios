@@ -8,9 +8,11 @@ import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:storage_space/storage_space.dart';
 
+import '../clean_architecture/core/utils/debugger.dart';
 import '../clean_architecture/features/calendar/presentation/views/pi_calendar.dart';
 import '../pages/settings/settings_controller.dart';
 import '../utility/constants.dart';
@@ -36,6 +38,9 @@ class _CommonDrawerState extends State<CommonDrawer> {
   @override
   void initState() {
     final SettingsController settingsController = Get.find();
+    // Fluttertoast.showToast(
+    //     msg: "Load User Profile ${settingsController.userProfile.toString()}");
+    Debug("get_user_profile_2", settingsController.userProfile);
     if (settingsController.userProfile != null) {
       String firstName = settingsController.userProfile!.fname ?? '';
       String lastName = settingsController.userProfile!.lname ?? '';
@@ -61,7 +66,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
     return Drawer(
-        width: 0.2 * screenWidth,
+        width: 0.21 * screenWidth,
         child: SafeArea(
           child: SingleChildScrollView(
             child: Column(

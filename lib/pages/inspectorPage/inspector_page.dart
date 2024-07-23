@@ -142,7 +142,10 @@ class _InspectorState extends State<Inspector>
               children: [
                 InkWell(
                     onTap: () => Get.back(),
-                    child: const Icon(size: 15, Icons.close))
+                    child: const Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: Icon(size: 15, Icons.close),
+                    ))
               ],
             ),
             const Row(

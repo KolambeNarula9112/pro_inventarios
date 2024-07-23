@@ -10237,8 +10237,10 @@ class _CalendarHeaderViewState extends State<_CalendarHeaderView> {
         rowChildren = <Widget>[
           InkWell(
               onTap: () => Navigator.pop(context),
-              child:
-                  const Icon(size: 15, Icons.arrow_back, color: Colors.white)),
+              child: const Padding(
+                padding: EdgeInsets.all(8.0),
+                child: Icon(size: 18, Icons.arrow_back, color: Colors.white),
+              )),
           //leftArrow,
           headerText,
           weekNumberWidget,

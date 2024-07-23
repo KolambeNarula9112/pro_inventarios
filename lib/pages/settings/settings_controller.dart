@@ -1,6 +1,8 @@
 import 'package:fabioo/model/user.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import '../../api_path.dart';
+import '../../clean_architecture/core/utils/debugger.dart';
 import '../../clean_architecture/core/utils/generic_remote_datasource.dart';
 import '../../services/auth_service.dart';
 import '../../utility/constants.dart';
@@ -11,8 +13,11 @@ class SettingsController extends GetxController {
   User? userProfile;
   @override
   void onInit() {
+    Debug.info("settings_controller_init");
     isLoading = true;
     getUserProfile().then((val) {
+      Debug("get_user_profile_1", val);
+      //Fluttertoast.showToast(msg: "Get User Profile ${val.toString()}");
       userProfile = val;
       isLoading = false;
     });

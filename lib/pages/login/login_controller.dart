@@ -12,6 +12,12 @@ class LoginController extends GetxController {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   bool isPasswordVisible = true;
+  @override
+  void onInit() {
+    emailController.text = "abhishek@gmail.com";
+    passwordController.text = "123456";
+    super.onInit();
+  }
 
   void signIn() async {
     String email = emailController.text;
