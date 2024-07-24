@@ -45,6 +45,12 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
   String? selectedItem;
   String? selectedRadioValue;
   List<Characteristics>? characteristics = [];
+  callBack() {
+    characteristics = Constants.inspection.dependencies?[dependencyCurrentIndex]
+        .areas?[areaCurrentIndex].characteristics;
+    setState(() {});
+  }
+
   @override
   void initState() {
     super.initState();
@@ -563,7 +569,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                                     .dependencyCurrentIndex,
                                                             areaCurrentIndex: widget
                                                                 .areaCurrentIndex,
-                                                            callBack: () {},
+                                                            callBack: callBack,
                                                             initKey: item.name,
                                                             initValue:
                                                                 item.value);
@@ -577,6 +583,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                       context: context,
                                                       builder: (context) {
                                                         return CharacteristicsAdditionalDetails(
+                                                            isEdit: true,
                                                             indexOfCharacteristics:
                                                                 item
                                                                     .charMasterIndex!,
@@ -585,7 +592,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                                     .dependencyCurrentIndex,
                                                             areaCurrentIndex: widget
                                                                 .areaCurrentIndex,
-                                                            callBack: () {});
+                                                            callBack: callBack);
                                                       });
                                                 }
                                                 // Characteristics item1 =

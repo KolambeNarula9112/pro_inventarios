@@ -13,10 +13,12 @@ import '../../../model/inspectionModel/dependencies.dart';
 import '../../../utility/constants.dart';
 
 class CharacteristicsAdditionalDetails extends StatefulWidget {
+  final bool isEdit;
   final int indexOfCharacteristics, dependencyCurrentIndex, areaCurrentIndex;
   final Function callBack;
   const CharacteristicsAdditionalDetails(
       {super.key,
+      this.isEdit = false,
       required this.indexOfCharacteristics,
       required this.dependencyCurrentIndex,
       required this.areaCurrentIndex,
@@ -164,7 +166,7 @@ class _CharacteristicsAdditionalDetailsState
                               Constants.myLocalDB.put(
                                   Constants.currentInspectionId,
                                   Constants.inspection.toJson());
-                              Get.back();
+                              if (widget.isEdit == false) Get.back();
                               Get.back();
                               widget.callBack.call();
                             }),

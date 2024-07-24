@@ -281,8 +281,9 @@ class _CharacteristicsAdditionalDetailsStateKv
 
             Constants.myLocalDB.put(
                 Constants.currentInspectionId, Constants.inspection.toJson());
-            if (widget.initKey != null) Get.back();
+            if (widget.initKey == null) Get.back();
             Get.back();
+
             widget.callBack.call();
           },
           child: Text(
