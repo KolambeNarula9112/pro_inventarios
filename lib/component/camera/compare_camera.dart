@@ -653,7 +653,7 @@ class _CameraPageState extends State<CompareCameraPage>
                 videoController = null;
               });
               if (newFile != null) {
-                showInSnackBar('Picture saved to ${newFile.path}');
+                //showInSnackBar('Picture saved to ${newFile.path}');
                 // navigate to compare photo screen
                 Navigator.push(
                     context,

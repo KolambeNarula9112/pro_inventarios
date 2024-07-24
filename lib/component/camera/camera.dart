@@ -631,7 +631,7 @@ class _CameraPageState extends State<CameraPage>
                 videoController = null;
               });
               if (newFile != null) {
-                showInSnackBar('Picture saved to ${newFile.path}');
+                //showInSnackBar('Picture saved to ${newFile.path}');
               }
               widget.onCapture(imageFile, null);
               setFlashMode(FlashMode.off);
