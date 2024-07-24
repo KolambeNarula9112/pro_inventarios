@@ -147,7 +147,10 @@ class _CharacteristicsAdditionalDetailsState
                                     .areas?[widget.areaCurrentIndex]
                                     .characteristics!
                                     .add(Characteristics(
-                                        name: characteristic, value: e));
+                                        name: characteristic,
+                                        value: e,
+                                        charMasterIndex:
+                                            widget.indexOfCharacteristics));
                               } else {
                                 Constants
                                     .inspection
@@ -183,14 +186,14 @@ class _CharacteristicsAdditionalDetailsState
             onTap: () {
               popScreen(context);
             },
-            child: SizedBox()
+            child: const SizedBox()
             // Text(
             //   'Cancel',
             //   style: setTextStyle(15, FontWeight.w400),
             // ),
             ),
         const SizedBox(width: 10),
-        GestureDetector(onTap: () {}, child: SizedBox()
+        GestureDetector(onTap: () {}, child: const SizedBox()
             // Text(
             //   'Save',
             //   style: setTextStyle(15, FontWeight.w700, AppColors.primary),

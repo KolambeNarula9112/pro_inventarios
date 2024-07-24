@@ -194,18 +194,32 @@ class Areas {
 class Characteristics {
   String? name;
   String? value;
+  int? charMasterIndex;
+  bool? isCustom;
+  //true - custom , false - master
 
-  Characteristics({this.name, this.value});
+  Characteristics(
+      {this.name, this.value, this.charMasterIndex, this.isCustom = false});
 
   Characteristics.fromJson(Map<dynamic, dynamic> json) {
     name = json['name'];
     value = json['value'];
+    if (json['value'] != null) {
+      charMasterIndex = json['charMasterIndex'];
+    }
+    if (json['isCustom'] != null) {
+      isCustom = json['isCustom'];
+    }
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['name'] = name;
     data['value'] = value;
+    if (charMasterIndex != null) {
+      data['charMasterIndex'] = charMasterIndex;
+    }
+    data['isCustom'] = isCustom;
     return data;
   }
 }

@@ -19,6 +19,8 @@ import 'package:fabioo/theme/color.dart';
 import '../../../clean_architecture/core/utils/debugger.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../component/attachment_view.dart';
+import '../../../widgets/dependencies/areas/characteristics_additional_details.dart';
+import '../../../widgets/dependencies/areas/characteristics_additional_details_kv.dart';
 
 class Areas extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
@@ -550,6 +552,47 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                 bottom: 10),
                                             child: InkWell(
                                               onLongPress: () {
+                                                if (item.isCustom != null &&
+                                                    item.isCustom == true) {
+                                                  showDialog(
+                                                      context: context,
+                                                      builder: (context) {
+                                                        return CharacteristicsAdditionalDetailsKv(
+                                                            dependencyCurrentIndex:
+                                                                widget
+                                                                    .dependencyCurrentIndex,
+                                                            areaCurrentIndex: widget
+                                                                .areaCurrentIndex,
+                                                            callBack: () {},
+                                                            initKey: item.name,
+                                                            initValue:
+                                                                item.value);
+                                                      });
+                                                } else if (item.isCustom !=
+                                                        null &&
+                                                    item.isCustom == false &&
+                                                    item.charMasterIndex !=
+                                                        null) {
+                                                  showDialog(
+                                                      context: context,
+                                                      builder: (context) {
+                                                        return CharacteristicsAdditionalDetails(
+                                                            indexOfCharacteristics:
+                                                                item
+                                                                    .charMasterIndex!,
+                                                            dependencyCurrentIndex:
+                                                                widget
+                                                                    .dependencyCurrentIndex,
+                                                            areaCurrentIndex: widget
+                                                                .areaCurrentIndex,
+                                                            callBack: () {});
+                                                      });
+                                                }
+                                                // Characteristics item1 =
+                                                //     Characteristics(
+                                                //         name: "test");
+                                                // Debug(
+                                                //     "char_item", item.toJson());
                                                 // showDialog(
                                                 //     context: context,
                                                 //     builder: (context) {

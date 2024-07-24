@@ -15,12 +15,15 @@ import '../../../utility/constants.dart';
 
 class CharacteristicsAdditionalDetailsKv extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
+  final String? initKey, initValue;
   final Function callBack;
   const CharacteristicsAdditionalDetailsKv(
       {super.key,
       required this.dependencyCurrentIndex,
       required this.areaCurrentIndex,
-      required this.callBack});
+      required this.callBack,
+      this.initKey,
+      this.initValue});
 
   @override
   State<CharacteristicsAdditionalDetailsKv> createState() =>
@@ -39,6 +42,8 @@ class _CharacteristicsAdditionalDetailsStateKv
 
   @override
   void initState() {
+    textEditingControllerKey.text = widget.initKey ?? '';
+    textEditingControllerValue.text = widget.initValue ?? '';
     // characteristic =
     //     charMasterController.charMaster[widget.indexOfCharacteristics].name;
     // charMaster = charMasterController.charMaster[widget.indexOfCharacteristics];
@@ -255,14 +260,16 @@ class _CharacteristicsAdditionalDetailsStateKv
                 .dependencies![widget.dependencyCurrentIndex]
                 .areas![widget.areaCurrentIndex]
                 .characteristics!
-                .indexWhere((element) => element.name == characteristic);
+                .indexWhere((element) =>
+                    element.name == textEditingControllerKey.text.trim());
 
             if (charIndex == -1) {
               Constants.inspection.dependencies?[widget.dependencyCurrentIndex]
                   .areas?[widget.areaCurrentIndex].characteristics!
                   .add(Characteristics(
                       name: textEditingControllerKey.text,
-                      value: textEditingControllerValue.text));
+                      value: textEditingControllerValue.text,
+                      isCustom: true));
             } else {
               Constants
                   .inspection
@@ -274,7 +281,7 @@ class _CharacteristicsAdditionalDetailsStateKv
 
             Constants.myLocalDB.put(
                 Constants.currentInspectionId, Constants.inspection.toJson());
-            Get.back();
+            if (widget.initKey != null) Get.back();
             Get.back();
             widget.callBack.call();
           },

@@ -157,7 +157,7 @@ class _AddCharacteristicsState extends State<AddCharacteristics> {
             onTap: () {
               popScreen(context);
             },
-            child: SizedBox()
+            child: const SizedBox()
             // Text(
             //   'Cancel',
             //   style: setTextStyle(15, FontWeight.w400),
