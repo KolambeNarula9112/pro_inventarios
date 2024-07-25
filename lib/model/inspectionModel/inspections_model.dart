@@ -1,5 +1,6 @@
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/model/photos_model.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../clean_architecture/core/utils/debugger.dart';
 import '../../clean_architecture/core/utils/generic_remote_datasource.dart';
@@ -65,6 +66,7 @@ class InspectionModels {
 }
 
 class Inspection {
+  String? id;
   Surveyor? surveyor;
   AccessInformation? accessInformation;
   Accompanyinspection? accompanyInspection;
@@ -109,7 +111,8 @@ class Inspection {
       this.iV,
       this.attachment,
       this.comment,
-      this.propertyId});
+      this.propertyId})
+      : id = const Uuid().v1();
 
   factory Inspection.fromJson(Map<dynamic, dynamic> json) {
     return Inspection(
@@ -197,16 +200,19 @@ class Inspection {
 }
 
 class Surveyor {
+  String? id;
   UserId? userId;
   String? surveyorDate;
   String? surveyorComments;
 
-  Surveyor({this.userId, this.surveyorDate, this.surveyorComments});
+  Surveyor({this.userId, this.surveyorDate, this.surveyorComments})
+      : id = const Uuid().v1();
 
   Surveyor.fromJson(Map<dynamic, dynamic> json) {
     userId = json['userId'] != null ? UserId.fromJson(json['userId']) : null;
     surveyorDate = json['surveyordate'];
     surveyorComments = json['surveyorcomments'];
+    id = const Uuid().v1();
   }
 
   Map<String, dynamic> toJson() {
@@ -221,6 +227,7 @@ class Surveyor {
 }
 
 class SummaryTab {
+  String? id;
   String? bedroom;
   String? livingroom;
   String? bathroom;
@@ -235,7 +242,7 @@ class SummaryTab {
     this.suite,
     this.terrace,
     this.veranda,
-  });
+  }) : id = const Uuid().v1();
 
   factory SummaryTab.fromJson(Map<dynamic, dynamic> json) {
     return SummaryTab(

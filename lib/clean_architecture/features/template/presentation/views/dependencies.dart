@@ -2,6 +2,8 @@ import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/features/template/data/model/template_model.dart';
 import 'package:fabioo/clean_architecture/features/template/presentation/views/add_new.dart';
+import 'package:fabioo/clean_architecture/features/template/presentation/views/characteristics_additional_details.dart';
+import 'package:fabioo/clean_architecture/features/template/presentation/views/characteristics_additional_details_kv.dart';
 import 'package:fabioo/clean_architecture/presentation/appbar.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/theme/color.dart';
@@ -43,6 +45,16 @@ class _DependenciesState extends State<Dependencies> {
 
   callbackFunction() {
     setState(() {});
+  }
+
+  callBack() {
+    List<Characteristics>? tempCharacteristics;
+    tempCharacteristics = Constants.template.dependencies?[currentIndex]
+        .areas?[areaCurrentIndex].characteristics;
+    if (tempCharacteristics != null) {
+      characteristics = tempCharacteristics;
+      setState(() {});
+    }
   }
 
   TextEditingController nameController = TextEditingController();
@@ -690,6 +702,39 @@ class _DependenciesState extends State<Dependencies> {
                                   padding: const EdgeInsets.only(bottom: 10),
                                   child: InkWell(
                                     onLongPress: () {
+                                      //Debug("character_item", [item.toJson()]);
+
+                                      if (item.isCustom != null &&
+                                          item.isCustom == true) {
+                                        showDialog(
+                                            context: context,
+                                            builder: (context) {
+                                              return CharacteristicsAdditionalDetailsKv(
+                                                  dependencyCurrentIndex:
+                                                      currentIndex,
+                                                  areaCurrentIndex:
+                                                      areaCurrentIndex,
+                                                  callBack: callBack,
+                                                  initKey: item.name,
+                                                  initValue: item.value);
+                                            });
+                                      } else if (item.isCustom != null &&
+                                          item.isCustom == false &&
+                                          item.charMasterIndex != null) {
+                                        showDialog(
+                                            context: context,
+                                            builder: (context) {
+                                              return CharacteristicsAdditionalDetails(
+                                                  isEdit: true,
+                                                  indexOfCharacteristics:
+                                                      item.charMasterIndex!,
+                                                  dependencyCurrentIndex:
+                                                      currentIndex,
+                                                  areaCurrentIndex:
+                                                      areaCurrentIndex,
+                                                  callBack: callBack);
+                                            });
+                                      }
                                       // showDialog(
                                       //     context: context,
                                       //     builder: (context) {

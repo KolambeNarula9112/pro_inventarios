@@ -15,13 +15,16 @@ import '../../../../core/utils/debugger.dart';
 
 class CharacteristicsAdditionalDetailsKv extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
+  final String? initKey, initValue;
   final Function callBack;
 
   const CharacteristicsAdditionalDetailsKv(
       {super.key,
       required this.dependencyCurrentIndex,
       required this.areaCurrentIndex,
-      required this.callBack});
+      required this.callBack,
+      this.initKey,
+      this.initValue});
 
   @override
   State<CharacteristicsAdditionalDetailsKv> createState() =>
@@ -40,6 +43,8 @@ class _CharacteristicsAdditionalDetailsKv
 
   @override
   void initState() {
+    textEditingControllerKey.text = widget.initKey ?? '';
+    textEditingControllerValue.text = widget.initValue ?? '';
     // characteristic =
     //     charMasterController.charMaster[widget.indexOfCharacteristics].name;
     // charMaster = charMasterController.charMaster[widget.indexOfCharacteristics];
@@ -253,7 +258,8 @@ class _CharacteristicsAdditionalDetailsKv
                   .areas?[widget.areaCurrentIndex].characteristics!
                   .add(Characteristics(
                       name: textEditingControllerKey.text,
-                      value: textEditingControllerValue.text));
+                      value: textEditingControllerValue.text,
+                      isCustom: true));
             } else {
               Constants
                   .template
@@ -269,7 +275,7 @@ class _CharacteristicsAdditionalDetailsKv
             textEditingControllerValue.text = "";
             Debug("template_character",
                 [Constants.currentTemplateId, Constants.template.toJson()]);
-            Get.back();
+            if (widget.initKey == null) Get.back();
             Get.back();
             widget.callBack.call();
           },

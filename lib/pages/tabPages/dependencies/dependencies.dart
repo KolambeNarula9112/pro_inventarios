@@ -1,4 +1,5 @@
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/component/popupmenu/popup_dependency.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
@@ -238,6 +239,24 @@ class _DependenciesState extends State<Dependencies> {
                                   Column(
                                     children: [
                                       GestureDetector(
+                                        onPanEnd: (details) {
+                                          Debug("onpanend", details);
+                                        },
+                                        // onHorizontalDragUpdate: (details) {
+                                        //   // Swiping in right direction.
+                                        //   bool isSwiped = false;
+                                        //   if (details.delta.dx > 0) {
+                                        //     Debug.info("right swipe");
+                                        //   }
+                                        //
+                                        //   // Swiping in left direction.
+                                        //   if (details.delta.dx < 0) {
+                                        //     if (!isSwiped) {
+                                        //       Debug.info("left swipe");
+                                        //       isSwiped = true;
+                                        //     }
+                                        //   }
+                                        // },
                                         onLongPress: () {
                                           showDialog(
                                               context: context,

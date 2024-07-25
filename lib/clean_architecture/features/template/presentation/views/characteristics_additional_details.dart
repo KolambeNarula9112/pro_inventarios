@@ -16,9 +16,11 @@ import '../../../../core/utils/debugger.dart';
 class CharacteristicsAdditionalDetails extends StatefulWidget {
   final int indexOfCharacteristics, dependencyCurrentIndex, areaCurrentIndex;
   final Function callBack;
+  final bool isEdit;
 
   const CharacteristicsAdditionalDetails(
       {super.key,
+      this.isEdit = false,
       required this.indexOfCharacteristics,
       required this.dependencyCurrentIndex,
       required this.areaCurrentIndex,
@@ -149,7 +151,10 @@ class _CharacteristicsAdditionalDetailsState
                                     .areas?[widget.areaCurrentIndex]
                                     .characteristics!
                                     .add(Characteristics(
-                                        name: characteristic, value: e));
+                                        name: characteristic,
+                                        value: e,
+                                        charMasterIndex:
+                                            widget.indexOfCharacteristics));
                               } else {
                                 Constants
                                     .template
@@ -168,7 +173,7 @@ class _CharacteristicsAdditionalDetailsState
                                 Constants.currentTemplateId,
                                 Constants.template.toJson()
                               ]);
-                              Get.back();
+                              if (widget.isEdit == false) Get.back();
                               Get.back();
                               widget.callBack.call();
                             }),

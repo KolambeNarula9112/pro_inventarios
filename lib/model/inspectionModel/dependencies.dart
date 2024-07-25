@@ -2,6 +2,7 @@ import 'package:fabioo/model/photos_model.dart';
 import 'package:uuid/uuid.dart';
 
 class Dependencies {
+  String? id;
   String? name;
   int? priorityOrder;
   String? description;
@@ -15,12 +16,14 @@ class Dependencies {
       this.description,
       this.dependenciesPhotos,
       this.nonConformities,
-      this.areas});
+      this.areas})
+      : id = const Uuid().v1();
 
   Dependencies.fromJson(Map<dynamic, dynamic> json) {
     name = json['name'];
     priorityOrder = json['priorityorder'];
     description = json['description'];
+    id = const Uuid().v1();
     // dependenciesPhotos = json['dependencies_photos'] != null
     //     ? json['dependencies_photos'].cast<String>()
     //     : <String>[];
@@ -126,6 +129,7 @@ class NonConformities {
 }
 
 class Areas {
+  String? id;
   String? name;
   String? condition;
   String? description;
@@ -139,9 +143,11 @@ class Areas {
       this.description,
       this.areasPhotos,
       this.characteristics,
-      this.nonConformities});
+      this.nonConformities})
+      : id = const Uuid().v1();
 
   Areas.fromJson(Map<dynamic, dynamic> json) {
+    id = const Uuid().v1();
     name = json['name'];
     condition = json['condition'];
     description = json['description'];
@@ -192,6 +198,7 @@ class Areas {
 }
 
 class Characteristics {
+  String? id;
   String? name;
   String? value;
   int? charMasterIndex;
@@ -199,9 +206,11 @@ class Characteristics {
   //true - custom , false - master
 
   Characteristics(
-      {this.name, this.value, this.charMasterIndex, this.isCustom = false});
+      {this.name, this.value, this.charMasterIndex, this.isCustom = false})
+      : id = const Uuid().v1();
 
   Characteristics.fromJson(Map<dynamic, dynamic> json) {
+    id = const Uuid().v1();
     name = json['name'];
     value = json['value'];
     if (json['value'] != null) {
