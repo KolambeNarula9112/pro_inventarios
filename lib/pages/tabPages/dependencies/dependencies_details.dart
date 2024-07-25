@@ -483,6 +483,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
     //     'inside dependency details 2: ${(Constants.inspection.dependencies?[currentIndex].toJson())}');
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
+
     return Scaffold(
       body: SafeArea(
         child: Row(
@@ -523,6 +524,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                             ),
                           ),
                           trailing: Image.asset(
+                            color: Bw.deepBlue,
                             "assets/navigation.png",
                             height: 0.1 * screenHeight,
                             width: 0.02 * screenWidth,
@@ -1232,6 +1234,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                         ),
                       ),
                       trailing: Image.asset(
+                        color: Bw.deepBlue,
                         "assets/navigation.png",
                         height: 0.1 * screenHeight,
                         width: 0.02 * screenWidth,

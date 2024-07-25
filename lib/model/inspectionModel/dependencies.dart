@@ -23,7 +23,7 @@ class Dependencies {
     name = json['name'];
     priorityOrder = json['priorityorder'];
     description = json['description'];
-    id = const Uuid().v1();
+    if (json['id'] != null) id = json['id'];
     // dependenciesPhotos = json['dependencies_photos'] != null
     //     ? json['dependencies_photos'].cast<String>()
     //     : <String>[];
@@ -57,6 +57,7 @@ class Dependencies {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
+    if (id != null) data['id'] = id;
     data['name'] = name;
     data['priorityorder'] = priorityOrder;
     data['description'] = description;

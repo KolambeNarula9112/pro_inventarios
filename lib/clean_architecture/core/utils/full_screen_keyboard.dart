@@ -36,6 +36,7 @@ void fullScreenKeyboard(
                 child: Padding(
                   padding: const EdgeInsets.only(left: 10.0),
                   child: TextField(
+                    textCapitalization: TextCapitalization.sentences,
                     decoration: const InputDecoration(
                       border: InputBorder.none,
                       focusedBorder: InputBorder.none,

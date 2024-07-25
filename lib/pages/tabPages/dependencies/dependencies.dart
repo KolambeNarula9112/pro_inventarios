@@ -219,6 +219,7 @@ class _DependenciesState extends State<Dependencies> {
                                         ),
                                       ),
                                       trailing: Image.asset(
+                                        color: Bw.deepBlue,
                                         "assets/navigation.png",
                                         height: 0.1 * screenHeight,
                                         width: 0.02 * screenWidth,

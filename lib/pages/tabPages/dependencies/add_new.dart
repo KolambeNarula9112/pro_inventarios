@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/theme/color.dart';
@@ -131,17 +132,25 @@ class _AddNewState extends State<AddNew> {
                                 switch (widget.title.toLowerCase()) {
                                   case 'dependencies':
                                     Dependencies dependency = Dependencies();
-                                    dependency.name =
-                                        '${items[i].cardName} ${items[i].count}';
+                                    Debug("dependency_before_add",
+                                        dependency.toJson());
+                                    // dependency.name =
+                                    //     '${items[i].cardName} ${items[i].count}';
+                                    dependency.name = '${items[i].cardName}';
                                     Constants.inspection.dependencies ??= [];
                                     Constants.inspection.dependencies
                                         ?.add(dependency);
+                                    Debug(
+                                        "dependency_after_add",
+                                        Constants.inspection.dependencies?.last
+                                            .toJson());
                                     // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
                                     break;
                                   default:
                                     Areas area = Areas();
-                                    area.name =
-                                        '${items[i].cardName} ${items[i].count}';
+                                    // area.name =
+                                    //     '${items[i].cardName} ${items[i].count}';
+                                    area.name = '${items[i].cardName}';
                                     Constants
                                         .inspection
                                         .dependencies?[widget.currentIndex]
