@@ -199,6 +199,72 @@ class CameraModuleState extends State<CameraModule> {
           );
   }
 
+  deleteMedia(int index) {
+    Debug.info(index.toString());
+    switch (widget.tabName) {
+      case 'Dependencies':
+        // for (var path in (Constants.inspection.dependencyPhotos ?? [])) {
+        //   capturedFiles.add(XFile(path));
+        // }
+        capturedPhotoFiles.removeAt(index);
+        Constants.inspection.dependencyPhotos?.removeAt(index);
+        break;
+      case 'DependencyCamera':
+        // for (var path in (Constants.inspection
+        //     .dependencies?[dependencyCurrentIndex].dependenciesPhotos ??
+        //     [])) {
+        //   capturedFiles.add(XFile(path));
+        // }
+        capturedPhotoFiles.removeAt(index);
+        Constants
+            .inspection.dependencies?[dependencyCurrentIndex].dependenciesPhotos
+            ?.removeAt(index);
+        break;
+      case 'AreaCamera':
+        // for (var path in (Constants
+        //     .inspection
+        //     .dependencies?[dependencyCurrentIndex]
+        //     .areas?[areaCurrentIndex]
+        //     .areasPhotos ??
+        //     [])) {
+        //   capturedFiles.add(XFile(path));
+        // }
+        capturedPhotoFiles.removeAt(index);
+        Constants.inspection.dependencies?[dependencyCurrentIndex]
+            .areas?[areaCurrentIndex].areasPhotos
+            ?.removeAt(index);
+        break;
+      case 'Basics':
+        // for (BasicInformation basicInfo
+        // in Constants.inspection.basicInformation ?? []) {
+        //   if (basicInfo.metertype == widget.sideTabName) {
+        //     for (var path in basicInfo.basicPhotos ?? []) {
+        //       capturedFiles.add(XFile(path));
+        //     }
+        //     break;
+        //   }
+        // }
+        for (BasicInformation basicInfo
+            in Constants.inspection.basicInformation ?? []) {
+          if (basicInfo.metertype == widget.sideTabName) {
+            int indexBasicInformation =
+                Constants.inspection.basicInformation!.indexOf(basicInfo);
+            capturedPhotoFiles.removeAt(index);
+            Constants.inspection.basicInformation![indexBasicInformation]
+                .basicPhotos!
+                .removeAt(index);
+            // for (var path in basicInfo.basicPhotos ?? []) {
+            //   capturedFiles.add(XFile(path));
+            // }
+            break;
+          }
+        }
+        break;
+      default:
+    }
+    setState(() {});
+  }
+
   Widget _buildMediaWidget(int index) {
     // Calculate the column index within the row
     int colIndex = index % 4;
@@ -345,15 +411,117 @@ class CameraModuleState extends State<CameraModule> {
                         },
                         child: Stack(
                           children: [
-                            VideoPlayerWidget(
-                              videoPath: capturedPhotoFiles[index].image!,
-                            ),
-                            const Center(
-                              child: Icon(
-                                Icons.play_arrow,
-                                size: 50,
-                                color: Colors.white,
+                            Padding(
+                              padding: const EdgeInsets.all(6.0),
+                              child: VideoPlayerWidget(
+                                videoPath: capturedPhotoFiles[index].image!,
                               ),
+                            ),
+                            const Padding(
+                              padding: EdgeInsets.only(right: 6.0),
+                              child: Center(
+                                child: Icon(
+                                  Icons.play_arrow,
+                                  size: 30,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 0,
+                              right: 0,
+                              child: GestureDetector(
+                                  onTap: () {
+                                    deleteDialog(context, () {
+                                      deleteMedia(index);
+                                    });
+                                  },
+                                  //
+                                  // onTap: () {
+                                  //   Debug.info(index.toString());
+                                  //   switch (widget.tabName) {
+                                  //     case 'Dependencies':
+                                  //       // for (var path in (Constants.inspection.dependencyPhotos ?? [])) {
+                                  //       //   capturedFiles.add(XFile(path));
+                                  //       // }
+                                  //       capturedPhotoFiles.removeAt(index);
+                                  //       Constants.inspection.dependencyPhotos
+                                  //           ?.removeAt(index);
+                                  //       break;
+                                  //     case 'DependencyCamera':
+                                  //       // for (var path in (Constants.inspection
+                                  //       //     .dependencies?[dependencyCurrentIndex].dependenciesPhotos ??
+                                  //       //     [])) {
+                                  //       //   capturedFiles.add(XFile(path));
+                                  //       // }
+                                  //       capturedPhotoFiles.removeAt(index);
+                                  //       Constants
+                                  //           .inspection
+                                  //           .dependencies?[dependencyCurrentIndex]
+                                  //           .dependenciesPhotos
+                                  //           ?.removeAt(index);
+                                  //       break;
+                                  //     case 'AreaCamera':
+                                  //       // for (var path in (Constants
+                                  //       //     .inspection
+                                  //       //     .dependencies?[dependencyCurrentIndex]
+                                  //       //     .areas?[areaCurrentIndex]
+                                  //       //     .areasPhotos ??
+                                  //       //     [])) {
+                                  //       //   capturedFiles.add(XFile(path));
+                                  //       // }
+                                  //       capturedPhotoFiles.removeAt(index);
+                                  //       Constants
+                                  //           .inspection
+                                  //           .dependencies?[dependencyCurrentIndex]
+                                  //           .areas?[areaCurrentIndex]
+                                  //           .areasPhotos
+                                  //           ?.removeAt(index);
+                                  //       break;
+                                  //     case 'Basics':
+                                  //       // for (BasicInformation basicInfo
+                                  //       // in Constants.inspection.basicInformation ?? []) {
+                                  //       //   if (basicInfo.metertype == widget.sideTabName) {
+                                  //       //     for (var path in basicInfo.basicPhotos ?? []) {
+                                  //       //       capturedFiles.add(XFile(path));
+                                  //       //     }
+                                  //       //     break;
+                                  //       //   }
+                                  //       // }
+                                  //       for (BasicInformation basicInfo
+                                  //           in Constants.inspection
+                                  //                   .basicInformation ??
+                                  //               []) {
+                                  //         if (basicInfo.metertype ==
+                                  //             widget.sideTabName) {
+                                  //           int indexBasicInformation = Constants
+                                  //               .inspection.basicInformation!
+                                  //               .indexOf(basicInfo);
+                                  //           capturedPhotoFiles.removeAt(index);
+                                  //           Constants
+                                  //               .inspection
+                                  //               .basicInformation![
+                                  //                   indexBasicInformation]
+                                  //               .basicPhotos!
+                                  //               .removeAt(index);
+                                  //           // for (var path in basicInfo.basicPhotos ?? []) {
+                                  //           //   capturedFiles.add(XFile(path));
+                                  //           // }
+                                  //           break;
+                                  //         }
+                                  //       }
+                                  //       break;
+                                  //     default:
+                                  //   }
+                                  //   setState(() {});
+                                  // },
+                                  //
+
+                                  child: Image.asset(
+                                    height: 20,
+                                    width: 20,
+                                    "assets/delete.png",
+                                  )),
                             ),
                           ],
                         ),
@@ -440,85 +608,7 @@ class CameraModuleState extends State<CameraModule> {
                             child: GestureDetector(
                                 onTap: () {
                                   deleteDialog(context, () {
-                                    Debug.info(index.toString());
-                                    switch (widget.tabName) {
-                                      case 'Dependencies':
-                                        // for (var path in (Constants.inspection.dependencyPhotos ?? [])) {
-                                        //   capturedFiles.add(XFile(path));
-                                        // }
-                                        capturedPhotoFiles.removeAt(index);
-                                        Constants.inspection.dependencyPhotos
-                                            ?.removeAt(index);
-                                        break;
-                                      case 'DependencyCamera':
-                                        // for (var path in (Constants.inspection
-                                        //     .dependencies?[dependencyCurrentIndex].dependenciesPhotos ??
-                                        //     [])) {
-                                        //   capturedFiles.add(XFile(path));
-                                        // }
-                                        capturedPhotoFiles.removeAt(index);
-                                        Constants
-                                            .inspection
-                                            .dependencies?[
-                                                dependencyCurrentIndex]
-                                            .dependenciesPhotos
-                                            ?.removeAt(index);
-                                        break;
-                                      case 'AreaCamera':
-                                        // for (var path in (Constants
-                                        //     .inspection
-                                        //     .dependencies?[dependencyCurrentIndex]
-                                        //     .areas?[areaCurrentIndex]
-                                        //     .areasPhotos ??
-                                        //     [])) {
-                                        //   capturedFiles.add(XFile(path));
-                                        // }
-                                        capturedPhotoFiles.removeAt(index);
-                                        Constants
-                                            .inspection
-                                            .dependencies?[
-                                                dependencyCurrentIndex]
-                                            .areas?[areaCurrentIndex]
-                                            .areasPhotos
-                                            ?.removeAt(index);
-                                        break;
-                                      case 'Basics':
-                                        // for (BasicInformation basicInfo
-                                        // in Constants.inspection.basicInformation ?? []) {
-                                        //   if (basicInfo.metertype == widget.sideTabName) {
-                                        //     for (var path in basicInfo.basicPhotos ?? []) {
-                                        //       capturedFiles.add(XFile(path));
-                                        //     }
-                                        //     break;
-                                        //   }
-                                        // }
-                                        for (BasicInformation basicInfo
-                                            in Constants.inspection
-                                                    .basicInformation ??
-                                                []) {
-                                          if (basicInfo.metertype ==
-                                              widget.sideTabName) {
-                                            int indexBasicInformation =
-                                                Constants.inspection
-                                                    .basicInformation!
-                                                    .indexOf(basicInfo);
-                                            capturedPhotoFiles.removeAt(index);
-                                            Constants
-                                                .inspection
-                                                .basicInformation![
-                                                    indexBasicInformation]
-                                                .basicPhotos!
-                                                .removeAt(index);
-                                            // for (var path in basicInfo.basicPhotos ?? []) {
-                                            //   capturedFiles.add(XFile(path));
-                                            // }
-                                            break;
-                                          }
-                                        }
-                                        break;
-                                      default:
-                                    }
-                                    setState(() {});
+                                    deleteMedia(index);
                                   });
                                 },
                                 //

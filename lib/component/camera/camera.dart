@@ -718,7 +718,7 @@ class _CameraPageState extends State<CameraPage>
         setState(() {});
       }
       if (file != null) {
-        showInSnackBar('Video recorded to ${file.path}');
+        //showInSnackBar('Video recorded to ${file.path}');
         videoFile = file;
         _startVideoPlayer();
       }
