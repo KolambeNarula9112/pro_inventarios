@@ -70,6 +70,7 @@ class _CameraPageState extends State<CameraPage>
 
   @override
   void dispose() {
+    _timer.cancel();
     WidgetsBinding.instance.removeObserver(this);
     _disposeCamera();
     super.dispose();
@@ -707,9 +708,34 @@ class _CameraPageState extends State<CameraPage>
   void onVideoRecordButtonPressed() {
     startVideoRecording().then((_) {
       if (mounted) {
+        startTimer();
         setState(() {});
       }
     });
+  }
+
+  late Timer _timer;
+  int _start = 5;
+
+  void startTimer() {
+    const oneSec = Duration(seconds: 1);
+    _timer = Timer.periodic(
+      oneSec,
+      (Timer timer) {
+        if (_start == 0) {
+          setState(() {
+            timer.cancel();
+            onStopButtonPressed();
+            isRecording = !isRecording;
+          });
+          Get.back();
+        } else {
+          setState(() {
+            _start--;
+          });
+        }
+      },
+    );
   }
 
   void onStopButtonPressed() {
