@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../../routes.dart';
 import '../../theme/color.dart';
+import '../../widgets/common_drawer.dart';
 import '../../widgets/drawer/drawer.dart';
 
 class Contact extends StatefulWidget {
@@ -18,7 +19,7 @@ class _ContactState extends State<Contact> {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
-      drawer: MyDrawer(),
+      drawer: const CommonDrawer(),
       appBar: AppBar(
         title: Row(
           children: [

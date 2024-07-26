@@ -17,6 +17,7 @@ import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/theme/color.dart';
 
 import '../../../clean_architecture/core/utils/debugger.dart';
+import '../../../clean_architecture/core/utils/dialog.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../component/attachment_view.dart';
 import '../../../widgets/dependencies/areas/characteristics_additional_details.dart';
@@ -164,6 +165,20 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                       Column(
                         children: [
                           GestureDetector(
+                            onPanEnd: (details) {
+                              deleteDialog(context, () {
+                                setState(() {
+                                  Constants
+                                      .inspection
+                                      .dependencies![dependencyCurrentIndex]
+                                      .areas!
+                                      .removeAt(i);
+                                  Constants.myLocalDB.put(
+                                      Constants.currentInspectionId,
+                                      Constants.inspection.toJson());
+                                });
+                              });
+                            },
                             onTap: () {
                               areaCurrentIndex = i;
                               initializeAreaCondition();

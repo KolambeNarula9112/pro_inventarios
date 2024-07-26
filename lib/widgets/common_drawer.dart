@@ -258,8 +258,18 @@ class _CommonDrawerState extends State<CommonDrawer> {
                             fontSize: 0.013 * screenWidth,
                             color: Bw.deepBlue,
                           ),
-                        )
+                        ),
                       ],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 45.0, top: 5),
+                  child: Text(
+                    "Version No. : 1.0.0",
+                    style: TextConstants.headingTextStyle4.copyWith(
+                      fontSize: 10,
+                      color: Bw.deepBlue,
                     ),
                   ),
                 ),

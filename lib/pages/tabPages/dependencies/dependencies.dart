@@ -1,5 +1,6 @@
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/core/utils/dialog.dart';
 import 'package:fabioo/component/popupmenu/popup_dependency.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
@@ -16,6 +17,7 @@ import 'package:fabioo/widgets/drawer/drawer.dart';
 
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
+import '../../../widgets/common_drawer.dart';
 
 class Dependencies extends StatefulWidget {
   final Inspection inspection;
@@ -49,7 +51,7 @@ class _DependenciesState extends State<Dependencies> {
         title: "",
         inspection: widget.inspection,
       ),
-      drawer: MyDrawer(),
+      drawer: const CommonDrawer(),
       body: SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -241,7 +243,16 @@ class _DependenciesState extends State<Dependencies> {
                                     children: [
                                       GestureDetector(
                                         onPanEnd: (details) {
-                                          Debug("onpanend", details);
+                                          deleteDialog(context, () {
+                                            setState(() {
+                                              Constants.inspection.dependencies!
+                                                  .removeAt(i);
+                                              Constants.myLocalDB.put(
+                                                  Constants.currentInspectionId,
+                                                  Constants.inspection
+                                                      .toJson());
+                                            });
+                                          });
                                         },
                                         // onHorizontalDragUpdate: (details) {
                                         //   // Swiping in right direction.

@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 
+import '../../widgets/common_drawer.dart';
+
 class EditScreen extends StatefulWidget {
   EditScreen({super.key});
 
@@ -36,7 +38,7 @@ class _EditScreenState extends State<EditScreen>
         (element) => element.sId == inspectionController.selectedInspection);
 
     return Scaffold(
-      drawer: MyDrawer(),
+      drawer: const CommonDrawer(),
       appBar: MyAppBar(
         title: "",
         inspection: inspectionData,

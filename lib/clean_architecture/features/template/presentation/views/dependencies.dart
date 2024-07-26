@@ -9,6 +9,7 @@ import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
+import 'package:fabioo/widgets/common_drawer.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
@@ -71,7 +72,7 @@ class _DependenciesState extends State<Dependencies> {
           title: widget.template.name!,
           inspection: widget.template,
         ),
-        drawer: MyDrawer(),
+        drawer: const CommonDrawer(),
         body: SafeArea(
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Card(
