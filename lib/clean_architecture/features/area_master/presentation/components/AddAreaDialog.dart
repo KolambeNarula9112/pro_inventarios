@@ -1,13 +1,21 @@
 import 'package:fabioo/clean_architecture/features/area_master/presentation/controllers/area_master_controller.dart';
+import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/theme/theme.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../../pages/tabPages/Dependencies/add_new.dart';
+import '../../../../../utility/constants.dart';
+import '../../../../core/utils/debugger.dart';
 
 class AddAreaDialog extends StatefulWidget {
+  final int dependencyCurrentIndex;
   final Function callback;
 
-  const AddAreaDialog({super.key, required this.callback});
+  const AddAreaDialog(
+      {super.key,
+      required this.callback,
+      required this.dependencyCurrentIndex});
 
   @override
   State<AddAreaDialog> createState() => _AddAreaDialog();
@@ -34,7 +42,29 @@ class _AddAreaDialog extends State<AddAreaDialog> {
             style: TextConstants.bodyTextStyle4.copyWith(fontSize: 18),
           ),
           InkWell(
-            onTap: () {},
+            onTap: () {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => AddNew(
+                          callback: widget.callback,
+                          title: Constants
+                                  .inspection
+                                  .dependencies?[widget.dependencyCurrentIndex]
+                                  .name ??
+                              '',
+                          currentIndex:
+                              widget.dependencyCurrentIndex))).whenComplete(
+                  () => Get.back());
+              // nextScreen(
+              //     context,
+              //     AddNew(
+              //         callback: callbackFunction,
+              //         title:
+              //             Constants.inspection.dependencies?[currentIndex].name ??
+              //                 '',
+              //         currentIndex: currentIndex));
+            },
             child: Icon(
               Icons.add_circle_outline,
               color: Colors.blue[800],
@@ -48,10 +78,57 @@ class _AddAreaDialog extends State<AddAreaDialog> {
             ? Column(
                 mainAxisSize: MainAxisSize.min,
                 children: areaMasterController.areaMaster.map((e) {
-                  return Text("jdfhjgh");
+                  int indexOfArea = areaMasterController.areaMaster.indexOf(e);
+                  itemCount++;
+                  return Column(
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          Areas area = Areas();
+                          Debug("area_before_add", area.toJson());
+                          area.name =
+                              areaMasterController.areaMaster[indexOfArea].name;
+                          Constants
+                              .inspection
+                              .dependencies![widget.dependencyCurrentIndex]
+                              .areas ??= [];
+                          Constants
+                              .inspection
+                              .dependencies![widget.dependencyCurrentIndex]
+                              .areas
+                              ?.add(area);
+                          Debug(
+                              "area_after_add",
+                              Constants
+                                  .inspection
+                                  .dependencies![widget.dependencyCurrentIndex]
+                                  .areas
+                                  ?.last
+                                  .toJson());
+                          Constants.myLocalDB.put(Constants.currentInspectionId,
+                              Constants.inspection.toJson());
+                          widget.callback();
+                        },
+                        child: Row(
+                          children: [
+                            Expanded(
+                                child: Text(e.name ?? '',
+                                    style: setTextStyle(15, FontWeight.w600)))
+                          ],
+                        ),
+                      ),
+                      if (itemCount != totalItems)
+                        const Divider(
+                          color: Color.fromRGBO(35, 35, 35, 0.3),
+                        ),
+                    ],
+                  );
                 }).toList(),
               )
-            : Text("mhfghf"),
+            : Text(
+                'Add area',
+                style: setTextStyle(15, FontWeight.w400),
+              ),
       ),
     );
   }

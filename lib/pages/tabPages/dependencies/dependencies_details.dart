@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
+import 'package:fabioo/clean_architecture/features/area_master/presentation/components/AddAreaDialog.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
@@ -15,6 +16,7 @@ import 'package:fabioo/widgets/dependencies/areas/add_non_conformities.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../clean_architecture/features/dependency/edit_non_conformities.dart';
 import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
@@ -1356,14 +1358,16 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
         width: 40,
         child: FloatingActionButton(
           onPressed: () {
-            nextScreen(
-                context,
-                AddNew(
-                    callback: callbackFunction,
-                    title:
-                        Constants.inspection.dependencies?[currentIndex].name ??
-                            '',
-                    currentIndex: currentIndex));
+            showDialog(
+                context: context,
+                builder: (context) {
+                  return AddAreaDialog(
+                      callback: () {
+                        setState(() {});
+                        Get.back();
+                      },
+                      dependencyCurrentIndex: currentIndex);
+                });
           },
           backgroundColor: Bw.lightBlue,
           shape: RoundedRectangleBorder(

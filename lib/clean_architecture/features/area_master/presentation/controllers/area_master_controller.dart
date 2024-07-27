@@ -12,7 +12,7 @@ class AreaMasterController extends GetxController {
 
   @override
   void onInit() {
-    // TODO: implement onInit
+    getAreaMaster();
     super.onInit();
   }
 
