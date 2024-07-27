@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../pages/tabPages/Dependencies/add_new.dart';
 import '../../../../../utility/constants.dart';
-import '../../../../../widgets/screen_navigation.dart';
 import '../../../../../widgets/text_style.dart';
 import '../../../../core/utils/debugger.dart';
 
