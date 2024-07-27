@@ -18,7 +18,7 @@ class DependencyMasterController extends GetxController {
 
   getDependencyMaster() async {
     const String endpoint =
-        '${Constants.proInventariosUploadsBaseAPI}${APIPath.getDependencyMaster}';
+        '${Constants.proInventariosBaseAPI}${APIPath.getDependencyMaster}';
     final http.Client client = http.Client();
     final dto = GenericRemoteDatasourceImplementation(client: client);
     depMaster = await dto.getRequest<DependencyMasterModel>(endpoint, '',

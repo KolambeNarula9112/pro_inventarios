@@ -18,7 +18,7 @@ class AreaMasterController extends GetxController {
 
   getAreaMaster() async {
     const String endpoint =
-        '${Constants.proInventariosUploadsBaseAPI}${APIPath.getAreaMaster}';
+        '${Constants.proInventariosBaseAPI}${APIPath.getAreaMaster}';
     final http.Client client = http.Client();
     final dto = GenericRemoteDatasourceImplementation(client: client);
     areaMaster = await dto.getRequest<AreaMasterModel>(endpoint, '',
