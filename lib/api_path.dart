@@ -9,4 +9,6 @@ class APIPath {
   static const String createInspection = 'inspection/add';
   static const String getUserProfile = 'user/profile';
   static const String updateUserProfile = 'user/update';
+  static const String getDependencyMaster = "dependencymaster";
+  static const String getAreaMaster = "areamaster";
 }
