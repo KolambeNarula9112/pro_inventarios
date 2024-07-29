@@ -200,73 +200,70 @@ class CameraModuleState extends State<CameraModule> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  GestureDetector(
-                    onTap: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => CameraPage(
-                            onCapture:
-                                (XFile? capturedImage, XFile? capturedVideo) {
-                              setState(() {
-                                // Add the captured image file
-                                if (capturedImage != null) {
-                                  //capturedFiles.add(capturedImage);
-                                  capturedPhotoFiles.add(PhotosModel(
-                                      image: capturedImage.path,
-                                      dateTime: DateTime.now()));
-                                }
-                                // Add the captured video file
-                                if (capturedVideo != null) {
-                                  //capturedFiles.add(capturedVideo);
-                                  capturedPhotoFiles.add(PhotosModel(
-                                      image: capturedVideo.path,
-                                      dateTime: DateTime.now()));
-                                }
-                              });
-                            },
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8.0),
+                    child: GestureDetector(
+                      onTap: () async {
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => CameraPage(
+                              onCapture:
+                                  (XFile? capturedImage, XFile? capturedVideo) {
+                                setState(() {
+                                  // Add the captured image file
+                                  if (capturedImage != null) {
+                                    //capturedFiles.add(capturedImage);
+                                    capturedPhotoFiles.add(PhotosModel(
+                                        image: capturedImage.path,
+                                        dateTime: DateTime.now()));
+                                  }
+                                  // Add the captured video file
+                                  if (capturedVideo != null) {
+                                    //capturedFiles.add(capturedVideo);
+                                    capturedPhotoFiles.add(PhotosModel(
+                                        image: capturedVideo.path,
+                                        dateTime: DateTime.now()));
+                                  }
+                                });
+                              },
+                            ),
                           ),
-                        ),
-                      );
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.only(right: 8.0),
-                      child: GestureDetector(
-                        onTap: () async {},
-                        child: Column(
-                          children: [
-                            const Text("Photos"),
-                            Stack(children: [
-                              Padding(
-                                padding:
-                                    const EdgeInsets.only(top: 8.0, right: 8.0),
-                                child: Container(
-                                  //color: Bw.deepBlue,
-                                  height: 73,
-                                  width: 97,
-                                  decoration: const BoxDecoration(
-                                    color: Bw.deepBlue,
-                                    //borderRadius: BorderRadius.circular(3),
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(25.0),
-                                    child: Image.asset("assets/camera.png"),
-                                  ),
+                        );
+                      },
+                      child: Column(
+                        children: [
+                          const Text("Photos"),
+                          Stack(children: [
+                            Padding(
+                              padding:
+                                  const EdgeInsets.only(top: 8.0, right: 8.0),
+                              child: Container(
+                                //color: Bw.deepBlue,
+                                height: 73,
+                                width: 97,
+                                decoration: const BoxDecoration(
+                                  color: Bw.deepBlue,
+                                  //borderRadius: BorderRadius.circular(3),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(25.0),
+                                  child: Image.asset("assets/camera.png"),
                                 ),
                               ),
-                              Positioned(
-                                top: 0,
-                                right: 0,
-                                child: Image.asset(
-                                  color: Colors.transparent,
-                                  height: 20,
-                                  width: 20,
-                                  "assets/delete.png",
-                                ),
+                            ),
+                            Positioned(
+                              top: 0,
+                              right: 0,
+                              child: Image.asset(
+                                color: Colors.transparent,
+                                height: 20,
+                                width: 20,
+                                "assets/delete.png",
                               ),
-                            ]),
-                          ],
-                        ),
+                            ),
+                          ]),
+                        ],
                       ),
                     ),
 
@@ -506,36 +503,126 @@ class CameraModuleState extends State<CameraModule> {
       default:
     }
 
-    return Padding(
-      padding: const EdgeInsets.only(right: 8.0),
-      child: Column(
-        children: [
-          Text(""),
-          Stack(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 8.0, right: 8.0),
-                child: Container(
-                  color: Bw.deepBlue,
-                  height: 73,
-                  width: 97,
+    return capturedPhotoFiles[index].image != null
+        ? capturedPhotoFiles[index].image!.endsWith('.mp4')
+            ? GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => VideoPlayerWidget(
+                        videoPath: capturedPhotoFiles[index].image!,
+                      ),
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 8.0),
+                  child: Column(
+                    children: [
+                      Text(""),
+                      Stack(
+                        children: [
+                          Padding(
+                            padding:
+                                const EdgeInsets.only(top: 8.0, right: 8.0),
+                            child: SizedBox(
+                              height: 73,
+                              width: 97,
+                              child: Stack(
+                                children: [
+                                  VideoPlayerWidget(
+                                    videoPath: capturedPhotoFiles[index].image!,
+                                  ),
+                                  const Center(
+                                    child: Icon(
+                                      Icons.play_arrow,
+                                      size: 30,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            top: 0,
+                            right: 0,
+                            child: GestureDetector(
+                              onTap: () {
+                                deleteDialog(context, () {
+                                  deleteMedia(index);
+                                });
+                              },
+                              child: Image.asset(
+                                height: 20,
+                                width: 20,
+                                "assets/delete.png",
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
                 ),
-              ),
-              Positioned(
-                top: 0,
-                right: 0,
-                child: Image.asset(
-                  color: Colors.white,
-                  height: 20,
-                  width: 20,
-                  "assets/delete.png",
+              )
+            : Padding(
+                padding: const EdgeInsets.only(right: 8.0),
+                child: Column(
+                  children: [
+                    Text(""),
+                    Stack(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ImagePreview(
+                                  imagePath: capturedPhotoFiles[index].image!,
+                                ),
+                              ),
+                            );
+                          },
+                          child: Padding(
+                            padding:
+                                const EdgeInsets.only(top: 8.0, right: 8.0),
+                            child: Stack(
+                              children: [
+                                SizedBox(
+                                  height: 73,
+                                  width: 97,
+                                  child: Image.file(
+                                    File(capturedPhotoFiles[index].image!),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          top: 0,
+                          right: 0,
+                          child: GestureDetector(
+                            onTap: () {
+                              deleteDialog(context, () {
+                                deleteMedia(index);
+                              });
+                            },
+                            child: Image.asset(
+                              height: 20,
+                              width: 20,
+                              "assets/delete.png",
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  ],
                 ),
-              ),
-            ],
-          )
-        ],
-      ),
-    );
+              )
+        : Container();
 
     return Container(
       padding: EdgeInsets.only(

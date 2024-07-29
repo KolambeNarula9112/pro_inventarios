@@ -70,7 +70,7 @@ class _CameraPageState extends State<CameraPage>
 
   @override
   void dispose() {
-    _timer.cancel();
+    _timer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     _disposeCamera();
     super.dispose();
@@ -714,7 +714,7 @@ class _CameraPageState extends State<CameraPage>
     });
   }
 
-  late Timer _timer;
+  Timer? _timer;
   int _start = 5;
 
   void startTimer() {
