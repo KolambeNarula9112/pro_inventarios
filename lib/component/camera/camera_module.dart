@@ -597,6 +597,54 @@ class CameraModuleState extends State<CameraModule> {
                                     File(capturedPhotoFiles[index].image!),
                                   ),
                                 ),
+                                if (Constants.inspection.type != null &&
+                                    Constants.inspection.type == "check-out" &&
+                                    (widget.dependencyCurrentIndex != -1 ||
+                                        widget.areaCurrentIndex != -1))
+                                  Positioned(
+                                      bottom: 0,
+                                      right: 0,
+                                      child: InkWell(
+                                        onTap: () async {
+                                          // Open Camera with blurry background
+
+                                          await Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      CompareCameraPage(
+                                                        dependencyCurrentIndex:
+                                                            widget
+                                                                .dependencyCurrentIndex,
+                                                        areaCurrentIndex: widget
+                                                            .areaCurrentIndex,
+                                                        imageToCompare:
+                                                            capturedPhotoFiles[
+                                                                index],
+                                                        onCapture: (XFile?
+                                                                capturedImage,
+                                                            XFile?
+                                                                capturedVideo) {
+                                                          // setState(() {
+                                                          //   // Add the captured image file
+                                                          //   if (capturedImage !=
+                                                          //       null) {
+                                                          //     capturedFiles.add(
+                                                          //         capturedImage);
+                                                          //   }
+                                                          //   // Add the captured video file
+                                                          //   if (capturedVideo !=
+                                                          //       null) {
+                                                          //     capturedFiles.add(
+                                                          //         capturedVideo);
+                                                          //   }
+                                                          // });
+                                                        },
+                                                      )));
+                                        },
+                                        child: Image.asset("assets/compare.png",
+                                            width: 30, height: 30),
+                                      )),
                               ],
                             ),
                           ),
