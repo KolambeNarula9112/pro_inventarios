@@ -34,6 +34,7 @@ class CameraModule extends StatefulWidget {
 
 class CameraModuleState extends State<CameraModule> {
   List<String> photoIds = [];
+
   //List<XFile?> capturedFiles = [];
   List<PhotosModel> capturedPhotoFiles = [];
   List<PhotosModel> capturedFilesForLocalDB = [];
@@ -113,6 +114,82 @@ class CameraModuleState extends State<CameraModule> {
     getPhotos();
   }
 
+  // @override
+  // Widget build(BuildContext context) {
+  //   return Column(
+  //     crossAxisAlignment: CrossAxisAlignment.start,
+  //     children: [
+  //       Row(
+  //         crossAxisAlignment: CrossAxisAlignment.end,
+  //         //mainAxisAlignment: MainAxisAlignment.end,
+  //         children: [
+  //           Padding(
+  //             padding: const EdgeInsets.only(right: 8.0),
+  //             child: GestureDetector(
+  //               onTap: () async {},
+  //               child: Column(
+  //                 children: [
+  //                   Text("kkjgkjg"),
+  //                   Stack(children: [
+  //                     Padding(
+  //                       padding: const EdgeInsets.only(top: 8.0, right: 8.0),
+  //                       child: Container(
+  //                         color: Bw.deepBlue,
+  //                         height: 73,
+  //                         width: 97,
+  //                       ),
+  //                     ),
+  //                     Positioned(
+  //                       top: 0,
+  //                       right: 0,
+  //                       child: Image.asset(
+  //                         color: Colors.transparent,
+  //                         height: 20,
+  //                         width: 20,
+  //                         "assets/delete.png",
+  //                       ),
+  //                     ),
+  //                   ]),
+  //                 ],
+  //               ),
+  //             ),
+  //           ),
+  //           Padding(
+  //             padding: const EdgeInsets.only(right: 8.0),
+  //             child: Column(
+  //               children: [
+  //                 Text(""),
+  //                 Stack(
+  //                   children: [
+  //                     Padding(
+  //                       padding: const EdgeInsets.only(top: 8.0, right: 8.0),
+  //                       child: Container(
+  //                         color: Bw.deepBlue,
+  //                         height: 73,
+  //                         width: 97,
+  //                       ),
+  //                     ),
+  //                     Positioned(
+  //                       top: 0,
+  //                       right: 0,
+  //                       child: Image.asset(
+  //                         color: Colors.white,
+  //                         height: 20,
+  //                         width: 20,
+  //                         "assets/delete.png",
+  //                       ),
+  //                     ),
+  //                   ],
+  //                 )
+  //               ],
+  //             ),
+  //           ),
+  //         ],
+  //       )
+  //     ],
+  //   );
+  // }
+
   @override
   Widget build(BuildContext context) {
     capturedFilesForLocalDB = [];
@@ -121,6 +198,7 @@ class CameraModuleState extends State<CameraModule> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   GestureDetector(
                     onTap: () async {
@@ -151,30 +229,73 @@ class CameraModuleState extends State<CameraModule> {
                         ),
                       );
                     },
-                    child: Column(
-                      children: [
-                        const Text(
-                          "Photos",
-                          style: TextStyle(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.black,
-                          ),
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 8.0),
+                      child: GestureDetector(
+                        onTap: () async {},
+                        child: Column(
+                          children: [
+                            const Text("Photos"),
+                            Stack(children: [
+                              Padding(
+                                padding:
+                                    const EdgeInsets.only(top: 8.0, right: 8.0),
+                                child: Container(
+                                  //color: Bw.deepBlue,
+                                  height: 73,
+                                  width: 97,
+                                  decoration: const BoxDecoration(
+                                    color: Bw.deepBlue,
+                                    //borderRadius: BorderRadius.circular(3),
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(25.0),
+                                    child: Image.asset("assets/camera.png"),
+                                  ),
+                                ),
+                              ),
+                              Positioned(
+                                top: 0,
+                                right: 0,
+                                child: Image.asset(
+                                  color: Colors.transparent,
+                                  height: 20,
+                                  width: 20,
+                                  "assets/delete.png",
+                                ),
+                              ),
+                            ]),
+                          ],
                         ),
-                        Container(
-                          height: 73,
-                          width: 97,
-                          decoration: const BoxDecoration(
-                            color: Bw.deepBlue,
-                            //borderRadius: BorderRadius.circular(3),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(25.0),
-                            child: Image.asset("assets/camera.png"),
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
+
+                    //
+                    // Column(
+                    //   children: [
+                    //     const Text(
+                    //       "Photos",
+                    //       style: TextStyle(
+                    //         fontSize: 10.5,
+                    //         fontWeight: FontWeight.w600,
+                    //         color: Colors.black,
+                    //       ),
+                    //     ),
+                    //     Container(
+                    //       height: 73,
+                    //       width: 97,
+                    //       decoration: const BoxDecoration(
+                    //         color: Bw.deepBlue,
+                    //         //borderRadius: BorderRadius.circular(3),
+                    //       ),
+                    //       child: Padding(
+                    //         padding: const EdgeInsets.all(25.0),
+                    //         child: Image.asset("assets/camera.png"),
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
+                    //
                   ),
                   //const SizedBox(width: 15),
                   // Display up to 3 items in the first row
@@ -384,6 +505,37 @@ class CameraModuleState extends State<CameraModule> {
         break;
       default:
     }
+
+    return Padding(
+      padding: const EdgeInsets.only(right: 8.0),
+      child: Column(
+        children: [
+          Text(""),
+          Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 8.0, right: 8.0),
+                child: Container(
+                  color: Bw.deepBlue,
+                  height: 73,
+                  width: 97,
+                ),
+              ),
+              Positioned(
+                top: 0,
+                right: 0,
+                child: Image.asset(
+                  color: Colors.white,
+                  height: 20,
+                  width: 20,
+                  "assets/delete.png",
+                ),
+              ),
+            ],
+          )
+        ],
+      ),
+    );
 
     return Container(
       padding: EdgeInsets.only(
