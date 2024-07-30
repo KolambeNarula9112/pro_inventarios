@@ -934,7 +934,7 @@ class _CameraPageState extends State<CompareCameraPage>
         }
       };
       vController.addListener(videoPlayerListener!);
-      await vController.setLooping(true);
+      await vController.setLooping(false);
       await vController.initialize();
       await videoController?.dispose();
       if (mounted) {
