@@ -13,6 +13,7 @@ class AppBinding extends Bindings {
   }
 
   void injectService() {
+    Get.put<ConnectivityService>(ConnectivityService(), permanent: true);
     Get.put(CharacteristicsMasterController());
     Get.put(SettingsController());
     Get.put(DependencyMasterController());

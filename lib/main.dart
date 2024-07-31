@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:fabioo/api_path.dart';
@@ -23,6 +24,7 @@ import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:logging/logging.dart';
 import 'package:workmanager/workmanager.dart';
+import 'clean_architecture/core/utils/connection_util.dart';
 import 'clean_architecture/features/characteristics_master/presentation/controllers/characteristics_master.dart';
 import 'firebase_options.dart';
 import 'model/login.dart';
@@ -369,6 +371,13 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 void main() async {
   initLogging();
   WidgetsFlutterBinding.ensureInitialized();
+
+  //Create instance
+  ConnectionUtil connectionStatus = ConnectionUtil.getInstance();
+  Debug("connectionStatus", connectionStatus.hasConnection);
+  //Initialize
+  connectionStatus.initialize();
+
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   String? token = await FirebaseMessaging.instance.getToken();
