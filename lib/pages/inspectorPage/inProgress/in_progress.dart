@@ -580,12 +580,7 @@ class _InProgressState extends State<InProgress> {
           child: Text('No data available'),
         );
       }
-      Debug("calc_calc", [
-        0.088 * screenWidth,
-        screenWidth - 0.83 * screenWidth,
-        0.83 * screenWidth,
-        screenWidth
-      ]);
+
       return RefreshIndicator(
         onRefresh: () async {
           controller.fetchInspections().then((response) {

@@ -32,6 +32,7 @@ import 'package:logging_to_logcat/logging_to_logcat.dart';
 import 'package:json_store/json_store.dart';
 import 'package:firebase_database/firebase_database.dart';
 
+// https://stackoverflow.com/questions/49648022/check-whether-there-is-an-internet-connection-available-on-flutter-app?page=2&tab=scoredesc#tab-top
 const testData = {
   'name': 'John',
   'dependencyphotos': [

@@ -95,7 +95,6 @@ class InspectorController extends GetxController {
       filteredItems.clear();
       filteredItems.addAll(inspections);
     }
-    Debug('test_temp', templates);
     //update();
   }
 
@@ -253,7 +252,6 @@ class InspectorController extends GetxController {
   List<TemplateModel>? templates = [];
 
   List<Inspection>? getInspections() {
-    Debug("search_query", searchQuery);
     if (_tabIndex == 0) {
       inspections = inProgressInspections ?? [];
       //edItems = inProgressInspections ?? [];
