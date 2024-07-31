@@ -38,6 +38,7 @@ class _DependenciesState extends State<Dependencies> {
     setState(() {});
   }
 
+  bool deleteMode = false;
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -61,298 +62,388 @@ class _DependenciesState extends State<Dependencies> {
               color: AppColors.line,
             ),
             Expanded(
-              child: SingleChildScrollView(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(
-                            left: 0.09 * screenWidth,
-                          ),
-                          child: SizedBox(
-                            width:
-                                MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.6 * screenWidth
-                                    : 0.05 * screenWidth,
-                            height:
-                                MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.075 * screenHeight
-                                    : 0.05 * screenHeight,
-                            // color: Colors.green,
-                            child: Text(
-                              "Description",
-                              style: TextConstants.headingTextStyle3.copyWith(
-                                  fontSize: 0.015 * screenWidth,
-                                  color: AppColors.text),
-                            ),
+              child:
+                  // SingleChildScrollView(
+                  //   child:
+                  Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(
+                          left: 0.09 * screenWidth,
+                        ),
+                        child: SizedBox(
+                          width: MediaQuery.of(context).size.shortestSide < 600
+                              ? 0.6 * screenWidth
+                              : 0.05 * screenWidth,
+                          height: MediaQuery.of(context).size.shortestSide < 600
+                              ? 0.075 * screenHeight
+                              : 0.05 * screenHeight,
+                          // color: Colors.green,
+                          child: Text(
+                            "Description",
+                            style: TextConstants.headingTextStyle3.copyWith(
+                                fontSize: 0.015 * screenWidth,
+                                color: AppColors.text),
                           ),
                         ),
-                        Padding(
-                          padding: EdgeInsets.only(
-                            left: 0.09 * screenWidth,
-                          ),
-                          child: Container(
-                            width:
-                                MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.6 * screenWidth
-                                    : 0.05 * screenWidth,
-                            height:
-                                MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.18 * screenHeight
-                                    : 0.05 * screenHeight,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(3),
-                              border: Border.all(
-                                color: AppColors.divider.withOpacity(0.5),
-                              ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(
+                          left: 0.09 * screenWidth,
+                        ),
+                        child: Container(
+                          width: MediaQuery.of(context).size.shortestSide < 600
+                              ? 0.6 * screenWidth
+                              : 0.05 * screenWidth,
+                          height: MediaQuery.of(context).size.shortestSide < 600
+                              ? 0.18 * screenHeight
+                              : 0.05 * screenHeight,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(3),
+                            border: Border.all(
+                              color: AppColors.divider.withOpacity(0.5),
                             ),
-                            child: TextField(
-                              maxLines: 4,
-                              minLines: 3,
-                              showCursor: true,
-                              readOnly: true,
-                              onTap: () {
-                                fullScreenKeyboard(
-                                    context,
-                                    inspectorController
-                                        .dependencyDescriptionController
-                                        .text, (text) {
+                          ),
+                          child: TextField(
+                            maxLines: 4,
+                            minLines: 3,
+                            showCursor: true,
+                            readOnly: true,
+                            onTap: () {
+                              fullScreenKeyboard(
+                                  context,
                                   inspectorController
                                       .dependencyDescriptionController
-                                      .text = text;
-                                  Constants.inspection.dependencyDescription =
-                                      text;
-                                  debugPrint(
-                                      'inspection: ${Constants.inspection.dependencyDescription}');
-                                  Constants.myLocalDB.put(
-                                      Constants.currentInspectionId,
-                                      (Constants.inspection.toJson()));
-                                });
-                              },
-                              controller: inspectorController
-                                  .dependencyDescriptionController,
-                              decoration: InputDecoration(
-                                  hintText: 'Write Description',
-                                  hintStyle: TextConstants.subheadingTextStyle1
-                                      .copyWith(
-                                    fontSize: 0.012 * screenWidth,
-                                    color: AppColors.text.withOpacity(0.3),
-                                  ),
-                                  border: InputBorder.none,
-                                  contentPadding: const EdgeInsets.symmetric(
-                                      horizontal: 10, vertical: 5)),
-                            ),
+                                      .text, (text) {
+                                inspectorController
+                                    .dependencyDescriptionController
+                                    .text = text;
+                                Constants.inspection.dependencyDescription =
+                                    text;
+                                debugPrint(
+                                    'inspection: ${Constants.inspection.dependencyDescription}');
+                                Constants.myLocalDB.put(
+                                    Constants.currentInspectionId,
+                                    (Constants.inspection.toJson()));
+                              });
+                            },
+                            controller: inspectorController
+                                .dependencyDescriptionController,
+                            decoration: InputDecoration(
+                                hintText: 'Write Description',
+                                hintStyle:
+                                    TextConstants.subheadingTextStyle1.copyWith(
+                                  fontSize: 0.012 * screenWidth,
+                                  color: AppColors.text.withOpacity(0.3),
+                                ),
+                                border: InputBorder.none,
+                                contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 5)),
                           ),
                         ),
+                      ),
 
-                        SizedBox(
-                          width: 0.69 * screenWidth,
-                          child: SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(children: <Widget>[
-                                SizedBox(width: 0.09 * screenWidth),
-                                const CameraModule(tabName: 'Dependencies')
-                              ])),
-                        )
-                        // Padding(
-                        //   padding: EdgeInsets.only(
-                        //     left: 0.09 * screenWidth,
-                        //     top: 0.005 * screenHeight,
-                        //   ),
-                        //   child: SizedBox(
-                        //     width:
-                        //         MediaQuery.of(context).size.shortestSide < 600
-                        //             ? 0.625 * screenWidth
-                        //             : 0.05 * screenWidth,
-                        //     child: CameraModule(tabName: 'Dependencies'),
-                        //   ),
-                        // ),
-                      ],
-                    ),
-                    SizedBox(
-                      width: 0.05 * screenWidth,
-                    ),
-                    Column(
-                      children: [
-                        Card(
-                          child: Container(
-                            color: Colors.transparent,
-                            width:
-                                MediaQuery.of(context).size.shortestSide < 600
-                                    ? 0.235 * screenWidth
-                                    : 0.05 * screenWidth,
-                            child: ListView(
-                              physics: const NeverScrollableScrollPhysics(),
-                              shrinkWrap: true,
-                              children: [
-                                GestureDetector(
-                                  onTap: () {
-                                    //PopupMenuWidget.showPopupMenu(context);
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(left: 1),
-                                    child: ListTile(
-                                      tileColor: Bw.deepBlue,
-                                      shape: const RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.all(
-                                              Radius.circular(7))),
-                                      contentPadding:
-                                          EdgeInsetsDirectional.symmetric(
-                                        horizontal: 0.02 * screenWidth,
-                                        vertical: -0.2 * screenHeight,
-                                      ),
-                                      visualDensity: const VisualDensity(
-                                        horizontal: 0,
-                                        vertical: -4,
-                                      ),
-                                      title: Text(
-                                        'Dependencies',
-                                        style: TextConstants.headingTextStyle3
-                                            .copyWith(
-                                          fontSize: 0.018 * screenWidth,
-                                          color: AppColors.white,
-                                        ),
-                                      ),
-                                      trailing: Image.asset(
-                                        color: Bw.deepBlue,
-                                        "assets/navigation.png",
-                                        height: 0.1 * screenHeight,
-                                        width: 0.02 * screenWidth,
+                      SizedBox(
+                        width: 0.69 * screenWidth,
+                        child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(children: <Widget>[
+                              SizedBox(width: 0.09 * screenWidth),
+                              const CameraModule(tabName: 'Dependencies')
+                            ])),
+                      )
+                      // Padding(
+                      //   padding: EdgeInsets.only(
+                      //     left: 0.09 * screenWidth,
+                      //     top: 0.005 * screenHeight,
+                      //   ),
+                      //   child: SizedBox(
+                      //     width:
+                      //         MediaQuery.of(context).size.shortestSide < 600
+                      //             ? 0.625 * screenWidth
+                      //             : 0.05 * screenWidth,
+                      //     child: CameraModule(tabName: 'Dependencies'),
+                      //   ),
+                      // ),
+                    ],
+                  ),
+                  SizedBox(
+                    width: 0.05 * screenWidth,
+                  ),
+                  Column(
+                    children: [
+                      Card(
+                        child: Container(
+                          color: Colors.transparent,
+                          width: MediaQuery.of(context).size.shortestSide < 600
+                              ? 0.235 * screenWidth
+                              : 0.05 * screenWidth,
+                          child:
+                              // ListView(
+                              //   physics: const NeverScrollableScrollPhysics(),
+                              //   shrinkWrap: true,
+                              //   children:
+                              Column(
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  //PopupMenuWidget.showPopupMenu(context);
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 1),
+                                  child: ListTile(
+                                    tileColor: Bw.deepBlue,
+                                    shape: const RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(7))),
+                                    contentPadding:
+                                        EdgeInsetsDirectional.symmetric(
+                                      horizontal: 0.02 * screenWidth,
+                                      vertical: -0.2 * screenHeight,
+                                    ),
+                                    visualDensity: const VisualDensity(
+                                      horizontal: 0,
+                                      vertical: -4,
+                                    ),
+                                    title: Text(
+                                      'Dependencies',
+                                      style: TextConstants.headingTextStyle3
+                                          .copyWith(
+                                        fontSize: 0.018 * screenWidth,
+                                        color: AppColors.white,
                                       ),
                                     ),
+                                    trailing: InkWell(
+                                      onTap: () => setState(() {
+                                        deleteMode = !deleteMode;
+                                      }),
+                                      child: const Icon(
+                                        Icons.edit,
+                                        color: Bw.pureWhite,
+                                        size: 15,
+                                      ),
+                                    ),
+                                    // trailing: Image.asset(
+                                    //   color: Bw.deepBlue,
+                                    //   "assets/navigation.png",
+                                    //   height: 0.1 * screenHeight,
+                                    //   width: 0.02 * screenWidth,
+                                    // ),
                                   ),
                                 ),
-                                // const Divider(
-                                //   color: AppColors.white,
-                                //   height: 0,
-                                // ),
-                                for (int i = 0;
-                                    i <
-                                        (Constants.inspection.dependencies ??
-                                                [])
-                                            .length;
-                                    i++)
-                                  Column(
+                              ),
+                              // const Divider(
+                              //   color: AppColors.white,
+                              //   height: 0,
+                              // ),
+
+                              SizedBox(
+                                height: screenHeight * 0.62,
+                                child: ReorderableListView(
+                                    physics: const ClampingScrollPhysics(),
+                                    shrinkWrap: true,
                                     children: [
-                                      GestureDetector(
-                                        onPanEnd: (details) {
-                                          deleteDialog(context, () {
-                                            setState(() {
-                                              Constants.inspection.dependencies!
-                                                  .removeAt(i);
-                                              Constants.myLocalDB.put(
-                                                  Constants.currentInspectionId,
-                                                  Constants.inspection
-                                                      .toJson());
-                                            });
-                                          });
-                                        },
-                                        // onHorizontalDragUpdate: (details) {
-                                        //   // Swiping in right direction.
-                                        //   bool isSwiped = false;
-                                        //   if (details.delta.dx > 0) {
-                                        //     Debug.info("right swipe");
-                                        //   }
-                                        //
-                                        //   // Swiping in left direction.
-                                        //   if (details.delta.dx < 0) {
-                                        //     if (!isSwiped) {
-                                        //       Debug.info("left swipe");
-                                        //       isSwiped = true;
-                                        //     }
-                                        //   }
-                                        // },
-                                        onLongPress: () {
-                                          showDialog(
-                                              context: context,
-                                              builder: (context) => EditDialog(
-                                                  type: 'dependency',
-                                                  value: Constants
-                                                          .inspection
-                                                          .dependencies?[i]
-                                                          .name ??
-                                                      '',
-                                                  onSave:
-                                                      (String updatedValue) {
-                                                    setState(() {
-                                                      Constants
-                                                          .inspection
-                                                          .dependencies![Constants
+                                      for (int i = 0;
+                                          i <
+                                              (Constants.inspection
+                                                          .dependencies ??
+                                                      [])
+                                                  .length;
+                                          i++)
+                                        Column(
+                                          key: ValueKey(i),
+                                          children: [
+                                            InkWell(
+                                              onTap: () {
+                                                nextScreen(
+                                                    context,
+                                                    DependenciesDetails(
+                                                        currentIndex: i));
+                                              },
+                                              child: Row(
+                                                children: <Widget>[
+                                                  deleteMode
+                                                      ? Checkbox(
+                                                          value: false,
+                                                          onChanged:
+                                                              (bool? newValue) {
+                                                            //onChanged(newValue!);
+                                                          },
+                                                        )
+                                                      : const SizedBox(
+                                                          width: 20,
+                                                          height: 50,
+                                                        ),
+                                                  Expanded(
+                                                      child: Text(Constants
                                                               .inspection
-                                                              .dependencies!
-                                                              .indexWhere((element) =>
-                                                                  element
-                                                                      .name ==
-                                                                  Constants
-                                                                      .inspection
-                                                                      .dependencies?[
-                                                                          i]
-                                                                      .name)]
-                                                          .name = updatedValue;
+                                                              .dependencies?[i]
+                                                              .name ??
+                                                          '')),
+                                                ],
+                                              ),
+                                            ),
 
-                                                      Constants.myLocalDB.put(
-                                                          Constants
-                                                              .currentInspectionId,
-                                                          Constants.inspection
-                                                              .toJson());
-                                                    });
-
-                                                    popScreen(context);
-                                                  }));
-                                        },
-                                        onTap: () {
-                                          // debugPrint('!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
-                                          nextScreen(
-                                              context,
-                                              DependenciesDetails(
-                                                  currentIndex: i));
-                                        },
-                                        child: ListTile(
-                                          visualDensity: const VisualDensity(
-                                            horizontal: 0,
-                                            vertical: -4,
-                                          ),
-                                          title: Text(
-                                            Constants.inspection
-                                                    .dependencies?[i].name ??
-                                                '',
-                                            style: TextConstants
-                                                .subheadingTextStyle1
-                                                .copyWith(
-                                                    fontWeight: FontWeight.w700,
-                                                    color: Bw.lightBlue,
-                                                    fontSize:
-                                                        0.015 * screenWidth),
-                                          ),
-                                          trailing: Icon(
-                                            Icons.arrow_forward_ios,
-                                            size: 0.015 * screenWidth,
-                                            color: AppColors.white,
-                                          ),
+                                            //
+                                            // ListTile(
+                                            //   leading: ,
+                                            //   visualDensity:
+                                            //       const VisualDensity(
+                                            //     horizontal: 0,
+                                            //     vertical: -4,
+                                            //   ),
+                                            //   title: Text(
+                                            //     Constants
+                                            //             .inspection
+                                            //             .dependencies?[i]
+                                            //             .name ??
+                                            //         '',
+                                            //     style: TextConstants
+                                            //         .subheadingTextStyle1
+                                            //         .copyWith(
+                                            //             fontWeight:
+                                            //                 FontWeight.w700,
+                                            //             color: Bw.lightBlue,
+                                            //             fontSize: 0.015 *
+                                            //                 screenWidth),
+                                            //   ),
+                                            //   trailing: Icon(
+                                            //     Icons.arrow_forward_ios,
+                                            //     size: 0.015 * screenWidth,
+                                            //     color: AppColors.white,
+                                            //   ),
+                                            // ),
+                                            //
+                                            // GestureDetector(
+                                            //   onPanEnd: (details) {
+                                            //     deleteDialog(context, () {
+                                            //       setState(() {
+                                            //         Constants.inspection
+                                            //             .dependencies!
+                                            //             .removeAt(i);
+                                            //         Constants.myLocalDB.put(
+                                            //             Constants
+                                            //                 .currentInspectionId,
+                                            //             Constants.inspection
+                                            //                 .toJson());
+                                            //       });
+                                            //     });
+                                            //   },
+                                            //   // onHorizontalDragUpdate: (details) {
+                                            //   //   // Swiping in right direction.
+                                            //   //   bool isSwiped = false;
+                                            //   //   if (details.delta.dx > 0) {
+                                            //   //     Debug.info("right swipe");
+                                            //   //   }
+                                            //   //
+                                            //   //   // Swiping in left direction.
+                                            //   //   if (details.delta.dx < 0) {
+                                            //   //     if (!isSwiped) {
+                                            //   //       Debug.info("left swipe");
+                                            //   //       isSwiped = true;
+                                            //   //     }
+                                            //   //   }
+                                            //   // },
+                                            //   onLongPress: () {
+                                            //     showDialog(
+                                            //         context: context,
+                                            //         builder: (context) =>
+                                            //             EditDialog(
+                                            //                 type: 'dependency',
+                                            //                 value: Constants
+                                            //                         .inspection
+                                            //                         .dependencies?[
+                                            //                             i]
+                                            //                         .name ??
+                                            //                     '',
+                                            //                 onSave: (String
+                                            //                     updatedValue) {
+                                            //                   setState(() {
+                                            //                     Constants
+                                            //                         .inspection
+                                            //                         .dependencies![Constants
+                                            //                             .inspection
+                                            //                             .dependencies!
+                                            //                             .indexWhere((element) =>
+                                            //                                 element.name ==
+                                            //                                 Constants.inspection.dependencies?[i].name)]
+                                            //                         .name = updatedValue;
+                                            //
+                                            //                     Constants.myLocalDB.put(
+                                            //                         Constants
+                                            //                             .currentInspectionId,
+                                            //                         Constants
+                                            //                             .inspection
+                                            //                             .toJson());
+                                            //                   });
+                                            //
+                                            //                   popScreen(
+                                            //                       context);
+                                            //                 }));
+                                            //   },
+                                            //   onTap: () {
+                                            //     // debugPrint('!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
+                                            //     nextScreen(
+                                            //         context,
+                                            //         DependenciesDetails(
+                                            //             currentIndex: i));
+                                            //   },
+                                            //   child: ListTile(
+                                            //     visualDensity:
+                                            //         const VisualDensity(
+                                            //       horizontal: 0,
+                                            //       vertical: -4,
+                                            //     ),
+                                            //     title: Text(
+                                            //       Constants
+                                            //               .inspection
+                                            //               .dependencies?[i]
+                                            //               .name ??
+                                            //           '',
+                                            //       style: TextConstants
+                                            //           .subheadingTextStyle1
+                                            //           .copyWith(
+                                            //               fontWeight:
+                                            //                   FontWeight.w700,
+                                            //               color: Bw.lightBlue,
+                                            //               fontSize: 0.015 *
+                                            //                   screenWidth),
+                                            //     ),
+                                            //     trailing: Icon(
+                                            //       Icons.arrow_forward_ios,
+                                            //       size: 0.015 * screenWidth,
+                                            //       color: AppColors.white,
+                                            //     ),
+                                            //   ),
+                                            // ),
+                                            //
+                                            if (i + 1 !=
+                                                (Constants.inspection
+                                                            .dependencies ??
+                                                        [])
+                                                    .length)
+                                              Divider(
+                                                color: Colors.grey[350],
+                                                height: 0,
+                                              )
+                                          ],
                                         ),
-                                      ),
-                                      if (i + 1 !=
-                                          (Constants.inspection.dependencies ??
-                                                  [])
-                                              .length)
-                                        Divider(
-                                          color: Colors.grey[350],
-                                          height: 0,
-                                        )
                                     ],
-                                  ),
-                              ],
-                            ),
+                                    onReorder: (int oldIndex, int newIndex) {}),
+                              )
+                            ],
                           ),
                         ),
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                    ],
+                  ),
+                ],
+                //),
               ),
             ),
           ],
