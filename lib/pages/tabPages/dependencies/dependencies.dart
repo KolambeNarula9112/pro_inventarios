@@ -18,6 +18,7 @@ import '../../../widgets/common_drawer.dart';
 
 class Dependencies extends StatefulWidget {
   final Inspection inspection;
+
   const Dependencies({super.key, required this.inspection});
 
   @override
@@ -32,13 +33,18 @@ class _DependenciesState extends State<Dependencies> {
     super.initState();
     inspectorController.dependencyDescriptionController.text =
         Constants.inspection.dependencyDescription ?? '';
+    (Constants.inspection.dependencies ?? [])
+        .map((e) => deleteCheckboxStatus.add(false))
+        .toList();
   }
 
   callbackFunction() {
     setState(() {});
   }
 
+  List<bool> deleteCheckboxStatus = [];
   bool deleteMode = false;
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -219,14 +225,25 @@ class _DependenciesState extends State<Dependencies> {
                                       ),
                                     ),
                                     trailing: InkWell(
-                                      onTap: () => setState(() {
-                                        deleteMode = !deleteMode;
-                                      }),
-                                      child: const Icon(
-                                        Icons.edit,
-                                        color: Bw.pureWhite,
-                                        size: 15,
-                                      ),
+                                      onTap: () {
+                                        if (deleteMode == true) {
+                                          //deleteCheckboxStatus
+                                        } else {}
+                                        setState(() {
+                                          deleteMode = !deleteMode;
+                                        });
+                                      },
+                                      child: deleteMode
+                                          ? const Icon(
+                                              Icons.delete,
+                                              color: Bw.pureWhite,
+                                              size: 15,
+                                            )
+                                          : const Icon(
+                                              Icons.edit,
+                                              color: Bw.pureWhite,
+                                              size: 15,
+                                            ),
                                     ),
                                     // trailing: Image.asset(
                                     //   color: Bw.deepBlue,
@@ -269,22 +286,40 @@ class _DependenciesState extends State<Dependencies> {
                                                 children: <Widget>[
                                                   deleteMode
                                                       ? Checkbox(
-                                                          value: false,
-                                                          onChanged:
-                                                              (bool? newValue) {
-                                                            //onChanged(newValue!);
-                                                          },
+                                                          activeColor:
+                                                              Bw.lightBlue,
+                                                          value:
+                                                              deleteCheckboxStatus[
+                                                                  i],
+                                                          onChanged: (bool?
+                                                                  newValue) =>
+                                                              setState(() {
+                                                            deleteCheckboxStatus[
+                                                                    i] =
+                                                                newValue ??
+                                                                    false;
+                                                          }),
                                                         )
                                                       : const SizedBox(
                                                           width: 20,
                                                           height: 50,
                                                         ),
                                                   Expanded(
-                                                      child: Text(Constants
-                                                              .inspection
-                                                              .dependencies?[i]
-                                                              .name ??
-                                                          '')),
+                                                      child: Text(
+                                                    Constants
+                                                            .inspection
+                                                            .dependencies?[i]
+                                                            .name ??
+                                                        '',
+                                                    style: TextConstants
+                                                        .subheadingTextStyle1
+                                                        .copyWith(
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                            color: Bw.lightBlue,
+                                                            fontSize: 0.015 *
+                                                                screenWidth),
+                                                  )),
                                                 ],
                                               ),
                                             ),
