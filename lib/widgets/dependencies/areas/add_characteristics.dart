@@ -100,52 +100,55 @@ class _AddCharacteristicsState extends State<AddCharacteristics> {
         child: charMasterController.charMaster.isNotEmpty
             ? Column(
                 mainAxisSize: MainAxisSize.min,
-                children: charMasterController.charMaster.map((e) {
-                  int indexOfCharacteristics =
-                      charMasterController.charMaster.indexOf(e);
-                  // if (e.dependencyName == widget.dependencyName &&
-                  //     e.areaName == widget.areaName &&
-                  //     e.inspectionId == Constants.currentInspectionId) {
-                  itemCount++;
-                  return Column(
-                    children: [
-                      InkWell(
-                        onTap: () {
-                          showDialog(
-                              context: context,
-                              builder: (context) {
-                                return CharacteristicsAdditionalDetails(
-                                    indexOfCharacteristics:
-                                        indexOfCharacteristics,
-                                    dependencyCurrentIndex:
-                                        widget.dependencyCurrentIndex,
-                                    areaCurrentIndex: widget.areaCurrentIndex,
-                                    callBack: widget.callBack);
-                              });
-                        },
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                e.name ?? '',
-                                style: setTextStyle(15, FontWeight.w600),
+                children: [
+                  ...(charMasterController.charMaster.map((e) {
+                    int indexOfCharacteristics =
+                        charMasterController.charMaster.indexOf(e);
+                    // if (e.dependencyName == widget.dependencyName &&
+                    //     e.areaName == widget.areaName &&
+                    //     e.inspectionId == Constants.currentInspectionId) {
+                    itemCount++;
+                    return Column(
+                      children: [
+                        InkWell(
+                          onTap: () {
+                            showDialog(
+                                context: context,
+                                builder: (context) {
+                                  return CharacteristicsAdditionalDetails(
+                                      indexOfCharacteristics:
+                                          indexOfCharacteristics,
+                                      dependencyCurrentIndex:
+                                          widget.dependencyCurrentIndex,
+                                      areaCurrentIndex: widget.areaCurrentIndex,
+                                      callBack: widget.callBack);
+                                });
+                          },
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  e.name ?? '',
+                                  style: setTextStyle(15, FontWeight.w600),
+                                ),
                               ),
-                            ),
-                            const Icon(Icons.keyboard_arrow_right_rounded)
-                          ],
+                              const Icon(Icons.keyboard_arrow_right_rounded)
+                            ],
+                          ),
                         ),
-                      ),
-                      if (itemCount != totalItems)
-                        const Divider(
-                          color: Color.fromRGBO(35, 35, 35, 0.3),
-                        ),
-                      // if(indexOfCharacteristics != CharacteristicsModel().characteristics.length-1)
-                    ],
-                  );
-                  // } else {
-                  //   return const SizedBox.shrink();
-                  // }
-                }).toList(),
+                        if (itemCount != totalItems)
+                          const Divider(
+                            color: Color.fromRGBO(35, 35, 35, 0.3),
+                          ),
+                        // if(indexOfCharacteristics != CharacteristicsModel().characteristics.length-1)
+                      ],
+                    );
+                    // } else {
+                    //   return const SizedBox.shrink();
+                    // }
+                  }).toList()),
+                  ...([])
+                ],
               )
             : Text(
                 'Add characteristics',
