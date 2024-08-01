@@ -382,7 +382,19 @@ class _DependenciesState extends State<Dependencies> {
                                                             size: 20,
                                                           ),
                                                         )
-                                                      : const SizedBox(),
+                                                      : Padding(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .only(
+                                                                  right: 20.0),
+                                                          child: Icon(
+                                                            Icons
+                                                                .arrow_forward_ios,
+                                                            size: 0.015 *
+                                                                screenWidth,
+                                                            color: Bw.lightBlue,
+                                                          ),
+                                                        ),
                                                 ],
                                               ),
                                             ),
