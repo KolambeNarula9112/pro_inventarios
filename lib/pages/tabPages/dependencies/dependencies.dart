@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/widgets/appbar.dart';
 import 'package:get/get.dart';
+import '../../../clean_architecture/core/utils/debugger.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
 import '../../../widgets/common_drawer.dart';
@@ -33,13 +34,18 @@ class _DependenciesState extends State<Dependencies> {
     super.initState();
     inspectorController.dependencyDescriptionController.text =
         Constants.inspection.dependencyDescription ?? '';
-    (Constants.inspection.dependencies ?? [])
-        .map((e) => deleteCheckboxStatus.add(false))
-        .toList();
+    updateCheckboxList();
   }
 
   callbackFunction() {
     setState(() {});
+  }
+
+  updateCheckboxList() {
+    deleteCheckboxStatus = [];
+    (Constants.inspection.dependencies ?? [])
+        .map((e) => deleteCheckboxStatus.add(false))
+        .toList();
   }
 
   List<bool> deleteCheckboxStatus = [];
@@ -228,10 +234,32 @@ class _DependenciesState extends State<Dependencies> {
                                       onTap: () {
                                         if (deleteMode == true) {
                                           //deleteCheckboxStatus
-                                        } else {}
-                                        setState(() {
-                                          deleteMode = !deleteMode;
-                                        });
+                                          deleteDialog(context, () {
+                                            deleteCheckboxStatus.map((e) {
+                                              int index = deleteCheckboxStatus
+                                                  .indexOf(e);
+                                              Debug("dep_index", index);
+                                              if (deleteCheckboxStatus[index]) {
+                                                Constants
+                                                    .inspection.dependencies
+                                                    ?.removeAt(index);
+                                              }
+                                            }).toList();
+
+                                            updateCheckboxList();
+
+                                            Constants.myLocalDB.put(
+                                                Constants.currentInspectionId,
+                                                Constants.inspection.toJson());
+                                            setState(() {
+                                              deleteMode = !deleteMode;
+                                            });
+                                          });
+                                        } else {
+                                          setState(() {
+                                            deleteMode = !deleteMode;
+                                          });
+                                        }
                                       },
                                       child: deleteMode
                                           ? const Icon(
@@ -320,6 +348,41 @@ class _DependenciesState extends State<Dependencies> {
                                                             fontSize: 0.015 *
                                                                 screenWidth),
                                                   )),
+                                                  deleteMode
+                                                      ? InkWell(
+                                                          onTap: () {
+                                                            showDialog(
+                                                                context:
+                                                                    context,
+                                                                builder: (context) =>
+                                                                    EditDialog(
+                                                                        type:
+                                                                            'dependency',
+                                                                        value: Constants.inspection.dependencies?[i].name ??
+                                                                            '',
+                                                                        onSave: (String
+                                                                            updatedValue) {
+                                                                          setState(
+                                                                              () {
+                                                                            Constants.inspection.dependencies![Constants.inspection.dependencies!.indexWhere((element) => element.name == Constants.inspection.dependencies?[i].name)].name =
+                                                                                updatedValue;
+
+                                                                            Constants.myLocalDB.put(Constants.currentInspectionId,
+                                                                                Constants.inspection.toJson());
+                                                                            deleteMode =
+                                                                                false;
+                                                                          });
+
+                                                                          popScreen(
+                                                                              context);
+                                                                        }));
+                                                          },
+                                                          child: const Icon(
+                                                            Icons.edit_outlined,
+                                                            size: 20,
+                                                          ),
+                                                        )
+                                                      : const SizedBox(),
                                                 ],
                                               ),
                                             ),
@@ -469,7 +532,24 @@ class _DependenciesState extends State<Dependencies> {
                                           ],
                                         ),
                                     ],
-                                    onReorder: (int oldIndex, int newIndex) {}),
+                                    onReorder: (int oldIndex, int newIndex) {
+                                      setState(() {
+                                        if (oldIndex < newIndex) {
+                                          newIndex -= 1;
+                                        }
+                                        final item = Constants
+                                            .inspection.dependencies
+                                            ?.removeAt(oldIndex);
+                                        if (item != null) {
+                                          Constants.inspection.dependencies
+                                              ?.insert(newIndex, item);
+                                        }
+                                        updateCheckboxList();
+                                        Constants.myLocalDB.put(
+                                            Constants.currentInspectionId,
+                                            Constants.inspection.toJson());
+                                      });
+                                    }),
                               )
                             ],
                           ),
@@ -493,6 +573,7 @@ class _DependenciesState extends State<Dependencies> {
                 context: context,
                 builder: (context) {
                   return AddDependencyDialog(callback: () {
+                    updateCheckboxList();
                     setState(() {});
                     Get.back();
                   });
