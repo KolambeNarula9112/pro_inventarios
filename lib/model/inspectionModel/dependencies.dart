@@ -204,10 +204,15 @@ class Characteristics {
   String? value;
   int? charMasterIndex;
   bool? isCustom;
+  bool? isCommon;
   //true - custom , false - master
 
   Characteristics(
-      {this.name, this.value, this.charMasterIndex, this.isCustom = false})
+      {this.name,
+      this.value,
+      this.charMasterIndex,
+      this.isCustom = false,
+      this.isCommon})
       : id = const Uuid().v1();
 
   Characteristics.fromJson(Map<dynamic, dynamic> json) {
@@ -216,6 +221,9 @@ class Characteristics {
     value = json['value'];
     if (json['value'] != null) {
       charMasterIndex = json['charMasterIndex'];
+    }
+    if (json['isCommon'] != null) {
+      isCommon = json['isCommon'];
     }
     if (json['isCustom'] != null) {
       isCustom = json['isCustom'];
@@ -229,6 +237,7 @@ class Characteristics {
     if (charMasterIndex != null) {
       data['charMasterIndex'] = charMasterIndex;
     }
+    data['isCommon'] = isCommon;
     data['isCustom'] = isCustom;
     return data;
   }

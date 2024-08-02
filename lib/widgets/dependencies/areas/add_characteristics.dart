@@ -6,12 +6,14 @@ import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/dependencies/areas/characteristics_additional_details.dart';
 import 'package:fabioo/widgets/dependencies/areas/characteristics_additional_details_kv.dart';
+import 'package:fabioo/widgets/dependencies/areas/common_characteristics_additional_details.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../clean_architecture/features/characteristics_master/presentation/controllers/characteristics_master.dart';
+import '../../../model/inspectionModel/dependencies.dart';
 
 class AddCharacteristics extends StatefulWidget {
   final String dependencyName, areaName;
@@ -33,7 +35,12 @@ class _AddCharacteristicsState extends State<AddCharacteristics> {
   TextEditingController nameController = TextEditingController();
   int itemCount = 0;
   int totalItems = 0;
+
+  int itemCountCc = 0;
+  int totalItemsCc = 0;
+
   final CharacteristicsMasterController charMasterController = Get.find();
+
   @override
   void initState() {
     super.initState();
@@ -136,10 +143,10 @@ class _AddCharacteristicsState extends State<AddCharacteristics> {
                             ],
                           ),
                         ),
-                        if (itemCount != totalItems)
-                          const Divider(
-                            color: Color.fromRGBO(35, 35, 35, 0.3),
-                          ),
+
+                        const Divider(
+                          color: Color.fromRGBO(35, 35, 35, 0.3),
+                        ),
                         // if(indexOfCharacteristics != CharacteristicsModel().characteristics.length-1)
                       ],
                     );
@@ -147,7 +154,41 @@ class _AddCharacteristicsState extends State<AddCharacteristics> {
                     //   return const SizedBox.shrink();
                     // }
                   }).toList()),
-                  ...([])
+                  ...(Constants.commonChar.map((e) {
+                    int indexOfCommonChar = Constants.commonChar.indexOf(e);
+                    itemCountCc++;
+                    return Column(children: [
+                      InkWell(
+                        onTap: () {
+                          showDialog(
+                              context: context,
+                              builder: (context) {
+                                return CommonCharacteristicsAdditionalDetails(
+                                    indexOfCharacteristics: indexOfCommonChar,
+                                    dependencyCurrentIndex:
+                                        widget.dependencyCurrentIndex,
+                                    areaCurrentIndex: widget.areaCurrentIndex,
+                                    callBack: () {});
+                              });
+                        },
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                e.name ?? '',
+                                style: setTextStyle(15, FontWeight.w600),
+                              ),
+                            ),
+                            const Icon(Icons.keyboard_arrow_right_rounded)
+                          ],
+                        ),
+                      ),
+                      if (itemCountCc != totalItemsCc)
+                        const Divider(
+                          color: Color.fromRGBO(35, 35, 35, 0.3),
+                        ),
+                    ]);
+                  }).toList())
                 ],
               )
             : Text(

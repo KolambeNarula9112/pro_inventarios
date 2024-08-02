@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
@@ -65,6 +66,20 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
     initializeAreaCondition();
     initializeControllers();
     initCharacteristics();
+    initCommonCharacteristics();
+  }
+
+  void initCommonCharacteristics() {
+    final commonCharacteristics =
+        Constants.myLocalDB.get(Constants.commonCharKey);
+    final List<Characteristics> commonChar = [];
+    if (commonCharacteristics != null) {
+      final commonCharacteristicsJson = jsonDecode(commonCharacteristics);
+      (commonCharacteristicsJson as List).map((e) {
+        commonChar.add(Characteristics.fromJson(e));
+      }).toList();
+    }
+    Constants.commonChar = commonChar;
   }
 
   initCharacteristics() {

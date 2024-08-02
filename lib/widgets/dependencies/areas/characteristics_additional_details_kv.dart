@@ -248,16 +248,16 @@ class _CharacteristicsAdditionalDetailsStateKv
         const SizedBox(width: 10),
         GestureDetector(
           onTap: () {
-            final commonCharacteristics =
-                Constants.myLocalDB.get("common_characteristics");
-            final List<Characteristics> commonChar = [];
-            if (commonCharacteristics != null) {
-              final commonCharacteristicsJson =
-                  jsonDecode(commonCharacteristics);
-              (commonCharacteristicsJson as List).map((e) {
-                commonChar.add(Characteristics.fromJson(e));
-              }).toList();
-            }
+            // final commonCharacteristics =
+            //     Constants.myLocalDB.get(Constants.commonCharKey);
+            // final List<Characteristics> commonChar = [];
+            // if (commonCharacteristics != null) {
+            //   final commonCharacteristicsJson =
+            //       jsonDecode(commonCharacteristics);
+            //   (commonCharacteristicsJson as List).map((e) {
+            //     commonChar.add(Characteristics.fromJson(e));
+            //   }).toList();
+            // }
 
             Constants.inspection.dependencies![widget.dependencyCurrentIndex]
                 .areas![widget.areaCurrentIndex].characteristics = Constants
@@ -275,21 +275,23 @@ class _CharacteristicsAdditionalDetailsStateKv
                 .indexWhere((element) =>
                     element.name == textEditingControllerKey.text.trim());
 
-            final commonCharIndex = commonChar.indexWhere(
+            final commonCharIndex = Constants.commonChar.indexWhere(
                 (e) => e.name == textEditingControllerKey.text.trim());
 
             if (commonCharIndex == -1) {
-              commonChar.add(Characteristics(
+              Constants.commonChar.add(Characteristics(
                   name: textEditingControllerKey.text,
                   value: textEditingControllerValue.text,
                   isCustom: true));
             } else {
-              commonChar[commonCharIndex].value =
+              Constants.commonChar[commonCharIndex].value =
                   textEditingControllerValue.text;
             }
 
-            Constants.myLocalDB.put("common_characteristics",
-                jsonEncode(commonChar.map((e) => e.toJson()).toList()));
+            Constants.myLocalDB.put(
+                Constants.commonCharKey,
+                jsonEncode(
+                    Constants.commonChar.map((e) => e.toJson()).toList()));
 
             if (charIndex == -1) {
               Constants.inspection.dependencies?[widget.dependencyCurrentIndex]
