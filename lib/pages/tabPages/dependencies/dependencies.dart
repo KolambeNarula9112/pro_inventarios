@@ -234,6 +234,16 @@ class _DependenciesState extends State<Dependencies> {
                                       onTap: () {
                                         if (deleteMode == true) {
                                           //deleteCheckboxStatus
+                                          final deleteSelected =
+                                              deleteCheckboxStatus
+                                                  .where((e) => e == true);
+                                          if (deleteSelected.isEmpty) {
+                                            setState(() {
+                                              deleteMode = !deleteMode;
+                                            });
+                                            return;
+                                          }
+
                                           deleteDialog(context, () {
                                             deleteCheckboxStatus.map((e) {
                                               int index = deleteCheckboxStatus

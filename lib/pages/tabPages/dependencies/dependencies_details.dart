@@ -1250,7 +1250,14 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                       trailing: InkWell(
                         onTap: () {
                           if (deleteMode == true) {
-                            //deleteCheckboxStatus
+                            final deleteSelected =
+                                deleteCheckboxStatus.where((e) => e == true);
+                            if (deleteSelected.isEmpty) {
+                              setState(() {
+                                deleteMode = !deleteMode;
+                              });
+                              return;
+                            }
                             deleteDialog(context, () {
                               deleteCheckboxStatus.map((e) {
                                 int index = deleteCheckboxStatus.indexOf(e);
