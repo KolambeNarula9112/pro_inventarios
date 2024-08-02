@@ -170,7 +170,10 @@ class _InspectorState extends State<Inspector>
                         controller.createInspection().then((value) {
                           Get.back();
                           Get.dialog(const AlertDialog(
-                              title: Text("Inspection created successfully")));
+                              title: Text(
+                            "Inspection created successfully",
+                            style: TextStyle(fontSize: 10),
+                          )));
                         });
                       },
                       child: Image.asset(
@@ -197,7 +200,7 @@ class _InspectorState extends State<Inspector>
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
-      // drawer:  MyDrawer(),
+      //drawer: MyDrawer(),
       drawer: const CommonDrawer(),
       key: _scaffoldKey,
       appBar: AppBar(

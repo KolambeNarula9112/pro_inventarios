@@ -9,10 +9,8 @@ import 'package:get/get.dart';
 
 import '../../routes.dart';
 
-class MyDrawer extends StatelessWidget {
-final MyDrawerController _controller = MyDrawerController();
-
- 
+class MyDrawerNotInUse extends StatelessWidget {
+  final MyDrawerController _controller = MyDrawerController();
 
   @override
   Widget build(BuildContext context) {
