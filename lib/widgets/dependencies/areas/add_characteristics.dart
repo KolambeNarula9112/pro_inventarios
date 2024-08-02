@@ -168,7 +168,7 @@ class _AddCharacteristicsState extends State<AddCharacteristics> {
                                     dependencyCurrentIndex:
                                         widget.dependencyCurrentIndex,
                                     areaCurrentIndex: widget.areaCurrentIndex,
-                                    callBack: () {});
+                                    callBack: widget.callBack);
                               });
                         },
                         child: Row(

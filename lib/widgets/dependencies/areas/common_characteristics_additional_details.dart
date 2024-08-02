@@ -7,11 +7,13 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 class CommonCharacteristicsAdditionalDetails extends StatefulWidget {
+  final bool isEdit;
   final int indexOfCharacteristics, dependencyCurrentIndex, areaCurrentIndex;
   final Function callBack;
 
   const CommonCharacteristicsAdditionalDetails(
       {super.key,
+      this.isEdit = false,
       required this.indexOfCharacteristics,
       required this.dependencyCurrentIndex,
       required this.areaCurrentIndex,
@@ -124,6 +126,7 @@ class _CommonCharacteristicsAdditionalDetails
                           }
                           Constants.myLocalDB.put(Constants.currentInspectionId,
                               Constants.inspection.toJson());
+                          if (widget.isEdit == false) Get.back();
                           Get.back();
                           widget.callBack.call();
                         }),

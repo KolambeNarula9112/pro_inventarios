@@ -23,6 +23,7 @@ import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../component/attachment_view.dart';
 import '../../../widgets/dependencies/areas/characteristics_additional_details.dart';
 import '../../../widgets/dependencies/areas/characteristics_additional_details_kv.dart';
+import '../../../widgets/dependencies/areas/common_characteristics_additional_details.dart';
 
 class Areas extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
@@ -589,8 +590,30 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                 bottom: 10),
                                             child: InkWell(
                                               onLongPress: () {
-                                                if (item.isCustom != null &&
-                                                    item.isCustom == true) {
+                                                // if (item.isCommon != null &&
+                                                //     item.isCommon == true) {
+                                                //   showDialog(
+                                                //       context: context,
+                                                //       builder: (context) {
+                                                //         return CommonCharacteristicsAdditionalDetails(
+                                                //           isEdit: true,
+                                                //           indexOfCharacteristics:
+                                                //               item.charMasterIndex!,
+                                                //           dependencyCurrentIndex:
+                                                //               widget
+                                                //                   .dependencyCurrentIndex,
+                                                //           areaCurrentIndex: widget
+                                                //               .areaCurrentIndex,
+                                                //           callBack: callBack,
+                                                //         );
+                                                //       });
+                                                // } else
+                                                if ((item.isCustom != null &&
+                                                        item.isCustom ==
+                                                            true) ||
+                                                    (item.isCommon != null &&
+                                                        item.isCommon ==
+                                                            true)) {
                                                   showDialog(
                                                       context: context,
                                                       builder: (context) {
