@@ -266,7 +266,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                 Padding(
                   padding: const EdgeInsets.only(right: 45.0, top: 5),
                   child: Text(
-                    "Version No. : 1.0.3",
+                    "Version No. : 1.0.4",
                     style: TextConstants.headingTextStyle4.copyWith(
                       fontSize: 10,
                       color: Bw.deepBlue,

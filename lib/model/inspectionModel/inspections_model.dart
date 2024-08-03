@@ -155,7 +155,11 @@ class Inspection {
       createdAt: json['createdAt'],
       updatedAt: json['updatedAt'],
       iV: json['__v'],
-      attachment: json['attachment'],
+      attachment: json['attachment'] == null
+          ? json['attachment']
+          : (json['attachment'] as List).isEmpty
+              ? null
+              : (json['attachment'] as List).first,
       comment: json['comment'],
       propertyId: PropertyId.fromJson(json['propertyId'] ?? {}),
     );
