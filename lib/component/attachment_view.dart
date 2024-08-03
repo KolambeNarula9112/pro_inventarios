@@ -20,56 +20,72 @@ class AttachmentView extends StatefulWidget {
 }
 
 class _AttachmentView extends State<AttachmentView> {
-  String? attachment;
+  List<String>? attachmentList;
   @override
   void initState() {
     if (Constants.inspection.attachment != null &&
         Constants.inspection.attachment!.isNotEmpty) {
-      attachment = Constants.inspection.attachment;
+      attachmentList = Constants.inspection.attachment;
     }
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (attachment == null) {
+    if (attachmentList == null) {
       return const AlertDialog(
           backgroundColor: Bw.pureWhite,
           content: Center(child: Text("No Attachment")));
     }
     Ss s = Ss(context);
-    String filename = attachment != null && attachment != ""
-        ? attachment!.split("/").last
-        : '';
-    String extension = attachment != null && attachment != ""
-        ? filename.split(".").last.toLowerCase()
-        : '';
-    Debug("file_full_url",
-        '${Constants.proInventariosUploadsBaseAPI}${attachment!}');
-    Debug("file_path_name_extension", [attachment, filename, extension]);
+    List<String> filenameList = [];
+    List<String> extensionList = [];
+    (attachmentList ?? []).map((attachment) {
+      if (attachment != "") {
+        String filename = attachment.split("/").last;
+        filenameList.add(filename);
+        String extension = filename.split(".").last.toLowerCase();
+        extensionList.add(extension);
+        Debug("file_full_url",
+            '${Constants.proInventariosUploadsBaseAPI}$attachment');
+        Debug("file_path_name_extension", [attachment, filename, extension]);
+      } else {
+        filenameList.add('');
+        extensionList.add('');
+      }
+    }).toList();
+
     return AlertDialog(
-      backgroundColor: Bw.pureWhite,
-      content: Center(
-          child: extension == "pdf"
-              ? InkWell(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => PDFScreen(path: attachment),
-                      ),
-                    );
-                  },
-                  child: const Text("View PDF"))
-              : extension == 'jpg' || extension == 'png' || extension == 'jpeg'
-                  ? Image.network(
-                      '${Constants.proInventariosUploadsBaseAPI}${attachment!}',
-                      errorBuilder: (buildContext, object, stackTrace) {
-                        Debug("image_error_stack_trace", stackTrace);
-                        return Image.asset("assets/placeholder.png");
-                      },
-                    )
-                  : const Text("No Attachment\nor\nFile Not Supported")),
-    );
+        backgroundColor: Bw.pureWhite,
+        content: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: attachmentList!.length,
+            itemBuilder: (BuildContext context, int i) {
+              return Center(
+                  child: extensionList[i] == "pdf"
+                      ? InkWell(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    PDFScreen(path: attachmentList![i]),
+                              ),
+                            );
+                          },
+                          child: const Text("View PDF"))
+                      : extensionList[i] == 'jpg' ||
+                              extensionList[i] == 'png' ||
+                              extensionList[i] == 'jpeg'
+                          ? Image.network(
+                              '${Constants.proInventariosUploadsBaseAPI}${attachmentList![i]}',
+                              errorBuilder: (buildContext, object, stackTrace) {
+                                Debug("image_error_stack_trace", stackTrace);
+                                return Image.asset("assets/placeholder.png");
+                              },
+                            )
+                          : const Text(
+                              "No Attachment\nor\nFile Not Supported"));
+            }));
   }
 }

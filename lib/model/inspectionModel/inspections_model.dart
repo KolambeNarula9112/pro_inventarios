@@ -85,7 +85,7 @@ class Inspection {
   String? createdAt;
   String? updatedAt;
   int? iV;
-  String? attachment;
+  List<String>? attachment;
   String? comment;
   PropertyId? propertyId;
 
@@ -159,7 +159,7 @@ class Inspection {
           ? json['attachment']
           : (json['attachment'] as List).isEmpty
               ? null
-              : (json['attachment'] as List).first,
+              : (json['attachment'] as List).map((e) => e.toString()).toList(),
       comment: json['comment'],
       propertyId: PropertyId.fromJson(json['propertyId'] ?? {}),
     );
