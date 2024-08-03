@@ -57,9 +57,14 @@ class _AttachmentView extends State<AttachmentView> {
 
     return AlertDialog(
         backgroundColor: Bw.pureWhite,
-        content: ListView.builder(
-            scrollDirection: Axis.horizontal,
+        content: GridView.builder(
             itemCount: attachmentList!.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                childAspectRatio: 16 / 20,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10),
+            scrollDirection: Axis.horizontal,
             itemBuilder: (BuildContext context, int i) {
               return Center(
                   child: extensionList[i] == "pdf"

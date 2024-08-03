@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/features/dependency/edit_non_conformities.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
@@ -16,14 +15,11 @@ import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/theme/color.dart';
-
-import '../../../clean_architecture/core/utils/debugger.dart';
 import '../../../clean_architecture/core/utils/dialog.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../component/attachment_view.dart';
 import '../../../widgets/dependencies/areas/characteristics_additional_details.dart';
 import '../../../widgets/dependencies/areas/characteristics_additional_details_kv.dart';
-import '../../../widgets/dependencies/areas/common_characteristics_additional_details.dart';
 
 class Areas extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
