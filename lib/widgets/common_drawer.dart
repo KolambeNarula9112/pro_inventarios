@@ -238,7 +238,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                   padding: const EdgeInsets.only(left: 15, right: 15, top: 10),
                   child: GestureDetector(
                     onTap: () async {
-                      await UserRepository.singOut(context);
+                      await UserRepository.singOut();
                     },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -266,7 +266,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                 Padding(
                   padding: const EdgeInsets.only(right: 45.0, top: 5),
                   child: Text(
-                    "Version No. : 1.0.4",
+                    "Version No. : 1.0.6",
                     style: TextConstants.headingTextStyle4.copyWith(
                       fontSize: 10,
                       color: Bw.deepBlue,

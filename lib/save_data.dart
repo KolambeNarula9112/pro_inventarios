@@ -24,7 +24,7 @@ class UserRepository {
     return box.get('user');
   }
 
-  static Future<void> singOut(context) async {
+  static Future<void> singOut() async {
     final authService = Get.find<AuthService>();
     if (authService.isAuthenticated.value) {
       authService.setAuthToken('');

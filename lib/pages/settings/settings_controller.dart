@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../api_path.dart';
 import '../../clean_architecture/core/utils/debugger.dart';
 import '../../clean_architecture/core/utils/generic_remote_datasource.dart';
+import '../../save_data.dart';
 import '../../services/auth_service.dart';
 import '../../utility/constants.dart';
 import 'package:http/http.dart' as http;
@@ -20,6 +21,8 @@ class SettingsController extends GetxController {
       //Fluttertoast.showToast(msg: "Get User Profile ${val.toString()}");
       userProfile = val;
       isLoading = false;
+    }).onError((error, stacktrace) {
+      UserRepository.singOut();
     });
     super.onInit();
   }
