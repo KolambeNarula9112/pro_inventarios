@@ -38,14 +38,24 @@ class _CommonDrawerState extends State<CommonDrawer> {
   @override
   void initState() {
     final SettingsController settingsController = Get.find();
-    // Fluttertoast.showToast(
-    //     msg: "Load User Profile ${settingsController.userProfile.toString()}");
+
     Debug("get_user_profile_2", settingsController.userProfile);
     if (settingsController.userProfile != null) {
       String firstName = settingsController.userProfile!.fname ?? '';
       String lastName = settingsController.userProfile!.lname ?? '';
       userName.text = '$firstName $lastName';
       userProfilePic.text = settingsController.userProfile!.profilepic ?? '';
+    } else {
+      settingsController.getUserProfile().then((uProfile) {
+        // Fluttertoast.showToast(
+        //     msg: "Load User Profile ${uProfile.toString()} ");
+        settingsController.userProfile = uProfile;
+        String firstName = settingsController.userProfile!.fname ?? '';
+        String lastName = settingsController.userProfile!.lname ?? '';
+        userName.text = '$firstName $lastName';
+        userProfilePic.text = settingsController.userProfile!.profilepic ?? '';
+        setState(() {});
+      });
     }
     initStorageSpace();
     super.initState();
@@ -266,7 +276,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                 Padding(
                   padding: const EdgeInsets.only(right: 45.0, top: 5),
                   child: Text(
-                    "Version No. : 1.0.6",
+                    "Version No. : 1.0.7",
                     style: TextConstants.headingTextStyle4.copyWith(
                       fontSize: 10,
                       color: Bw.deepBlue,
