@@ -163,41 +163,43 @@ class LoginPage extends StatelessWidget {
                                     ),
                                   ],
                                 ),
-                                Row(
-                                  children: [
-                                    Flexible(
-                                      child: Theme(
-                                        data: ThemeData(
-                                          checkboxTheme:
-                                              const CheckboxThemeData(
-                                            shape: RoundedRectangleBorder(
-                                              side: BorderSide(
-                                                color: AppColors.text,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                        child: Checkbox(
-                                          value: false,
-                                          onChanged: (value) {},
-                                        ),
-                                      ),
-                                    ),
-                                    Text(
-                                      "Remember me",
-                                      style: TextStyle(
-                                        fontSize: MediaQuery.of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                600
-                                            ? 0.02 * screenWidth
-                                            : 0.015 * screenWidth,
-                                        color: AppColors.text,
-                                        fontWeight: FontWeight.w400,
-                                      ),
-                                    )
-                                  ],
-                                ),
+                                //
+                                // Row(
+                                //   children: [
+                                //     Flexible(
+                                //       child: Theme(
+                                //         data: ThemeData(
+                                //           checkboxTheme:
+                                //               const CheckboxThemeData(
+                                //             shape: RoundedRectangleBorder(
+                                //               side: BorderSide(
+                                //                 color: AppColors.text,
+                                //               ),
+                                //             ),
+                                //           ),
+                                //         ),
+                                //         child: Checkbox(
+                                //           value: false,
+                                //           onChanged: (value) {},
+                                //         ),
+                                //       ),
+                                //     ),
+                                //     Text(
+                                //       "Remember me",
+                                //       style: TextStyle(
+                                //         fontSize: MediaQuery.of(context)
+                                //                     .size
+                                //                     .shortestSide <
+                                //                 600
+                                //             ? 0.02 * screenWidth
+                                //             : 0.015 * screenWidth,
+                                //         color: AppColors.text,
+                                //         fontWeight: FontWeight.w400,
+                                //       ),
+                                //     )
+                                //   ],
+                                // ),
+                                //
                               ],
                             ),
                           ),
