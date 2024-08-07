@@ -225,7 +225,6 @@ class GeneralInformation extends StatelessWidget {
                                 Expanded(
                                   flex: 2,
                                   child: TextFormField(
-                                    readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     controller:
                                         inspectionController.areaController,
@@ -333,7 +332,6 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     controller:
                                         inspectionController.streetController,
-                                    readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     decoration: const InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
@@ -384,7 +382,6 @@ class GeneralInformation extends StatelessWidget {
                                 Expanded(
                                   flex: 2,
                                   child: TextFormField(
-                                    readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     controller: inspectionController
                                         .complementController,
@@ -438,7 +435,6 @@ class GeneralInformation extends StatelessWidget {
                                 Expanded(
                                   flex: 2,
                                   child: TextFormField(
-                                    readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     controller:
                                         inspectionController.cityController,
@@ -745,7 +741,6 @@ class GeneralInformation extends StatelessWidget {
                                 Expanded(
                                   flex: 2,
                                   child: TextFormField(
-                                    readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     controller: inspectionController
                                         .furnishedController,
@@ -800,7 +795,6 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     controller:
                                         inspectionController.areaController,
-                                    readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     decoration: const InputDecoration(
                                       hintText: "Area Code",
@@ -871,7 +865,6 @@ class GeneralInformation extends StatelessWidget {
                                 Expanded(
                                   flex: 2,
                                   child: TextFormField(
-                                    readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     controller: inspectionController
                                         .streetNumberController,
@@ -921,7 +914,6 @@ class GeneralInformation extends StatelessWidget {
                                 Expanded(
                                   flex: 2,
                                   child: TextFormField(
-                                    readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     controller: inspectionController
                                         .neighborhoodController,
@@ -977,7 +969,6 @@ class GeneralInformation extends StatelessWidget {
                                   child: TextFormField(
                                     controller:
                                         inspectionController.stateController,
-                                    readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     decoration: const InputDecoration(
                                       hintText: "State",
