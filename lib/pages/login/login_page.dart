@@ -210,32 +210,30 @@ class LoginPage extends StatelessWidget {
                       ),
                       Column(
                         children: [
-                          Container(
+                          SizedBox(
                             height: containerHeight,
                             width: containerWidth,
                             child: Column(
                               children: [
-                                Container(
+                                SizedBox(
                                   height: emailContainerHeight,
                                   child: Row(
                                     children: [
                                       Expanded(
-                                        child: Container(
-                                          child: Padding(
-                                            padding:
-                                                const EdgeInsets.only(left: 20),
-                                            child: Text(
-                                              "Password",
-                                              style: TextStyle(
-                                                fontSize: MediaQuery.of(context)
-                                                            .size
-                                                            .shortestSide <
-                                                        600
-                                                    ? 0.02 * screenWidth
-                                                    : 0.03 * screenWidth,
-                                                color: AppColors.text,
-                                                fontWeight: FontWeight.w700,
-                                              ),
+                                        child: Padding(
+                                          padding:
+                                              const EdgeInsets.only(left: 20),
+                                          child: Text(
+                                            "Password",
+                                            style: TextStyle(
+                                              fontSize: MediaQuery.of(context)
+                                                          .size
+                                                          .shortestSide <
+                                                      600
+                                                  ? 0.02 * screenWidth
+                                                  : 0.03 * screenWidth,
+                                              color: AppColors.text,
+                                              fontWeight: FontWeight.w700,
                                             ),
                                           ),
                                         ),
@@ -254,7 +252,7 @@ class LoginPage extends StatelessWidget {
                                                     600
                                                 ? 0.02 * screenWidth
                                                 : 20),
-                                        child: Container(
+                                        child: SizedBox(
                                           width: passwordfieldContainerWidth,
                                           child: TextFormField(
                                             controller:

@@ -394,7 +394,7 @@ void main() async {
   Debug.info("All services started");
   final translationProvider = TranslationProvider();
   final translations = await translationProvider.getTranslations();
-  Debug.info("Translation Fetched");
+  Debug("translation_fetched", translations);
   //final data = myLocalDB.get('664ae92a4c770376074bf427');
   //debugPrint('material__ ${data['dependencyphotos']}');
   runApp(MyApp(translations: translations!));
@@ -413,10 +413,13 @@ class MyApp extends StatelessWidget {
         DeviceOrientation.landscapeRight,
       ],
     );
+    String locale = Constants.myLocalDB.get(Constants.languageSelected) ??
+        Constants.defaultLanguage;
     return GetMaterialApp(
       translations: translations,
-      locale: const Locale("en_US"),
-      title: 'fABIO',
+      locale: Locale(locale),
+      fallbackLocale: Locale(Constants.fallbackLanguage),
+      title: "fABIO",
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(

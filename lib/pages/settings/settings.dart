@@ -16,7 +16,10 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:intl_phone_field/countries.dart';
-import 'package:path/path.dart' as Path;
+
+import '../../clean_architecture/features/translation/app_translations.dart';
+import '../../clean_architecture/features/translation/translation_provider.dart';
+//import 'package:path/path.dart' as Path;
 
 class Settings extends StatefulWidget {
   const Settings({super.key});
@@ -45,8 +48,7 @@ class _Settings extends State<Settings> {
     'Active',
     'Non Active',
   ];
-
-  String? selectedStateValue, selectedUserTypeValue;
+  String? selectedStateValue, selectedUserTypeValue, selectedLanguage;
   bool stateIsEmpty = false;
 
   File? image;
@@ -76,6 +78,8 @@ class _Settings extends State<Settings> {
 
   @override
   void initState() {
+    selectedLanguage = Constants.myLocalDB.get(Constants.languageSelected) ??
+        Constants.defaultLanguage;
     if (settingsController.userProfile != null) {
       fNController.text = settingsController.userProfile!.fname;
       lNController.text = settingsController.userProfile!.lname;
@@ -352,6 +356,21 @@ class _Settings extends State<Settings> {
                                     hintText: 'Email Address'),
                               ),
                             ),
+                            vGap(15),
+                            Text(
+                              'Location',
+                              style: setTextStyle(12, FontWeight.w400),
+                            ),
+                            vGap(5),
+                            Flexible(
+                              child: TextFormField(
+                                style: setTextStyle(
+                                    13, FontWeight.w400, appColorBlackLight),
+                                controller: locationController,
+                                decoration: withoutIconInputDecoration(
+                                    hintText: 'Enter Your Location'),
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -529,24 +548,102 @@ class _Settings extends State<Settings> {
                                 ),
                               ),
                             ),
+                            vGap(15),
+                            Text(
+                              'Language'.tr,
+                              style: setTextStyle(12, FontWeight.w400),
+                            ),
+                            vGap(5),
+                            Flexible(
+                              child: Container(
+                                padding:
+                                    const EdgeInsets.only(top: 2, bottom: 2),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(4),
+                                  border: Border.all(color: appColorGrey),
+                                ),
+                                child: DropdownButton2<String>(
+                                  underline: Container(),
+                                  isExpanded: true,
+                                  hint: Text('Select Language',
+                                      style: setTextStyle(
+                                          13, FontWeight.w400, appColorGrey)),
+                                  items: Constants.languageList
+                                      .map((String item) =>
+                                          DropdownMenuItem<String>(
+                                            value: item,
+                                            child: Text(
+                                              item,
+                                              style: setTextStyle(
+                                                  13,
+                                                  FontWeight.w400,
+                                                  appColorBlackLight),
+                                              // overflow: TextOverflow.ellipsis,
+                                            ),
+                                          ))
+                                      .toList(),
+                                  value: selectedLanguage,
+                                  onChanged: (String? value) {
+                                    setState(() {
+                                      selectedLanguage = value;
+                                    });
+                                    print('selectedLanguage $selectedLanguage');
+                                  },
+                                  buttonStyleData: const ButtonStyleData(
+                                    padding:
+                                        EdgeInsets.only(left: 14, right: 14),
+                                    elevation: 2,
+                                  ),
+                                  iconStyleData: const IconStyleData(
+                                    icon: Icon(
+                                      Icons.arrow_drop_down,
+                                    ),
+                                    iconSize: 25,
+                                    iconEnabledColor: Colors.grey,
+                                    iconDisabledColor: Colors.grey,
+                                  ),
+                                  dropdownStyleData: DropdownStyleData(
+                                    //padding: EdgeInsets.only(left: 30,right: 30),
+                                    maxHeight: 200,
+                                    decoration: const BoxDecoration(
+                                      color: Colors.white,
+                                    ),
+                                    scrollbarTheme: ScrollbarThemeData(
+                                      radius: const Radius.circular(40),
+                                      thickness:
+                                          MaterialStateProperty.all<double>(6),
+                                      thumbVisibility:
+                                          MaterialStateProperty.all<bool>(true),
+                                    ),
+                                  ),
+                                  menuItemStyleData: const MenuItemStyleData(
+                                    height: 40,
+                                    padding:
+                                        EdgeInsets.only(left: 14, right: 14),
+                                  ),
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                       ),
                     ],
                   ),
-                  vGap(15),
-                  Text(
-                    'Location',
-                    style: setTextStyle(12, FontWeight.w400),
-                  ),
-                  vGap(5),
-                  TextFormField(
-                    controller: locationController,
-                    style:
-                        setTextStyle(13, FontWeight.w400, appColorBlackLight),
-                    decoration: withoutIconInputDecoration(
-                        hintText: 'Enter Your Locations'),
-                  ),
+
+                  // vGap(15),
+                  // Text(
+                  //   'Location',
+                  //   style: setTextStyle(12, FontWeight.w400),
+                  // ),
+                  // vGap(5),
+                  // TextFormField(
+                  //   controller: locationController,
+                  //   style:
+                  //       setTextStyle(13, FontWeight.w400, appColorBlackLight),
+                  //   decoration: withoutIconInputDecoration(
+                  //       hintText: 'Enter Your Location'),
+                  // ),
+                  //
                   vGap(20),
                   Align(
                     alignment: Alignment.center,
@@ -562,6 +659,14 @@ class _Settings extends State<Settings> {
                         }
                         if (image != null) {
                           data['profilepic'] = image!.path;
+                        }
+
+                        if (selectedLanguage != null) {
+                          // save selected language locally
+                          Constants.myLocalDB.put(
+                              Constants.languageSelected, selectedLanguage);
+                          Get.updateLocale(Locale(selectedLanguage!));
+                          Debug("selected_language", Get.locale);
                         }
 
                         settingsController.updateUserProfile(data).then((val) {
@@ -582,7 +687,7 @@ class _Settings extends State<Settings> {
                             borderRadius: BorderRadius.all(Radius.circular(5)),
                             color: Bw.lightBlue),
                         child: Text(
-                          'Save',
+                          'Save'.tr,
                           style:
                               setTextStyle(18, FontWeight.w700, Bw.pureWhite),
                         ),

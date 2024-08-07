@@ -39,6 +39,12 @@ class TranslationProvider {
           case 'Hindi':
             trans['hi_IN'] = e['translation'];
             break;
+          case 'French':
+            trans['fr_FR'] = e['translation'];
+            break;
+          case 'Português':
+            trans['pt_BR'] = e['translation'];
+            break;
           default:
         }
       }).toList();

@@ -11,6 +11,10 @@ class Constants {
   // static const String proInventariosBaseAPI = 'http://10.0.2.2:8180/api/';
   // static const String proInventariosUploadsBaseAPI =
   //     'http://10.0.2.2:8000/uploads/';
+  static String languageSelected = "selected_language_key";
+  static String defaultLanguage = "en_US";
+  static String fallbackLanguage = "en_US";
+  static List<String> languageList = ["en_US", "hi_IN", "fr_FR", "pt_BR"];
   static String currentInspectionId = '';
   static String currentTemplateId = '';
   static Inspection inspection = Inspection();
