@@ -120,6 +120,28 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                 ),
               ),
               const SizedBox(height: 10),
+              ...(depOrAreaPhoto ?? [])
+                  .map((e) => SizedBox(
+                        height: 73,
+                        width: 97,
+                        child: GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ImagePreview(
+                                  imagePath: e.image!,
+                                ),
+                              ),
+                            );
+                          },
+                          child: Image.file(
+                            File(e.image!),
+                          ),
+                        ),
+                      ))
+                  .toList(),
+              const SizedBox(height: 10),
               if (widget.nonConfPhoto2 != null)
                 Image.file(
                   File(widget.nonConfPhoto2!.image!),
@@ -127,33 +149,8 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                   height: 100,
                 )
               else
-                Row(
-                  children: [
-                    CameraModule2(
-                      callback: callback,
-                    ),
-                    ...(depOrAreaPhoto ?? [])
-                        .map((e) => SizedBox(
-                              height: 85,
-                              width: 112,
-                              child: GestureDetector(
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => ImagePreview(
-                                        imagePath: e.image!,
-                                      ),
-                                    ),
-                                  );
-                                },
-                                child: Image.file(
-                                  File(e.image!),
-                                ),
-                              ),
-                            ))
-                        .toList()
-                  ],
+                CameraModule2(
+                  callback: callback,
                 ),
               const SizedBox(height: 10),
               widget.nonConfPhoto2 == null
