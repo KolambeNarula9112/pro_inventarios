@@ -599,13 +599,13 @@ class PropertyId {
       area: json['area'],
       furnished: json['furnished'],
       rooms: json['rooms'],
-      pincode: json['pincode'],
+      pincode: json['pincode'], // area code
       city: json['city'],
       street: json['street'],
       state: json['state'],
       neighborhood: json['neighborhood'],
       complement: json['complement'],
-      roadno: json['roadno'],
+      roadno: json['roadno'], // street no.
       entityId: json['entityId'],
       createdAt: json['createdAt'],
     );
