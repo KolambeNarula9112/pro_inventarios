@@ -36,6 +36,7 @@ class AddNonConformities extends StatefulWidget {
 
 class _AddNonConformitiesState extends State<AddNonConformities> {
   List<PhotosModel> capturedFilesForLocalDB = [];
+  List<PhotosModel>? depOrAreaPhoto = [];
   NonConformities? nonConformities = NonConformities();
   final TextEditingController descriptionController = TextEditingController();
   final TextEditingController costController = TextEditingController();
@@ -48,6 +49,12 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
       nonConformities?.type = 'Owner Responsible';
       capturedFilesForLocalDB = [widget.nonConfPhoto2!];
     }
+
+    depOrAreaPhoto = widget.areaCurrentIndex == -1
+        ? Constants.inspection.dependencies![widget.dependencyCurrentIndex]
+            .dependenciesPhotos
+        : Constants.inspection.dependencies![widget.dependencyCurrentIndex]
+            .areas![widget.areaCurrentIndex].areasPhotos;
   }
 
   callback(capturedFiles) {
@@ -120,8 +127,33 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                   height: 100,
                 )
               else
-                CameraModule2(
-                  callback: callback,
+                Row(
+                  children: [
+                    CameraModule2(
+                      callback: callback,
+                    ),
+                    ...(depOrAreaPhoto ?? [])
+                        .map((e) => SizedBox(
+                              height: 85,
+                              width: 112,
+                              child: GestureDetector(
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => ImagePreview(
+                                        imagePath: e.image!,
+                                      ),
+                                    ),
+                                  );
+                                },
+                                child: Image.file(
+                                  File(e.image!),
+                                ),
+                              ),
+                            ))
+                        .toList()
+                  ],
                 ),
               const SizedBox(height: 10),
               widget.nonConfPhoto2 == null
