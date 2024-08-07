@@ -29,6 +29,7 @@ class TranslationProvider {
             statusCode: response.statusCode, message: response.body);
       }
       final data = jsonDecode(response.body);
+      Debug("translation_response", data);
       Map<String, dynamic> trans = {};
 
       (data['translation'] as List<dynamic>).map((e) {

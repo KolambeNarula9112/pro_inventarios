@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/pages/settings/settings_controller.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/colors.dart';
@@ -275,7 +276,7 @@ class _Settings extends State<Settings> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'First Name',
+                              'First Name'.trr,
                               style: setTextStyle(12, FontWeight.w400),
                             ),
                             vGap(5),
@@ -381,7 +382,7 @@ class _Settings extends State<Settings> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              'Last Name',
+                              'Last Name'.trr,
                               style: setTextStyle(12, FontWeight.w400),
                             ),
                             vGap(5),
@@ -687,7 +688,7 @@ class _Settings extends State<Settings> {
                             borderRadius: BorderRadius.all(Radius.circular(5)),
                             color: Bw.lightBlue),
                         child: Text(
-                          'Save'.tr,
+                          'Save'.trr,
                           style:
                               setTextStyle(18, FontWeight.w700, Bw.pureWhite),
                         ),

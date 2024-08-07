@@ -1,7 +1,7 @@
-
 import 'package:dartz/dartz.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/failure.dart';
+import 'package:get/get.dart';
 
 typedef DataMap = Map<String, dynamic>;
 
@@ -28,7 +28,6 @@ bool isInt(String num) {
   return int.tryParse(num) != null && int.parse(num) % 1 == 0 ? true : false;
 }
 
-
 double truncateDouble(double val, {int decimals = 2}) {
   String valString = val.toString();
   int dotIndex = valString.indexOf('.');
@@ -53,4 +52,8 @@ double strToDouble(String validIntOrDouble) {
     Debug("strToDoubleException", [stack, validIntOrDouble]);
     throw Exception(error);
   }
+}
+
+extension Translation on String {
+  String get trr => replaceAll(' ', '_').tr;
 }
