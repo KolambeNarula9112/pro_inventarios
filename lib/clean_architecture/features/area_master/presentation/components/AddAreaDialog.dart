@@ -26,6 +26,25 @@ class _AddAreaDialog extends State<AddAreaDialog> {
   final AreaMasterController areaMasterController = Get.find();
   int totalItems = 0;
   int itemCount = 0;
+  int itemCountCa = 0;
+  int totalItemsCa = 0;
+  addArea(String areaName) {
+    Areas area = Areas();
+    Debug("area_before_add", area.toJson());
+    area.name = areaName;
+    Constants.inspection.dependencies![widget.dependencyCurrentIndex].areas ??=
+        [];
+    Constants.inspection.dependencies![widget.dependencyCurrentIndex].areas
+        ?.add(area);
+    Debug(
+        "area_after_add",
+        Constants
+            .inspection.dependencies![widget.dependencyCurrentIndex].areas?.last
+            .toJson());
+    Constants.myLocalDB
+        .put(Constants.currentInspectionId, Constants.inspection.toJson());
+    widget.callback();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,53 +96,62 @@ class _AddAreaDialog extends State<AddAreaDialog> {
         child: areaMasterController.areaMaster.isNotEmpty
             ? Column(
                 mainAxisSize: MainAxisSize.min,
-                children: areaMasterController.areaMaster.map((e) {
-                  int indexOfArea = areaMasterController.areaMaster.indexOf(e);
-                  itemCount++;
-                  return Column(
-                    children: [
+                children: [
+                  ...(areaMasterController.areaMaster.map((e) {
+                    int indexOfArea =
+                        areaMasterController.areaMaster.indexOf(e);
+                    itemCount++;
+                    return Column(
+                      children: [
+                        InkWell(
+                          onTap: () {
+                            addArea(areaMasterController
+                                .areaMaster[indexOfArea].name);
+                          },
+                          child: Row(
+                            children: [
+                              Expanded(
+                                  child: Text(e.name ?? '',
+                                      style: setTextStyle(15, FontWeight.w600)))
+                            ],
+                          ),
+                        ),
+                        //if (itemCount != totalItems)
+                        const Divider(
+                          color: Color.fromRGBO(35, 35, 35, 0.3),
+                        ),
+                      ],
+                    );
+                  }).toList()),
+                  ...(Constants.commonArea.map((area) {
+                    int indexOfCommonArea = Constants.commonArea.indexOf(area);
+                    itemCountCa++;
+                    return Column(children: [
                       InkWell(
                         onTap: () {
-                          Areas area = Areas();
-                          Debug("area_before_add", area.toJson());
-                          area.name =
-                              areaMasterController.areaMaster[indexOfArea].name;
-                          Constants
-                              .inspection
-                              .dependencies![widget.dependencyCurrentIndex]
-                              .areas ??= [];
-                          Constants
-                              .inspection
-                              .dependencies![widget.dependencyCurrentIndex]
-                              .areas
-                              ?.add(area);
-                          Debug(
-                              "area_after_add",
-                              Constants
-                                  .inspection
-                                  .dependencies![widget.dependencyCurrentIndex]
-                                  .areas
-                                  ?.last
-                                  .toJson());
-                          Constants.myLocalDB.put(Constants.currentInspectionId,
-                              Constants.inspection.toJson());
-                          widget.callback();
+                          if (area.name != null) {
+                            addArea(area.name!);
+                          }
                         },
                         child: Row(
                           children: [
                             Expanded(
-                                child: Text(e.name ?? '',
-                                    style: setTextStyle(15, FontWeight.w600)))
+                              child: Text(
+                                area.name ?? '',
+                                style: setTextStyle(15, FontWeight.w600),
+                              ),
+                            ),
+                            // const Icon(Icons.keyboard_arrow_right_rounded)
                           ],
                         ),
                       ),
-                      if (itemCount != totalItems)
+                      if (itemCountCa != totalItemsCa)
                         const Divider(
                           color: Color.fromRGBO(35, 35, 35, 0.3),
                         ),
-                    ],
-                  );
-                }).toList(),
+                    ]);
+                  }).toList())
+                ],
               )
             : Text(
                 'Add area',

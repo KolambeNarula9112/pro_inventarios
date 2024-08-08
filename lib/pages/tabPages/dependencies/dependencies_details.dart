@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/features/area_master/presentation/components/AddAreaDialog.dart';
@@ -469,6 +470,19 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
       setState(() {});
     });
     updateCheckboxList();
+    initCommonAreas();
+  }
+
+  void initCommonAreas() {
+    final commonAreas = Constants.myLocalDB.get(Constants.commonAreaKey);
+    final List<Areas> commonArea = [];
+    if (commonAreas != null) {
+      final commonAreasJson = jsonDecode(commonAreas);
+      (commonAreasJson as List).map((e) {
+        commonArea.add(Areas.fromJson(e));
+      }).toList();
+    }
+    Constants.commonArea = commonArea;
   }
 
   initializeControllers() {

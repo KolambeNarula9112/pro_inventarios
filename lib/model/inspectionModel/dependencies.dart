@@ -140,6 +140,7 @@ class Areas {
   String? name;
   String? condition;
   String? description;
+  bool? isCustom;
   List<PhotosModel>? areasPhotos;
   List<Characteristics>? characteristics;
   List<NonConformities>? nonConformities;
@@ -150,7 +151,8 @@ class Areas {
       this.description,
       this.areasPhotos,
       this.characteristics,
-      this.nonConformities})
+      this.nonConformities,
+      this.isCustom = false})
       : id = const Uuid().v1();
 
   Areas.fromJson(Map<dynamic, dynamic> json) {
@@ -181,6 +183,9 @@ class Areas {
         nonConformities!.add(NonConformities.fromJson(v));
       });
     }
+    if (json['isCustom'] != null) {
+      isCustom = json['isCustom'];
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -200,6 +205,7 @@ class Areas {
       data['nonconformities'] =
           nonConformities!.map((v) => v.toJson()).toList();
     }
+    data['isCustom'] = isCustom;
     return data;
   }
 }

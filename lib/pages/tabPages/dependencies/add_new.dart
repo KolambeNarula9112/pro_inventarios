@@ -145,7 +145,7 @@ class _AddNewState extends State<AddNew> {
                                         Constants.inspection.dependencies?.last
                                             .toJson());
                                     // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
-                                    final commonDepIndex = Constants.commonChar
+                                    final commonDepIndex = Constants.commonDep
                                         .indexWhere((e) =>
                                             e.name == dependency.name!.trim());
 
@@ -176,7 +176,22 @@ class _AddNewState extends State<AddNew> {
                                         .dependencies?[widget.currentIndex]
                                         .areas
                                         ?.add(area));
-                                  // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+                                    // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+                                    final commonAreaIndex = Constants.commonArea
+                                        .indexWhere(
+                                            (e) => e.name == area.name!.trim());
+
+                                    if (commonAreaIndex == -1) {
+                                      Constants.commonArea.add(Areas(
+                                          name: area.name!.trim(),
+                                          isCustom: true));
+                                    }
+
+                                    Constants.myLocalDB.put(
+                                        Constants.commonAreaKey,
+                                        jsonEncode(Constants.commonArea
+                                            .map((e) => e.toJson())
+                                            .toList()));
                                 }
                                 Constants.myLocalDB.put(
                                     Constants.currentInspectionId,
