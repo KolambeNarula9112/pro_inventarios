@@ -5,6 +5,7 @@ import 'package:camera/camera.dart';
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/dialog.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/component/camera/camera.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
@@ -233,7 +234,7 @@ class CameraModuleState extends State<CameraModule> {
                       },
                       child: Column(
                         children: [
-                          const Text("Photos"),
+                          Text("Photos".trr),
                           Stack(children: [
                             Padding(
                               padding:

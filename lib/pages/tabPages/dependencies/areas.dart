@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/clean_architecture/features/dependency/edit_non_conformities.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
@@ -275,7 +276,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                             )),
                         const Expanded(child: SizedBox()),
                         Text(
-                          'Photos',
+                          'Photos'.trr,
                           style: TextConstants.bodyTextStyle4.copyWith(
                             fontSize: 0.02 * screenWidth,
                           ),

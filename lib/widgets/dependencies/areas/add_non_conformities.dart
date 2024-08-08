@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:fabioo/clean_architecture/core/base_components/select_control.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/component/camera/camera.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
@@ -83,7 +84,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Description',
+                'Description'.trr,
                 style: TextConstants.headingTextStyle1.copyWith(
                   fontSize: 16,
                 ),
@@ -225,7 +226,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                   nonConformities?.cost = int.tryParse(val) ?? 0;
                 },
                 decoration: InputDecoration(
-                  hintText: 'Cost',
+                  hintText: 'Cost'.trr,
                   hintStyle: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w400,
@@ -389,9 +390,9 @@ class _CameraModule2State extends State<CameraModule2> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          "Photos",
-          style: TextStyle(
+        Text(
+          "Photos".trr,
+          style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w600,
             color: Colors.black,

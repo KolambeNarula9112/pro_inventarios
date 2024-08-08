@@ -1,4 +1,5 @@
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/tabPages/basic/garage.dart';
 import 'package:fabioo/pages/tabPages/basic/gas.dart';
@@ -161,7 +162,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
                 padding: EdgeInsets.only(left: 0.02 * screenWidth),
                 child: Text(
                   tabNames.isNotEmpty && index < tabNames.length
-                      ? tabNames[index]
+                      ? tabNames[index].trr
                       : 'Tab $index',
                   style: TextStyle(
                     fontSize: 0.02 * screenWidth,

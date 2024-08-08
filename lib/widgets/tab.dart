@@ -1,4 +1,5 @@
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/pages/tabPages/basic/basic.dart';
 import 'package:fabioo/pages/tabPages/general/general.dart';
 import 'package:fabioo/pages/tabPages/nonConformities/non_conformities.dart';
@@ -157,27 +158,27 @@ class _TabContentState extends State<TabContent>
 
                   unselectedLabelColor: AppColors.text,
                   onTap: _onTabTapped,
-                  tabs: const [
+                  tabs: [
                     Tab(
-                      text: "General Information",
+                      text: "General Information".trr,
                     ),
                     Tab(
-                      text: "Basics",
+                      text: "Basics".trr,
                     ),
                     Tab(
-                      text: "Dependencies",
+                      text: "Dependencies".trr,
                     ),
                     Tab(
-                      text: "Summary",
+                      text: "Summary".trr,
                     ),
                     Tab(
-                      text: "Non-Conformities",
+                      text: "Non-Conformities".trr,
                     ),
                   ],
                 ),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             Flexible(
