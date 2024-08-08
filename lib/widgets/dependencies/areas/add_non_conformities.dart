@@ -11,6 +11,7 @@ import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/screen_navigation.dart';
 import 'package:fabioo/widgets/text_style.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -37,6 +38,7 @@ class AddNonConformities extends StatefulWidget {
 class _AddNonConformitiesState extends State<AddNonConformities> {
   List<PhotosModel> capturedFilesForLocalDB = [];
   List<PhotosModel>? depOrAreaPhoto = [];
+  List<bool> photoStatus = [];
   NonConformities? nonConformities = NonConformities();
   final TextEditingController descriptionController = TextEditingController();
   final TextEditingController costController = TextEditingController();
@@ -55,6 +57,9 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
             .dependenciesPhotos
         : Constants.inspection.dependencies![widget.dependencyCurrentIndex]
             .areas![widget.areaCurrentIndex].areasPhotos;
+    (depOrAreaPhoto ?? []).map((e) {
+      photoStatus.add(false);
+    }).toList();
   }
 
   callback(capturedFiles) {
@@ -120,27 +125,57 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                 ),
               ),
               const SizedBox(height: 10),
-              ...(depOrAreaPhoto ?? [])
-                  .map((e) => SizedBox(
-                        height: 73,
-                        width: 97,
-                        child: GestureDetector(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => ImagePreview(
-                                  imagePath: e.image!,
-                                ),
+              Wrap(
+                  spacing: 10,
+                  runSpacing: 15,
+                  children: (depOrAreaPhoto ?? []).map((e) {
+                    int i = depOrAreaPhoto!.indexOf(e);
+                    return SizedBox(
+                      height: 73,
+                      width: 97,
+                      child: GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ImagePreview(
+                                imagePath: e.image!,
                               ),
-                            );
-                          },
-                          child: Image.file(
-                            File(e.image!),
-                          ),
+                            ),
+                          );
+                        },
+                        child: Stack(
+                          children: [
+                            Image.file(
+                              File(e.image!),
+                            ),
+                            Positioned(
+                              top: 0,
+                              right: 0,
+                              child: InkWell(
+                                onTap: () => setState(() {
+                                  photoStatus[i] = !photoStatus[i];
+                                }),
+                                child: photoStatus[i]
+                                    ? const Icon(
+                                        //Icons.circle_outlined,
+                                        Icons.check_circle_outline,
+                                        size: 17,
+                                        //color: Bw.pureWhite,
+                                        color: Colors.greenAccent,
+                                      )
+                                    : const Icon(
+                                        Icons.circle_outlined,
+                                        size: 17,
+                                        color: Bw.pureWhite,
+                                      ),
+                              ),
+                            )
+                          ],
                         ),
-                      ))
-                  .toList(),
+                      ),
+                    );
+                  }).toList()),
               const SizedBox(height: 10),
               if (widget.nonConfPhoto2 != null)
                 Image.file(
@@ -247,6 +282,14 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                       .add(PhotosModel(image: e.image, dateTime: e.dateTime));
                 }).toList();
               }
+
+              (depOrAreaPhoto ?? []).map((e) {
+                int i = depOrAreaPhoto!.indexOf(e);
+                if (photoStatus[i]) {
+                  nonConformities?.dependenciesConformitiesPhotos!
+                      .add(PhotosModel(image: e.image, dateTime: e.dateTime));
+                }
+              }).toList();
 
               // nonConformities?.dependenciesConformitiesPhotos =
               //     capturedFilesForLocalDB;
@@ -392,8 +435,8 @@ class _CameraModule2State extends State<CameraModule2> {
                 );
               },
               child: Container(
-                height: 77,
-                width: 105,
+                height: 73,
+                width: 97,
                 decoration: BoxDecoration(
                   color: Bw.deepBlue,
                   borderRadius: BorderRadius.circular(3),
