@@ -1,5 +1,6 @@
 import 'dart:ui' as ui;
 
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 import 'package:fabioo/theme/color.dart';
@@ -116,11 +117,11 @@ class GeneralInformation extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Property ID ",
-                                    style: TextStyle(
+                                    "Property ID".trr,
+                                    style: const TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
                                   ),
@@ -135,10 +136,10 @@ class GeneralInformation extends StatelessWidget {
                                     textDirection: ui.TextDirection.rtl,
                                     controller: inspectionController
                                         .propertyIdController,
-                                    decoration: const InputDecoration(
-                                      hintText: "Property Id",
+                                    decoration: InputDecoration(
+                                      hintText: "Property Id".trr,
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintStyle: TextStyle(
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -167,11 +168,11 @@ class GeneralInformation extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 5, left: 10),
                             child: Row(
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Type",
-                                    style: TextStyle(
+                                    "Type".trr,
+                                    style: const TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
                                   ),
@@ -186,10 +187,10 @@ class GeneralInformation extends StatelessWidget {
                                     textDirection: ui.TextDirection.rtl,
                                     controller:
                                         inspectionController.typeController,
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Type",
-                                      hintStyle: TextStyle(
+                                      hintText: "Type".trr,
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -220,11 +221,11 @@ class GeneralInformation extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 5, left: 10),
                             child: Row(
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Area",
-                                    style: TextStyle(
+                                    "Area".trr,
+                                    style: const TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
                                   ),
@@ -264,10 +265,10 @@ class GeneralInformation extends StatelessWidget {
                                         }
                                       }
                                     },
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Area",
-                                      hintStyle: TextStyle(
+                                      hintText: "Area".trr,
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -298,11 +299,11 @@ class GeneralInformation extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 5, left: 10),
                             child: Row(
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Date",
-                                    style: TextStyle(
+                                    "Date".trr,
+                                    style: const TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
                                   ),
@@ -317,10 +318,10 @@ class GeneralInformation extends StatelessWidget {
                                     textDirection: ui.TextDirection.rtl,
                                     controller:
                                         inspectionController.dateController,
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Date",
-                                      hintStyle: TextStyle(
+                                      hintText: "Date".trr,
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -351,11 +352,11 @@ class GeneralInformation extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 5, left: 10),
                             child: Row(
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Street",
-                                    style: TextStyle(
+                                    "Street".trr,
+                                    style: const TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
                                   ),
@@ -395,10 +396,10 @@ class GeneralInformation extends StatelessWidget {
                                       }
                                     },
                                     textDirection: ui.TextDirection.rtl,
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Street",
-                                      hintStyle: TextStyle(
+                                      hintText: "Street".trr,
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -429,11 +430,11 @@ class GeneralInformation extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 5, left: 10),
                             child: Row(
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 2,
                                   child: Text(
-                                    "Complement",
-                                    style: TextStyle(
+                                    "Complement".trr,
+                                    style: const TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
                                   ),
@@ -473,10 +474,10 @@ class GeneralInformation extends StatelessWidget {
                                         }
                                       }
                                     },
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Complement",
-                                      hintStyle: TextStyle(
+                                      hintText: "Complement".trr,
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -507,11 +508,11 @@ class GeneralInformation extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 5, left: 10),
                             child: Row(
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 2,
                                   child: Text(
-                                    "City",
-                                    style: TextStyle(
+                                    "City".trr,
+                                    style: const TextStyle(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 14,
                                     ),
@@ -551,10 +552,10 @@ class GeneralInformation extends StatelessWidget {
                                         }
                                       }
                                     },
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "City",
-                                      hintStyle: TextStyle(
+                                      hintText: "City".trr,
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -732,11 +733,11 @@ class GeneralInformation extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 5, left: 10),
                             child: Row(
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Surveyor",
-                                    style: TextStyle(
+                                    "Surveyor".trr,
+                                    style: const TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
                                   ),
@@ -752,10 +753,10 @@ class GeneralInformation extends StatelessWidget {
                                     textDirection: ui.TextDirection.rtl,
                                     controller: inspectionController
                                         .surveyorNameController,
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Sao Paulo",
-                                      hintStyle: TextStyle(
+                                      hintText: "Sao Paulo".trr,
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -786,11 +787,11 @@ class GeneralInformation extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 5, left: 10),
                             child: Row(
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Purpose",
-                                    style: TextStyle(
+                                    "Purpose".trr,
+                                    style: const TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
                                   ),
@@ -805,10 +806,10 @@ class GeneralInformation extends StatelessWidget {
                                     textDirection: ui.TextDirection.rtl,
                                     controller:
                                         inspectionController.purposeController,
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Residential",
-                                      hintStyle: TextStyle(
+                                      hintText: "Residential".trr,
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -839,11 +840,11 @@ class GeneralInformation extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 5, left: 10),
                             child: Row(
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Furnished",
-                                    style: TextStyle(
+                                    "Furnished".trr,
+                                    style: const TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
                                   ),
@@ -884,10 +885,10 @@ class GeneralInformation extends StatelessWidget {
                                         }
                                       }
                                     },
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Sao Paulo",
-                                      hintStyle: TextStyle(
+                                      hintText: "Sao Paulo".trr,
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -918,11 +919,11 @@ class GeneralInformation extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 5, left: 10),
                             child: Row(
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 2,
                                   child: Text(
-                                    "Area Code",
-                                    style: TextStyle(
+                                    "Area Code".trr,
+                                    style: const TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
                                   ),
@@ -962,10 +963,10 @@ class GeneralInformation extends StatelessWidget {
                                       }
                                     },
                                     textDirection: ui.TextDirection.rtl,
-                                    decoration: const InputDecoration(
-                                      hintText: "Area Code",
+                                    decoration: InputDecoration(
+                                      hintText: "Area Code".trr,
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintStyle: TextStyle(
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -1016,11 +1017,11 @@ class GeneralInformation extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 5, left: 10),
                             child: Row(
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Street No.",
-                                    style: TextStyle(
+                                    "Street No.".trr,
+                                    style: const TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
                                   ),
@@ -1061,10 +1062,10 @@ class GeneralInformation extends StatelessWidget {
                                         }
                                       }
                                     },
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Street Number",
-                                      hintStyle: TextStyle(
+                                      hintText: "Street Number".trr,
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -1095,11 +1096,11 @@ class GeneralInformation extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 5, left: 10),
                             child: Row(
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Neighbourhood",
-                                    style: TextStyle(
+                                    "Neighbourhood".trr,
+                                    style: const TextStyle(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14),
                                   ),
@@ -1136,10 +1137,10 @@ class GeneralInformation extends StatelessWidget {
                                         }
                                       }
                                     },
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintText: "Neighbourhood ",
-                                      hintStyle: TextStyle(
+                                      hintText: "Neighbourhood".trr,
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -1170,11 +1171,11 @@ class GeneralInformation extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 5, left: 10),
                             child: Row(
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "State",
-                                    style: TextStyle(
+                                    "State".trr,
+                                    style: const TextStyle(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 14,
                                     ),
@@ -1215,10 +1216,10 @@ class GeneralInformation extends StatelessWidget {
                                       }
                                     },
                                     textDirection: ui.TextDirection.rtl,
-                                    decoration: const InputDecoration(
-                                      hintText: "State",
+                                    decoration: InputDecoration(
+                                      hintText: "State".trr,
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintStyle: TextStyle(
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),

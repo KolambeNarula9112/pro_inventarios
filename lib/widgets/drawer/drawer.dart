@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/widgets/drawer/drawer_controller.dart';
@@ -97,7 +98,7 @@ class MyDrawerNotInUse extends StatelessWidget {
                               Get.toNamed(item['route']);
                             },
                             child: Text(
-                              item['name'],
+                              item['name'].toString().trr,
                               style: TextConstants.headingTextStyle2.copyWith(
                                 fontSize: 0.015 * screenWidth,
                               ),

@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/routes.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
@@ -65,7 +66,7 @@ class ResetPage extends StatelessWidget {
                         //top: screenHeight < 600 ? 0.04 : 0.005 * screenHeight,
                       ),
                       child: Text(
-                        "Change Password",
+                        "Change Password".trr,
                         style: TextConstants.bodyTextStyle3.copyWith(
                           fontSize:
                               MediaQuery.of(context).size.shortestSide < 600
@@ -99,7 +100,7 @@ class ResetPage extends StatelessWidget {
                               : 0.0,
                         ),
                         child: Text(
-                          "New Password",
+                          "New Password".trr,
                           style: TextConstants.headingTextStyle3.copyWith(
                             fontSize:
                                 MediaQuery.of(context).size.shortestSide < 600
@@ -164,7 +165,7 @@ class ResetPage extends StatelessWidget {
                                         ? 0.02 * screenWidth
                                         : 0.03 * screenWidth,
                               ),
-                              hintText: "New Password",
+                              hintText: "New Password".trr,
                               hintStyle:
                                   TextConstants.headingTextStyle1.copyWith(
                                 color: AppColors.text.withOpacity(
@@ -212,7 +213,7 @@ class ResetPage extends StatelessWidget {
                               : 0.0,
                         ),
                         child: Text(
-                          "Confirm New Password",
+                          "Confirm New Password".trr,
                           style: TextConstants.headingTextStyle3.copyWith(
                             fontSize:
                                 MediaQuery.of(context).size.shortestSide < 600
@@ -283,7 +284,7 @@ class ResetPage extends StatelessWidget {
                                         ? 0.02 * screenWidth
                                         : 0.03 * screenWidth,
                               ),
-                              hintText: 'Confirm Password',
+                              hintText: 'Confirm Password'.trr,
                               hintStyle:
                                   TextConstants.headingTextStyle1.copyWith(
                                 color: AppColors.text.withOpacity(
@@ -338,7 +339,7 @@ class ResetPage extends StatelessWidget {
                             onTap: controller.resetPassword,
                             child: Center(
                               child: Text(
-                                "Change Password",
+                                "Change Password".trr,
                                 style: TextConstants.headingTextStyle5.copyWith(
                                     fontSize: MediaQuery.of(context)
                                                 .size
@@ -421,7 +422,7 @@ class ResetPage extends StatelessWidget {
                         left: 0.01 * screenWidth,
                       ),
                       child: Text(
-                        "Back to Login",
+                        "Back to Login".trr,
                         style: TextConstants.subheadingTextStyle3.copyWith(
                           fontSize: 0.02 * screenWidth,
                         ),

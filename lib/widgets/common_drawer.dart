@@ -1,4 +1,5 @@
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/pages/settings/settings.dart';
 import 'package:fabioo/pages/inspectorPage/inspector_page.dart';
 import 'package:fabioo/pages/resetpage/reset_page.dart';
@@ -167,7 +168,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                                       width: 12,
                                     ),
                                     Text(
-                                      drawerItem['item_name'],
+                                      drawerItem['item_name'].toString().trr,
                                       style: TextConstants.headingTextStyle2
                                           .copyWith(
                                         fontSize: 10,
@@ -236,7 +237,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                             : 0.05 * screenHeight,
                       ),
                       Text(
-                        'Utilization',
+                        'Utilization'.trr,
                         style: TextConstants.subheadingTextStyle1.copyWith(
                           fontSize: 10,
                         ),
@@ -263,7 +264,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                               : 0.05 * screenWidth,
                         ),
                         Text(
-                          "Log Out",
+                          "Log Out".trr,
                           style: TextConstants.headingTextStyle4.copyWith(
                             fontSize: 0.013 * screenWidth,
                             color: Bw.deepBlue,
@@ -276,7 +277,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                 Padding(
                   padding: const EdgeInsets.only(right: 45.0, top: 5),
                   child: Text(
-                    "Version No. : 1.0.7",
+                    "Version No. : 1.0.8".trr,
                     style: TextConstants.headingTextStyle4.copyWith(
                       fontSize: 10,
                       color: Bw.deepBlue,

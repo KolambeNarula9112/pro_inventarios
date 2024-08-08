@@ -9,6 +9,7 @@ import 'package:fabioo/clean_architecture/core/utils/case.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/generic_remote_datasource.dart';
 import 'package:fabioo/clean_architecture/core/utils/log.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/utils/sync.dart';
 import 'package:fabioo/clean_architecture/features/template/data/model/template_model.dart';
@@ -1216,7 +1217,7 @@ class _InProgressState extends State<InProgress> {
                                                     ),
                                                     child: Center(
                                                       child: Text(
-                                                        'Sync',
+                                                        'Sync'.trr,
                                                         style: TextConstants
                                                             .headingTextStyle5
                                                             .copyWith(
@@ -1307,7 +1308,7 @@ class _InProgressState extends State<InProgress> {
                                                     ),
                                                     child: Center(
                                                       child: Text(
-                                                        "Finalize",
+                                                        "Finalize".trr,
                                                         style: TextConstants
                                                             .headingTextStyle5
                                                             .copyWith(
@@ -1459,7 +1460,7 @@ class _InProgressState extends State<InProgress> {
                                                 MainAxisAlignment.center,
                                             children: [
                                               Text(
-                                                "Edit",
+                                                "Edit".trr,
                                                 style: TextConstants
                                                     .headingTextStyle5
                                                     .copyWith(

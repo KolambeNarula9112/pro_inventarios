@@ -1,6 +1,7 @@
 import 'package:deepcopy/deepcopy.dart';
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/pages/inspectorPage/inProgress/in_progress.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
@@ -219,7 +220,7 @@ class _InspectorState extends State<Inspector>
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Inspections",
+                "Inspections".trr,
                 style: TextConstants.bodyTextStyle4.copyWith(
                   fontSize: MediaQuery.of(context).size.shortestSide < 600
                       ? 0.022 * screenWidth
@@ -257,7 +258,7 @@ class _InspectorState extends State<Inspector>
                     onChanged: (value) => (controller.searchQuery = value),
                     //onChanged: (value) => controller.filterSearchResults(value),
                     decoration: InputDecoration(
-                      hintText: "Search.....",
+                      hintText: "Search.....".trr,
                       suffixIcon: Image.asset(
                         'assets/search.png',
                         width: MediaQuery.of(context).size.shortestSide < 600
@@ -317,7 +318,7 @@ class _InspectorState extends State<Inspector>
                         Get.dialog(chooseOptionDialog());
                       },
                       child: Text(
-                        "Create New",
+                        "Create New".trr,
                         style: TextConstants.headingTextStyle4.copyWith(
                             fontSize:
                                 MediaQuery.of(context).size.shortestSide < 600
@@ -400,15 +401,15 @@ class _InspectorState extends State<Inspector>
                     },
                     labelStyle: const TextStyle(color: Colors.white),
                     indicatorSize: TabBarIndicatorSize.tab,
-                    tabs: const [
+                    tabs: [
                       Tab(
-                        text: "In Progress",
+                        text: "In Progress".trr,
                       ),
                       Tab(
-                        text: "Finalized",
+                        text: "Finalized".trr,
                       ),
                       Tab(
-                        text: "Templates",
+                        text: "Templates".trr,
                       ),
                     ],
                   ),
