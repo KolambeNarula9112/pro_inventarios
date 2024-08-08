@@ -145,6 +145,22 @@ class _AddNewState extends State<AddNew> {
                                         Constants.inspection.dependencies?.last
                                             .toJson());
                                     // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+                                    final commonDepIndex = Constants.commonChar
+                                        .indexWhere((e) =>
+                                            e.name == dependency.name!.trim());
+
+                                    if (commonDepIndex == -1) {
+                                      Constants.commonDep.add(Dependencies(
+                                          name: dependency.name!.trim(),
+                                          isCustom: true));
+                                    }
+
+                                    Constants.myLocalDB.put(
+                                        Constants.commonDepKey,
+                                        jsonEncode(Constants.commonDep
+                                            .map((e) => e.toJson())
+                                            .toList()));
+
                                     break;
                                   default:
                                     Areas area = Areas();

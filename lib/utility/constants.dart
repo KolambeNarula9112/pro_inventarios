@@ -19,7 +19,11 @@ class Constants {
   static String currentTemplateId = '';
   static Inspection inspection = Inspection();
   static String commonCharKey = 'common_characteristics';
+  static String commonDepKey = 'common_dependencies';
+  static String commonAreaKey = 'common_area';
   static List<Characteristics> commonChar = [];
+  static List<Dependencies> commonDep = [];
+  static List<Areas> commonArea = [];
   static TemplateModel template = TemplateModel();
   static var myLocalDB = Hive.box('myLocalDB');
 

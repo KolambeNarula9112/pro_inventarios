@@ -21,6 +21,24 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
   final DependencyMasterController dependencyMasterController = Get.find();
   int totalItems = 0;
   int itemCount = 0;
+  int itemCountCd = 0;
+  int totalItemsCd = 0;
+  addDependency(String depName) {
+    Dependencies dependency = Dependencies();
+    Debug("dependency_before_add", dependency.toJson());
+    // dependency.name =
+    //     '${items[i].cardName} ${items[i].count}';
+    // dependency.name = dependencyMasterController
+    //     .depMaster[indexOfDependency].name;
+    dependency.name = depName;
+    Constants.inspection.dependencies ??= [];
+    Constants.inspection.dependencies?.add(dependency);
+    Debug("dependency_after_add",
+        Constants.inspection.dependencies?.last.toJson());
+    Constants.myLocalDB
+        .put(Constants.currentInspectionId, Constants.inspection.toJson());
+    widget.callback();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,9 +79,8 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
       content: SizedBox(
         width: 0.75 * MediaQuery.of(context).size.width,
         child: dependencyMasterController.depMaster.isNotEmpty
-            ? Column(
-                mainAxisSize: MainAxisSize.min,
-                children: dependencyMasterController.depMaster.map((e) {
+            ? Column(mainAxisSize: MainAxisSize.min, children: [
+                ...(dependencyMasterController.depMaster.map((e) {
                   int indexOfDependency =
                       dependencyMasterController.depMaster.indexOf(e);
                   itemCount++;
@@ -71,6 +88,8 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
                     children: [
                       InkWell(
                         onTap: () {
+                          addDependency(dependencyMasterController
+                              .depMaster[indexOfDependency].name);
                           // Debug(
                           //     "dependencyMaster",
                           //     Dependencies(
@@ -78,19 +97,19 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
                           //                 .depMaster[indexOfDependency].name)
                           //         .toJson());
 
-                          Dependencies dependency = Dependencies();
-                          Debug("dependency_before_add", dependency.toJson());
-                          // dependency.name =
-                          //     '${items[i].cardName} ${items[i].count}';
-                          dependency.name = dependencyMasterController
-                              .depMaster[indexOfDependency].name;
-                          Constants.inspection.dependencies ??= [];
-                          Constants.inspection.dependencies?.add(dependency);
-                          Debug("dependency_after_add",
-                              Constants.inspection.dependencies?.last.toJson());
-                          Constants.myLocalDB.put(Constants.currentInspectionId,
-                              Constants.inspection.toJson());
-                          widget.callback();
+                          // Dependencies dependency = Dependencies();
+                          // Debug("dependency_before_add", dependency.toJson());
+                          // // dependency.name =
+                          // //     '${items[i].cardName} ${items[i].count}';
+                          // dependency.name = dependencyMasterController
+                          //     .depMaster[indexOfDependency].name;
+                          // Constants.inspection.dependencies ??= [];
+                          // Constants.inspection.dependencies?.add(dependency);
+                          // Debug("dependency_after_add",
+                          //     Constants.inspection.dependencies?.last.toJson());
+                          // Constants.myLocalDB.put(Constants.currentInspectionId,
+                          //     Constants.inspection.toJson());
+                          // widget.callback();
 
                           // showDialog(
                           //     context: context,
@@ -106,13 +125,54 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
                           ],
                         ),
                       ),
-                      if (itemCount != totalItems)
-                        const Divider(
-                          color: Color.fromRGBO(35, 35, 35, 0.3),
-                        ),
+                      //if (itemCount != totalItems)
+                      const Divider(
+                        color: Color.fromRGBO(35, 35, 35, 0.3),
+                      ),
                     ],
                   );
+                }).toList()),
+                ...(Constants.commonDep.map((dep) {
+                  int indexOfCommonDep = Constants.commonDep.indexOf(dep);
+                  itemCountCd++;
+                  return Column(children: [
+                    InkWell(
+                      onTap: () {
+                        if (dep.name != null) {
+                          addDependency(dep.name!);
+                        }
+                        // showDialog(
+                        //     context: context,
+                        //     builder: (context) {
+                        //       return CommonCharacteristicsAdditionalDetails(
+                        //           indexOfCharacteristics:
+                        //               indexOfCommonChar,
+                        //           dependencyCurrentIndex:
+                        //               widget.dependencyCurrentIndex,
+                        //           areaCurrentIndex:
+                        //               widget.areaCurrentIndex,
+                        //           callBack: widget.callBack);
+                        //     });
+                      },
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              dep.name ?? '',
+                              style: setTextStyle(15, FontWeight.w600),
+                            ),
+                          ),
+                          // const Icon(Icons.keyboard_arrow_right_rounded)
+                        ],
+                      ),
+                    ),
+                    if (itemCountCd != totalItemsCd)
+                      const Divider(
+                        color: Color.fromRGBO(35, 35, 35, 0.3),
+                      ),
+                  ]);
                 }).toList())
+              ])
             : Text(
                 'Add dependency',
                 style: setTextStyle(15, FontWeight.w400),

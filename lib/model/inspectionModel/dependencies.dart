@@ -9,6 +9,7 @@ class Dependencies {
   List<PhotosModel>? dependenciesPhotos;
   List<NonConformities>? nonConformities;
   List<Areas>? areas;
+  bool? isCustom;
 
   Dependencies(
       {this.name,
@@ -16,7 +17,8 @@ class Dependencies {
       this.description,
       this.dependenciesPhotos,
       this.nonConformities,
-      this.areas})
+      this.areas,
+      this.isCustom = false})
       : id = const Uuid().v1();
 
   Dependencies.fromJson(Map<dynamic, dynamic> json) {
@@ -53,6 +55,9 @@ class Dependencies {
     } else {
       areas = <Areas>[];
     }
+    if (json['isCustom'] != null) {
+      isCustom = json['isCustom'];
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -73,6 +78,7 @@ class Dependencies {
     if (areas != null) {
       data['areas'] = areas!.map((v) => v.toJson()).toList();
     }
+    data['isCustom'] = isCustom;
     return data;
   }
 }
