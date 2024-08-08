@@ -245,8 +245,8 @@ class _InProgressState extends State<InProgress> {
       if (controller.tabIndex == 2) {
         if (controller.getTemplates == null ||
             controller.getTemplates!.isEmpty) {
-          return const Center(
-            child: Text('No data available'),
+          return Center(
+            child: Text('No data available'.trr),
           );
         }
 
@@ -577,8 +577,8 @@ class _InProgressState extends State<InProgress> {
         );
       } else if (controller.getInspections() == null ||
           controller.getInspections()!.isEmpty) {
-        return const Center(
-          child: Text('No data available'),
+        return Center(
+          child: Text('No data available'.trr),
         );
       }
 

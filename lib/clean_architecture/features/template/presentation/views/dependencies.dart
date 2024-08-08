@@ -1,5 +1,6 @@
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/clean_architecture/features/template/data/model/template_model.dart';
 import 'package:fabioo/clean_architecture/features/template/presentation/views/add_new.dart';
 import 'package:fabioo/clean_architecture/features/template/presentation/views/characteristics_additional_details.dart';
@@ -688,7 +689,7 @@ class _DependenciesState extends State<Dependencies> {
                                     EdgeInsets.only(top: screenHeight * 0.15),
                                 child: Center(
                                   child: Text(
-                                    'No Data Available',
+                                    'No Data Available'.trr,
                                     style: TextConstants.headingTextStyle1
                                         .copyWith(
                                             fontSize: 34,

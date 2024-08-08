@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:fabioo/clean_architecture/core/base_components/select_control.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/component/camera/camera.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
@@ -117,7 +118,7 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
                   nonConformities?.description = val;
                 },
                 decoration: InputDecoration(
-                  hintText: 'Write Description',
+                  hintText: 'Write Description'.trr,
                   hintStyle: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w400,

@@ -164,7 +164,7 @@ class _DependenciesState extends State<Dependencies> {
                             controller: inspectorController
                                 .dependencyDescriptionController,
                             decoration: InputDecoration(
-                                hintText: 'Write Description',
+                                hintText: 'Write Description'.trr,
                                 hintStyle:
                                     TextConstants.subheadingTextStyle1.copyWith(
                                   fontSize: 0.012 * screenWidth,

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/clean_architecture/features/area_master/presentation/components/AddAreaDialog.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
@@ -753,7 +754,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                       });
                                     },
                                     decoration: InputDecoration(
-                                      hintText: 'Write Description',
+                                      hintText: 'Write Description'.trr,
                                       hintStyle: TextStyle(
                                         fontSize: 0.015 * screenWidth,
                                         fontWeight: FontWeight.w400,
@@ -811,7 +812,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                             padding: EdgeInsets.only(
                                                 top: screenHeight * 0.10),
                                             child: Text(
-                                              'No Data Available',
+                                              'No Data Available'.trr,
                                               style: TextConstants
                                                   .headingTextStyle1
                                                   .copyWith(

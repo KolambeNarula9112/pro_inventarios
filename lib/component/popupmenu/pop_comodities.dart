@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
@@ -73,7 +74,7 @@ class _PopupDialoggState extends State<PopupDialogg> {
                     maxLines: 4,
                     minLines: 3,
                     decoration: InputDecoration(
-                      hintText: 'Write Description',
+                      hintText: 'Write Description'.trr,
                       hintStyle: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w400,

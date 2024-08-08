@@ -407,7 +407,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                       });
                                     },
                                     decoration: InputDecoration(
-                                      hintText: 'Write Description',
+                                      hintText: 'Write Description'.trr,
                                       hintStyle: TextStyle(
                                         fontSize: 0.015 * screenWidth,
                                         fontWeight: FontWeight.w400,
@@ -568,7 +568,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                               top: screenHeight * 0.15),
                                           child: Center(
                                             child: Text(
-                                              'No Data Available',
+                                              'No Data Available'.trr,
                                               style: TextConstants
                                                   .headingTextStyle1
                                                   .copyWith(
@@ -784,7 +784,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                               top: screenHeight * 0.15),
                                           child: Center(
                                             child: Text(
-                                              'No Data Available',
+                                              'No Data Available'.trr,
                                               style: TextConstants
                                                   .headingTextStyle1
                                                   .copyWith(

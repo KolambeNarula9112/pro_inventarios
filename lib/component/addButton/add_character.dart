@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:flutter/material.dart';
 
 import '../../theme/color.dart';
@@ -21,7 +22,7 @@ class _AddCharacterState extends State<AddCharacter> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text(
-                'No Data Available',
+                'No Data Available'.trr,
                 style: TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.w400,

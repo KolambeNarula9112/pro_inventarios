@@ -107,7 +107,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                   nonConformities?.description = val;
                 },
                 decoration: InputDecoration(
-                  hintText: 'Write Description',
+                  hintText: 'Write Description'.trr,
                   hintStyle: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w400,

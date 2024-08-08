@@ -404,7 +404,7 @@ class _AreasState extends State<AreasDetail> with TickerProviderStateMixin {
                                     : Expanded(
                                         child: Center(
                                           child: Text(
-                                            'No Data Available',
+                                            'No Data Available'.trr,
                                             style: TextConstants
                                                 .headingTextStyle1
                                                 .copyWith(

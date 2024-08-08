@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/theme/color.dart';
 import '../../../theme/theme.dart';
 import 'package:flutter/material.dart';
@@ -61,7 +62,7 @@ class _NonConformitiesState extends State<NonConformities> {
                 if (nonConformities.isEmpty)
                   Center(
                     child: Text(
-                      'No Data Available',
+                      'No Data Available'.trr,
                       style: TextConstants.headingTextStyle1.copyWith(
                           fontSize: 34,
                           color: const Color.fromRGBO(35, 35, 35, 0.2)),
