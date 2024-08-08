@@ -1,4 +1,5 @@
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/theme/color.dart';
@@ -161,7 +162,7 @@ class _FascadeState extends State<Fascade> {
                       //       '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
                       // },
                       decoration: InputDecoration(
-                        hintText: 'Write Your Text',
+                        hintText: 'Write Your Text'.trr,
                         hintStyle: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w400,

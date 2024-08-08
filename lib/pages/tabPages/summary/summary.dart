@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
@@ -22,7 +23,7 @@ class _SummaryState extends State<Summary> {
 
   Map summaryDetails = {};
   SummaryTab sm = SummaryTab();
-  bool found  = false;
+  bool found = false;
 
   @override
   void initState() {
@@ -30,19 +31,22 @@ class _SummaryState extends State<Summary> {
     super.initState();
 
     debugPrint('summary: ${Constants.inspection.summaryTab}');
-    debugPrint('changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-    if(Constants.inspection.summaryTab != null) {
+    debugPrint(
+        'changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+    if (Constants.inspection.summaryTab != null) {
       bedRoomController.text = Constants.inspection.summaryTab!.bedroom ?? '';
-      livingRoomController.text = Constants.inspection.summaryTab!.livingroom ?? '';
+      livingRoomController.text =
+          Constants.inspection.summaryTab!.livingroom ?? '';
       bathRoomController.text = Constants.inspection.summaryTab!.bathroom ?? '';
       suiteController.text = Constants.inspection.summaryTab!.suite ?? '';
       terraceController.text = Constants.inspection.summaryTab!.terrace ?? '';
       verandaController.text = Constants.inspection.summaryTab!.veranda ?? '';
       sm = Constants.inspection.summaryTab!;
     } else {
-     bathRoomController = TextEditingController();
+      bathRoomController = TextEditingController();
     }
   }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -73,71 +77,13 @@ class _SummaryState extends State<Summary> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                const Expanded(
-                                  flex: 1,
-                                  child: Text(
-                                    "Bedroom ",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w600, fontSize: 14),
-                                  ),
-                                ),
-                                const SizedBox(
-                                  width: 50,
-                                ),
                                 Expanded(
-                                  flex: 2,
-                                  child: TextFormField(
-                                   textDirection: ui.TextDirection.rtl,
-                                    controller: bedRoomController,
-                                    onChanged: (s){
-                                     sm.bedroom = s;
-                                     Constants.inspection.summaryTab = sm;
-                                     Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                     // debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                     // debugPrint('@2: ${Constants.inspection.summaryTab?.bedroom}');
-                                     // debugPrint('@3: ${sm.bedroom}');
-                                    },
-                                    decoration: const InputDecoration(
-                                      hintText: "bed room",
-                                      hintTextDirection: ui.TextDirection.rtl,
-                                      hintStyle: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w400,
-                                      ),
-                                      border: InputBorder.none,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const Divider(
-                            color: Colors.black,
-                            thickness: 1.0,
-                            height: 1,
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      height: 60,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(
-                              top: 5,
-                              left: 10,
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                const Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Bathroom ",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                    "Bedroom".trr,
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
                                   ),
                                 ),
                                 const SizedBox(
@@ -147,17 +93,21 @@ class _SummaryState extends State<Summary> {
                                   flex: 2,
                                   child: TextFormField(
                                     textDirection: ui.TextDirection.rtl,
-                                    controller: bathRoomController ,
-                                    onChanged: (s){
-                                      sm.bathroom = s;
+                                    controller: bedRoomController,
+                                    onChanged: (s) {
+                                      sm.bedroom = s;
                                       Constants.inspection.summaryTab = sm;
-                                      Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                      Constants.myLocalDB.put(
+                                          Constants.currentInspectionId,
+                                          (Constants.inspection.toJson()));
+                                      // debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                      // debugPrint('@2: ${Constants.inspection.summaryTab?.bedroom}');
+                                      // debugPrint('@3: ${sm.bedroom}');
                                     },
-
-                                    decoration: const InputDecoration(
-                                      hintText: "bathroom",
+                                    decoration: InputDecoration(
+                                      hintText: "bed room".trr,
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintStyle: TextStyle(
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -189,12 +139,72 @@ class _SummaryState extends State<Summary> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Terrace ",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                    "Bathroom".trr,
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 50,
+                                ),
+                                Expanded(
+                                  flex: 2,
+                                  child: TextFormField(
+                                    textDirection: ui.TextDirection.rtl,
+                                    controller: bathRoomController,
+                                    onChanged: (s) {
+                                      sm.bathroom = s;
+                                      Constants.inspection.summaryTab = sm;
+                                      Constants.myLocalDB.put(
+                                          Constants.currentInspectionId,
+                                          (Constants.inspection.toJson()));
+                                    },
+                                    decoration: InputDecoration(
+                                      hintText: "bathroom".trr,
+                                      hintTextDirection: ui.TextDirection.rtl,
+                                      hintStyle: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                      border: InputBorder.none,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Divider(
+                            color: Colors.black,
+                            thickness: 1.0,
+                            height: 1,
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      height: 60,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(
+                              top: 5,
+                              left: 10,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  flex: 1,
+                                  child: Text(
+                                    "Terrace".trr,
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
                                   ),
                                 ),
                                 const SizedBox(
@@ -205,15 +215,17 @@ class _SummaryState extends State<Summary> {
                                   child: TextFormField(
                                     textDirection: ui.TextDirection.rtl,
                                     controller: terraceController,
-                                    onChanged: (s){
+                                    onChanged: (s) {
                                       sm.terrace = s;
                                       Constants.inspection.summaryTab = sm;
-                                      Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                      Constants.myLocalDB.put(
+                                          Constants.currentInspectionId,
+                                          (Constants.inspection.toJson()));
                                     },
-                                    decoration: const InputDecoration(
-                                      hintText: "terrace",
+                                    decoration: InputDecoration(
+                                      hintText: "terrace".trr,
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintStyle: TextStyle(
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -316,12 +328,13 @@ class _SummaryState extends State<Summary> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Living Room ",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                    "Living Room".trr,
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
                                   ),
                                 ),
                                 const SizedBox(
@@ -332,19 +345,23 @@ class _SummaryState extends State<Summary> {
                                   child: TextFormField(
                                     textDirection: ui.TextDirection.rtl,
                                     controller: livingRoomController,
-                                    onChanged: (s){
+                                    onChanged: (s) {
                                       sm.livingroom = s;
                                       //if(Con)
                                       Constants.inspection.summaryTab = sm;
-                                      Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                      debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                      debugPrint('@2: ${Constants.inspection.summaryTab?.bedroom}');
+                                      Constants.myLocalDB.put(
+                                          Constants.currentInspectionId,
+                                          (Constants.inspection.toJson()));
+                                      debugPrint(
+                                          '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                      debugPrint(
+                                          '@2: ${Constants.inspection.summaryTab?.bedroom}');
                                       debugPrint('@3: ${sm.bedroom}');
                                     },
-                                    decoration: const InputDecoration(
-                                      hintText: "living room",
+                                    decoration: InputDecoration(
+                                      hintText: "living room".trr,
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintStyle: TextStyle(
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -377,12 +394,13 @@ class _SummaryState extends State<Summary> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Suite ",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                    "Suite".trr,
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
                                   ),
                                 ),
                                 const SizedBox(
@@ -393,18 +411,22 @@ class _SummaryState extends State<Summary> {
                                   child: TextFormField(
                                     textDirection: ui.TextDirection.rtl,
                                     controller: suiteController,
-                                    onChanged: (s){
+                                    onChanged: (s) {
                                       sm.suite = s;
                                       Constants.inspection.summaryTab = sm;
-                                      Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
-                                      debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                                      debugPrint('@2: ${Constants.inspection.summaryTab?.suite}');
+                                      Constants.myLocalDB.put(
+                                          Constants.currentInspectionId,
+                                          (Constants.inspection.toJson()));
+                                      debugPrint(
+                                          '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                                      debugPrint(
+                                          '@2: ${Constants.inspection.summaryTab?.suite}');
                                       debugPrint('@3: ${sm.bedroom}');
                                     },
-                                    decoration: const InputDecoration(
-                                      hintText: "suite",
+                                    decoration: InputDecoration(
+                                      hintText: "suite".trr,
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintStyle: TextStyle(
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -436,12 +458,13 @@ class _SummaryState extends State<Summary> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                const Expanded(
+                                Expanded(
                                   flex: 1,
                                   child: Text(
-                                    "Veranda ",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w600, fontSize: 14),
+                                    "Veranda".trr,
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14),
                                   ),
                                 ),
                                 const SizedBox(
@@ -452,18 +475,20 @@ class _SummaryState extends State<Summary> {
                                   child: TextFormField(
                                     textDirection: ui.TextDirection.rtl,
                                     controller: verandaController,
-                                    onChanged: (s){
+                                    onChanged: (s) {
                                       sm.veranda = s;
                                       Constants.inspection.summaryTab = sm;
-                                      Constants.myLocalDB.put(Constants.currentInspectionId, (Constants.inspection.toJson()));
+                                      Constants.myLocalDB.put(
+                                          Constants.currentInspectionId,
+                                          (Constants.inspection.toJson()));
                                       // debugPrint('@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
                                       // debugPrint('@2: ${Constants.inspection.summaryTab?.bedroom}');
                                       // debugPrint('@3: ${sm.bedroom}');
                                     },
-                                    decoration: const InputDecoration(
-                                      hintText: "veranda",
+                                    decoration: InputDecoration(
+                                      hintText: "veranda".trr,
                                       hintTextDirection: ui.TextDirection.rtl,
-                                      hintStyle: TextStyle(
+                                      hintStyle: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
                                       ),

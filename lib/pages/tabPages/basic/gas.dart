@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/tabPages/basic/updated_basic_information_data.dart';
 import 'package:fabioo/utility/constants.dart';
@@ -110,17 +111,17 @@ class _GasState extends State<Gas> {
           padding: const EdgeInsets.only(bottom: 8.0),
           child: Column(
             children: [
-              const Row(
+              Row(
                 children: [
                   Column(
                     children: [
                       Padding(
-                        padding: EdgeInsets.only(
+                        padding: const EdgeInsets.only(
                           left: 15,
                         ),
                         child: Text(
-                          "Reading 1",
-                          style: TextStyle(
+                          "Reading 1".trr,
+                          style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),
@@ -128,14 +129,14 @@ class _GasState extends State<Gas> {
                       ),
                     ],
                   ),
-                  SizedBox(
+                  const SizedBox(
                     width: 200,
                   ),
                   Column(
                     children: [
                       Text(
-                        "ID of Equipment",
-                        style: TextStyle(
+                        "ID of Equipment".trr,
+                        style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
@@ -425,7 +426,7 @@ class _GasState extends State<Gas> {
                                     // },
 
                                     decoration: InputDecoration(
-                                      hintText: 'Write Reading',
+                                      hintText: 'Write Reading'.trr,
                                       hintStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
@@ -584,7 +585,7 @@ class _GasState extends State<Gas> {
                                     //   // }
                                     // },
                                     decoration: InputDecoration(
-                                      hintText: 'ID of Equipment ',
+                                      hintText: 'ID of Equipment'.trr,
                                       hintStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,
@@ -823,7 +824,7 @@ class _GasState extends State<Gas> {
                                     // },
 
                                     decoration: InputDecoration(
-                                      hintText: 'Observation',
+                                      hintText: 'Observation'.trr,
                                       hintStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w400,

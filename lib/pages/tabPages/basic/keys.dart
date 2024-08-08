@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/component/dropdown/drop_key1.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
@@ -138,7 +139,7 @@ class _KeysState extends State<Keys> {
                       controller: descriptionController,
                       onChanged: (s) {},
                       decoration: InputDecoration(
-                        hintText: 'Write Your Text',
+                        hintText: 'Write Your Text'.trr,
                         hintStyle: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w400,

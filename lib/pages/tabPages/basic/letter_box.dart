@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/tabPages/basic/updated_basic_information_data.dart';
 import 'package:fabioo/theme/color.dart';
@@ -207,7 +208,7 @@ class _LetterBoxState extends State<LetterBox> {
                       //   // }
                       // },
                       decoration: InputDecoration(
-                        hintText: 'Write Your Text',
+                        hintText: 'Write Your Text'.trr,
                         hintStyle: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w400,
