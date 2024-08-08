@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/dialog.dart';
 import 'package:fabioo/clean_architecture/features/dependency_master/presentation/components/AddDependencyDialog.dart';
+import 'package:fabioo/model/inspectionModel/dependencies.dart' as dep_model;
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
 import 'package:fabioo/pages/tabpages/Dependencies/dependencies_details.dart';
@@ -35,6 +38,19 @@ class _DependenciesState extends State<Dependencies> {
     inspectorController.dependencyDescriptionController.text =
         Constants.inspection.dependencyDescription ?? '';
     updateCheckboxList();
+    initCommonDependencies();
+  }
+
+  void initCommonDependencies() {
+    final commonDependencies = Constants.myLocalDB.get(Constants.commonDepKey);
+    final List<dep_model.Dependencies> commonDep = [];
+    if (commonDependencies != null) {
+      final commonDepJson = jsonDecode(commonDependencies);
+      (commonDepJson as List).map((e) {
+        commonDep.add(dep_model.Dependencies.fromJson(e));
+      }).toList();
+    }
+    Constants.commonDep = commonDep;
   }
 
   callbackFunction() {

@@ -127,8 +127,8 @@ class _AddNewState extends State<AddNew> {
                                         items[i].count;
                                   }
                                 }
-                                Constants.myLocalDB.put('dependenciesType',
-                                    jsonEncode(DependenciesTypes().items));
+                                // Constants.myLocalDB.put('dependenciesType',
+                                //     jsonEncode(DependenciesTypes().items));
                                 switch (widget.title.toLowerCase()) {
                                   case 'dependencies':
                                     Dependencies dependency = Dependencies();
