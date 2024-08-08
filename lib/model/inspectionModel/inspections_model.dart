@@ -556,8 +556,10 @@ class BasicInformation {
 class PropertyId {
   final String sId;
   final String uniqueId;
-  final Type type;
-  final Purpose purpose;
+  //final Type type;
+  final String type;
+  //final Purpose purpose;
+  final String purpose;
   String? area;
   String? furnished;
   int? rooms;
@@ -594,8 +596,10 @@ class PropertyId {
     return PropertyId(
       sId: json['_id'] ?? 'null',
       uniqueId: json['uniqueId'] ?? 'null',
-      type: Type.fromJson(json['type'] ?? {}),
-      purpose: Purpose.fromJson(json['purpose'] ?? {}),
+      //type: Type.fromJson(json['type'] ?? {}),
+      type: json['type'] ?? 'null',
+      //purpose: Purpose.fromJson(json['purpose'] ?? {}),
+      purpose: json['purpose'] ?? 'null',
       area: json['area'],
       furnished: json['furnished'],
       rooms: json['rooms'],
@@ -615,8 +619,10 @@ class PropertyId {
     final data = <String, dynamic>{};
     data['_id'] = sId;
     data['uniqueId'] = uniqueId;
-    data['type'] = type.toJson();
-    data['purpose'] = purpose.toJson();
+    //data['type'] = type.toJson();
+    data['type'] = type;
+    //data['purpose'] = purpose.toJson();
+    data['purpose'] = purpose;
     data['area'] = area;
     data['furnished'] = furnished;
     data['rooms'] = rooms;

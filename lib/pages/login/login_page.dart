@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/routes.dart';
 import 'package:fabioo/widgets/tags.dart';
@@ -91,7 +92,7 @@ class LoginPage extends StatelessWidget {
                                           padding:
                                               const EdgeInsets.only(left: 20),
                                           child: Text(
-                                            "Your Email",
+                                            "Your Email".trr,
                                             style: TextStyle(
                                               fontSize: MediaQuery.of(context)
                                                           .size
@@ -129,7 +130,8 @@ class LoginPage extends StatelessWidget {
                                                 TextAlignVertical.bottom,
                                             decoration: InputDecoration(
                                               hintText:
-                                                  'Enter Your Email Address',
+                                                  'Enter Your Email Address'
+                                                      .trr,
                                               prefixIcon: Image.asset(
                                                 'assets/mail.png',
                                               ),
@@ -224,7 +226,7 @@ class LoginPage extends StatelessWidget {
                                           padding:
                                               const EdgeInsets.only(left: 20),
                                           child: Text(
-                                            "Password",
+                                            "Password".trr,
                                             style: TextStyle(
                                               fontSize: MediaQuery.of(context)
                                                           .size
@@ -320,7 +322,7 @@ class LoginPage extends StatelessWidget {
                                             padding:
                                                 const EdgeInsets.only(top: 10),
                                             child: Text(
-                                              "Forgot Password?",
+                                              "Forgot Password?".trr,
                                               style: TextStyle(
                                                 fontSize: MediaQuery.of(context)
                                                             .size
@@ -364,7 +366,7 @@ class LoginPage extends StatelessWidget {
                         ),
                         child: Center(
                           child: Text(
-                            "Sign In",
+                            "Sign In".trr,
                             style: TextStyle(
                               fontSize:
                                   MediaQuery.of(context).size.shortestSide < 600

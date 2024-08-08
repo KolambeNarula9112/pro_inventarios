@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/pages/login/login_page.dart';
 
 import 'package:fabioo/pages/otppage/otp_page.dart';
@@ -38,7 +40,9 @@ class ForgetPage extends StatelessWidget {
                   padding: EdgeInsets.only(left: 0.195 * screenWidth, top: 0),
                   child: Center(
                     child: Text(
-                      "   Please Enter the Email Address\nWe will Send Your Reset Information",
+                      "Please Enter the Email Address\nWe will Send Your Reset Information"
+                          .trr,
+                      textAlign: TextAlign.center,
                       style: TextConstants.bodyTextStyle3.copyWith(
                         fontSize: 0.025 * screenWidth,
                       ),
@@ -56,7 +60,7 @@ class ForgetPage extends StatelessWidget {
               padding: EdgeInsets.only(
                   top: 0.02 * screenWidth, left: 0.32 * screenWidth),
               child: Text(
-                "Your Email",
+                "Your Email".trr,
                 style: TextConstants.headingTextStyle3.copyWith(
                   fontSize: 0.02 * screenWidth,
                 ),
@@ -74,7 +78,7 @@ class ForgetPage extends StatelessWidget {
               padding: EdgeInsets.only(top: 0, left: 0.32 * screenWidth),
               child: Row(
                 children: [
-                  Container(
+                  SizedBox(
                     height: 0.05 * screenWidth,
                     width: 0.42 * screenWidth,
                     child: TextFormField(
@@ -89,7 +93,7 @@ class ForgetPage extends StatelessWidget {
                       controller: controller.emailController,
                       textAlignVertical: TextAlignVertical.bottom,
                       decoration: InputDecoration(
-                        hintText: 'Enter Your Email Address',
+                        hintText: 'Enter Your Email Address'.trr,
                         hintStyle: TextConstants.subheadingTextStyle1.copyWith(
                             //
                             fontSize: 0.02 * screenWidth,
@@ -119,7 +123,7 @@ class ForgetPage extends StatelessWidget {
                 width: 0.42 * screenWidth,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color: AppColors.primary,
+                  color: Bw.lightBlue,
                 ),
                 child: Center(
                   child: GestureDetector(
@@ -132,10 +136,9 @@ class ForgetPage extends StatelessWidget {
                       // }
                     },
                     child: Text(
-                      "Reset Password",
+                      "Reset Password".trr,
                       style: TextConstants.headingTextStyle5.copyWith(
-                        fontSize: 0.02 * screenWidth,
-                      ),
+                          fontSize: 0.02 * screenWidth, color: Bw.pureWhite),
                       // style: TextStyle(
                       //   fontSize: 0.02 * screenWidth,
                       //   fontWeight: FontWeight.w800,
@@ -168,7 +171,7 @@ class ForgetPage extends StatelessWidget {
                       padding: EdgeInsets.only(
                           top: 0.02 * screenWidth, left: 0.01 * screenWidth),
                       child: Text(
-                        "Back to Login",
+                        "Back to Login".trr,
                         style: TextConstants.subheadingTextStyle3.copyWith(
                           fontSize: 0.02 * screenWidth,
                         ),
