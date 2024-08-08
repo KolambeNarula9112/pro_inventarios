@@ -286,12 +286,12 @@ class _Settings extends State<Settings> {
                                 style: setTextStyle(
                                     13, FontWeight.w400, appColorBlackLight),
                                 decoration: withoutIconInputDecoration(
-                                    hintText: 'First Name'),
+                                    hintText: 'First Name'.trr),
                               ),
                             ),
                             vGap(15),
                             Text(
-                              'Phone No.',
+                              'Phone No.'.trr,
                               style: setTextStyle(12, FontWeight.w400),
                             ),
                             vGap(5),
@@ -325,7 +325,7 @@ class _Settings extends State<Settings> {
                                       height: 0,
                                     )),
                                 decoration: withoutIconInputDecoration(
-                                    hintText: 'Phone Number'),
+                                    hintText: 'Phone Number'.trr),
                                 onChanged: (no) {
                                   setState(() {});
                                 },
@@ -344,7 +344,7 @@ class _Settings extends State<Settings> {
                             ),
                             vGap(15),
                             Text(
-                              'Email Address',
+                              'Email Address'.trr,
                               style: setTextStyle(12, FontWeight.w400),
                             ),
                             vGap(5),
@@ -354,12 +354,12 @@ class _Settings extends State<Settings> {
                                     13, FontWeight.w400, appColorBlackLight),
                                 controller: emailController,
                                 decoration: withoutIconInputDecoration(
-                                    hintText: 'Email Address'),
+                                    hintText: 'Email Address'.trr),
                               ),
                             ),
                             vGap(15),
                             Text(
-                              'Location',
+                              'Location'.trr,
                               style: setTextStyle(12, FontWeight.w400),
                             ),
                             vGap(5),
@@ -369,7 +369,7 @@ class _Settings extends State<Settings> {
                                     13, FontWeight.w400, appColorBlackLight),
                                 controller: locationController,
                                 decoration: withoutIconInputDecoration(
-                                    hintText: 'Enter Your Location'),
+                                    hintText: 'Enter Your Location'.trr),
                               ),
                             ),
                           ],
@@ -392,12 +392,12 @@ class _Settings extends State<Settings> {
                                 style: setTextStyle(
                                     13, FontWeight.w400, appColorBlackLight),
                                 decoration: withoutIconInputDecoration(
-                                    hintText: 'Last Name'),
+                                    hintText: 'Last Name'.trr),
                               ),
                             ),
                             vGap(15),
                             Text(
-                              'Status',
+                              'Status'.trr,
                               style: setTextStyle(12, FontWeight.w400),
                             ),
                             vGap(5),
@@ -474,7 +474,7 @@ class _Settings extends State<Settings> {
                             ),
                             vGap(15),
                             Text(
-                              'User Type',
+                              'User Type'.trr,
                               style: setTextStyle(12, FontWeight.w400),
                             ),
                             vGap(5),
@@ -551,7 +551,7 @@ class _Settings extends State<Settings> {
                             ),
                             vGap(15),
                             Text(
-                              'Language'.tr,
+                              'Language'.trr,
                               style: setTextStyle(12, FontWeight.w400),
                             ),
                             vGap(5),
@@ -566,7 +566,7 @@ class _Settings extends State<Settings> {
                                 child: DropdownButton2<String>(
                                   underline: Container(),
                                   isExpanded: true,
-                                  hint: Text('Select Language',
+                                  hint: Text('Select Language'.trr,
                                       style: setTextStyle(
                                           13, FontWeight.w400, appColorGrey)),
                                   items: Constants.languageList
@@ -671,12 +671,13 @@ class _Settings extends State<Settings> {
                         }
 
                         settingsController.updateUserProfile(data).then((val) {
-                          Get.dialog(const AlertDialog(
-                              content: Text("Profile updated successfully")));
+                          Get.dialog(AlertDialog(
+                              content:
+                                  Text("Profile updated successfully".trr)));
                         }).onError((error, stackTrace) {
                           Debug("profile_update_error", error);
-                          Get.dialog(const AlertDialog(
-                              content: Text("Error updating Profile")));
+                          Get.dialog(AlertDialog(
+                              content: Text("Error updating Profile".trr)));
                         });
 
                         //Debug.info("Save");
