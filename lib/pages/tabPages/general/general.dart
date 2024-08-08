@@ -34,12 +34,12 @@ class GeneralInformation extends StatelessWidget {
             ? inspection.surveyor!.userId!.name!
             : '';
     inspectionController.typeController.text =
-        (inspection.propertyId!.type != null)
-            ? inspection.propertyId!.type!
+        (inspection.propertyId!.type != 'null')
+            ? inspection.propertyId!.type
             : '';
     inspectionController.purposeController.text =
-        (inspection.propertyId!.purpose != null)
-            ? inspection.propertyId!.purpose!
+        (inspection.propertyId!.purpose != 'null')
+            ? inspection.propertyId!.purpose
             : '';
     inspectionController.areaController.text =
         inspection.propertyId!.area != null ? inspection.propertyId!.area! : '';
