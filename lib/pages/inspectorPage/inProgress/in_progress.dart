@@ -713,12 +713,16 @@ class _InProgressState extends State<InProgress> {
                           ),
                           child: GestureDetector(
                             onTap: () {
-                              showPopupMenu(context, (String type) {
+                              showPopupMenu(context, (String type) async {
                                 Get.back();
                                 switch (type) {
                                   case 'Delete':
                                     Constants.myLocalDB
                                         .delete(progressItem.sId);
+                                    break;
+                                  case 'Sync':
+                                    await syncInspection(progressItem);
+                                    break;
                                   case 'Sync Log':
                                     Constants.currentInspectionId =
                                         progressItem.sId ?? '';
@@ -1152,90 +1156,92 @@ class _InProgressState extends State<InProgress> {
 
                                       const SizedBox(width: 10),
                                       // syncButtonPress.contains(progressItem.sId)
-                                      syncPercentage[progressItem.sId] !=
-                                                  null &&
-                                              syncPercentage[
-                                                      progressItem.sId] !=
-                                                  0
-                                          ? Center(
-                                              child: CircularPercentIndicator(
-                                              radius: 12.0,
-                                              lineWidth: 2.0,
-                                              percent: syncPercentage[
-                                                      progressItem.sId] /
-                                                  100,
-                                              center: Text(
-                                                  syncPercentage[
-                                                          progressItem.sId]
-                                                      .floor()
-                                                      .toString(),
-                                                  style: const TextStyle(
-                                                      fontSize: 10)),
-                                              progressColor: AppColors.primary,
-                                            ))
-                                          : syncButtonPress
-                                                  .contains(progressItem.sId)
-                                              ? const Center(
-                                                  child: SizedBox(
-                                                      height: 20,
-                                                      width: 20,
-                                                      child:
-                                                          CircularProgressIndicator(
-                                                              color: AppColors
-                                                                  .primary)))
-                                              : InkWell(
-                                                  onTap: () async {
-                                                    // Debug("checkoutinspectiondata",
-                                                    //     progressItem.toJson());
-                                                    // return;
-                                                    await syncInspection(
-                                                        progressItem);
-                                                  },
-                                                  child: Container(
-                                                    width: MediaQuery.of(
-                                                                    context)
-                                                                .size
-                                                                .shortestSide <
-                                                            600
-                                                        ? 0.07 * screenWidth
-                                                        : 0.05 * screenWidth,
-                                                    height: (MediaQuery.of(
-                                                                    context)
-                                                                .size
-                                                                .shortestSide <
-                                                            600)
-                                                        ? 0.03 * screenWidth
-                                                        : 0.2 * screenWidth,
-                                                    // width: 50,
-                                                    // height: 24,
-                                                    decoration: BoxDecoration(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              5),
-                                                      color: AppColors.edit
-                                                          .withOpacity(0.2),
-                                                    ),
-                                                    child: Center(
-                                                      child: Text(
-                                                        'Sync'.trr,
-                                                        style: TextConstants
-                                                            .headingTextStyle5
-                                                            .copyWith(
-                                                          fontSize: MediaQuery.of(
-                                                                          context)
-                                                                      .size
-                                                                      .shortestSide <
-                                                                  600
-                                                              ? 0.011 *
-                                                                  screenWidth
-                                                              : 0.05 *
-                                                                  screenWidth,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                      const SizedBox(width: 10),
+
+                                      // syncPercentage[progressItem.sId] !=
+                                      //             null &&
+                                      //         syncPercentage[
+                                      //                 progressItem.sId] !=
+                                      //             0
+                                      //     ? Center(
+                                      //         child: CircularPercentIndicator(
+                                      //         radius: 12.0,
+                                      //         lineWidth: 2.0,
+                                      //         percent: syncPercentage[
+                                      //                 progressItem.sId] /
+                                      //             100,
+                                      //         center: Text(
+                                      //             syncPercentage[
+                                      //                     progressItem.sId]
+                                      //                 .floor()
+                                      //                 .toString(),
+                                      //             style: const TextStyle(
+                                      //                 fontSize: 10)),
+                                      //         progressColor: AppColors.primary,
+                                      //       ))
+                                      //     : syncButtonPress
+                                      //             .contains(progressItem.sId)
+                                      //         ? const Center(
+                                      //             child: SizedBox(
+                                      //                 height: 20,
+                                      //                 width: 20,
+                                      //                 child:
+                                      //                     CircularProgressIndicator(
+                                      //                         color: AppColors
+                                      //                             .primary)))
+                                      //         : InkWell(
+                                      //             onTap: () async {
+                                      //               // Debug("checkoutinspectiondata",
+                                      //               //     progressItem.toJson());
+                                      //               // return;
+                                      //               await syncInspection(
+                                      //                   progressItem);
+                                      //             },
+                                      //             child: Container(
+                                      //               width: MediaQuery.of(
+                                      //                               context)
+                                      //                           .size
+                                      //                           .shortestSide <
+                                      //                       600
+                                      //                   ? 0.07 * screenWidth
+                                      //                   : 0.05 * screenWidth,
+                                      //               height: (MediaQuery.of(
+                                      //                               context)
+                                      //                           .size
+                                      //                           .shortestSide <
+                                      //                       600)
+                                      //                   ? 0.03 * screenWidth
+                                      //                   : 0.2 * screenWidth,
+                                      //               // width: 50,
+                                      //               // height: 24,
+                                      //               decoration: BoxDecoration(
+                                      //                 borderRadius:
+                                      //                     BorderRadius.circular(
+                                      //                         5),
+                                      //                 color: AppColors.edit
+                                      //                     .withOpacity(0.2),
+                                      //               ),
+                                      //               child: Center(
+                                      //                 child: Text(
+                                      //                   'Sync'.trr,
+                                      //                   style: TextConstants
+                                      //                       .headingTextStyle5
+                                      //                       .copyWith(
+                                      //                     fontSize: MediaQuery.of(
+                                      //                                     context)
+                                      //                                 .size
+                                      //                                 .shortestSide <
+                                      //                             600
+                                      //                         ? 0.011 *
+                                      //                             screenWidth
+                                      //                         : 0.05 *
+                                      //                             screenWidth,
+                                      //                   ),
+                                      //                 ),
+                                      //               ),
+                                      //             ),
+                                      //           ),
+                                      // const SizedBox(width: 10),
+
                                       syncPercentage[progressItem.sId] !=
                                                   null &&
                                               syncPercentage[

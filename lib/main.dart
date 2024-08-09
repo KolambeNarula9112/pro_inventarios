@@ -20,9 +20,11 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:logging/logging.dart';
+import 'package:syncfusion_localizations/syncfusion_localizations.dart';
 import 'package:workmanager/workmanager.dart';
 import 'clean_architecture/core/utils/connection_util.dart';
 import 'clean_architecture/features/characteristics_master/presentation/controllers/characteristics_master.dart';
@@ -416,6 +418,12 @@ class MyApp extends StatelessWidget {
     String locale = Constants.myLocalDB.get(Constants.languageSelected) ??
         Constants.defaultLanguage;
     return GetMaterialApp(
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        SfGlobalLocalizations.delegate
+      ],
       translations: translations,
       locale: Locale(locale),
       fallbackLocale: Locale(Constants.fallbackLanguage),
