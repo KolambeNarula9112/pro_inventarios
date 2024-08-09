@@ -80,6 +80,46 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
         width: 0.75 * MediaQuery.of(context).size.width,
         child: dependencyMasterController.depMaster.isNotEmpty
             ? Column(mainAxisSize: MainAxisSize.min, children: [
+                ...(Constants.commonDep.map((dep) {
+                  int indexOfCommonDep = Constants.commonDep.indexOf(dep);
+                  itemCountCd++;
+                  return Column(children: [
+                    InkWell(
+                      onTap: () {
+                        if (dep.name != null) {
+                          addDependency(dep.name!);
+                        }
+                        // showDialog(
+                        //     context: context,
+                        //     builder: (context) {
+                        //       return CommonCharacteristicsAdditionalDetails(
+                        //           indexOfCharacteristics:
+                        //               indexOfCommonChar,
+                        //           dependencyCurrentIndex:
+                        //               widget.dependencyCurrentIndex,
+                        //           areaCurrentIndex:
+                        //               widget.areaCurrentIndex,
+                        //           callBack: widget.callBack);
+                        //     });
+                      },
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              dep.name ?? '',
+                              style: setTextStyle(15, FontWeight.w600),
+                            ),
+                          ),
+                          // const Icon(Icons.keyboard_arrow_right_rounded)
+                        ],
+                      ),
+                    ),
+                    if (itemCountCd != totalItemsCd)
+                      const Divider(
+                        color: Color.fromRGBO(35, 35, 35, 0.3),
+                      ),
+                  ]);
+                }).toList()),
                 ...(dependencyMasterController.depMaster.map((e) {
                   int indexOfDependency =
                       dependencyMasterController.depMaster.indexOf(e);
@@ -131,46 +171,6 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
                       ),
                     ],
                   );
-                }).toList()),
-                ...(Constants.commonDep.map((dep) {
-                  int indexOfCommonDep = Constants.commonDep.indexOf(dep);
-                  itemCountCd++;
-                  return Column(children: [
-                    InkWell(
-                      onTap: () {
-                        if (dep.name != null) {
-                          addDependency(dep.name!);
-                        }
-                        // showDialog(
-                        //     context: context,
-                        //     builder: (context) {
-                        //       return CommonCharacteristicsAdditionalDetails(
-                        //           indexOfCharacteristics:
-                        //               indexOfCommonChar,
-                        //           dependencyCurrentIndex:
-                        //               widget.dependencyCurrentIndex,
-                        //           areaCurrentIndex:
-                        //               widget.areaCurrentIndex,
-                        //           callBack: widget.callBack);
-                        //     });
-                      },
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              dep.name ?? '',
-                              style: setTextStyle(15, FontWeight.w600),
-                            ),
-                          ),
-                          // const Icon(Icons.keyboard_arrow_right_rounded)
-                        ],
-                      ),
-                    ),
-                    if (itemCountCd != totalItemsCd)
-                      const Divider(
-                        color: Color.fromRGBO(35, 35, 35, 0.3),
-                      ),
-                  ]);
                 }).toList())
               ])
             : Text(

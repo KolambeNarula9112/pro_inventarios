@@ -97,32 +97,6 @@ class _AddAreaDialog extends State<AddAreaDialog> {
             ? Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ...(areaMasterController.areaMaster.map((e) {
-                    int indexOfArea =
-                        areaMasterController.areaMaster.indexOf(e);
-                    itemCount++;
-                    return Column(
-                      children: [
-                        InkWell(
-                          onTap: () {
-                            addArea(areaMasterController
-                                .areaMaster[indexOfArea].name);
-                          },
-                          child: Row(
-                            children: [
-                              Expanded(
-                                  child: Text(e.name ?? '',
-                                      style: setTextStyle(15, FontWeight.w600)))
-                            ],
-                          ),
-                        ),
-                        //if (itemCount != totalItems)
-                        const Divider(
-                          color: Color.fromRGBO(35, 35, 35, 0.3),
-                        ),
-                      ],
-                    );
-                  }).toList()),
                   ...(Constants.commonArea.map((area) {
                     int indexOfCommonArea = Constants.commonArea.indexOf(area);
                     itemCountCa++;
@@ -150,7 +124,33 @@ class _AddAreaDialog extends State<AddAreaDialog> {
                           color: Color.fromRGBO(35, 35, 35, 0.3),
                         ),
                     ]);
-                  }).toList())
+                  }).toList()),
+                  ...(areaMasterController.areaMaster.map((e) {
+                    int indexOfArea =
+                        areaMasterController.areaMaster.indexOf(e);
+                    itemCount++;
+                    return Column(
+                      children: [
+                        InkWell(
+                          onTap: () {
+                            addArea(areaMasterController
+                                .areaMaster[indexOfArea].name);
+                          },
+                          child: Row(
+                            children: [
+                              Expanded(
+                                  child: Text(e.name ?? '',
+                                      style: setTextStyle(15, FontWeight.w600)))
+                            ],
+                          ),
+                        ),
+                        //if (itemCount != totalItems)
+                        const Divider(
+                          color: Color.fromRGBO(35, 35, 35, 0.3),
+                        ),
+                      ],
+                    );
+                  }).toList()),
                 ],
               )
             : Text(

@@ -597,9 +597,13 @@ class PropertyId {
       sId: json['_id'] ?? 'null',
       uniqueId: json['uniqueId'] ?? 'null',
       //type: Type.fromJson(json['type'] ?? {}),
-      type: json['type'] ?? 'null',
+      type: json['type'] == null || json['type'].runtimeType != String
+          ? 'null'
+          : json['type'],
       //purpose: Purpose.fromJson(json['purpose'] ?? {}),
-      purpose: json['purpose'] ?? 'null',
+      purpose: json['purpose'] == null || json['purpose'].runtimeType != String
+          ? 'null'
+          : json['purpose'],
       area: json['area'],
       furnished: json['furnished'],
       rooms: json['rooms'],
