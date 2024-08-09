@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
@@ -28,7 +29,7 @@ class _PopupDialoggState extends State<PopupDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min, // Add this line
           children: [
-            Container(
+            SizedBox(
               width: 504,
               child: RadioListTile(
                 contentPadding: EdgeInsets.zero,
@@ -218,7 +219,7 @@ class _PopupDialoggState extends State<PopupDialog> {
       ),
       actions: [
         GestureDetector(
-           onTap: () {
+          onTap: () {
             Navigator.pop(context, 'Cancel');
           },
           child: Container(
@@ -234,16 +235,14 @@ class _PopupDialoggState extends State<PopupDialog> {
             ),
           ),
         ),
-         GestureDetector(
-           onTap: () {
-           
-          },
+        GestureDetector(
+          onTap: () {},
           child: Container(
             width: 85,
             height: 20,
-            child: const Text(
-              'Create New',
-              style: TextStyle(
+            child: Text(
+              'Create New'.trr,
+              style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
                 color: AppColors.primary,
