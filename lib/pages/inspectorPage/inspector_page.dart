@@ -260,6 +260,7 @@ class _InspectorState extends State<Inspector>
                       onChanged: (value) => (controller.searchQuery = value),
                       //onChanged: (value) => controller.filterSearchResults(value),
                       decoration: InputDecoration(
+                        hintStyle: TextStyle(fontSize: 15),
                         hintText: "Search.....".trr,
                         suffixIcon: Image.asset(
                           'assets/search.png',
@@ -285,7 +286,7 @@ class _InspectorState extends State<Inspector>
                       style: TextConstants.headingTextStyle1.copyWith(
                         color: AppColors.searchfield.withOpacity(0.5),
                         fontSize: MediaQuery.of(context).size.shortestSide < 600
-                            ? 0.022 * screenWidth
+                            ? 0.017 * screenWidth
                             : 0.05 * screenWidth,
                       ),
                       // style: TextStyle(

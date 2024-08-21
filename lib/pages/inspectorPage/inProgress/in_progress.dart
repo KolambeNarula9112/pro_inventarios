@@ -692,7 +692,7 @@ class _InProgressState extends State<InProgress> {
                                       ))
                                   : Text(
                                       // "${progressItem?.propertyId?.sId}",
-                                      "${progressItem.uniqueId} ${progressItem.propertyId?.uniqueId.truncate(max: 30,suffix: "...")}",
+                                      "${progressItem.uniqueId} ${progressItem.propertyId?.uniqueId.truncate(max: 30, suffix: "...")}",
                                       style: TextConstants.headingTextStyle4
                                           .copyWith(
                                         fontSize: MediaQuery.of(context)
@@ -1391,7 +1391,15 @@ class _InProgressState extends State<InProgress> {
                                             //     Constants.currentInspectionId);
                                             // await Constants.myLocalDB.delete(
                                             //     Constants.currentInspectionId);
+                                          } else if (progressItem.type ==
+                                              'check-in') {
+                                            // if any error then save inspection to Constants.myLocalDB here
+                                            Constants.inspection = progressItem;
                                           }
+                                          Debug("Constants_inspection", [
+                                            Constants.myLocalDB.keys,
+                                            Constants.inspection.toJson()
+                                          ]);
                                           if (Constants.myLocalDB.keys
                                               .contains(progressItem.sId)) {
                                             Constants.inspection =
@@ -1410,6 +1418,7 @@ class _InProgressState extends State<InProgress> {
                                                       item));
                                             }
                                           }
+
                                           debugPrint(
                                               'material 12 ! ${(Constants.currentInspectionId)}');
                                           debugPrint(

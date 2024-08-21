@@ -557,9 +557,9 @@ class PropertyId {
   final String sId;
   final String uniqueId;
   //final Type type;
-  final String type;
+   String? type;
   //final Purpose purpose;
-  final String purpose;
+   String? purpose;
   String? area;
   String? furnished;
   int? rooms;
@@ -576,8 +576,8 @@ class PropertyId {
   PropertyId({
     required this.sId,
     required this.uniqueId,
-    required this.type,
-    required this.purpose,
+     this.type,
+     this.purpose,
     this.area,
     this.furnished,
     this.rooms,

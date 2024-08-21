@@ -13,6 +13,7 @@ import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 
 class GeneralInformation extends StatelessWidget {
   final Inspection inspection;
+
   GeneralInformation({Key? key, required this.inspection}) : super(key: key);
 
   final InspectorController inspectionController = InspectorController();
@@ -34,13 +35,22 @@ class GeneralInformation extends StatelessWidget {
             ? inspection.surveyor!.userId!.name!
             : '';
     inspectionController.typeController.text =
-        (inspection.propertyId!.type != 'null')
-            ? inspection.propertyId!.type
-            : '';
+        inspection.propertyId!.type != null ? inspection.propertyId!.type! : '';
+
     inspectionController.purposeController.text =
-        (inspection.propertyId!.purpose != 'null')
-            ? inspection.propertyId!.purpose
+        inspection.propertyId!.purpose != null
+            ? inspection.propertyId!.purpose!
             : '';
+
+    // inspectionController.typeController.text =
+    //     (inspection.propertyId!.type != 'null')
+    //         ? inspection.propertyId!.type
+    //         : '';
+    // inspectionController.purposeController.text =
+    //     (inspection.propertyId!.purpose != 'null')
+    //         ? inspection.propertyId!.purpose
+    //         : '';
+
     inspectionController.areaController.text =
         inspection.propertyId!.area != null ? inspection.propertyId!.area! : '';
 
@@ -183,10 +193,33 @@ class GeneralInformation extends StatelessWidget {
                                 Expanded(
                                   flex: 2,
                                   child: TextFormField(
-                                    readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     controller:
                                         inspectionController.typeController,
+                                    readOnly: Constants.inspection.propertyId ==
+                                            null ||
+                                        Constants.inspection.propertyId!.sId ==
+                                            'null',
+                                    onTap: () {
+                                      if (Constants.inspection.propertyId !=
+                                          null) {
+                                        if (Constants.inspection.propertyId !=
+                                            null) {
+                                          fullScreenKeyboard(
+                                              context,
+                                              inspectionController
+                                                  .typeController.text, (text) {
+                                            inspectionController
+                                                .typeController.text = text;
+                                            Constants.inspection.propertyId!
+                                                .type = text;
+                                            Constants.myLocalDB.put(
+                                                Constants.currentInspectionId,
+                                                Constants.inspection);
+                                          });
+                                        }
+                                      }
+                                    },
                                     decoration: InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
                                       hintText: "Type".trr,
@@ -244,6 +277,10 @@ class GeneralInformation extends StatelessWidget {
                                         Constants.inspection.propertyId!.sId ==
                                             'null',
                                     onTap: () {
+                                      Debug("test_property_id", [
+                                        Constants.inspection.propertyId,
+                                        Constants.inspection.propertyId
+                                      ]);
                                       if (Constants.inspection.propertyId !=
                                           null) {
                                         if (Constants
@@ -252,10 +289,10 @@ class GeneralInformation extends StatelessWidget {
                                           fullScreenKeyboard(
                                               context,
                                               inspectionController
-                                                  .stateController
+                                                  .areaController
                                                   .text, (text) {
                                             inspectionController
-                                                .stateController.text = text;
+                                                .areaController.text = text;
                                             Constants.inspection.propertyId!
                                                 .area = text;
                                             Constants.myLocalDB.put(
@@ -461,10 +498,10 @@ class GeneralInformation extends StatelessWidget {
                                           fullScreenKeyboard(
                                               context,
                                               inspectionController
-                                                  .stateController
+                                                  .complementController
                                                   .text, (text) {
                                             inspectionController
-                                                .stateController.text = text;
+                                                .complementController.text = text;
                                             Constants.inspection.propertyId!
                                                 .complement = text;
                                             Constants.myLocalDB.put(
@@ -802,10 +839,35 @@ class GeneralInformation extends StatelessWidget {
                                 Expanded(
                                   flex: 2,
                                   child: TextFormField(
-                                    readOnly: true,
                                     textDirection: ui.TextDirection.rtl,
                                     controller:
                                         inspectionController.purposeController,
+                                    readOnly: Constants.inspection.propertyId ==
+                                            null ||
+                                        Constants.inspection.propertyId!.sId ==
+                                            'null',
+                                    onTap: () {
+                                      if (Constants.inspection.propertyId !=
+                                          null) {
+                                        if (Constants
+                                                .inspection.propertyId!.sId !=
+                                            'null') {
+                                          fullScreenKeyboard(
+                                              context,
+                                              inspectionController
+                                                  .purposeController
+                                                  .text, (text) {
+                                            inspectionController
+                                                .purposeController.text = text;
+                                            Constants.inspection.propertyId!
+                                                .purpose = text;
+                                            Constants.myLocalDB.put(
+                                                Constants.currentInspectionId,
+                                                Constants.inspection);
+                                          });
+                                        }
+                                      }
+                                    },
                                     decoration: InputDecoration(
                                       hintTextDirection: ui.TextDirection.rtl,
                                       hintText: "Residential".trr,
