@@ -31,26 +31,16 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
     selectedDependency.contains(depName)
         ? selectedDependency.remove(depName)
         : selectedDependency.add(depName);
-
-    Debug("selectedDependency", selectedDependency);
     setState(() {});
   }
 
   addDependency(String depName) {
     Dependencies dependency = Dependencies();
-    Debug("dependency_before_add", dependency.toJson());
-    // dependency.name =
-    //     '${items[i].cardName} ${items[i].count}';
-    // dependency.name = dependencyMasterController
-    //     .depMaster[indexOfDependency].name;
     dependency.name = depName;
     Constants.inspection.dependencies ??= [];
     Constants.inspection.dependencies?.add(dependency);
-    Debug("dependency_after_add",
-        Constants.inspection.dependencies?.last.toJson());
     Constants.myLocalDB
         .put(Constants.currentInspectionId, Constants.inspection.toJson());
-    widget.callback();
   }
 
   @override
@@ -67,27 +57,40 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
             "Dependencies",
             style: TextConstants.bodyTextStyle4.copyWith(fontSize: 18),
           ),
-          selectedDependency.isEmpty ?
-          InkWell(
-              onTap: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => AddNew(
-                              title: 'Dependencies',
-                              callback: widget.callback,
-                            ))).whenComplete(() => Get.back());
+          selectedDependency.isEmpty
+              ? InkWell(
+                  onTap: () {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => AddNew(
+                                  title: 'Dependencies',
+                                  callback: widget.callback,
+                                ))).whenComplete(() => Get.back());
 
-                // showDialog(
-                //     context: context,
-                //     builder: (builder) {
-                //       return const Text("Dependency Additional Detail");
-                //     });
-              },
-              child: Icon(
-                Icons.add_circle_outline,
-                color: Colors.blue[800],
-              )) : FilledButton(style: FilledButton.styleFrom(backgroundColor: Bw.lightBlue), onPressed: (){}, child: Text("Select ${selectedDependency.length}",style: TextStyle(fontSize: 17),))
+                    // showDialog(
+                    //     context: context,
+                    //     builder: (builder) {
+                    //       return const Text("Dependency Additional Detail");
+                    //     });
+                  },
+                  child: Icon(
+                    Icons.add_circle_outline,
+                    color: Colors.blue[800],
+                  ))
+              : SizedBox(
+                  height: 25,
+                  child: FilledButton(
+                      style:
+                          FilledButton.styleFrom(backgroundColor: Bw.lightBlue),
+                      onPressed: () {
+                        selectedDependency.map((e)=>addDependency(e)).toList();
+                        widget.callback();
+                      },
+                      child: Text(
+                        "Select ${selectedDependency.length}",
+                        style: const TextStyle(fontSize: 17),
+                      )))
         ],
       ),
       content: SizedBox(
@@ -120,10 +123,11 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
                       child: Row(
                         children: [
                           Expanded(
-                            child: Text(
-                              dep.name ?? '',
-                              style: setTextStyle(15, FontWeight.w600),
-                            ),
+                            child: Text(dep.name ?? '',
+                                style: selectedDependency.contains(dep.name)
+                                    ? setTextStyle(
+                                        15, FontWeight.w600, Colors.grey)
+                                    : setTextStyle(15, FontWeight.w600)),
                           ),
                           // const Icon(Icons.keyboard_arrow_right_rounded)
                         ],
@@ -145,6 +149,7 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
                         onTap: () {
                           selectDependency(dependencyMasterController
                               .depMaster[indexOfDependency].name);
+
                           // addDependency(dependencyMasterController
                           //     .depMaster[indexOfDependency].name);
                           // Debug(

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../pages/tabPages/Dependencies/add_new.dart';
 import '../../../../../utility/constants.dart';
+import '../../../../core/theme/blue_white.dart';
 import '../../../../core/utils/debugger.dart';
 
 class AddAreaDialog extends StatefulWidget {
@@ -28,6 +29,15 @@ class _AddAreaDialog extends State<AddAreaDialog> {
   int itemCount = 0;
   int itemCountCa = 0;
   int totalItemsCa = 0;
+  List<String> selectedArea = [];
+
+  selectArea(String areaName) {
+    selectedArea.contains(areaName)
+        ? selectedArea.remove(areaName)
+        : selectedArea.add(areaName);
+    setState(() {});
+  }
+
   addArea(String areaName) {
     Areas area = Areas();
     Debug("area_before_add", area.toJson());
@@ -60,35 +70,50 @@ class _AddAreaDialog extends State<AddAreaDialog> {
             "Areas",
             style: TextConstants.bodyTextStyle4.copyWith(fontSize: 18),
           ),
-          InkWell(
-            onTap: () {
-              Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => AddNew(
-                          callback: widget.callback,
-                          title: Constants
-                                  .inspection
-                                  .dependencies?[widget.dependencyCurrentIndex]
-                                  .name ??
-                              '',
-                          currentIndex:
-                              widget.dependencyCurrentIndex))).whenComplete(
-                  () => Get.back());
-              // nextScreen(
-              //     context,
-              //     AddNew(
-              //         callback: callbackFunction,
-              //         title:
-              //             Constants.inspection.dependencies?[currentIndex].name ??
-              //                 '',
-              //         currentIndex: currentIndex));
-            },
-            child: Icon(
-              Icons.add_circle_outline,
-              color: Colors.blue[800],
-            ),
-          )
+          selectedArea.isEmpty
+              ? InkWell(
+                  onTap: () {
+                    Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => AddNew(
+                                    callback: widget.callback,
+                                    title: Constants
+                                            .inspection
+                                            .dependencies?[
+                                                widget.dependencyCurrentIndex]
+                                            .name ??
+                                        '',
+                                    currentIndex:
+                                        widget.dependencyCurrentIndex)))
+                        .whenComplete(() => Get.back());
+                    // nextScreen(
+                    //     context,
+                    //     AddNew(
+                    //         callback: callbackFunction,
+                    //         title:
+                    //             Constants.inspection.dependencies?[currentIndex].name ??
+                    //                 '',
+                    //         currentIndex: currentIndex));
+                  },
+                  child: Icon(
+                    Icons.add_circle_outline,
+                    color: Colors.blue[800],
+                  ),
+                )
+              : SizedBox(
+                  height: 25,
+                  child: FilledButton(
+                      style:
+                          FilledButton.styleFrom(backgroundColor: Bw.lightBlue),
+                      onPressed: () {
+                        selectedArea.map((e) => addArea(e)).toList();
+                        widget.callback();
+                      },
+                      child: Text(
+                        "Select ${selectedArea.length}",
+                        style: const TextStyle(fontSize: 17),
+                      )))
         ],
       ),
       content: SizedBox(
@@ -104,17 +129,19 @@ class _AddAreaDialog extends State<AddAreaDialog> {
                       InkWell(
                         onTap: () {
                           if (area.name != null) {
-                            addArea(area.name!);
+                            selectArea(area.name!);
                           }
                         },
                         child: Row(
                           children: [
                             Expanded(
-                              child: Text(
-                                area.name ?? '',
-                                style: setTextStyle(15, FontWeight.w600),
-                              ),
+                              child: Text(area.name ?? '',
+                                  style: selectedArea.contains(area.name)
+                                      ? setTextStyle(
+                                          15, FontWeight.w600, Colors.grey)
+                                      : setTextStyle(15, FontWeight.w600)),
                             ),
+
                             // const Icon(Icons.keyboard_arrow_right_rounded)
                           ],
                         ),
@@ -133,14 +160,17 @@ class _AddAreaDialog extends State<AddAreaDialog> {
                       children: [
                         InkWell(
                           onTap: () {
-                            addArea(areaMasterController
+                            selectArea(areaMasterController
                                 .areaMaster[indexOfArea].name);
                           },
                           child: Row(
                             children: [
                               Expanded(
                                   child: Text(e.name ?? '',
-                                      style: setTextStyle(15, FontWeight.w600)))
+                                      style: selectedArea.contains(e.name)
+                                          ? setTextStyle(
+                                          15, FontWeight.w600, Colors.grey)
+                                          : setTextStyle(15, FontWeight.w600)))
                             ],
                           ),
                         ),

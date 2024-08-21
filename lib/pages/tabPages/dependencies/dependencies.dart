@@ -126,10 +126,10 @@ class _DependenciesState extends State<Dependencies> {
                         ),
                         child: Container(
                           width: MediaQuery.of(context).size.shortestSide < 600
-                              ? 0.6 * screenWidth
+                              ? 0.65 * screenWidth
                               : 0.05 * screenWidth,
                           height: MediaQuery.of(context).size.shortestSide < 600
-                              ? 0.18 * screenHeight
+                              ? 0.25 * screenHeight
                               : 0.05 * screenHeight,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(3),
@@ -139,7 +139,7 @@ class _DependenciesState extends State<Dependencies> {
                           ),
                           child: TextField(
                             maxLines: 4,
-                            minLines: 3,
+                            minLines: 4,
                             showCursor: true,
                             readOnly: true,
                             onTap: () {
@@ -201,7 +201,7 @@ class _DependenciesState extends State<Dependencies> {
                     ],
                   ),
                   SizedBox(
-                    width: 0.05 * screenWidth,
+                    width: 0.01 * screenWidth,
                   ),
                   Column(
                     children: [
