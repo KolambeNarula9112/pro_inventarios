@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/dialog.dart';
 import 'package:fabioo/clean_architecture/core/utils/typedef.dart';

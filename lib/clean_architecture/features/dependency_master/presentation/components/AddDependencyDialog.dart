@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/features/dependency_master/presentation/controllers/dependency_master_controller.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/theme/theme.dart';
@@ -10,6 +11,7 @@ import '../../../../core/utils/debugger.dart';
 
 class AddDependencyDialog extends StatefulWidget {
   final Function callback;
+
   const AddDependencyDialog({super.key, required this.callback});
 
   @override
@@ -23,6 +25,17 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
   int itemCount = 0;
   int itemCountCd = 0;
   int totalItemsCd = 0;
+  List<String> selectedDependency = [];
+
+  selectDependency(String depName) {
+    selectedDependency.contains(depName)
+        ? selectedDependency.remove(depName)
+        : selectedDependency.add(depName);
+
+    Debug("selectedDependency", selectedDependency);
+    setState(() {});
+  }
+
   addDependency(String depName) {
     Dependencies dependency = Dependencies();
     Debug("dependency_before_add", dependency.toJson());
@@ -54,6 +67,7 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
             "Dependencies",
             style: TextConstants.bodyTextStyle4.copyWith(fontSize: 18),
           ),
+          selectedDependency.isEmpty ?
           InkWell(
               onTap: () {
                 Navigator.push(
@@ -73,7 +87,7 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
               child: Icon(
                 Icons.add_circle_outline,
                 color: Colors.blue[800],
-              ))
+              )) : FilledButton(style: FilledButton.styleFrom(backgroundColor: Bw.lightBlue), onPressed: (){}, child: Text("Select ${selectedDependency.length}",style: TextStyle(fontSize: 17),))
         ],
       ),
       content: SizedBox(
@@ -87,7 +101,8 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
                     InkWell(
                       onTap: () {
                         if (dep.name != null) {
-                          addDependency(dep.name!);
+                          selectDependency(dep.name!);
+                          //addDependency(dep.name!);
                         }
                         // showDialog(
                         //     context: context,
@@ -128,8 +143,10 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
                     children: [
                       InkWell(
                         onTap: () {
-                          addDependency(dependencyMasterController
+                          selectDependency(dependencyMasterController
                               .depMaster[indexOfDependency].name);
+                          // addDependency(dependencyMasterController
+                          //     .depMaster[indexOfDependency].name);
                           // Debug(
                           //     "dependencyMaster",
                           //     Dependencies(
@@ -161,7 +178,10 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
                           children: [
                             Expanded(
                                 child: Text(e.name ?? '',
-                                    style: setTextStyle(15, FontWeight.w600)))
+                                    style: selectedDependency.contains(e.name)
+                                        ? setTextStyle(
+                                            15, FontWeight.w600, Colors.grey)
+                                        : setTextStyle(15, FontWeight.w600)))
                           ],
                         ),
                       ),
