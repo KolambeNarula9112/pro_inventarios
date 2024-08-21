@@ -55,7 +55,7 @@ class _InspectorState extends State<Inspector>
     // Clean up the controller when the widget is disposed
     _tabController.dispose();
     templateNameController.dispose();
-    controller.dispose();
+    //controller.dispose();
     super.dispose();
   }
 
