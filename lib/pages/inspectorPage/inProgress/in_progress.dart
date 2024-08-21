@@ -9,6 +9,7 @@ import 'package:fabioo/clean_architecture/core/utils/case.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/generic_remote_datasource.dart';
 import 'package:fabioo/clean_architecture/core/utils/log.dart';
+import 'package:fabioo/clean_architecture/core/utils/text.dart';
 import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/data/model/media_upload_model.dart';
 import 'package:fabioo/clean_architecture/features/media_upload/utils/sync.dart';
@@ -691,7 +692,7 @@ class _InProgressState extends State<InProgress> {
                                       ))
                                   : Text(
                                       // "${progressItem?.propertyId?.sId}",
-                                      "${progressItem.uniqueId} ${progressItem.propertyId?.uniqueId}",
+                                      "${progressItem.uniqueId} ${progressItem.propertyId?.uniqueId.truncate(max: 30,suffix: "...")}",
                                       style: TextConstants.headingTextStyle4
                                           .copyWith(
                                         fontSize: MediaQuery.of(context)
