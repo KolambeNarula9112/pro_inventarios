@@ -135,7 +135,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                 width: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.235 * screenWidth
                     : 0.05 * screenWidth,
-                child: ListView(
+                child: Column(
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(left: 1),
@@ -166,90 +166,97 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                         ),
                       ),
                     ),
-                    for (int i = 0;
-                        i <
-                            (Constants
-                                        .inspection
-                                        .dependencies?[dependencyCurrentIndex]
-                                        .areas ??
-                                    [])
-                                .length;
-                        i++)
-                      Column(
+                    Expanded(
+                      child: ListView(
                         children: [
-                          GestureDetector(
-                            onPanEnd: (details) {
-                              deleteDialog(context, () {
-                                setState(() {
-                                  Constants
-                                      .inspection
-                                      .dependencies![dependencyCurrentIndex]
-                                      .areas!
-                                      .removeAt(i);
-                                  Constants.myLocalDB.put(
-                                      Constants.currentInspectionId,
-                                      Constants.inspection.toJson());
-                                });
-                              });
-                            },
-                            onTap: () {
-                              areaCurrentIndex = i;
-                              initializeAreaCondition();
-                              initializeControllers();
-                              setState(() {});
-                            },
-                            child: Container(
-                              margin: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                  color: i == areaCurrentIndex
-                                      ? Bw.lightBlue
-                                      : Colors.transparent,
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(7))),
-                              child: ListTile(
-                                visualDensity: const VisualDensity(
-                                  horizontal: 0,
-                                  vertical: -4,
+
+                          for (int i = 0;
+                              i <
+                                  (Constants
+                                              .inspection
+                                              .dependencies?[dependencyCurrentIndex]
+                                              .areas ??
+                                          [])
+                                      .length;
+                              i++)
+                            Column(
+                              children: [
+                                GestureDetector(
+                                  onPanEnd: (details) {
+                                    deleteDialog(context, () {
+                                      setState(() {
+                                        Constants
+                                            .inspection
+                                            .dependencies![dependencyCurrentIndex]
+                                            .areas!
+                                            .removeAt(i);
+                                        Constants.myLocalDB.put(
+                                            Constants.currentInspectionId,
+                                            Constants.inspection.toJson());
+                                      });
+                                    });
+                                  },
+                                  onTap: () {
+                                    areaCurrentIndex = i;
+                                    initializeAreaCondition();
+                                    initializeControllers();
+                                    setState(() {});
+                                  },
+                                  child: Container(
+                                    margin: const EdgeInsets.all(10),
+                                    decoration: BoxDecoration(
+                                        color: i == areaCurrentIndex
+                                            ? Bw.lightBlue
+                                            : Colors.transparent,
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(7))),
+                                    child: ListTile(
+                                      visualDensity: const VisualDensity(
+                                        horizontal: 0,
+                                        vertical: -4,
+                                      ),
+                                      title: Text(
+                                        Constants
+                                                .inspection
+                                                .dependencies?[dependencyCurrentIndex]
+                                                .areas?[i]
+                                                .name ??
+                                            '',
+                                        style: TextConstants.subheadingTextStyle1
+                                            .copyWith(
+                                                color: i == areaCurrentIndex
+                                                    ? Bw.pureWhite
+                                                    : Bw.lightBlue,
+                                                fontSize: 0.015 * screenWidth,
+                                                fontWeight: FontWeight.w700),
+                                      ),
+                                      trailing: Icon(
+                                        weight: 5,
+                                        Icons.arrow_forward_ios,
+                                        size: 0.015 * screenWidth,
+                                        color: i == areaCurrentIndex
+                                            ? Bw.pureWhite
+                                            : Bw.lightBlue,
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                                title: Text(
-                                  Constants
-                                          .inspection
-                                          .dependencies?[dependencyCurrentIndex]
-                                          .areas?[i]
-                                          .name ??
-                                      '',
-                                  style: TextConstants.subheadingTextStyle1
-                                      .copyWith(
-                                          color: i == areaCurrentIndex
-                                              ? Bw.pureWhite
-                                              : Bw.lightBlue,
-                                          fontSize: 0.015 * screenWidth,
-                                          fontWeight: FontWeight.w700),
-                                ),
-                                trailing: Icon(
-                                  weight: 5,
-                                  Icons.arrow_forward_ios,
-                                  size: 0.015 * screenWidth,
-                                  color: i == areaCurrentIndex
-                                      ? Bw.pureWhite
-                                      : Bw.lightBlue,
-                                ),
-                              ),
-                            ),
-                          ),
-                          if (i + 1 !=
-                              (Constants
-                                          .inspection
-                                          .dependencies?[dependencyCurrentIndex]
-                                          .areas ??
-                                      [])
-                                  .length)
-                            Divider(
-                              color: Colors.grey[350],
-                              height: 0,
+                                if (i + 1 !=
+                                    (Constants
+                                                .inspection
+                                                .dependencies?[dependencyCurrentIndex]
+                                                .areas ??
+                                            [])
+                                        .length)
+                                  Divider(
+                                    color: Colors.grey[350],
+                                    height: 0,
+                                  ),
+                              ],
                             ),
                         ],
                       ),
+                    ),
                   ],
                 ),
               ),

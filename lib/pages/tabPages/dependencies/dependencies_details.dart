@@ -525,18 +525,15 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                 width: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.235 * screenWidth
                     : 0.05 * screenWidth,
-                child: ListView(
-                  // shrinkWrap: true,
+                child: Column(
                   children: [
-                    GestureDetector(
-                      onTap: () {},
-                      child: Padding(
+                  Padding(
                         padding: const EdgeInsets.only(left: 1),
                         child: ListTile(
                           tileColor: Bw.deepBlue,
                           shape: const RoundedRectangleBorder(
                               borderRadius:
-                                  BorderRadius.all(Radius.circular(7))),
+                              BorderRadius.all(Radius.circular(7))),
                           contentPadding: EdgeInsetsDirectional.symmetric(
                             horizontal: 0.02 * screenWidth,
                             vertical: -0.2 * screenHeight,
@@ -560,62 +557,70 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                           ),
                         ),
                       ),
-                    ),
-                    for (int i = 0;
-                        i < (Constants.inspection.dependencies ?? []).length;
-                        i++)
-                      Column(
+
+                    Expanded(
+                      child: ListView(
+                        // shrinkWrap: true,
                         children: [
-                          GestureDetector(
-                            onTap: () {
-                              currentIndex = i;
-                              initializeControllers();
-                              setState(() {});
-                            },
-                            child: Container(
-                              margin: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                  color: i == currentIndex
-                                      ? Bw.lightBlue
-                                      : Colors.transparent,
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(7))),
-                              child: ListTile(
-                                minTileHeight: 10,
-                                visualDensity: const VisualDensity(
-                                  horizontal: 0,
-                                  vertical: -4,
+
+                          for (int i = 0;
+                              i < (Constants.inspection.dependencies ?? []).length;
+                              i++)
+                            Column(
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+                                    currentIndex = i;
+                                    initializeControllers();
+                                    setState(() {});
+                                  },
+                                  child: Container(
+                                    margin: const EdgeInsets.all(10),
+                                    decoration: BoxDecoration(
+                                        color: i == currentIndex
+                                            ? Bw.lightBlue
+                                            : Colors.transparent,
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(7))),
+                                    child: ListTile(
+                                      minTileHeight: 10,
+                                      visualDensity: const VisualDensity(
+                                        horizontal: 0,
+                                        vertical: -4,
+                                      ),
+                                      title: Text(
+                                        Constants.inspection.dependencies?[i].name ??
+                                            '',
+                                        style: TextConstants.subheadingTextStyle1
+                                            .copyWith(
+                                                color: i == currentIndex
+                                                    ? Bw.pureWhite
+                                                    : Bw.lightBlue,
+                                                fontSize: 0.015 * screenWidth,
+                                                fontWeight: FontWeight.w700),
+                                      ),
+                                      trailing: Icon(
+                                        weight: 5,
+                                        Icons.arrow_forward_ios,
+                                        size: 0.015 * screenWidth,
+                                        color: i == currentIndex
+                                            ? Bw.pureWhite
+                                            : Bw.lightBlue,
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                                title: Text(
-                                  Constants.inspection.dependencies?[i].name ??
-                                      '',
-                                  style: TextConstants.subheadingTextStyle1
-                                      .copyWith(
-                                          color: i == currentIndex
-                                              ? Bw.pureWhite
-                                              : Bw.lightBlue,
-                                          fontSize: 0.015 * screenWidth,
-                                          fontWeight: FontWeight.w700),
-                                ),
-                                trailing: Icon(
-                                  weight: 5,
-                                  Icons.arrow_forward_ios,
-                                  size: 0.015 * screenWidth,
-                                  color: i == currentIndex
-                                      ? Bw.pureWhite
-                                      : Bw.lightBlue,
-                                ),
-                              ),
+                                // if (i + 1 !=
+                                //     (Constants.inspection.dependencies ?? []).length)
+                                Divider(
+                                  color: Colors.grey[350],
+                                  height: 0,
+                                )
+                              ],
                             ),
-                          ),
-                          // if (i + 1 !=
-                          //     (Constants.inspection.dependencies ?? []).length)
-                          Divider(
-                            color: Colors.grey[350],
-                            height: 0,
-                          )
                         ],
                       ),
+                    ),
                   ],
                 ),
               ),

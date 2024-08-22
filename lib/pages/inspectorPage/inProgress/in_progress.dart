@@ -39,6 +39,9 @@ import 'package:fabioo/clean_architecture/features/template/presentation/views/d
     as dep;
 import 'package:json_store/json_store.dart';
 
+import '../../../clean_architecture/features/area_master/presentation/controllers/area_master_controller.dart';
+import '../../../clean_architecture/features/dependency_master/presentation/controllers/dependency_master_controller.dart';
+
 class InProgress extends StatefulWidget {
   const InProgress({super.key});
 
@@ -49,6 +52,7 @@ class InProgress extends StatefulWidget {
 class _InProgressState extends State<InProgress> {
   final InspectorController inspectionController = Get.find();
   final AuthService authService = Get.find();
+
 
   bool syncStatus = false;
   List<String> syncButtonPress = [];
@@ -1418,6 +1422,20 @@ class _InProgressState extends State<InProgress> {
                                                       item));
                                             }
                                           }
+
+                                          // dependencyMasterController.depMaster
+                                          //     .map((e) {
+                                          //   DependenciesTypes().items.add(
+                                          //           DependenciesItems.fromJson({
+                                          //         "cardName": e.name,
+                                          //         "primaryName": "dependencies",
+                                          //         "inspectionId": Constants
+                                          //             .currentInspectionId,
+                                          //         "count": 0
+                                          //       }));
+                                          // }).toList();
+
+
 
                                           debugPrint(
                                               'material 12 ! ${(Constants.currentInspectionId)}');

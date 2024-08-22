@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/features/area_master/presentation/controllers/area_master_controller.dart';
 import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/theme/color.dart';
@@ -7,6 +8,9 @@ import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/addnew_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:fabioo/component/popupmenu/add_new_popup.dart';
+import 'package:get/get.dart';
+
+import '../../../clean_architecture/features/dependency_master/presentation/controllers/dependency_master_controller.dart';
 
 class AddNew extends StatefulWidget {
   final Function callback;
@@ -25,6 +29,8 @@ class AddNew extends StatefulWidget {
 
 class _AddNewState extends State<AddNew> {
   late List<DependenciesItems> items = [];
+  final DependencyMasterController dependencyMasterController = Get.find();
+  final AreaMasterController areaMasterController = Get.find();
 
   @override
   void initState() {
@@ -111,10 +117,44 @@ class _AddNewState extends State<AddNew> {
                         ),
                       ),
                     ),
+                    if (widget.title.toLowerCase() == 'dependencies')
+                      ...(dependencyMasterController.depMaster.map((e) {
+                        return Stack(children: [
+                          InkWell(
+                              onTap: () {
+                                setState(() {});
+                              },
+                              child: Container(
+                                width: 100,
+                                height: 80,
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: Colors.grey),
+                                ),
+                                child: Center(child: Text(e.name)),
+                              ))
+                        ]);
+                      }).toList()),
+                    if (widget.title.toLowerCase() != 'dependencies')
+                      ...(areaMasterController.areaMaster.map((e) {
+                        return Stack(children: [
+                          InkWell(
+                              onTap: () {
+                                setState(() {});
+                              },
+                              child: Container(
+                                width: 100,
+                                height: 80,
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: Colors.grey),
+                                ),
+                                child: Center(child: Text(e.name)),
+                              ))
+                        ]);
+                      }).toList()),
                     for (int i = 0; i < items.length; i++)
                       Stack(
                         children: [
-                          GestureDetector(
+                          InkWell(
                             onTap: () {
                               setState(() {
                                 items[i].count = items[i].count! + 1;
@@ -127,39 +167,34 @@ class _AddNewState extends State<AddNew> {
                                         items[i].count;
                                   }
                                 }
-                                // Constants.myLocalDB.put('dependenciesType',
-                                //     jsonEncode(DependenciesTypes().items));
+                                Constants.myLocalDB.put('dependenciesType',
+                                    jsonEncode(DependenciesTypes().items));
                                 switch (widget.title.toLowerCase()) {
                                   case 'dependencies':
                                     Dependencies dependency = Dependencies();
-                                    Debug("dependency_before_add",
-                                        dependency.toJson());
                                     // dependency.name =
                                     //     '${items[i].cardName} ${items[i].count}';
                                     dependency.name = '${items[i].cardName}';
                                     Constants.inspection.dependencies ??= [];
                                     Constants.inspection.dependencies
                                         ?.add(dependency);
-                                    Debug(
-                                        "dependency_after_add",
-                                        Constants.inspection.dependencies?.last
-                                            .toJson());
-                                    // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
-                                    final commonDepIndex = Constants.commonDep
-                                        .indexWhere((e) =>
-                                            e.name == dependency.name!.trim());
-
-                                    if (commonDepIndex == -1) {
-                                      Constants.commonDep.add(Dependencies(
-                                          name: dependency.name!.trim(),
-                                          isCustom: true));
-                                    }
-
                                     Constants.myLocalDB.put(
-                                        Constants.commonDepKey,
-                                        jsonEncode(Constants.commonDep
-                                            .map((e) => e.toJson())
-                                            .toList()));
+                                        Constants.currentInspectionId,
+                                        Constants.inspection.toJson());
+                                    // final commonDepIndex = Constants.commonDep
+                                    //     .indexWhere((e) =>
+                                    //         e.name == dependency.name!.trim());
+                                    //
+                                    // if (commonDepIndex == -1) {
+                                    //   Constants.commonDep.add(Dependencies(
+                                    //       name: dependency.name!.trim(),
+                                    //       isCustom: true));
+                                    // }
+                                    // Constants.myLocalDB.put(
+                                    //     Constants.commonDepKey,
+                                    //     jsonEncode(Constants.commonDep
+                                    //         .map((e) => e.toJson())
+                                    //         .toList()));
 
                                     break;
                                   default:
@@ -176,22 +211,24 @@ class _AddNewState extends State<AddNew> {
                                         .dependencies?[widget.currentIndex]
                                         .areas
                                         ?.add(area));
-                                    // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
-                                    final commonAreaIndex = Constants.commonArea
-                                        .indexWhere(
-                                            (e) => e.name == area.name!.trim());
-
-                                    if (commonAreaIndex == -1) {
-                                      Constants.commonArea.add(Areas(
-                                          name: area.name!.trim(),
-                                          isCustom: true));
-                                    }
-
                                     Constants.myLocalDB.put(
-                                        Constants.commonAreaKey,
-                                        jsonEncode(Constants.commonArea
-                                            .map((e) => e.toJson())
-                                            .toList()));
+                                        Constants.currentInspectionId,
+                                        Constants.inspection.toJson());
+                                  // final commonAreaIndex = Constants.commonArea
+                                  //     .indexWhere(
+                                  //         (e) => e.name == area.name!.trim());
+                                  //
+                                  // if (commonAreaIndex == -1) {
+                                  //   Constants.commonArea.add(Areas(
+                                  //       name: area.name!.trim(),
+                                  //       isCustom: true));
+                                  // }
+                                  //
+                                  // Constants.myLocalDB.put(
+                                  //     Constants.commonAreaKey,
+                                  //     jsonEncode(Constants.commonArea
+                                  //         .map((e) => e.toJson())
+                                  //         .toList()));
                                 }
                                 Constants.myLocalDB.put(
                                     Constants.currentInspectionId,

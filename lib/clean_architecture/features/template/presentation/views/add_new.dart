@@ -7,6 +7,10 @@ import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:fabioo/widgets/addnew_appbar.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../area_master/presentation/controllers/area_master_controller.dart';
+import '../../../dependency_master/presentation/controllers/dependency_master_controller.dart';
 
 class AddNew extends StatefulWidget {
   final Function callback;
@@ -25,6 +29,8 @@ class AddNew extends StatefulWidget {
 
 class _AddNewState extends State<AddNew> {
   late List<DependenciesItems> items = [];
+  final DependencyMasterController dependencyMasterController = Get.find();
+  final AreaMasterController areaMasterController = Get.find();
 
   @override
   void initState() {
@@ -133,23 +139,22 @@ class _AddNewState extends State<AddNew> {
                                 switch (widget.title.toLowerCase()) {
                                   case 'dependencies':
                                     Dependencies dependency = Dependencies();
-                                    dependency.name =
-                                        '${items[i].cardName} ${items[i].count}';
+                                    // dependency.name =
+                                    //     '${items[i].cardName} ${items[i].count}';
+                                    dependency.name = '${items[i].cardName}';
                                     Constants.template.dependencies ??= [];
                                     Constants.template.dependencies
                                         ?.add(dependency);
                                     Constants.myLocalDB.put(
                                         Constants.currentTemplateId,
                                         Constants.template.toJson());
-                                    Debug("test_temp_2", [
-                                      Constants.currentTemplateId,
-                                      Constants.template.toJson()
-                                    ]);
+
                                     break;
                                   default:
                                     Areas area = Areas();
-                                    area.name =
-                                        '${items[i].cardName} ${items[i].count}';
+                                    // area.name =
+                                    //     '${items[i].cardName} ${items[i].count}';
+                                    area.name = '${items[i].cardName}';
                                     Constants
                                         .template
                                         .dependencies?[widget.currentIndex]
