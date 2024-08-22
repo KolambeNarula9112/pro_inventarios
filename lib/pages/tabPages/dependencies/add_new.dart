@@ -20,7 +20,7 @@ class AddNew extends StatefulWidget {
   const AddNew(
       {required this.title,
       required this.callback,
-      this.currentIndex = 0,
+      this.currentIndex = -1,
       super.key});
 
   @override
@@ -29,9 +29,10 @@ class AddNew extends StatefulWidget {
 
 class _AddNewState extends State<AddNew> {
   late List<DependenciesItems> items = [];
-  List<int> itemsMaster = [];
-  final DependencyMasterController dependencyMasterController = Get.find();
-  final AreaMasterController areaMasterController = Get.find();
+
+  //List<int> itemsMaster = [];
+  // final DependencyMasterController dependencyMasterController = Get.find();
+  // final AreaMasterController areaMasterController = Get.find();
 
   @override
   void initState() {
@@ -47,15 +48,21 @@ class _AddNewState extends State<AddNew> {
           DependenciesTypes().items[i].primaryName?.toLowerCase() ==
               widget.title.toLowerCase()) {
         items.add(DependenciesTypes().items[i]);
+      } else if (DependenciesTypes().items[i].inspectionId ==
+              Constants.currentInspectionId &&
+          DependenciesTypes().items[i].primaryName?.toLowerCase() ==
+              'area_master' &&
+          widget.currentIndex != -1) {
+        items.add(DependenciesTypes().items[i]);
       }
     }
-    if (widget.title.toLowerCase() == 'dependencies') {
-      dependencyMasterController.depMaster
-          .map((e) => itemsMaster.add(0))
-          .toList();
-    } else {
-      areaMasterController.areaMaster.map((e) => itemsMaster.add(0)).toList();
-    }
+    // if (widget.title.toLowerCase() == 'dependencies') {
+    //   dependencyMasterController.depMaster
+    //       .map((e) => itemsMaster.add(0))
+    //       .toList();
+    // } else {
+    //   areaMasterController.areaMaster.map((e) => itemsMaster.add(0)).toList();
+    // }
 
     setState(() {});
   }
@@ -70,19 +77,21 @@ class _AddNewState extends State<AddNew> {
       top: 0,
       left: 0,
       child: Container(
-        height: 25,
-        width: 30,
-        decoration: const BoxDecoration(
-          color: Color.fromRGBO(35, 35, 35, 0.15),
-          border: Border(
-              top: BorderSide(color: Colors.grey),
-              left: BorderSide(color: Colors.grey)),
-        ),
-        child: Center(
-            child: type == 'custom' // possible values custom or master
-                ? Text(items[i].count!.toString())
-                : Text(itemsMaster[i].toString())),
-      ),
+          height: 25,
+          width: 30,
+          decoration: const BoxDecoration(
+            color: Color.fromRGBO(35, 35, 35, 0.15),
+            border: Border(
+                top: BorderSide(color: Colors.grey),
+                left: BorderSide(color: Colors.grey)),
+          ),
+          child: Center(
+            child: Text(items[i].count!.toString()),
+          )
+          // child: type == 'custom' // possible values custom or master
+          //     ? Text(items[i].count!.toString())
+          //     : Text(itemsMaster[i].toString())),
+          ),
     );
   }
 
@@ -272,44 +281,44 @@ class _AddNewState extends State<AddNew> {
                           // ),
                         ],
                       ),
-                    if (widget.title.toLowerCase() == 'dependencies')
-                      ...(dependencyMasterController.depMaster.map((e) {
-                        int i = dependencyMasterController.depMaster.indexOf(e);
-                        return Stack(children: [
-                          InkWell(
-                              onTap: () {
-                                setState(() {});
-                              },
-                              child: Container(
-                                width: 100,
-                                height: 80,
-                                decoration: BoxDecoration(
-                                  border: Border.all(color: Colors.grey),
-                                ),
-                                child: Center(child: Text(e.name)),
-                              )),
-                          if (itemsMaster[i] > 0) pos(i, type: 'master'),
-                        ]);
-                      }).toList()),
-                    if (widget.title.toLowerCase() != 'dependencies')
-                      ...(areaMasterController.areaMaster.map((e) {
-                        int i = areaMasterController.areaMaster.indexOf(e);
-                        return Stack(children: [
-                          InkWell(
-                              onTap: () {
-                                setState(() {});
-                              },
-                              child: Container(
-                                width: 100,
-                                height: 80,
-                                decoration: BoxDecoration(
-                                  border: Border.all(color: Colors.grey),
-                                ),
-                                child: Center(child: Text(e.name)),
-                              )),
-                          if (itemsMaster[i] > 0) pos(i, type: 'master'),
-                        ]);
-                      }).toList()),
+                    // if (widget.title.toLowerCase() == 'dependencies')
+                    //   ...(dependencyMasterController.depMaster.map((e) {
+                    //     int i = dependencyMasterController.depMaster.indexOf(e);
+                    //     return Stack(children: [
+                    //       InkWell(
+                    //           onTap: () {
+                    //             setState(() {});
+                    //           },
+                    //           child: Container(
+                    //             width: 100,
+                    //             height: 80,
+                    //             decoration: BoxDecoration(
+                    //               border: Border.all(color: Colors.grey),
+                    //             ),
+                    //             child: Center(child: Text(e.name)),
+                    //           )),
+                    //       if (itemsMaster[i] > 0) pos(i, type: 'master'),
+                    //     ]);
+                    //   }).toList()),
+                    // if (widget.title.toLowerCase() != 'dependencies')
+                    //   ...(areaMasterController.areaMaster.map((e) {
+                    //     int i = areaMasterController.areaMaster.indexOf(e);
+                    //     return Stack(children: [
+                    //       InkWell(
+                    //           onTap: () {
+                    //             setState(() {});
+                    //           },
+                    //           child: Container(
+                    //             width: 100,
+                    //             height: 80,
+                    //             decoration: BoxDecoration(
+                    //               border: Border.all(color: Colors.grey),
+                    //             ),
+                    //             child: Center(child: Text(e.name)),
+                    //           )),
+                    //       if (itemsMaster[i] > 0) pos(i, type: 'master'),
+                    //     ]);
+                    //   }).toList()),
                   ],
                 ),
               ),

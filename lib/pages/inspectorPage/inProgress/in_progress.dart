@@ -52,8 +52,8 @@ class InProgress extends StatefulWidget {
 class _InProgressState extends State<InProgress> {
   final InspectorController inspectionController = Get.find();
   final AuthService authService = Get.find();
-
-
+  final DependencyMasterController dependencyMasterController = Get.find();
+  final AreaMasterController areaMasterController = Get.find();
   bool syncStatus = false;
   List<String> syncButtonPress = [];
   List<Timer?> loadTimers = [];
@@ -241,6 +241,25 @@ class _InProgressState extends State<InProgress> {
         title: Text("Inspection id not found"),
       ));
     }
+  }
+
+  addMasterDepArea() {
+    dependencyMasterController.depMaster.map((e) {
+      DependenciesTypes().items.add(DependenciesItems.fromJson({
+            "cardName": e.name,
+            "primaryName": "dependencies",
+            "inspectionId": Constants.currentInspectionId,
+            "count": 0
+          }));
+    }).toList();
+    areaMasterController.areaMaster.map((e) {
+      DependenciesTypes().items.add(DependenciesItems.fromJson({
+            "cardName": e.name,
+            "primaryName": "area_master",
+            "inspectionId": Constants.currentInspectionId,
+            "count": 0
+          }));
+    }).toList();
   }
 
   @override
@@ -1412,6 +1431,12 @@ class _InProgressState extends State<InProgress> {
                                                     .get(progressItem.sId));
                                           }
                                           DependenciesTypes().items = [];
+                                          // Constants.myLocalDB
+                                          //     .delete('dependenciesType');
+                                          Debug(
+                                              "contains_key_dependency_type",
+                                              Constants.myLocalDB.containsKey(
+                                                  'dependenciesType'));
                                           if (Constants.myLocalDB.containsKey(
                                               'dependenciesType')) {
                                             for (var item in jsonDecode(
@@ -1421,6 +1446,8 @@ class _InProgressState extends State<InProgress> {
                                                   DependenciesItems.fromJson(
                                                       item));
                                             }
+                                          } else {
+                                            addMasterDepArea();
                                           }
 
                                           // dependencyMasterController.depMaster
@@ -1434,8 +1461,6 @@ class _InProgressState extends State<InProgress> {
                                           //         "count": 0
                                           //       }));
                                           // }).toList();
-
-
 
                                           debugPrint(
                                               'material 12 ! ${(Constants.currentInspectionId)}');
@@ -1531,6 +1556,7 @@ class _InProgressState extends State<InProgress> {
                                                     .get(progressItem.sId));
                                           }
                                           DependenciesTypes().items = [];
+
                                           if (Constants.myLocalDB.containsKey(
                                               'dependenciesType')) {
                                             for (var item in jsonDecode(
@@ -1540,6 +1566,8 @@ class _InProgressState extends State<InProgress> {
                                                   DependenciesItems.fromJson(
                                                       item));
                                             }
+                                          } else {
+                                            addMasterDepArea();
                                           }
                                           debugPrint(
                                               'material 12 ! ${(Constants.currentInspectionId)}');
@@ -1586,7 +1614,7 @@ class _InProgressState extends State<InProgress> {
                                               MainAxisAlignment.center,
                                           children: [
                                             Text(
-                                              "Edit",
+                                              "Edit".trr,
                                               style: TextConstants
                                                   .headingTextStyle5
                                                   .copyWith(
