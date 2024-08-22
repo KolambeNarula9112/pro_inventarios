@@ -29,6 +29,7 @@ class AddNew extends StatefulWidget {
 
 class _AddNewState extends State<AddNew> {
   late List<DependenciesItems> items = [];
+  List<int> itemsMaster = [];
   final DependencyMasterController dependencyMasterController = Get.find();
   final AreaMasterController areaMasterController = Get.find();
 
@@ -48,12 +49,41 @@ class _AddNewState extends State<AddNew> {
         items.add(DependenciesTypes().items[i]);
       }
     }
+    if (widget.title.toLowerCase() == 'dependencies') {
+      dependencyMasterController.depMaster
+          .map((e) => itemsMaster.add(0))
+          .toList();
+    } else {
+      areaMasterController.areaMaster.map((e) => itemsMaster.add(0)).toList();
+    }
+
     setState(() {});
   }
 
   @override
   void dispose() {
     super.dispose();
+  }
+
+  Widget pos(int i, {String type = 'custom'}) {
+    return Positioned(
+      top: 0,
+      left: 0,
+      child: Container(
+        height: 25,
+        width: 30,
+        decoration: const BoxDecoration(
+          color: Color.fromRGBO(35, 35, 35, 0.15),
+          border: Border(
+              top: BorderSide(color: Colors.grey),
+              left: BorderSide(color: Colors.grey)),
+        ),
+        child: Center(
+            child: type == 'custom' // possible values custom or master
+                ? Text(items[i].count!.toString())
+                : Text(itemsMaster[i].toString())),
+      ),
+    );
   }
 
   @override
@@ -117,40 +147,6 @@ class _AddNewState extends State<AddNew> {
                         ),
                       ),
                     ),
-                    if (widget.title.toLowerCase() == 'dependencies')
-                      ...(dependencyMasterController.depMaster.map((e) {
-                        return Stack(children: [
-                          InkWell(
-                              onTap: () {
-                                setState(() {});
-                              },
-                              child: Container(
-                                width: 100,
-                                height: 80,
-                                decoration: BoxDecoration(
-                                  border: Border.all(color: Colors.grey),
-                                ),
-                                child: Center(child: Text(e.name)),
-                              ))
-                        ]);
-                      }).toList()),
-                    if (widget.title.toLowerCase() != 'dependencies')
-                      ...(areaMasterController.areaMaster.map((e) {
-                        return Stack(children: [
-                          InkWell(
-                              onTap: () {
-                                setState(() {});
-                              },
-                              child: Container(
-                                width: 100,
-                                height: 80,
-                                decoration: BoxDecoration(
-                                  border: Border.all(color: Colors.grey),
-                                ),
-                                child: Center(child: Text(e.name)),
-                              ))
-                        ]);
-                      }).toList()),
                     for (int i = 0; i < items.length; i++)
                       Stack(
                         children: [
@@ -245,23 +241,7 @@ class _AddNewState extends State<AddNew> {
                               child: Center(child: Text(items[i].cardName!)),
                             ),
                           ),
-                          if (items[i].count! > 0)
-                            Positioned(
-                              top: 0,
-                              left: 0,
-                              child: Container(
-                                height: 25,
-                                width: 30,
-                                decoration: const BoxDecoration(
-                                  color: Color.fromRGBO(35, 35, 35, 0.15),
-                                  border: Border(
-                                      top: BorderSide(color: Colors.grey),
-                                      left: BorderSide(color: Colors.grey)),
-                                ),
-                                child: Center(
-                                    child: Text(items[i].count!.toString())),
-                              ),
-                            ),
+                          if (items[i].count! > 0) pos(i),
                           // Positioned(
                           //   top: 0,
                           //   right: 0,
@@ -291,7 +271,45 @@ class _AddNewState extends State<AddNew> {
                           //   ),
                           // ),
                         ],
-                      )
+                      ),
+                    if (widget.title.toLowerCase() == 'dependencies')
+                      ...(dependencyMasterController.depMaster.map((e) {
+                        int i = dependencyMasterController.depMaster.indexOf(e);
+                        return Stack(children: [
+                          InkWell(
+                              onTap: () {
+                                setState(() {});
+                              },
+                              child: Container(
+                                width: 100,
+                                height: 80,
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: Colors.grey),
+                                ),
+                                child: Center(child: Text(e.name)),
+                              )),
+                          if (itemsMaster[i] > 0) pos(i, type: 'master'),
+                        ]);
+                      }).toList()),
+                    if (widget.title.toLowerCase() != 'dependencies')
+                      ...(areaMasterController.areaMaster.map((e) {
+                        int i = areaMasterController.areaMaster.indexOf(e);
+                        return Stack(children: [
+                          InkWell(
+                              onTap: () {
+                                setState(() {});
+                              },
+                              child: Container(
+                                width: 100,
+                                height: 80,
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: Colors.grey),
+                                ),
+                                child: Center(child: Text(e.name)),
+                              )),
+                          if (itemsMaster[i] > 0) pos(i, type: 'master'),
+                        ]);
+                      }).toList()),
                   ],
                 ),
               ),
