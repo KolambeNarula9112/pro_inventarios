@@ -87,21 +87,15 @@ class _DependenciesState extends State<Dependencies> {
                 width: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.235 * screenWidth
                     : 0.05 * screenWidth,
-                child: ListView(
-                  physics: const NeverScrollableScrollPhysics(),
-                  //shrinkWrap: true,
+                child: Column(
                   children: [
-                    GestureDetector(
-                      onTap: () {
-                        // PopupMenuWidget.showPopupMenu(context);
-                      },
-                      child: Padding(
+                    Padding(
                         padding: const EdgeInsets.only(left: 1),
                         child: ListTile(
                           tileColor: Bw.deepBlue,
                           shape: const RoundedRectangleBorder(
                               borderRadius:
-                                  BorderRadius.all(Radius.circular(7))),
+                              BorderRadius.all(Radius.circular(7))),
                           contentPadding: EdgeInsetsDirectional.symmetric(
                             horizontal: 0.02 * screenWidth,
                             vertical: -0.2 * screenHeight,
@@ -124,125 +118,134 @@ class _DependenciesState extends State<Dependencies> {
                           ),
                         ),
                       ),
-                    ),
-                    for (int i = 0;
-                        i < (Constants.template.dependencies ?? []).length;
-                        i++)
-                      Column(
+
+                    Expanded(
+                      child: ListView(
+                        physics: const NeverScrollableScrollPhysics(),
+                        //shrinkWrap: true,
                         children: [
-                          InkWell(
-                            onLongPress: () {
-                              showDialog(
-                                  context: context,
-                                  builder: (context) => EditDialog(
-                                      type: 'dependency',
-                                      value: Constants
-                                              .template.dependencies?[i].name ??
-                                          '',
-                                      onSave: (String updatedValue) {
-                                        setState(() {
-                                          Characteristics newCharacteristic =
-                                              Characteristics.fromJson(
-                                                  {'name': updatedValue});
-                                          Constants
-                                              .template
-                                              .dependencies![Constants
-                                                  .template.dependencies!
-                                                  .indexWhere((element) =>
-                                                      element.name ==
-                                                      Constants
-                                                          .template
-                                                          .dependencies?[i]
-                                                          .name)]
-                                              .name = updatedValue;
 
-                                          Constants.myLocalDB.put(
-                                              Constants.currentTemplateId,
-                                              Constants.template.toJson());
-                                        });
+                          for (int i = 0;
+                              i < (Constants.template.dependencies ?? []).length;
+                              i++)
+                            Column(
+                              children: [
+                                InkWell(
+                                  onLongPress: () {
+                                    showDialog(
+                                        context: context,
+                                        builder: (context) => EditDialog(
+                                            type: 'dependency',
+                                            value: Constants
+                                                    .template.dependencies?[i].name ??
+                                                '',
+                                            onSave: (String updatedValue) {
+                                              setState(() {
+                                                Characteristics newCharacteristic =
+                                                    Characteristics.fromJson(
+                                                        {'name': updatedValue});
+                                                Constants
+                                                    .template
+                                                    .dependencies![Constants
+                                                        .template.dependencies!
+                                                        .indexWhere((element) =>
+                                                            element.name ==
+                                                            Constants
+                                                                .template
+                                                                .dependencies?[i]
+                                                                .name)]
+                                                    .name = updatedValue;
 
-                                        popScreen(context);
-                                      }));
-                            },
-                            onTap: () {
-                              currentIndex = i;
-                              characteristics = Constants
-                                              .template.dependencies !=
-                                          null &&
-                                      Constants
-                                          .template.dependencies!.isNotEmpty
-                                  ? Constants
-                                                  .template
-                                                  .dependencies![currentIndex]
-                                                  .areas !=
-                                              null &&
-                                          Constants
-                                              .template
-                                              .dependencies![currentIndex]
-                                              .areas!
-                                              .isNotEmpty
-                                      ? Constants
-                                              .template
-                                              .dependencies![currentIndex]
-                                              .areas![areaCurrentIndex]
-                                              .characteristics ??
-                                          []
-                                      : []
-                                  : [];
-                              Debug(
-                                  "area_area",
-                                  Constants.template.dependencies?[currentIndex]
-                                      .areas);
-                              setState(() {});
-                              // debugPrint(
-                              //     '!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
-                              // nextScreen(
-                              //     context, DependenciesDetails(currentIndex: i));
-                            },
-                            child: Container(
-                              margin: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                  color: i == currentIndex
-                                      ? Bw.lightBlue
-                                      : Colors.transparent,
-                                  borderRadius: const BorderRadius.all(
-                                      Radius.circular(7))),
-                              child: ListTile(
-                                minTileHeight: 10,
-                                visualDensity: const VisualDensity(
-                                  horizontal: 0,
-                                  vertical: -4,
+                                                Constants.myLocalDB.put(
+                                                    Constants.currentTemplateId,
+                                                    Constants.template.toJson());
+                                              });
+
+                                              popScreen(context);
+                                            }));
+                                  },
+                                  onTap: () {
+                                    currentIndex = i;
+                                    characteristics = Constants
+                                                    .template.dependencies !=
+                                                null &&
+                                            Constants
+                                                .template.dependencies!.isNotEmpty
+                                        ? Constants
+                                                        .template
+                                                        .dependencies![currentIndex]
+                                                        .areas !=
+                                                    null &&
+                                                Constants
+                                                    .template
+                                                    .dependencies![currentIndex]
+                                                    .areas!
+                                                    .isNotEmpty
+                                            ? Constants
+                                                    .template
+                                                    .dependencies![currentIndex]
+                                                    .areas![areaCurrentIndex]
+                                                    .characteristics ??
+                                                []
+                                            : []
+                                        : [];
+                                    Debug(
+                                        "area_area",
+                                        Constants.template.dependencies?[currentIndex]
+                                            .areas);
+                                    setState(() {});
+                                    // debugPrint(
+                                    //     '!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
+                                    // nextScreen(
+                                    //     context, DependenciesDetails(currentIndex: i));
+                                  },
+                                  child: Container(
+                                    margin: const EdgeInsets.all(10),
+                                    decoration: BoxDecoration(
+                                        color: i == currentIndex
+                                            ? Bw.lightBlue
+                                            : Colors.transparent,
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(7))),
+                                    child: ListTile(
+                                      minTileHeight: 10,
+                                      visualDensity: const VisualDensity(
+                                        horizontal: 0,
+                                        vertical: -4,
+                                      ),
+                                      title: Text(
+                                        Constants.template.dependencies?[i].name ??
+                                            '',
+                                        style: TextConstants.subheadingTextStyle1
+                                            .copyWith(
+                                                color: i == currentIndex
+                                                    ? Bw.pureWhite
+                                                    : Bw.lightBlue,
+                                                fontSize: 0.015 * screenWidth,
+                                                fontWeight: FontWeight.w700),
+                                      ),
+                                      trailing: Icon(
+                                        weight: 5,
+                                        Icons.arrow_forward_ios,
+                                        size: 0.015 * screenWidth,
+                                        color: i == currentIndex
+                                            ? Bw.pureWhite
+                                            : Bw.lightBlue,
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                                title: Text(
-                                  Constants.template.dependencies?[i].name ??
-                                      '',
-                                  style: TextConstants.subheadingTextStyle1
-                                      .copyWith(
-                                          color: i == currentIndex
-                                              ? Bw.pureWhite
-                                              : Bw.lightBlue,
-                                          fontSize: 0.015 * screenWidth,
-                                          fontWeight: FontWeight.w700),
-                                ),
-                                trailing: Icon(
-                                  weight: 5,
-                                  Icons.arrow_forward_ios,
-                                  size: 0.015 * screenWidth,
-                                  color: i == currentIndex
-                                      ? Bw.pureWhite
-                                      : Bw.lightBlue,
-                                ),
-                              ),
+                                if (i + 1 !=
+                                    (Constants.template.dependencies ?? []).length)
+                                  Divider(
+                                    color: Colors.grey[350],
+                                    height: 0,
+                                  )
+                              ],
                             ),
-                          ),
-                          if (i + 1 !=
-                              (Constants.template.dependencies ?? []).length)
-                            Divider(
-                              color: Colors.grey[350],
-                              height: 0,
-                            )
                         ],
                       ),
+                    ),
                   ],
                 ),
               ),
@@ -297,7 +300,7 @@ class _DependenciesState extends State<Dependencies> {
                   width: MediaQuery.of(context).size.shortestSide < 600
                       ? 0.235 * screenWidth
                       : 0.05 * screenWidth,
-                  child: ListView(
+                  child: Column(
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(left: 1),
@@ -305,7 +308,7 @@ class _DependenciesState extends State<Dependencies> {
                           tileColor: Bw.deepBlue,
                           shape: const RoundedRectangleBorder(
                               borderRadius:
-                                  BorderRadius.all(Radius.circular(7))),
+                              BorderRadius.all(Radius.circular(7))),
                           contentPadding: EdgeInsetsDirectional.symmetric(
                             horizontal: 0.02 * screenWidth,
                             vertical: -0.2 * screenHeight,
@@ -328,121 +331,128 @@ class _DependenciesState extends State<Dependencies> {
                           ),
                         ),
                       ),
-                      for (int i = 0;
-                          i <
-                              (Constants.template.dependencies?[currentIndex]
-                                          .areas ??
-                                      [])
-                                  .length;
-                          i++)
-                        Column(
+                      Expanded(
+                        child: ListView(
                           children: [
-                            InkWell(
-                              onLongPress: () {
-                                showDialog(
-                                    context: context,
-                                    builder: (context) => EditDialog(
-                                        type: 'area',
-                                        value: Constants
-                                                .template
-                                                .dependencies?[i]
-                                                .areas?[areaCurrentIndex]
-                                                .name ??
-                                            '',
-                                        onSave: (String updatedValue) {
-                                          setState(() {
-                                            Characteristics newCharacteristic =
-                                                Characteristics.fromJson(
-                                                    {'name': updatedValue});
-                                            Constants
-                                                .template
-                                                .dependencies?[i]
-                                                .areas?[Constants.template
-                                                    .dependencies![i].areas!
-                                                    .indexWhere((element) =>
-                                                        element.name ==
-                                                        Constants
-                                                            .template
-                                                            .dependencies?[i]
-                                                            .areas?[
-                                                                areaCurrentIndex]
-                                                            .name)]
-                                                .name = updatedValue;
 
-                                            Constants.myLocalDB.put(
-                                                Constants.currentTemplateId,
-                                                Constants.template.toJson());
-                                          });
-
-                                          popScreen(context);
-                                        }));
-                              },
-                              onTap: () {
-                                areaCurrentIndex = i;
-                                setState(() {});
-                                characteristics = Constants
-                                        .template
-                                        .dependencies?[currentIndex]
-                                        .areas?[areaCurrentIndex]
-                                        .characteristics ??
-                                    [];
-                                // nextScreen(
-                                //     context,
-                                //     AreasDetail(
-                                //         dependencyCurrentIndex: currentIndex,
-                                //         areaCurrentIndex: i));
-                              },
-                              child: Container(
-                                margin: const EdgeInsets.all(10),
-                                decoration: BoxDecoration(
-                                    color: i == areaCurrentIndex
-                                        ? Bw.lightBlue
-                                        : Colors.transparent,
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(7))),
-                                child: ListTile(
-                                  minTileHeight: 10,
-                                  visualDensity: const VisualDensity(
-                                    horizontal: 0,
-                                    vertical: -4,
+                            for (int i = 0;
+                                i <
+                                    (Constants.template.dependencies?[currentIndex]
+                                                .areas ??
+                                            [])
+                                        .length;
+                                i++)
+                              Column(
+                                children: [
+                                  InkWell(
+                                    onLongPress: () {
+                                      showDialog(
+                                          context: context,
+                                          builder: (context) => EditDialog(
+                                              type: 'area',
+                                              value: Constants
+                                                      .template
+                                                      .dependencies?[i]
+                                                      .areas?[areaCurrentIndex]
+                                                      .name ??
+                                                  '',
+                                              onSave: (String updatedValue) {
+                                                setState(() {
+                                                  Characteristics newCharacteristic =
+                                                      Characteristics.fromJson(
+                                                          {'name': updatedValue});
+                                                  Constants
+                                                      .template
+                                                      .dependencies?[i]
+                                                      .areas?[Constants.template
+                                                          .dependencies![i].areas!
+                                                          .indexWhere((element) =>
+                                                              element.name ==
+                                                              Constants
+                                                                  .template
+                                                                  .dependencies?[i]
+                                                                  .areas?[
+                                                                      areaCurrentIndex]
+                                                                  .name)]
+                                                      .name = updatedValue;
+                        
+                                                  Constants.myLocalDB.put(
+                                                      Constants.currentTemplateId,
+                                                      Constants.template.toJson());
+                                                });
+                        
+                                                popScreen(context);
+                                              }));
+                                    },
+                                    onTap: () {
+                                      areaCurrentIndex = i;
+                                      setState(() {});
+                                      characteristics = Constants
+                                              .template
+                                              .dependencies?[currentIndex]
+                                              .areas?[areaCurrentIndex]
+                                              .characteristics ??
+                                          [];
+                                      // nextScreen(
+                                      //     context,
+                                      //     AreasDetail(
+                                      //         dependencyCurrentIndex: currentIndex,
+                                      //         areaCurrentIndex: i));
+                                    },
+                                    child: Container(
+                                      margin: const EdgeInsets.all(10),
+                                      decoration: BoxDecoration(
+                                          color: i == areaCurrentIndex
+                                              ? Bw.lightBlue
+                                              : Colors.transparent,
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(7))),
+                                      child: ListTile(
+                                        minTileHeight: 10,
+                                        visualDensity: const VisualDensity(
+                                          horizontal: 0,
+                                          vertical: -4,
+                                        ),
+                                        title: Text(
+                                          Constants
+                                                  .template
+                                                  .dependencies?[currentIndex]
+                                                  .areas?[i]
+                                                  .name ??
+                                              '',
+                                          style: TextConstants.subheadingTextStyle1
+                                              .copyWith(
+                                                  color: i == areaCurrentIndex
+                                                      ? Bw.pureWhite
+                                                      : Bw.lightBlue,
+                                                  fontSize: 0.015 * screenWidth,
+                                                  fontWeight: FontWeight.w700),
+                                        ),
+                                        trailing: Icon(
+                                          weight: 5,
+                                          Icons.arrow_forward_ios,
+                                          size: 0.015 * screenWidth,
+                                          color: i == areaCurrentIndex
+                                              ? Bw.pureWhite
+                                              : Bw.lightBlue,
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                  title: Text(
-                                    Constants
-                                            .template
-                                            .dependencies?[currentIndex]
-                                            .areas?[i]
-                                            .name ??
-                                        '',
-                                    style: TextConstants.subheadingTextStyle1
-                                        .copyWith(
-                                            color: i == areaCurrentIndex
-                                                ? Bw.pureWhite
-                                                : Bw.lightBlue,
-                                            fontSize: 0.015 * screenWidth,
-                                            fontWeight: FontWeight.w700),
-                                  ),
-                                  trailing: Icon(
-                                    weight: 5,
-                                    Icons.arrow_forward_ios,
-                                    size: 0.015 * screenWidth,
-                                    color: i == areaCurrentIndex
-                                        ? Bw.pureWhite
-                                        : Bw.lightBlue,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            if (i + 1 !=
-                                (Constants.template.dependencies?[currentIndex]
-                                            .areas ??
-                                        [])
-                                    .length)
-                              Divider(
-                                color: Colors.grey[350],
-                                height: 0,
+                                  if (i + 1 !=
+                                      (Constants.template.dependencies?[currentIndex]
+                                                  .areas ??
+                                              [])
+                                          .length)
+                                    Divider(
+                                      color: Colors.grey[350],
+                                      height: 0,
+                                    ),
+                                ],
                               ),
                           ],
                         ),
+                      ),
                     ],
                   ),
                 ),
