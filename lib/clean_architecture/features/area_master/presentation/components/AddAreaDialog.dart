@@ -12,11 +12,13 @@ import '../../../../core/utils/debugger.dart';
 class AddAreaDialog extends StatefulWidget {
   final int dependencyCurrentIndex;
   final Function callback;
+  final String? type;
 
   const AddAreaDialog(
       {super.key,
       required this.callback,
-      required this.dependencyCurrentIndex});
+      required this.dependencyCurrentIndex,
+      this.type});
 
   @override
   State<AddAreaDialog> createState() => _AddAreaDialog();
@@ -40,20 +42,26 @@ class _AddAreaDialog extends State<AddAreaDialog> {
 
   addArea(String areaName) {
     Areas area = Areas();
-    Debug("area_before_add", area.toJson());
     area.name = areaName;
     Constants.inspection.dependencies![widget.dependencyCurrentIndex].areas ??=
         [];
     Constants.inspection.dependencies![widget.dependencyCurrentIndex].areas
         ?.add(area);
-    Debug(
-        "area_after_add",
-        Constants
-            .inspection.dependencies![widget.dependencyCurrentIndex].areas?.last
-            .toJson());
     Constants.myLocalDB
         .put(Constants.currentInspectionId, Constants.inspection.toJson());
-    widget.callback();
+    //widget.callback();
+  }
+
+  addTemplateArea(String areaName) {
+    Areas area = Areas();
+    area.name = areaName;
+    Constants.template.dependencies![widget.dependencyCurrentIndex].areas ??=
+        [];
+    Constants.template.dependencies![widget.dependencyCurrentIndex].areas
+        ?.add(area);
+    Constants.myLocalDB
+        .put(Constants.currentTemplateId, Constants.template.toJson());
+    //widget.callback();
   }
 
   @override
@@ -76,16 +84,27 @@ class _AddAreaDialog extends State<AddAreaDialog> {
                     Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) => AddNew(
-                                    callback: widget.callback,
-                                    title: Constants
+                                builder: (context) {
+                                  if(widget.type != null && widget.type == 'template' ){
+                                    return AddNew(
+                                        callback: widget.callback,
+                                        title: Constants.template
+                                            .dependencies?[widget.dependencyCurrentIndex].name ??
+                                            '',
+                                        currentIndex: widget.dependencyCurrentIndex);
+                                  }else{
+                                    return AddNew(
+                                        callback: widget.callback,
+                                        title: Constants
                                             .inspection
                                             .dependencies?[
-                                                widget.dependencyCurrentIndex]
+                                        widget.dependencyCurrentIndex]
                                             .name ??
-                                        '',
-                                    currentIndex:
-                                        widget.dependencyCurrentIndex)))
+                                            '',
+                                        currentIndex:
+                                        widget.dependencyCurrentIndex);
+                                  }
+                                }))
                         .whenComplete(() => Get.back());
                     // nextScreen(
                     //     context,
@@ -107,7 +126,14 @@ class _AddAreaDialog extends State<AddAreaDialog> {
                       style:
                           FilledButton.styleFrom(backgroundColor: Bw.lightBlue),
                       onPressed: () {
-                        selectedArea.map((e) => addArea(e)).toList();
+                        selectedArea.map((e) {
+                          if (widget.type != null &&
+                              widget.type == 'template') {
+                            addTemplateArea(e);
+                          } else {
+                            addArea(e);
+                          }
+                        }).toList();
                         widget.callback();
                       },
                       child: Text(
@@ -169,7 +195,7 @@ class _AddAreaDialog extends State<AddAreaDialog> {
                                   child: Text(e.name ?? '',
                                       style: selectedArea.contains(e.name)
                                           ? setTextStyle(
-                                          15, FontWeight.w600, Colors.grey)
+                                              15, FontWeight.w600, Colors.grey)
                                           : setTextStyle(15, FontWeight.w600)))
                             ],
                           ),

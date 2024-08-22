@@ -16,6 +16,8 @@ import 'package:fabioo/widgets/text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:fabioo/widgets/drawer/drawer.dart';
 import 'package:get/get.dart';
+import '../../../area_master/presentation/components/AddAreaDialog.dart';
+import '../../../dependency_master/presentation/components/AddDependencyDialog.dart';
 import '../../utility/edit_dialog.dart';
 import 'add_template_characteristics.dart';
 
@@ -256,12 +258,21 @@ class _DependenciesState extends State<Dependencies> {
                   child: FloatingActionButton(
                     heroTag: "dependencies",
                     onPressed: () {
-                      nextScreen(
-                          context,
-                          AddNew(
-                            title: 'Dependencies',
-                            callback: callbackFunction,
-                          ));
+                      showDialog(
+                          context: context,
+                          builder: (context) {
+                            return AddDependencyDialog(callback: () {
+                              //updateCheckboxList();
+                              setState(() {});
+                              Get.back();
+                            },type: 'template');
+                          });
+                      // nextScreen(
+                      //     context,
+                      //     AddNew(
+                      //       title: 'Dependencies',
+                      //       callback: callbackFunction,
+                      //     ));
                     },
                     backgroundColor: Bw.lightBlue,
                     shape: RoundedRectangleBorder(
@@ -447,14 +458,26 @@ class _DependenciesState extends State<Dependencies> {
                     child: FloatingActionButton(
                       heroTag: "areas",
                       onPressed: () {
-                        nextScreen(
-                            context,
-                            AddNew(
-                                callback: callbackFunction,
-                                title: Constants.template
-                                        .dependencies?[currentIndex].name ??
-                                    '',
-                                currentIndex: currentIndex));
+
+                        showDialog(
+                            context: context,
+                            builder: (context) {
+                              return AddAreaDialog(
+                                type: 'template',
+                                  callback: () {
+                                    setState(() {});
+                                    Get.back();
+                                  },
+                                  dependencyCurrentIndex: currentIndex);
+                            });
+                        // nextScreen(
+                        //     context,
+                        //     AddNew(
+                        //         callback: callbackFunction,
+                        //         title: Constants.template
+                        //                 .dependencies?[currentIndex].name ??
+                        //             '',
+                        //         currentIndex: currentIndex));
                       },
                       backgroundColor: Bw.lightBlue,
                       shape: RoundedRectangleBorder(

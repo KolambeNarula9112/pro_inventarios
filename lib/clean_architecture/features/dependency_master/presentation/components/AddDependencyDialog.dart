@@ -8,11 +8,13 @@ import '../../../../../pages/tabPages/Dependencies/add_new.dart';
 import '../../../../../utility/constants.dart';
 import '../../../../../widgets/text_style.dart';
 import '../../../../core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/features/template/presentation/views/add_new.dart' as temp;
 
 class AddDependencyDialog extends StatefulWidget {
   final Function callback;
+  final String? type;
 
-  const AddDependencyDialog({super.key, required this.callback});
+  const AddDependencyDialog({super.key, required this.callback, this.type});
 
   @override
   State<AddDependencyDialog> createState() => _AddDependencyDialog();
@@ -43,6 +45,15 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
         .put(Constants.currentInspectionId, Constants.inspection.toJson());
   }
 
+  addTemplateDependency(String depName) {
+    Dependencies dependency = Dependencies();
+    dependency.name = depName;
+    Constants.template.dependencies ??= [];
+    Constants.template.dependencies?.add(dependency);
+    Constants.myLocalDB
+        .put(Constants.currentTemplateId, Constants.template.toJson());
+  }
+
   @override
   Widget build(BuildContext context) {
     totalItems = dependencyMasterController.depMaster.length;
@@ -63,10 +74,19 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
                     Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => AddNew(
+                            builder: (context) {
+                              if(widget.type != null && widget.type == 'template'){
+                                return temp.AddNew(
                                   title: 'Dependencies',
                                   callback: widget.callback,
-                                ))).whenComplete(() => Get.back());
+                                );
+                              }else{
+                                return AddNew(
+                                  title: 'Dependencies',
+                                  callback: widget.callback,
+                                );
+                              }
+                            })).whenComplete(() => Get.back());
 
                     // showDialog(
                     //     context: context,
@@ -84,7 +104,14 @@ class _AddDependencyDialog extends State<AddDependencyDialog> {
                       style:
                           FilledButton.styleFrom(backgroundColor: Bw.lightBlue),
                       onPressed: () {
-                        selectedDependency.map((e)=>addDependency(e)).toList();
+                        selectedDependency.map((e) {
+                          if (widget.type != null &&
+                              widget.type == 'template') {
+                            addTemplateDependency(e);
+                          } else {
+                            addDependency(e);
+                          }
+                        }).toList();
                         widget.callback();
                       },
                       child: Text(
