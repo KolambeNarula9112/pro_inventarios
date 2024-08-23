@@ -269,7 +269,7 @@ void callbackDispatcher() {
       //return Future.value(false);
     }
     DatabaseReference ref = FirebaseDatabase.instance.ref();
-    ref.child("sync_percentage").set({inspectionId: 0});
+    ref.child("sync_percentage_listener").set({inspectionId: 0});
     return Future.value(true);
   });
 }

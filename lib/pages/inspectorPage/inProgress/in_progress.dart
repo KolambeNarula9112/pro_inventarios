@@ -67,15 +67,34 @@ class _InProgressState extends State<InProgress> {
   @override
   void initState() {
     DatabaseReference ref = FirebaseDatabase.instance.ref('sync_percentage');
+    DatabaseReference refStatus =
+        FirebaseDatabase.instance.ref('sync_percentage_listener');
     ref.onValue.listen((DatabaseEvent event) {
       final syncPercentageData = event.snapshot.value;
       // Debug("syncPercentageData", syncPercentageData.runtimeType);
       (syncPercentageData as Map<Object?, Object?>).forEach((k, v) =>
           syncPercentage[k.toString()] = double.tryParse(v.toString()));
       setState(() {});
-      Debug("syncPercentage", syncPercentage);
+      Debug("syncPercentageBackend", syncPercentage);
     });
 
+    refStatus.onValue.listen((DatabaseEvent event) {
+      final syncPercentageStatus = event.snapshot.value;
+      if (syncPercentageStatus != null) {
+        (syncPercentageStatus as Map<Object?, Object?>).forEach((k, v) {
+          inspectionController
+              .inspectionStatusUpdate(
+              context,
+              k.toString(),
+              {"status": "Finalized"});
+          Constants.myLocalDB.delete(Constants.currentInspectionId);
+          setState(() {
+            syncButtonPress.remove(k.toString());
+          });
+        });
+
+      }
+    });
     super.initState();
   }
 
@@ -216,16 +235,16 @@ class _InProgressState extends State<InProgress> {
                 'inspectionData': inspectionData
               }).then((value) {
             Timer t = Timer(const Duration(seconds: 5), () {
-              setState(() {
-                syncButtonPress.remove(Constants.currentInspectionId);
-              });
+              // setState(() {
+              //   syncButtonPress.remove(Constants.currentInspectionId);
+              // });
             });
             loadTimers.add(t);
           }).onError((error, stackTrace) {
             Debug("work_manager_error", [error, stackTrace]);
-            setState(() {
-              syncButtonPress.remove(Constants.currentInspectionId);
-            });
+            // setState(() {
+            //   syncButtonPress.remove(Constants.currentInspectionId);
+            // });
           });
         });
         // } else {
@@ -1313,10 +1332,10 @@ class _InProgressState extends State<InProgress> {
                                                   onTap: () async {
                                                     sequenceCheck(progressItem,
                                                         type: 'finalize');
-                                                    progressItem.status =
-                                                        "Finalized";
-                                                    Debug("finalized_status",
-                                                        progressItem.status);
+                                                    // progressItem.status =
+                                                    //     "Finalized";
+                                                    // Debug("finalized_status",
+                                                    //     progressItem.status);
                                                     await syncInspection(
                                                         progressItem);
 
