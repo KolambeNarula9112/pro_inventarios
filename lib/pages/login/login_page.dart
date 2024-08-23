@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/routes.dart';
@@ -348,6 +350,13 @@ class LoginPage extends StatelessWidget {
                     ],
                   ),
                 ),
+            Obx(() =>
+                controller.errorMessage.value.isEmpty
+                    ? const SizedBox()
+                    : Padding(
+                        padding: const EdgeInsets.only(bottom: 20),
+                        child: Center(child: Text(controller.errorMessage.value,style: const TextStyle(color: Colors.red),)),
+                      )),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

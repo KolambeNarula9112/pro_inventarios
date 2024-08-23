@@ -12,10 +12,11 @@ class LoginController extends GetxController {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   bool isPasswordVisible = true;
+  RxString errorMessage = "".obs;
   @override
   void onInit() {
-    emailController.text = "abhishek@gmail.com";
-    passwordController.text = "123456";
+    // emailController.text = "abhishek@gmail.com";
+    // passwordController.text = "123456";
     super.onInit();
   }
 
@@ -23,7 +24,7 @@ class LoginController extends GetxController {
     String email = emailController.text;
     String password = passwordController.text;
     Auth authObj = Auth();
-    if (email.isNotEmpty && password.isNotEmpty && password.length == 6) {
+    if (email.isNotEmpty && password.isNotEmpty && password.length >= 4) {
       final data = {"email": email, "password": password};
       final User user = await authObj.login(data);
       /* Done by Deepak
@@ -37,8 +38,9 @@ class LoginController extends GetxController {
       Get.offAndToNamed(RoutesClass.inspectorpage);
       //Get.to(() => const Inspector());
     } else {
+      errorMessage.value = "Password must be least four characters long";
       // Show an error message or perform other actions for invalid password length
-      print("Invalid password length");
+      print(errorMessage.value);
     }
   }
 /* Done by Deepak

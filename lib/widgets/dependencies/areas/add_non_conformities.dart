@@ -98,14 +98,15 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                   fullScreenKeyboard(context, descriptionController.text,
                       (text) {
                     descriptionController.text = text;
+                    nonConformities?.description = text;
                   });
                 },
                 cursorColor: Colors.black,
                 minLines: 1,
                 maxLines: 4,
-                onChanged: (val) {
-                  nonConformities?.description = val;
-                },
+                // onChanged: (val) {
+                //   nonConformities?.description = val;
+                // },
                 decoration: InputDecoration(
                   hintText: 'Write Description'.trr,
                   hintStyle: TextStyle(
