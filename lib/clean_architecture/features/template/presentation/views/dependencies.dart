@@ -121,7 +121,7 @@ class _DependenciesState extends State<Dependencies> {
 
                     Expanded(
                       child: ListView(
-                        physics: const NeverScrollableScrollPhysics(),
+                        //physics: const NeverScrollableScrollPhysics(),
                         //shrinkWrap: true,
                         children: [
 

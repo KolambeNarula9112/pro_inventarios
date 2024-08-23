@@ -186,7 +186,7 @@ class _AddNewState extends State<AddNew> {
                               decoration: BoxDecoration(
                                 border: Border.all(color: Colors.grey),
                               ),
-                              child: Center(child: Text(items[i].cardName!)),
+                              child: Center(child: Text(items[i].cardName!,textAlign: TextAlign.center)),
                             ),
                           ),
                           if (items[i].count! > 0)
