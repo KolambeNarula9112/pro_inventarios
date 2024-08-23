@@ -1590,16 +1590,25 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
         width: 40,
         child: FloatingActionButton(
           onPressed: () {
-            showDialog(
-                context: context,
-                builder: (context) {
-                  return AddAreaDialog(
-                      callback: () {
-                        setState(() {});
-                        Get.back();
-                      },
-                      dependencyCurrentIndex: currentIndex);
-                });
+            nextScreen(
+                context,
+                AddNew(
+                    callback: callbackFunction,
+                    title:
+                    Constants.inspection.dependencies?[currentIndex].name ??
+                        '',
+                    currentIndex: currentIndex));
+
+            // showDialog(
+            //     context: context,
+            //     builder: (context) {
+            //       return AddAreaDialog(
+            //           callback: () {
+            //             setState(() {});
+            //             Get.back();
+            //           },
+            //           dependencyCurrentIndex: currentIndex);
+            //     });
           },
           backgroundColor: Bw.lightBlue,
           shape: RoundedRectangleBorder(

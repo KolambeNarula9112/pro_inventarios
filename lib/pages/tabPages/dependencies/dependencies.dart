@@ -6,6 +6,7 @@ import 'package:fabioo/clean_architecture/features/dependency_master/presentatio
 import 'package:fabioo/model/inspectionModel/dependencies.dart' as dep_model;
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
+import 'package:fabioo/pages/tabPages/Dependencies/add_new.dart';
 import 'package:fabioo/pages/tabpages/Dependencies/dependencies_details.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
@@ -607,21 +608,21 @@ class _DependenciesState extends State<Dependencies> {
         width: 40,
         child: FloatingActionButton(
           onPressed: () {
-            showDialog(
-                context: context,
-                builder: (context) {
-                  return AddDependencyDialog(callback: () {
-                    updateCheckboxList();
-                    setState(() {});
-                    Get.back();
-                  });
-                });
-            // nextScreen(
-            //     context,
-            //     AddNew(
-            //       title: 'Dependencies',
-            //       callback: callbackFunction,
-            //     ));
+            // showDialog(
+            //     context: context,
+            //     builder: (context) {
+            //       return AddDependencyDialog(callback: () {
+            //         updateCheckboxList();
+            //         setState(() {});
+            //         Get.back();
+            //       });
+            //     });
+            nextScreen(
+                context,
+                AddNew(
+                  title: 'Dependencies',
+                  callback: callbackFunction,
+                ));
           },
           backgroundColor: Bw.lightBlue,
           shape: RoundedRectangleBorder(

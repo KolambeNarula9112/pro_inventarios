@@ -243,12 +243,14 @@ class _InProgressState extends State<InProgress> {
     }
   }
 
-  addMasterDepArea() {
+  addMasterDepArea({String type = "template"}) {
     dependencyMasterController.depMaster.map((e) {
       DependenciesTypes().items.add(DependenciesItems.fromJson({
             "cardName": e.name,
             "primaryName": "dependencies",
-            "inspectionId": Constants.currentInspectionId,
+            "inspectionId": type == 'template'
+                ? Constants.currentTemplateId
+                : Constants.currentInspectionId,
             "count": 0
           }));
     }).toList();
@@ -256,7 +258,9 @@ class _InProgressState extends State<InProgress> {
       DependenciesTypes().items.add(DependenciesItems.fromJson({
             "cardName": e.name,
             "primaryName": "area_master",
-            "inspectionId": Constants.currentInspectionId,
+            "inspectionId": type == 'template'
+                ? Constants.currentTemplateId
+                : Constants.currentInspectionId,
             "count": 0
           }));
     }).toList();
@@ -373,6 +377,12 @@ class _InProgressState extends State<InProgress> {
                                             [temp, template.dependencies]);
                                       }
                                       DependenciesTypes().items = [];
+                                      // Constants.myLocalDB
+                                      //     .delete('dependenciesTypeTemplate');
+                                      Debug(
+                                          "contains_key_dependency_type_template",
+                                          Constants.myLocalDB.containsKey(
+                                              'dependenciesTypeTemplate'));
                                       if (Constants.myLocalDB.containsKey(
                                           'dependenciesTypeTemplate')) {
                                         for (var item in jsonDecode(
@@ -381,6 +391,8 @@ class _InProgressState extends State<InProgress> {
                                           DependenciesTypes().items.add(
                                               DependenciesItems.fromJson(item));
                                         }
+                                      } else {
+                                        addMasterDepArea();
                                       }
                                       Debug(
                                           "test_temp_2",
@@ -1447,7 +1459,8 @@ class _InProgressState extends State<InProgress> {
                                                       item));
                                             }
                                           } else {
-                                            addMasterDepArea();
+                                            addMasterDepArea(
+                                                type: "nonTemplate");
                                           }
 
                                           // dependencyMasterController.depMaster
@@ -1567,7 +1580,8 @@ class _InProgressState extends State<InProgress> {
                                                       item));
                                             }
                                           } else {
-                                            addMasterDepArea();
+                                            addMasterDepArea(
+                                                type: "nonTemplate");
                                           }
                                           debugPrint(
                                               'material 12 ! ${(Constants.currentInspectionId)}');

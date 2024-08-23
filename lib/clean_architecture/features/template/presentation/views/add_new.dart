@@ -20,7 +20,7 @@ class AddNew extends StatefulWidget {
   const AddNew(
       {required this.title,
       required this.callback,
-      this.currentIndex = 0,
+      this.currentIndex = -1,
       super.key});
 
   @override
@@ -29,8 +29,8 @@ class AddNew extends StatefulWidget {
 
 class _AddNewState extends State<AddNew> {
   late List<DependenciesItems> items = [];
-  final DependencyMasterController dependencyMasterController = Get.find();
-  final AreaMasterController areaMasterController = Get.find();
+  // final DependencyMasterController dependencyMasterController = Get.find();
+  // final AreaMasterController areaMasterController = Get.find();
 
   @override
   void initState() {
@@ -45,6 +45,12 @@ class _AddNewState extends State<AddNew> {
               Constants.currentTemplateId &&
           DependenciesTypes().items[i].primaryName?.toLowerCase() ==
               widget.title.toLowerCase()) {
+        items.add(DependenciesTypes().items[i]);
+      }else if (DependenciesTypes().items[i].inspectionId ==
+          Constants.currentTemplateId &&
+          DependenciesTypes().items[i].primaryName?.toLowerCase() ==
+              'area_master' &&
+          widget.currentIndex != -1) {
         items.add(DependenciesTypes().items[i]);
       }
     }
@@ -120,7 +126,7 @@ class _AddNewState extends State<AddNew> {
                     for (int i = 0; i < items.length; i++)
                       Stack(
                         children: [
-                          GestureDetector(
+                          InkWell(
                             onTap: () {
                               setState(() {
                                 items[i].count = items[i].count! + 1;
