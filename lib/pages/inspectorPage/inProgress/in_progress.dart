@@ -67,10 +67,9 @@ class _InProgressState extends State<InProgress> {
   @override
   void initState() {
     DatabaseReference ref = FirebaseDatabase.instance.ref('sync_percentage');
-    DatabaseReference refStatus =
-        FirebaseDatabase.instance.ref('final_done');
+    DatabaseReference refStatus = FirebaseDatabase.instance.ref('final_done');
     DatabaseReference refSyncStatus =
-    FirebaseDatabase.instance.ref('sync_done');
+        FirebaseDatabase.instance.ref('sync_done');
     ref.onValue.listen((DatabaseEvent event) {
       final syncPercentageData = event.snapshot.value;
       // Debug("syncPercentageData", syncPercentageData.runtimeType);
@@ -94,7 +93,7 @@ class _InProgressState extends State<InProgress> {
           if (Constants.myLocalDB.containsKey('dependenciesType')) {
             List<Map<dynamic, dynamic>> items = [];
             for (var item
-            in jsonDecode((Constants.myLocalDB.get('dependenciesType')))) {
+                in jsonDecode((Constants.myLocalDB.get('dependenciesType')))) {
               // filter dep and area other than the current inspection that's getting finalized
               final depItem = DependenciesItems.fromJson(item);
               if (depItem.inspectionId != k.toString()) {
@@ -224,7 +223,7 @@ class _InProgressState extends State<InProgress> {
 
               if (progressItem.status != null &&
                   progressItem.status == "Finalized") {
-                Constants.myLocalDB.delete(Constants.currentInspectionId);
+                //Constants.myLocalDB.delete(Constants.currentInspectionId);
               }
             } catch (error, stackTrace) {
               Debug("storage_exception", [
@@ -410,17 +409,26 @@ class _InProgressState extends State<InProgress> {
                                       DependenciesTypes().items = [];
                                       // Constants.myLocalDB
                                       //     .delete('dependenciesTypeTemplate');
-                                      Debug(
-                                          "contains_key_dependency_type_template",
-                                          Constants.myLocalDB.containsKey(
-                                              'dependenciesTypeTemplate'));
+
                                       if (Constants.myLocalDB.containsKey(
                                           'dependenciesTypeTemplate')) {
+                                        int currentInspectionDepItemCount = 0;
                                         for (var item in jsonDecode(
                                             (Constants.myLocalDB.get(
                                                 'dependenciesTypeTemplate')))) {
-                                          DependenciesTypes().items.add(
-                                              DependenciesItems.fromJson(item));
+                                          final depItem =
+                                              DependenciesItems.fromJson(item);
+                                          if (depItem.inspectionId ==
+                                              Constants.currentTemplateId) {
+                                            currentInspectionDepItemCount++;
+                                          }
+                                          DependenciesTypes()
+                                              .items
+                                              .add(depItem);
+                                        }
+                                        if (currentInspectionDepItemCount ==
+                                            0) {
+                                          addMasterDepArea(type: "nonTemplate");
                                         }
                                       } else {
                                         addMasterDepArea();
@@ -1477,18 +1485,31 @@ class _InProgressState extends State<InProgress> {
                                           DependenciesTypes().items = [];
                                           // Constants.myLocalDB
                                           //     .delete('dependenciesType');
-                                          Debug(
-                                              "contains_key_dependency_type",
-                                              Constants.myLocalDB.containsKey(
-                                                  'dependenciesType'));
+
                                           if (Constants.myLocalDB.containsKey(
                                               'dependenciesType')) {
+                                            int currentInspectionDepItemCount =
+                                                0;
                                             for (var item in jsonDecode(
                                                 (Constants.myLocalDB.get(
                                                     'dependenciesType')))) {
-                                              DependenciesTypes().items.add(
+                                              final depItem =
                                                   DependenciesItems.fromJson(
-                                                      item));
+                                                      item);
+                                              if (depItem.inspectionId ==
+                                                  Constants
+                                                      .currentInspectionId) {
+                                                currentInspectionDepItemCount++;
+                                              }
+                                              DependenciesTypes()
+                                                  .items
+                                                  .add(depItem);
+                                            }
+
+                                            if (currentInspectionDepItemCount ==
+                                                0) {
+                                              addMasterDepArea(
+                                                  type: "nonTemplate");
                                             }
                                           } else {
                                             addMasterDepArea(
@@ -1604,12 +1625,30 @@ class _InProgressState extends State<InProgress> {
 
                                           if (Constants.myLocalDB.containsKey(
                                               'dependenciesType')) {
+                                            int currentInspectionDepItemCount =
+                                                0;
                                             for (var item in jsonDecode(
                                                 (Constants.myLocalDB.get(
                                                     'dependenciesType')))) {
-                                              DependenciesTypes().items.add(
+                                              final depItem =
                                                   DependenciesItems.fromJson(
-                                                      item));
+                                                      item);
+                                              if (depItem.inspectionId ==
+                                                  progressItem.sId) {
+                                                currentInspectionDepItemCount++;
+                                              }
+                                              Debug(
+                                                  "currentInspectionDepItemCount",
+                                                  currentInspectionDepItemCount);
+                                              DependenciesTypes()
+                                                  .items
+                                                  .add(depItem);
+                                            }
+
+                                            if (currentInspectionDepItemCount ==
+                                                0) {
+                                              addMasterDepArea(
+                                                  type: "nonTemplate");
                                             }
                                           } else {
                                             addMasterDepArea(
