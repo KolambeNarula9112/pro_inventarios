@@ -40,10 +40,10 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             ),
           ),
-          const Spacer(),
+          // const Spacer(),
           Container(
             width: MediaQuery.of(context).size.shortestSide < 600
-                ? 0.38 * screenWidth
+                ? 0.39 * screenWidth
                 : 0.05 * screenWidth,
             height: MediaQuery.of(context).size.shortestSide < 600
                 ? 0.05 * screenHeight

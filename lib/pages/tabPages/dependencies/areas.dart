@@ -588,7 +588,12 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                         )
                                       else
                                         for (Characteristics item
-                                            in characteristics!)
+                                            in (Constants
+                                            .inspection
+                                            .dependencies?[
+                                        dependencyCurrentIndex]
+                                            .areas?[areaCurrentIndex]
+                                            .characteristics) ?? [])
                                           Padding(
                                             padding: const EdgeInsets.only(
                                                 bottom: 10),
@@ -741,14 +746,14 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                             dependencyCurrentIndex:
                                                 widget.dependencyCurrentIndex,
                                             areaCurrentIndex:
-                                                widget.areaCurrentIndex,
+                                                areaCurrentIndex,
                                             callBack: () {
                                               characteristics = Constants
                                                   .inspection
                                                   .dependencies?[
                                                       dependencyCurrentIndex]
                                                   .areas?[areaCurrentIndex]
-                                                  .characteristics;
+                                                  .characteristics ;
                                               setState(() {});
                                             },
                                           );

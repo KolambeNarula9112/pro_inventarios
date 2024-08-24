@@ -19,6 +19,7 @@ import 'package:get/get.dart';
 import '../../../clean_architecture/core/utils/debugger.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
+import '../../../model/dependenciesModel/dependencies_types_model.dart';
 import '../../../widgets/common_drawer.dart';
 
 class Dependencies extends StatefulWidget {
@@ -63,6 +64,26 @@ class _DependenciesState extends State<Dependencies> {
     (Constants.inspection.dependencies ?? [])
         .map((e) => deleteCheckboxStatus.add(false))
         .toList();
+  }
+
+  updateDependencyType(String depItemName) {
+    List<DependenciesItems> depItems = DependenciesTypes().items;
+Debug("updateDependencyType",updateDependencyType);
+      // DependenciesTypes().items.map((depItem){
+      //   final index = DependenciesTypes().items.indexOf(depItem);
+      //   if(depItem.inspectionId == Constants.currentInspectionId && depItem.cardName == depItemName){
+      //     Debug("depItems", depItems[index].cardName);
+          // if((depItem.count ?? 1) > 1){
+          //   depItems[index].count = (depItems[index].count ?? 1) - 1;
+          // }else{
+          //   Debug("depItems", depItems[index].cardName);
+          //   depItems.removeAt(index);
+          // }
+    //     }
+    //   }).toList();
+    // DependenciesTypes().items = depItems;
+    // Constants.myLocalDB.put('dependenciesType',
+    //     jsonEncode(depItems));
   }
 
   List<bool> deleteCheckboxStatus = [];
@@ -262,25 +283,29 @@ class _DependenciesState extends State<Dependencies> {
                                           }
 
                                           deleteDialog(context, () {
-                                            deleteCheckboxStatus.map((e) {
-                                              int index = deleteCheckboxStatus
-                                                  .indexOf(e);
-                                              Debug("dep_index", index);
-                                              if (deleteCheckboxStatus[index]) {
-                                                Constants
-                                                    .inspection.dependencies
-                                                    ?.removeAt(index);
-                                              }
-                                            }).toList();
-
-                                            updateCheckboxList();
-
-                                            Constants.myLocalDB.put(
-                                                Constants.currentInspectionId,
-                                                Constants.inspection.toJson());
-                                            setState(() {
-                                              deleteMode = !deleteMode;
-                                            });
+                                            // deleteCheckboxStatus.map((e) {
+                                            //   int index = deleteCheckboxStatus
+                                            //       .indexOf(e);
+                                            //   Debug("dep_index", index);
+                                            //   if (deleteCheckboxStatus[index]) {
+                                            //     Constants
+                                            //         .inspection.dependencies
+                                            //         ?.removeAt(index);
+                                            //     updateDependencyType(Constants
+                                            //         .inspection.dependencies![index].name!);
+                                            //   }
+                                            // }).toList();
+                                            //
+                                            // updateCheckboxList();
+                                            //
+                                            //
+                                            //
+                                            // Constants.myLocalDB.put(
+                                            //     Constants.currentInspectionId,
+                                            //     Constants.inspection.toJson());
+                                            // setState(() {
+                                            //   deleteMode = !deleteMode;
+                                            // });
                                           });
                                         } else {
                                           setState(() {

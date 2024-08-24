@@ -68,7 +68,9 @@ class _InProgressState extends State<InProgress> {
   void initState() {
     DatabaseReference ref = FirebaseDatabase.instance.ref('sync_percentage');
     DatabaseReference refStatus =
-        FirebaseDatabase.instance.ref('sync_percentage_listener');
+        FirebaseDatabase.instance.ref('final_done');
+    DatabaseReference refSyncStatus =
+    FirebaseDatabase.instance.ref('sync_done');
     ref.onValue.listen((DatabaseEvent event) {
       final syncPercentageData = event.snapshot.value;
       // Debug("syncPercentageData", syncPercentageData.runtimeType);
@@ -81,18 +83,27 @@ class _InProgressState extends State<InProgress> {
     refStatus.onValue.listen((DatabaseEvent event) {
       final syncPercentageStatus = event.snapshot.value;
       if (syncPercentageStatus != null) {
+        Debug.info("final_final_called");
         (syncPercentageStatus as Map<Object?, Object?>).forEach((k, v) {
-          inspectionController
-              .inspectionStatusUpdate(
-              context,
-              k.toString(),
-              {"status": "Finalized"});
+          inspectionController.inspectionStatusUpdate(
+              context, k.toString(), {"status": "Finalized"});
           Constants.myLocalDB.delete(Constants.currentInspectionId);
           setState(() {
             syncButtonPress.remove(k.toString());
           });
+          if (Constants.myLocalDB.containsKey('dependenciesType')) {
+            List<Map<dynamic, dynamic>> items = [];
+            for (var item
+            in jsonDecode((Constants.myLocalDB.get('dependenciesType')))) {
+              // filter dep and area other than the current inspection that's getting finalized
+              final depItem = DependenciesItems.fromJson(item);
+              if (depItem.inspectionId != k.toString()) {
+                items.add(item);
+              }
+            }
+            Constants.myLocalDB.put('dependenciesType', jsonEncode(items));
+          }
         });
-
       }
     });
     super.initState();
@@ -123,7 +134,7 @@ class _InProgressState extends State<InProgress> {
     }
   }
 
-  syncInspection(Inspection progressItem) async {
+  syncInspection(Inspection progressItem, {type = "sync"}) async {
     Constants.currentInspectionId = progressItem.sId ?? '';
     setState(() {
       syncButtonPress.add(Constants.currentInspectionId);
@@ -232,7 +243,8 @@ class _InProgressState extends State<InProgress> {
                 'inspectionType': progressItem.type,
                 'authToken': authService.authToken.value,
                 'inspectionId': Constants.currentInspectionId,
-                'inspectionData': inspectionData
+                'inspectionData': inspectionData,
+                'evenType': type
               }).then((value) {
             Timer t = Timer(const Duration(seconds: 5), () {
               // setState(() {
@@ -1337,7 +1349,8 @@ class _InProgressState extends State<InProgress> {
                                                     // Debug("finalized_status",
                                                     //     progressItem.status);
                                                     await syncInspection(
-                                                        progressItem);
+                                                        progressItem,
+                                                        type: 'finalized');
 
                                                     // inspectionController
                                                     //     .inspectionStatusUpdate(

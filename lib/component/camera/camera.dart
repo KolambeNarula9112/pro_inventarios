@@ -301,78 +301,82 @@ class _CameraPageState extends State<CameraPage>
                     Center(
                       child: _cameraPreviewWidget(),
                     ),
-                    Positioned(
-                      top: 34,
-                      left: ss.width! * 0.50,
-                      child: GestureDetector(
-                        onTap: changeTextUpward,
-                        child: Container(
-                          width: 40.0,
-                          height: 40.0,
-                          decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.5),
-                            borderRadius: BorderRadius.circular(
-                              3,
-                            ),
-                          ),
-                          child: const Icon(
-                            Icons.arrow_upward,
-                            color: Colors.white,
-                            size: 20,
-                          ),
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      top: 90,
-                      left: ss.width! * 0.50,
-                      child: Container(
-                        width: 40,
-                        height: 220,
-                        decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.5),
-                          borderRadius: BorderRadius.circular(
-                            3,
-                          ),
-                        ),
-                        child: FittedBox(
-                          fit: BoxFit.contain,
-                          child: Transform.rotate(
-                            angle: -pi / 2, // Using the imported pi
-                            child: Text(
-                              texts[currentTextIndex],
-                              style: const TextStyle(
-                                fontSize: 14,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      left: ss.width! * 0.50,
-                      top: 330,
-                      child: GestureDetector(
-                        onTap: changeTextDownward,
-                        child: Container(
-                          width: 40.0,
-                          height: 40.0,
-                          decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.5),
-                            borderRadius: BorderRadius.circular(
-                              3,
-                            ),
-                          ),
-                          child: const Icon(
-                            Icons.arrow_downward,
-                            color: Colors.white,
-                            size: 20,
-                          ),
-                        ),
-                      ),
-                    ),
+                    //
+                    // Positioned(
+                    //   top: 34,
+                    //   left: ss.width! * 0.50,
+                    //   child: GestureDetector(
+                    //     onTap: changeTextUpward,
+                    //     child: Container(
+                    //       width: 40.0,
+                    //       height: 40.0,
+                    //       decoration: BoxDecoration(
+                    //         color: Colors.black.withOpacity(0.5),
+                    //         borderRadius: BorderRadius.circular(
+                    //           3,
+                    //         ),
+                    //       ),
+                    //       child: const Icon(
+                    //         Icons.arrow_upward,
+                    //         color: Colors.white,
+                    //         size: 20,
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ),
+                    //
+
+                    // Positioned(
+                    //   top: 90,
+                    //   left: ss.width! * 0.50,
+                    //   child: Container(
+                    //     width: 40,
+                    //     height: 220,
+                    //     decoration: BoxDecoration(
+                    //       color: Colors.black.withOpacity(0.5),
+                    //       borderRadius: BorderRadius.circular(
+                    //         3,
+                    //       ),
+                    //     ),
+                    //     child: FittedBox(
+                    //       fit: BoxFit.contain,
+                    //       child: Transform.rotate(
+                    //         angle: -pi / 2, // Using the imported pi
+                    //         child: Text(
+                    //           texts[currentTextIndex],
+                    //           style: const TextStyle(
+                    //             fontSize: 14,
+                    //             color: Colors.white,
+                    //             fontWeight: FontWeight.w600,
+                    //           ),
+                    //         ),
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ),
+                    // Positioned(
+                    //   left: ss.width! * 0.50,
+                    //   top: 330,
+                    //   child: GestureDetector(
+                    //     onTap: changeTextDownward,
+                    //     child: Container(
+                    //       width: 40.0,
+                    //       height: 40.0,
+                    //       decoration: BoxDecoration(
+                    //         color: Colors.black.withOpacity(0.5),
+                    //         borderRadius: BorderRadius.circular(
+                    //           3,
+                    //         ),
+                    //       ),
+                    //       child: const Icon(
+                    //         Icons.arrow_downward,
+                    //         color: Colors.white,
+                    //         size: 20,
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ),
+                    //
                   ],
                 ),
               ),

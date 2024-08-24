@@ -269,7 +269,12 @@ void callbackDispatcher() {
       //return Future.value(false);
     }
     DatabaseReference ref = FirebaseDatabase.instance.ref();
-    ref.child("sync_percentage_listener").set({inspectionId: 0});
+    if(inputData['evenType'] == 'sync') {
+      ref.child("sync_done").set({inspectionId: 0});
+    } else {
+      ref.child("final_done").set({inspectionId: 0});
+    }
+
     return Future.value(true);
   });
 }
