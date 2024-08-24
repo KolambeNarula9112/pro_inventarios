@@ -90,7 +90,7 @@ class _CharacteristicsAdditionalDetailsState extends State<SelectTemplate> {
                     Constants.template.dependencies!
                         .map((e) => dependencyList.add(e))
                         .toList();
-                    Constants.template.dependencies ??= [];
+                    Constants.inspection.dependencies ??= [];
                     Constants.inspection.dependencies!.addAll(dependencyList);
                     Constants.myLocalDB.put(Constants.currentInspectionId,
                         Constants.inspection.toJson());
