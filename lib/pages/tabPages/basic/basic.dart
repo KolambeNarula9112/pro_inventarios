@@ -10,6 +10,7 @@ import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
+import '../../../clean_architecture/core/utils/screen_size.dart';
 import 'electricity.dart';
 import 'fascade.dart';
 import 'keys.dart';
@@ -18,6 +19,7 @@ import 'water.dart';
 class Basic extends StatefulWidget {
   final List<BasicInformation> basicinformation;
   final String id;
+
   const Basic({Key? key, required this.basicinformation, required this.id})
       : super(key: key);
 
@@ -64,9 +66,10 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
       children: [
         Container(
           // width: 250,
-          width: MediaQuery.of(context).size.shortestSide < 600
-              ? 0.3 * screenWidth
-              : 0.05 * screenWidth,
+          width: getSize(context, 0.3, 0.05, screenWidth),
+          // MediaQuery.of(context).size.shortestSide < 600
+          //     ? 0.3 * screenWidth
+          //     : 0.05 * screenWidth,
           height: 500,
           //color: Colors.black45,
           child: SingleChildScrollView(
