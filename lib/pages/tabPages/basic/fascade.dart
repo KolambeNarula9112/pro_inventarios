@@ -127,6 +127,7 @@ class _FascadeState extends State<Fascade> {
                         },
                         showCursor: true,
                         readOnly: true,
+                        keyboardType: TextInputType.multiline,
                         maxLines: 4,
                         minLines: 3,
                         controller: descriptionController,
@@ -188,9 +189,12 @@ class _FascadeState extends State<Fascade> {
                 width: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.700 * screenWidth
                     : 0.05 * screenWidth,
-                child: const CameraModule(
-                  tabName: 'Basics',
-                  sideTabName: 'Fascade',
+                child: const SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: CameraModule(
+                    tabName: 'Basics',
+                    sideTabName: 'Fascade',
+                  ),
                 ),
               ),
             ),
