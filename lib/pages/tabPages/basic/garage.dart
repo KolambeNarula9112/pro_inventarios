@@ -120,90 +120,91 @@ class _GarageState extends State<Garage> {
               padding: EdgeInsets.only(left: 0.01 * screenWidth),
               child: Row(
                 children: [
-                  Container(
-                    width: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.59 * screenWidth
-                        : 0.05 * screenWidth,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                        3,
-                      ),
-                      border: Border.all(
-                        color: AppColors.divider,
-                      ),
-                    ),
-                    child: TextFormField(
-                      maxLines: 4,
-                      minLines: 3,
-                      controller: descriptionsController,
-                      showCursor: true,
-                      readOnly: true,
-                      onTap: () {
-                        fullScreenKeyboard(context, descriptionsController.text,
-                            (text) {
-                          descriptionsController.text = text;
-                          basicInformation.description = text;
-                          Constants.inspection.basicInformation ?? [];
-                          bool found = false;
-                          for (BasicInformation item
-                              in Constants.inspection.basicInformation ?? []) {
-                            if (item.metertype == 'Garage') {
-                              item.description = text;
-                              found = true;
-                            }
-                          }
-                          if (!found) {
-                            Constants.inspection.basicInformation
-                                ?.add(basicInformation);
-                          }
-                          Constants.myLocalDB.put(Constants.currentInspectionId,
-                              (Constants.inspection.toJson()));
-                        });
-                      },
-                      // onChanged: (s) {
-                      //
-                      //   debugPrint(
-                      //       '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                      // },
-                      // onChanged: (s){
-                      //   basicinformation.description = s;
-                      //   basicInfooo.addAll({'description': descriptionsController.text});
-                      //
-                      //   List items = Constants.myLocalDB.get('basicinformation');
-                      //   bool found = false;
-                      //   for(var item in items) {
-                      //     if(item['metertype'] == 'Garage') {
-                      //       int index = items.indexOf(item);
-                      //       Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
-                      //       found = true;
-                      //       break;
-                      //     }
-                      //   }
-                      //   if(!found) {
-                      //     Constants.myLocalDB.get('basicinformation').add(basicInfooo);
-                      //   }
-                      //   debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
-                      //   // if (basicInfo.updatedFascade == null){
-                      //   //   basicInfo.setUpdatedFascade(Basicinformation(
-                      //   //     metertype: 'Fascade',
-                      //   //     description: s,
-                      //   //   ));
-                      //   // }else {
-                      //   //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
-                      //   // }
-                      // },
-                      decoration: InputDecoration(
-                        hintText: 'Write Your Text'.trr,
-                        hintStyle: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.text.withOpacity(
-                            0.3,
-                          ),
+                  Expanded(
+                    child: Container(
+
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(
+                          3,
                         ),
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.only(
-                          left: 0.01 * screenWidth,
+                        border: Border.all(
+                          color: AppColors.divider,
+                        ),
+                      ),
+                      child: TextFormField(
+                        keyboardType: TextInputType.multiline,
+                        maxLines: 4,
+                        minLines: 3,
+                        controller: descriptionsController,
+                        showCursor: true,
+                        readOnly: true,
+                        onTap: () {
+                          fullScreenKeyboard(context, descriptionsController.text,
+                              (text) {
+                            descriptionsController.text = text;
+                            basicInformation.description = text;
+                            Constants.inspection.basicInformation ?? [];
+                            bool found = false;
+                            for (BasicInformation item
+                                in Constants.inspection.basicInformation ?? []) {
+                              if (item.metertype == 'Garage') {
+                                item.description = text;
+                                found = true;
+                              }
+                            }
+                            if (!found) {
+                              Constants.inspection.basicInformation
+                                  ?.add(basicInformation);
+                            }
+                            Constants.myLocalDB.put(Constants.currentInspectionId,
+                                (Constants.inspection.toJson()));
+                          });
+                        },
+                        // onChanged: (s) {
+                        //
+                        //   debugPrint(
+                        //       '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                        // },
+                        // onChanged: (s){
+                        //   basicinformation.description = s;
+                        //   basicInfooo.addAll({'description': descriptionsController.text});
+                        //
+                        //   List items = Constants.myLocalDB.get('basicinformation');
+                        //   bool found = false;
+                        //   for(var item in items) {
+                        //     if(item['metertype'] == 'Garage') {
+                        //       int index = items.indexOf(item);
+                        //       Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
+                        //       found = true;
+                        //       break;
+                        //     }
+                        //   }
+                        //   if(!found) {
+                        //     Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+                        //   }
+                        //   debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
+                        //   // if (basicInfo.updatedFascade == null){
+                        //   //   basicInfo.setUpdatedFascade(Basicinformation(
+                        //   //     metertype: 'Fascade',
+                        //   //     description: s,
+                        //   //   ));
+                        //   // }else {
+                        //   //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
+                        //   // }
+                        // },
+                        decoration: InputDecoration(
+                          hintText: 'Write Your Text'.trr,
+                          hintStyle: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.text.withOpacity(
+                              0.3,
+                            ),
+                          ),
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.only(
+                            left: 0.01 * screenWidth,
+                          ),
                         ),
                       ),
                     ),
@@ -215,15 +216,17 @@ class _GarageState extends State<Garage> {
               height: 15,
             ),
             Padding(
-              padding: const EdgeInsets.only(left: 15),
-              child: Container(
+              padding: EdgeInsets.only(left: 0.01 * screenWidth),
+              child: SizedBox(
                 width: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.700 * screenWidth
                     : 0.05 * screenWidth,
-                child: CameraModule(
+                child: const SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: CameraModule(
                   tabName: 'Basics',
                   sideTabName: 'Garage',
-                ),
+                ),),
               ),
             ),
 
