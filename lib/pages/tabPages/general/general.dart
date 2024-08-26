@@ -103,10 +103,11 @@ class GeneralInformation extends StatelessWidget {
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.only(
-            left: MediaQuery.of(context).size.width * .09,
-            right: MediaQuery.of(context).size.width * .09,
-          ),
+          padding: EdgeInsets.zero,
+          // padding: EdgeInsets.only(
+          //   left: MediaQuery.of(context).size.width * .09,
+          //   right: MediaQuery.of(context).size.width * .09,
+          // ),
           child: Row(
             children: [
               Expanded(

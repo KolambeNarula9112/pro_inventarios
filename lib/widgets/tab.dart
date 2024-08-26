@@ -40,13 +40,6 @@ class _TabContentState extends State<TabContent>
         .put('summary', Constants.myLocalDB.get('summary') ?? {});
   }
 
-  // void _scrollListener() {
-  //   if (_scrollController.position.pixels == 0 && _tabController.index == 0) {
-  //     // If at the beginning and on index 0, prevent scrolling left
-  //     _scrollController.jumpTo(1);
-  //   }
-  // }
-
   @override
   void dispose() {
     _tabController.dispose();
@@ -74,14 +67,6 @@ class _TabContentState extends State<TabContent>
     });
   }
 
-//  @override
-//   void dispose() {
-//     _tabController.dispose();
-//     _scrollController.dispose();
-//     super.dispose();
-//   }
-// }
-
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -95,7 +80,7 @@ class _TabContentState extends State<TabContent>
         child: Column(
           // mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Container(
               width: MediaQuery.of(context).size.shortestSide < 600
                   ? 0.83 * screenWidth
@@ -126,11 +111,7 @@ class _TabContentState extends State<TabContent>
                     color: Bw.deepBlue,
                     borderRadius: BorderRadius.circular(5),
                   ),
-                  // indicatorPadding: const EdgeInsets.symmetric(
-                  //   vertical: 5,
-                  //   horizontal: 5,
-                  // ),
-                  //labelPadding: const EdgeInsets.symmetric(horizontal: 5),
+
                   labelStyle: TextConstants.headingTextStyle5.copyWith(
                     fontSize: MediaQuery.of(context).size.shortestSide < 600
                         ? 0.014 * screenWidth
@@ -142,20 +123,8 @@ class _TabContentState extends State<TabContent>
                         ? 0.014 * screenWidth
                         : 0.05 * screenWidth,
                   ),
-                  // labelStyle: TextStyle(
-                  // fontSize: MediaQuery.of(context).size.shortestSide < 600
-                  //     ? 0.015 * screenWidth
-                  //     : 0.05 * screenWidth,
-                  //   fontWeight: FontWeight.w700,
-                  // ),
-                  // unselectedLabelStyle: TextStyle(
-                  //   fontSize: MediaQuery.of(context).size.shortestSide < 600
-                  //       ? 0.015 * screenWidth
-                  //       : 0.05 * screenWidth,
-                  //   fontWeight: FontWeight.w400,
-                  // ),
-                  labelColor: Bw.pureWhite,
 
+                  labelColor: Bw.pureWhite,
                   unselectedLabelColor: AppColors.text,
                   onTap: _onTabTapped,
                   tabs: [
@@ -181,7 +150,13 @@ class _TabContentState extends State<TabContent>
             const SizedBox(
               height: 10,
             ),
-            Flexible(
+            SizedBox(
+              width: MediaQuery.of(context).size.shortestSide < 600
+                  ? 0.83 * screenWidth
+                  : 0.05 * screenWidth,
+              height: (MediaQuery.of(context).size.shortestSide < 600)
+                  ? 0.260 * screenWidth
+                  : 0.260 * screenWidth,
               child: TabBarView(
                 controller: _tabController,
                 physics: const NeverScrollableScrollPhysics(),
@@ -198,10 +173,6 @@ class _TabContentState extends State<TabContent>
                   ),
                   Summary(),
                   NonConformities(),
-                  // Container(
-                  //   alignment: Alignment.center,
-                  //   child: const Text("Non-Conformities Content"),
-                  // ),
                 ],
               ),
             ),

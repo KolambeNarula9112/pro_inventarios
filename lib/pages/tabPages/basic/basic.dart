@@ -64,14 +64,9 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
     double screenHeight = MediaQuery.of(context).size.height;
     return Row(
       children: [
-        Container(
-          // width: 250,
-          width: getSize(context, 0.3, 0.05, screenWidth),
-          // MediaQuery.of(context).size.shortestSide < 600
-          //     ? 0.3 * screenWidth
-          //     : 0.05 * screenWidth,
+        SizedBox(
+          //width: getSize(context, 0.3, 0.05, screenWidth),
           height: 500,
-          //color: Colors.black45,
           child: SingleChildScrollView(
             child: Column(
               children: [
@@ -125,7 +120,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
           width: 0.02 * screenWidth,
         ),
         Expanded(
-          child: Container(
+          child: SizedBox(
             height: MediaQuery.of(context).size.shortestSide < 600
                 ? 0.9 * screenHeight
                 : 0.05 * screenHeight,
@@ -144,54 +139,51 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
       onTap: () {
         tabController.animateTo(index);
       },
-      child: Padding(
-        padding: const EdgeInsets.only(left: 78),
-        child: Container(
-          height: MediaQuery.of(context).size.shortestSide < 600
-              ? 0.095 * screenHeight
-              : 0.05 * screenHeight,
-          width: 200,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(5),
-            border: Border.all(
-              color: selectedTabIndex == index ? Bw.deepBlue : Bw.borderColor,
-            ),
-            color:
-                selectedTabIndex == index ? Bw.deepBlue : AppColors.container,
+      child: Container(
+        height: MediaQuery.of(context).size.shortestSide < 600
+            ? 0.095 * screenHeight
+            : 0.05 * screenHeight,
+        width: 200,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(5),
+          border: Border.all(
+            color: selectedTabIndex == index ? Bw.deepBlue : Bw.borderColor,
           ),
-          child: Row(
-            children: [
-              Padding(
-                padding: EdgeInsets.only(left: 0.02 * screenWidth),
-                child: Text(
-                  tabNames.isNotEmpty && index < tabNames.length
-                      ? tabNames[index].trr
-                      : 'Tab $index',
-                  style: TextStyle(
-                    fontSize: 0.02 * screenWidth,
-                    fontWeight: selectedTabIndex == index
-                        ? FontWeight.w500
-                        : FontWeight.w400,
-                    color: selectedTabIndex == index
-                        ? Bw.pureWhite
-                        : Bw.labelBlack,
-                  ),
-                ),
-              ),
-              const Spacer(),
-              Padding(
-                padding: EdgeInsets.only(
-                    top: 0.01 * screenHeight, right: 0.01 * screenWidth),
-                child: Icon(
-                  Icons.arrow_forward_ios,
-                  size: 0.02 * screenWidth,
+          color:
+              selectedTabIndex == index ? Bw.deepBlue : AppColors.container,
+        ),
+        child: Row(
+          children: [
+            Padding(
+              padding: EdgeInsets.only(left: 0.02 * screenWidth),
+              child: Text(
+                tabNames.isNotEmpty && index < tabNames.length
+                    ? tabNames[index].trr
+                    : 'Tab $index',
+                style: TextStyle(
+                  fontSize: 0.02 * screenWidth,
+                  fontWeight: selectedTabIndex == index
+                      ? FontWeight.w500
+                      : FontWeight.w400,
                   color: selectedTabIndex == index
-                      ? Bw.pureWhite.withOpacity(0.7)
-                      : Bw.labelBlack.withOpacity(0.7),
+                      ? Bw.pureWhite
+                      : Bw.labelBlack,
                 ),
               ),
-            ],
-          ),
+            ),
+            const Spacer(),
+            Padding(
+              padding: EdgeInsets.only(
+                  top: 0.01 * screenHeight, right: 0.01 * screenWidth),
+              child: Icon(
+                Icons.arrow_forward_ios,
+                size: 0.02 * screenWidth,
+                color: selectedTabIndex == index
+                    ? Bw.pureWhite.withOpacity(0.7)
+                    : Bw.labelBlack.withOpacity(0.7),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -234,6 +226,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
 
     switch (index) {
       case 0:
+        //return Text("fhkfhklfhg");
         return Fascade();
 
       case 1:
