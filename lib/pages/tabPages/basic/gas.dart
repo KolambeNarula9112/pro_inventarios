@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/theme/color.dart';
-
 import '../../../clean_architecture/core/utils/debugger.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 

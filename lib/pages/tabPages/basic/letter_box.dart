@@ -7,13 +7,13 @@ import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
-
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 
 class LetterBox extends StatefulWidget {
-  // Basicinformation? letterBoxList;
+
   final String id;
-  LetterBox({super.key, required this.id});
+
+  const LetterBox({super.key, required this.id});
 
   @override
   State<LetterBox> createState() => _LetterBoxState();
@@ -49,30 +49,8 @@ class _LetterBoxState extends State<LetterBox> {
       basicInformation.metertype = 'LetterBox';
     }
 
-    // basicInfooo.addAll({'metertype': 'LetterBox'});
-    // debugPrint('123 ${Constants.myLocalDB.get('basicinformation')}');
-    //
-    // List items = Constants.myLocalDB.get('basicinformation');
-    // bool found = false;
-    // for(var item in items) {
-    //   if(item['metertype'] == 'LetterBox') {
-    //     int index = items.indexOf(item);
-    //     descriptionsController = TextEditingController(text: Constants.myLocalDB.get('basicinformation')[index]['description']);
-    //     found = true;
-    //     break;
-    //   }
-    // }
-    // if(!found) {
-    //   descriptionsController = TextEditingController();
-    // }
-
-    // if (basicInfo.updatedLetterBox != null && basicInfo.updatedLetterBox!.description != null){
-    //   descriptionsController.text = basicInfo.updatedLetterBox!.description!;
-    // }
-
     basicInfo.fatchToLocalStorage('${basicInfo.updatedLetterBox?.sId}');
-    // print('@@savedata${basicInfo.fatchToLocalStorage('${basicInfo.updatedLetterBox?.sId}')}');
-    //  basicInfo.upd();
+
   }
 
   @override
@@ -81,7 +59,7 @@ class _LetterBoxState extends State<LetterBox> {
     super.dispose();
     basicInfo.saveToLocalStorage('${basicInfo.updatedLetterBox?.sId}');
     descriptionsController.dispose();
-    // basicInfo.upd();
+
   }
 
   @override
