@@ -612,14 +612,17 @@ class _GasState extends State<Gas> {
               height: 10,
             ),
             Padding(
-              padding: const EdgeInsets.only(left: 15),
+              padding: EdgeInsets.only(left: 0.01 * screenWidth),
               child: SizedBox(
                 width: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.700 * screenWidth
                     : 0.05 * screenWidth,
-                child: const CameraModule(
-                  tabName: 'Basics',
-                  sideTabName: 'Gas',
+                child: const SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: CameraModule(
+                    tabName: 'Basics',
+                    sideTabName: 'Gas',
+                  ),
                 ),
               ),
             ),

@@ -1,12 +1,9 @@
-import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/theme/color.dart';
-import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import '../../../clean_architecture/core/utils/debugger.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 
@@ -66,9 +63,9 @@ class _FascadeState extends State<Fascade> {
                     height: MediaQuery.of(context).size.shortestSide < 600
                         ? 0.06 * screenHeight
                         : 0.05 * screenHeight,
-                    child: const Text(
-                      "Description",
-                      style: TextStyle(
+                    child:  Text(
+                      "Description".trr,
+                      style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,

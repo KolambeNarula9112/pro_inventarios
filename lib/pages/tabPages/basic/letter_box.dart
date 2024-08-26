@@ -2,7 +2,6 @@ import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/tabPages/basic/updated_basic_information_data.dart';
 import 'package:fabioo/theme/color.dart';
-import 'package:fabioo/theme/theme.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -30,7 +29,6 @@ class _LetterBoxState extends State<LetterBox> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     debugPrint(
         'changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
@@ -81,9 +79,9 @@ class _LetterBoxState extends State<LetterBox> {
                     height: MediaQuery.of(context).size.shortestSide < 600
                         ? 0.06 * screenHeight
                         : 0.05 * screenHeight,
-                    child: const Text(
-                      "Description",
-                      style: TextStyle(
+                    child:  Text(
+                      "Description".trr,
+                      style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
@@ -97,32 +95,53 @@ class _LetterBoxState extends State<LetterBox> {
               padding: EdgeInsets.only(left: 0.01 * screenWidth),
               child: Row(
                 children: [
-                  Container(
-                    width: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.59 * screenWidth
-                        : 0.05 * screenWidth,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                        3,
+                  Expanded(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(
+                          3,
+                        ),
+                        border: Border.all(
+                          color: AppColors.divider,
+                        ),
                       ),
-                      border: Border.all(
-                        color: AppColors.divider,
-                      ),
-                    ),
-                    child: TextFormField(
-                      showCursor: true,
-                      readOnly: true,
-                      onTap: () {
-                        fullScreenKeyboard(context, descriptionsController.text,
-                            (text) {
-                          descriptionsController.text = text;
-                          basicInformation.description = text;
+                      child: TextFormField(
+                        showCursor: true,
+                        readOnly: true,
+                        onTap: () {
+                          fullScreenKeyboard(context, descriptionsController.text,
+                              (text) {
+                            descriptionsController.text = text;
+                            basicInformation.description = text;
+                            Constants.inspection.basicInformation ?? [];
+                            bool found = false;
+                            for (BasicInformation item
+                                in Constants.inspection.basicInformation ?? []) {
+                              if (item.metertype == 'LetterBox') {
+                                item.description = text;
+                                found = true;
+                              }
+                            }
+                            if (!found) {
+                              Constants.inspection.basicInformation
+                                  ?.add(basicInformation);
+                            }
+                            Constants.myLocalDB.put(Constants.currentInspectionId,
+                                (Constants.inspection.toJson()));
+                          });
+                        },
+                        keyboardType: TextInputType.multiline,
+                        maxLines: 4,
+                        minLines: 3,
+                        controller: descriptionsController,
+                        onChanged: (s) {
+                          basicInformation.description = s;
                           Constants.inspection.basicInformation ?? [];
                           bool found = false;
                           for (BasicInformation item
                               in Constants.inspection.basicInformation ?? []) {
                             if (item.metertype == 'LetterBox') {
-                              item.description = text;
+                              item.description = s;
                               found = true;
                             }
                           }
@@ -132,79 +151,58 @@ class _LetterBoxState extends State<LetterBox> {
                           }
                           Constants.myLocalDB.put(Constants.currentInspectionId,
                               (Constants.inspection.toJson()));
-                        });
-                      },
-                      maxLines: 4,
-                      minLines: 3,
-                      controller: descriptionsController,
-                      onChanged: (s) {
-                        basicInformation.description = s;
-                        Constants.inspection.basicInformation ?? [];
-                        bool found = false;
-                        for (BasicInformation item
-                            in Constants.inspection.basicInformation ?? []) {
-                          if (item.metertype == 'LetterBox') {
-                            item.description = s;
-                            found = true;
-                          }
-                        }
-                        if (!found) {
-                          Constants.inspection.basicInformation
-                              ?.add(basicInformation);
-                        }
-                        Constants.myLocalDB.put(Constants.currentInspectionId,
-                            (Constants.inspection.toJson()));
-                        debugPrint(
-                            '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                      },
+                          debugPrint(
+                              '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                        },
 
-                      // onChanged: (s){
-                      //   basicinformation.description = s;
-                      //   basicInfooo.addAll({'description': descriptionsController.text});
-                      //
-                      //   List items = Constants.myLocalDB.get('basicinformation');
-                      //   bool found = false;
-                      //   for(var item in items) {
-                      //     if(item['metertype'] == 'LetterBox') {
-                      //       int index = items.indexOf(item);
-                      //       Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
-                      //       found = true;
-                      //       break;
-                      //     }
-                      //   }
-                      //   if(!found) {
-                      //     Constants.myLocalDB.get('basicinformation').add(basicInfooo);
-                      //   }
-                      //   debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
-                      //   // if (basicInfo.updatedFascade == null){
-                      //   //   basicInfo.setUpdatedFascade(Basicinformation(
-                      //   //     metertype: 'Fascade',
-                      //   //     description: s,
-                      //   //   ));
-                      //   // }else {
-                      //   //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
-                      //   // }
-                      // },
-                      decoration: InputDecoration(
-                        hintText: 'Write Your Text'.trr,
-                        hintStyle: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.text.withOpacity(
-                            0.3,
+                        // onChanged: (s){
+                        //   basicinformation.description = s;
+                        //   basicInfooo.addAll({'description': descriptionsController.text});
+                        //
+                        //   List items = Constants.myLocalDB.get('basicinformation');
+                        //   bool found = false;
+                        //   for(var item in items) {
+                        //     if(item['metertype'] == 'LetterBox') {
+                        //       int index = items.indexOf(item);
+                        //       Constants.myLocalDB.get('basicinformation')[index]['description'] = s;
+                        //       found = true;
+                        //       break;
+                        //     }
+                        //   }
+                        //   if(!found) {
+                        //     Constants.myLocalDB.get('basicinformation').add(basicInfooo);
+                        //   }
+                        //   debugPrint('///// ${Constants.myLocalDB.get('basicinformation')}');
+                        //   // if (basicInfo.updatedFascade == null){
+                        //   //   basicInfo.setUpdatedFascade(Basicinformation(
+                        //   //     metertype: 'Fascade',
+                        //   //     description: s,
+                        //   //   ));
+                        //   // }else {
+                        //   //   basicInfo.setUpdatedFascade(basicInfo.updatedFascade!.copyWith(description: s));
+                        //   // }
+                        // },
+                        decoration: InputDecoration(
+                          hintText: 'Write Your Text'.trr,
+                          hintStyle: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.text.withOpacity(
+                              0.3,
+                            ),
+                          ),
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.only(
+                            left: 0.01 * screenWidth,
                           ),
                         ),
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.only(
-                          left: 0.01 * screenWidth,
-                        ),
+                        validator: (value) {
+                          if (value!.isEmpty) {
+                            return 'Please enter Descriptions';
+                          }
+                          return null;
+                        },
                       ),
-                      validator: (value) {
-                        if (value!.isEmpty) {
-                          return 'Please enter Descriptions';
-                        }
-                        return null;
-                      },
                     ),
                   ),
                 ],
@@ -214,14 +212,17 @@ class _LetterBoxState extends State<LetterBox> {
               height: 15,
             ),
             Padding(
-              padding: const EdgeInsets.only(left: 15),
-              child: Container(
+              padding: EdgeInsets.only(left: 0.01 * screenWidth),
+              child: SizedBox(
                 width: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.700 * screenWidth
                     : 0.05 * screenWidth,
-                child: CameraModule(
-                  tabName: 'Basics',
-                  sideTabName: 'LetterBox',
+                child: const SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: CameraModule(
+                    tabName: 'Basics',
+                    sideTabName: 'LetterBox',
+                  ),
                 ),
               ),
             ),
