@@ -4,6 +4,7 @@ import 'package:uuid/uuid.dart';
 class Dependencies {
   String? id;
   String? name;
+  String? type;
   int? priorityOrder;
   String? description;
   List<PhotosModel>? dependenciesPhotos;
@@ -13,6 +14,7 @@ class Dependencies {
 
   Dependencies(
       {this.name,
+      this.type,
       this.priorityOrder,
       this.description,
       this.dependenciesPhotos,
@@ -23,6 +25,7 @@ class Dependencies {
 
   Dependencies.fromJson(Map<dynamic, dynamic> json) {
     name = json['name'];
+    if (json['type'] != null) type = json['type'];
     priorityOrder = json['priorityorder'];
     description = json['description'];
     if (json['id'] != null) id = json['id'];
@@ -64,6 +67,7 @@ class Dependencies {
     final Map<String, dynamic> data = <String, dynamic>{};
     if (id != null) data['id'] = id;
     data['name'] = name;
+    if (type != null) data['type'] = type;
     data['priorityorder'] = priorityOrder;
     data['description'] = description;
     //data['dependencies_photos'] = dependenciesPhotos;
@@ -138,6 +142,7 @@ class NonConformities {
 class Areas {
   String? id;
   String? name;
+  String? type;
   String? condition;
   String? description;
   bool? isCustom;
@@ -147,6 +152,7 @@ class Areas {
 
   Areas(
       {this.name,
+        this.type,
       this.condition,
       this.description,
       this.areasPhotos,
@@ -158,6 +164,7 @@ class Areas {
   Areas.fromJson(Map<dynamic, dynamic> json) {
     id = const Uuid().v1();
     name = json['name'];
+    if (json['type'] != null) type = json['type'];
     condition = json['condition'];
     description = json['description'];
     // areasPhotos = json['areas_photos'] != null
@@ -191,6 +198,7 @@ class Areas {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['name'] = name;
+    if (type != null) data['type'] = type;
     data['condition'] = condition;
     data['description'] = description;
     // data['areas_photos'] = areasPhotos;
@@ -217,6 +225,7 @@ class Characteristics {
   int? charMasterIndex;
   bool? isCustom;
   bool? isCommon;
+
   //true - custom , false - master
 
   Characteristics(

@@ -180,6 +180,7 @@ class _AddNewState extends State<AddNew> {
                                     // dependency.name =
                                     //     '${items[i].cardName} ${items[i].count}';
                                     dependency.name = '${items[i].cardName}';
+                                    dependency.type = '${items[i].cardName}';
                                     Constants.inspection.dependencies ??= [];
                                     Constants.inspection.dependencies
                                         ?.add(dependency);
