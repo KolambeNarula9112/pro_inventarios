@@ -575,7 +575,8 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                     setState(() {});
                                   },
                                   child: Container(
-                                    margin: const EdgeInsets.all(10),
+                                   height: 30,
+                                    margin: const EdgeInsets.all(5),
                                     decoration: BoxDecoration(
                                         color: i == currentIndex
                                             ? Bw.lightBlue
@@ -596,13 +597,13 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                                 color: i == currentIndex
                                                     ? Bw.pureWhite
                                                     : Bw.lightBlue,
-                                                fontSize: 0.015 * screenWidth,
+                                                fontSize: 0.013 * screenWidth,
                                                 fontWeight: FontWeight.w700),
                                       ),
                                       trailing: Icon(
                                         weight: 5,
                                         Icons.arrow_forward_ios,
-                                        size: 0.015 * screenWidth,
+                                        size: 0.013 * screenWidth,
                                         color: i == currentIndex
                                             ? Bw.pureWhite
                                             : Bw.lightBlue,
@@ -1344,106 +1345,109 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                                   currentIndex,
                                               areaCurrentIndex: i));
                                     },
-                                    child: Row(
-                                      children: <Widget>[
-                                        deleteMode
-                                            ? Checkbox(
-                                                activeColor: Bw.lightBlue,
-                                                value: deleteCheckboxStatus[i],
-                                                onChanged: (bool? newValue) =>
-                                                    setState(() {
-                                                  deleteCheckboxStatus[i] =
-                                                      newValue ?? false;
-                                                }),
-                                              )
-                                            : const SizedBox(
-                                                width: 20,
-                                                height: 50,
-                                              ),
-                                        Expanded(
-                                            child: Text(
-                                          Constants
-                                                  .inspection
-                                                  .dependencies?[currentIndex]
-                                                  .areas?[i]
-                                                  .name ??
-                                              '',
-                                          style: TextConstants
-                                              .subheadingTextStyle1
-                                              .copyWith(
-                                                  fontWeight: FontWeight.w700,
-                                                  color: Bw.lightBlue,
-                                                  fontSize:
-                                                      0.015 * screenWidth),
-                                        )),
-                                        deleteMode
-                                            ? InkWell(
-                                                onTap: () {
-                                                  showDialog(
-                                                      context: context,
-                                                      builder: (context) =>
-                                                          EditDialog(
-                                                              type: 'area',
-                                                              value: Constants
-                                                                      .inspection
-                                                                      .dependencies?[
-                                                                          currentIndex]
-                                                                      .areas?[i]
-                                                                      .name ??
-                                                                  '',
-                                                              onSave: (String
-                                                                  updatedValue) {
-                                                                setState(() {
-                                                                  Characteristics
-                                                                      newCharacteristic =
-                                                                      Characteristics
-                                                                          .fromJson({
-                                                                    'name':
-                                                                        updatedValue
+                                    child: SizedBox(
+                                      height: 40,
+                                      child: Row(
+                                        children: <Widget>[
+                                          deleteMode
+                                              ? Checkbox(
+                                                  activeColor: Bw.lightBlue,
+                                                  value: deleteCheckboxStatus[i],
+                                                  onChanged: (bool? newValue) =>
+                                                      setState(() {
+                                                    deleteCheckboxStatus[i] =
+                                                        newValue ?? false;
+                                                  }),
+                                                )
+                                              : const SizedBox(
+                                                  width: 20,
+                                                  height: 50,
+                                                ),
+                                          Expanded(
+                                              child: Text(
+                                            Constants
+                                                    .inspection
+                                                    .dependencies?[currentIndex]
+                                                    .areas?[i]
+                                                    .name ??
+                                                '',
+                                            style: TextConstants
+                                                .subheadingTextStyle1
+                                                .copyWith(
+                                                    fontWeight: FontWeight.w700,
+                                                    color: Bw.lightBlue,
+                                                    fontSize:
+                                                        0.013 * screenWidth),
+                                          )),
+                                          deleteMode
+                                              ? InkWell(
+                                                  onTap: () {
+                                                    showDialog(
+                                                        context: context,
+                                                        builder: (context) =>
+                                                            EditDialog(
+                                                                type: 'area',
+                                                                value: Constants
+                                                                        .inspection
+                                                                        .dependencies?[
+                                                                            currentIndex]
+                                                                        .areas?[i]
+                                                                        .name ??
+                                                                    '',
+                                                                onSave: (String
+                                                                    updatedValue) {
+                                                                  setState(() {
+                                                                    Characteristics
+                                                                        newCharacteristic =
+                                                                        Characteristics
+                                                                            .fromJson({
+                                                                      'name':
+                                                                          updatedValue
+                                                                    });
+                                                                    Constants
+                                                                        .inspection
+                                                                        .dependencies?[
+                                                                            currentIndex]
+                                                                        .areas?[Constants
+                                                                            .inspection
+                                                                            .dependencies![
+                                                                                currentIndex]
+                                                                            .areas!
+                                                                            .indexWhere((element) =>
+                                                                                element.name ==
+                                                                                Constants.inspection.dependencies?[currentIndex].areas?[i].name)]
+                                                                        .name = updatedValue;
+
+                                                                    Constants.myLocalDB.put(
+                                                                        Constants
+                                                                            .currentInspectionId,
+                                                                        Constants
+                                                                            .inspection
+                                                                            .toJson());
+                                                                    deleteMode =
+                                                                        false;
                                                                   });
-                                                                  Constants
-                                                                      .inspection
-                                                                      .dependencies?[
-                                                                          currentIndex]
-                                                                      .areas?[Constants
-                                                                          .inspection
-                                                                          .dependencies![
-                                                                              currentIndex]
-                                                                          .areas!
-                                                                          .indexWhere((element) =>
-                                                                              element.name ==
-                                                                              Constants.inspection.dependencies?[currentIndex].areas?[i].name)]
-                                                                      .name = updatedValue;
 
-                                                                  Constants.myLocalDB.put(
-                                                                      Constants
-                                                                          .currentInspectionId,
-                                                                      Constants
-                                                                          .inspection
-                                                                          .toJson());
-                                                                  deleteMode =
-                                                                      false;
-                                                                });
-
-                                                                popScreen(
-                                                                    context);
-                                                              }));
-                                                },
-                                                child: const Icon(
-                                                  Icons.edit_outlined,
-                                                  size: 20,
+                                                                  popScreen(
+                                                                      context);
+                                                                }));
+                                                  },
+                                                  child: const Icon(
+                                                    Icons.edit_outlined,
+                                                    size: 20,
+                                                  ),
+                                                )
+                                              : Padding(
+                                                  padding: const EdgeInsets.only(
+                                                      right: 20.0),
+                                                  child: Icon(
+                                                    Icons.arrow_forward_ios,
+                                                    size: 0.015 * screenWidth,
+                                                    color: Bw.lightBlue,
+                                                  ),
                                                 ),
-                                              )
-                                            : Padding(
-                                                padding: const EdgeInsets.only(
-                                                    right: 20.0),
-                                                child: Icon(
-                                                  Icons.arrow_forward_ios,
-                                                  size: 0.015 * screenWidth,
-                                                  color: Bw.lightBlue,
-                                                ),
-                                              ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                   ),
 

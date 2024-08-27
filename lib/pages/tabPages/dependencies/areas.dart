@@ -203,7 +203,8 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                     setState(() {});
                                   },
                                   child: Container(
-                                    margin: const EdgeInsets.all(10),
+                                    height: 30,
+                                    margin: const EdgeInsets.all(5),
                                     decoration: BoxDecoration(
                                         color: i == areaCurrentIndex
                                             ? Bw.lightBlue
@@ -211,6 +212,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                         borderRadius: const BorderRadius.all(
                                             Radius.circular(7))),
                                     child: ListTile(
+                                      minTileHeight: 10,
                                       visualDensity: const VisualDensity(
                                         horizontal: 0,
                                         vertical: -4,
@@ -227,13 +229,13 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                 color: i == areaCurrentIndex
                                                     ? Bw.pureWhite
                                                     : Bw.lightBlue,
-                                                fontSize: 0.015 * screenWidth,
+                                                fontSize: 0.013 * screenWidth,
                                                 fontWeight: FontWeight.w700),
                                       ),
                                       trailing: Icon(
                                         weight: 5,
                                         Icons.arrow_forward_ios,
-                                        size: 0.015 * screenWidth,
+                                        size: 0.013 * screenWidth,
                                         color: i == areaCurrentIndex
                                             ? Bw.pureWhite
                                             : Bw.lightBlue,
