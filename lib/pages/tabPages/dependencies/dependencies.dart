@@ -40,22 +40,23 @@ class _DependenciesState extends State<Dependencies> {
     inspectorController.dependencyDescriptionController.text =
         Constants.inspection.dependencyDescription ?? '';
     updateCheckboxList();
-    initCommonDependencies();
+    //initCommonDependencies();
   }
 
-  void initCommonDependencies() {
-    final commonDependencies = Constants.myLocalDB.get(Constants.commonDepKey);
-    final List<dep_model.Dependencies> commonDep = [];
-    if (commonDependencies != null) {
-      final commonDepJson = jsonDecode(commonDependencies);
-      (commonDepJson as List).map((e) {
-        commonDep.add(dep_model.Dependencies.fromJson(e));
-      }).toList();
-    }
-    Constants.commonDep = commonDep;
-  }
+  // void initCommonDependencies() {
+  //   final commonDependencies = Constants.myLocalDB.get(Constants.commonDepKey);
+  //   final List<dep_model.Dependencies> commonDep = [];
+  //   if (commonDependencies != null) {
+  //     final commonDepJson = jsonDecode(commonDependencies);
+  //     (commonDepJson as List).map((e) {
+  //       commonDep.add(dep_model.Dependencies.fromJson(e));
+  //     }).toList();
+  //   }
+  //   Constants.commonDep = commonDep;
+  // }
 
   callbackFunction() {
+    updateCheckboxList();
     setState(() {});
   }
 
@@ -64,26 +65,6 @@ class _DependenciesState extends State<Dependencies> {
     (Constants.inspection.dependencies ?? [])
         .map((e) => deleteCheckboxStatus.add(false))
         .toList();
-  }
-
-  updateDependencyType(String depItemName) {
-    List<DependenciesItems> depItems = DependenciesTypes().items;
-    Debug("updateDependencyType", updateDependencyType);
-    // DependenciesTypes().items.map((depItem){
-    //   final index = DependenciesTypes().items.indexOf(depItem);
-    //   if(depItem.inspectionId == Constants.currentInspectionId && depItem.cardName == depItemName){
-    //     Debug("depItems", depItems[index].cardName);
-    // if((depItem.count ?? 1) > 1){
-    //   depItems[index].count = (depItems[index].count ?? 1) - 1;
-    // }else{
-    //   Debug("depItems", depItems[index].cardName);
-    //   depItems.removeAt(index);
-    // }
-    //     }
-    //   }).toList();
-    // DependenciesTypes().items = depItems;
-    // Constants.myLocalDB.put('dependenciesType',
-    //     jsonEncode(depItems));
   }
 
   List<bool> deleteCheckboxStatus = [];
@@ -262,29 +243,25 @@ class _DependenciesState extends State<Dependencies> {
                                 }
 
                                 deleteDialog(context, () {
-                                  // deleteCheckboxStatus.map((e) {
-                                  //   int index = deleteCheckboxStatus
-                                  //       .indexOf(e);
-                                  //   Debug("dep_index", index);
-                                  //   if (deleteCheckboxStatus[index]) {
-                                  //     Constants
-                                  //         .inspection.dependencies
-                                  //         ?.removeAt(index);
-                                  //     updateDependencyType(Constants
-                                  //         .inspection.dependencies![index].name!);
-                                  //   }
-                                  // }).toList();
-                                  //
-                                  // updateCheckboxList();
-                                  //
-                                  //
-                                  //
-                                  // Constants.myLocalDB.put(
-                                  //     Constants.currentInspectionId,
-                                  //     Constants.inspection.toJson());
-                                  // setState(() {
-                                  //   deleteMode = !deleteMode;
-                                  // });
+                                  deleteCheckboxStatus.map((e) {
+                                    int index = deleteCheckboxStatus.indexOf(e);
+                                    Debug("dep_index", index);
+                                    if (deleteCheckboxStatus[index]) {
+                                      updateDependencyType(Constants.inspection
+                                          .dependencies![index].name!);
+                                      Constants.inspection.dependencies
+                                          ?.removeAt(index);
+                                    }
+                                  }).toList();
+
+                                  updateCheckboxList();
+
+                                  Constants.myLocalDB.put(
+                                      Constants.currentInspectionId,
+                                      Constants.inspection.toJson());
+                                  setState(() {
+                                    deleteMode = !deleteMode;
+                                  });
                                 });
                               } else {
                                 setState(() {
@@ -342,7 +319,8 @@ class _DependenciesState extends State<Dependencies> {
                                           deleteMode
                                               ? Checkbox(
                                                   activeColor: Bw.lightBlue,
-                                                  value: deleteCheckboxStatus[i],
+                                                  value:
+                                                      deleteCheckboxStatus[i],
                                                   onChanged: (bool? newValue) =>
                                                       setState(() {
                                                     deleteCheckboxStatus[i] =
@@ -355,8 +333,8 @@ class _DependenciesState extends State<Dependencies> {
                                                 ),
                                           Expanded(
                                               child: Text(
-                                            Constants.inspection.dependencies?[i]
-                                                    .name ??
+                                            Constants.inspection
+                                                    .dependencies?[i].name ??
                                                 '',
                                             style: TextConstants
                                                 .subheadingTextStyle1
@@ -364,7 +342,7 @@ class _DependenciesState extends State<Dependencies> {
                                                     fontWeight: FontWeight.w700,
                                                     color: Bw.lightBlue,
                                                     fontSize:
-                                                    0.013  * screenWidth),
+                                                        0.013 * screenWidth),
                                           )),
                                           deleteMode
                                               ? InkWell(
@@ -414,8 +392,9 @@ class _DependenciesState extends State<Dependencies> {
                                                   ),
                                                 )
                                               : Padding(
-                                                  padding: const EdgeInsets.only(
-                                                      right: 20.0),
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          right: 20.0),
                                                   child: Icon(
                                                     Icons.arrow_forward_ios,
                                                     size: 0.015 * screenWidth,
@@ -607,6 +586,7 @@ class _DependenciesState extends State<Dependencies> {
             //         Get.back();
             //       });
             //     });
+            //updateDependencyType("Kitchen");
             nextScreen(
                 context,
                 AddNew(

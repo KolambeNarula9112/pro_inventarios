@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import '../../utility/constants.dart';
+
 class DependenciesTypes {
   static final DependenciesTypes _instance = DependenciesTypes._internal();
 
@@ -30,3 +34,18 @@ class DependenciesItems {
   }
 }
 
+updateDependencyType(String depItemName, {String type = 'dependencies'}) {
+  final filteredDepType = DependenciesTypes()
+      .items
+      .where((depItem) =>
+  depItem.inspectionId == Constants.currentInspectionId &&
+      depItem.cardName == depItemName &&
+      depItem.primaryName?.toLowerCase() == type)
+      .toList();
+  if(filteredDepType.isNotEmpty) {
+    int index = DependenciesTypes().items.indexOf(filteredDepType.first);
+    DependenciesTypes().items[index].count = (DependenciesTypes().items[index].count ?? 1) - 1;
+    Constants.myLocalDB
+        .put('dependenciesType', jsonEncode(DependenciesTypes().items));
+  }
+}
