@@ -274,6 +274,7 @@ class _InProgressState extends State<InProgress> {
   }
 
   addMasterDepArea({String type = "template"}) {
+   List<String> depType = [];
     dependencyMasterController.depMaster.map((e) {
       DependenciesTypes().items.add(DependenciesItems.fromJson({
             "cardName": e.name,
@@ -283,16 +284,20 @@ class _InProgressState extends State<InProgress> {
                 : Constants.currentInspectionId,
             "count": 0
           }));
+      depType.add(e.name);
     }).toList();
-    areaMasterController.areaMaster.map((e) {
-      DependenciesTypes().items.add(DependenciesItems.fromJson({
-            "cardName": e.name,
-            "primaryName": "area_master",
-            "inspectionId": type == 'template'
-                ? Constants.currentTemplateId
-                : Constants.currentInspectionId,
-            "count": 0
-          }));
+
+    depType.map((dtCardName){
+      areaMasterController.areaMaster.map((e) {
+        DependenciesTypes().items.add(DependenciesItems.fromJson({
+          "cardName": e.name,
+          "primaryName": dtCardName,
+          "inspectionId": type == 'template'
+              ? Constants.currentTemplateId
+              : Constants.currentInspectionId,
+          "count": 0
+        }));
+      }).toList();
     }).toList();
   }
 
@@ -1504,6 +1509,7 @@ class _InProgressState extends State<InProgress> {
                                               DependenciesTypes()
                                                   .items
                                                   .add(depItem);
+                                              // refresh dependency types static object from local store
                                             }
 
                                             if (currentInspectionDepItemCount ==

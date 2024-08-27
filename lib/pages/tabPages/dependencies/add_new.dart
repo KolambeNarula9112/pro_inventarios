@@ -48,13 +48,14 @@ class _AddNewState extends State<AddNew> {
           DependenciesTypes().items[i].primaryName?.toLowerCase() ==
               widget.title.toLowerCase()) {
         items.add(DependenciesTypes().items[i]);
-      } else if (DependenciesTypes().items[i].inspectionId ==
-              Constants.currentInspectionId &&
-          DependenciesTypes().items[i].primaryName?.toLowerCase() ==
-              'area_master' &&
-          widget.currentIndex != -1) {
-        items.add(DependenciesTypes().items[i]);
       }
+      // else if (DependenciesTypes().items[i].inspectionId ==
+      //         Constants.currentInspectionId &&
+      //     DependenciesTypes().items[i].primaryName?.toLowerCase() ==
+      //         'area_master' &&
+      //     widget.currentIndex != -1) {
+      //   items.add(DependenciesTypes().items[i]);
+      // }
     }
     // if (widget.title.toLowerCase() == 'dependencies') {
     //   dependencyMasterController.depMaster
