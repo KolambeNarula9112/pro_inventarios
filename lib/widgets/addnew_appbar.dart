@@ -1,4 +1,6 @@
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
+import 'package:fabioo/model/dependenciesModel/dependencies_types_model.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
@@ -69,70 +71,86 @@ class AddnewAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
             Row(
               children: [
-                Container(
-                  // width: 245,
-                  // height: 33,
-                  // color: Colors.red,
-                  width: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.25 * screenWidth
-                      : 0.05 * screenWidth,
-                  height: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.08 * screenHeight
-                      : 0.05 * screenHeight,
-
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      top: 0.007 * screenWidth,
-                      left: 0.02 * screenWidth,
-                    ),
-                    child: TextFormField(
-                      decoration: InputDecoration(
-                        hintText: "",
-                        border: const UnderlineInputBorder(
-                          borderSide: BorderSide(
-                              width: 1), // Adjust border width as needed
-                        ),
-                        contentPadding: EdgeInsets.symmetric(
-                          // horizontal: 5, vertical: 5
-                          horizontal:
-                              MediaQuery.of(context).size.shortestSide < 600
-                                  ? 0.001 * screenWidth
-                                  : 0.03 * screenWidth,
-                          vertical:
-                              MediaQuery.of(context).size.shortestSide < 600
-                                  ? 0.009 * screenWidth
-                                  : 0.03 * screenWidth,
-                        ),
-                        suffixIcon: IconButton(
-                          visualDensity: const VisualDensity(
-                            horizontal: -4,
-                            vertical: -4,
-                          ),
-                          padding: const EdgeInsets.only(left: 26),
-                          icon: const Icon(Icons.search),
-                          onPressed: () {
-                            // Add onPressed logic for search button
-                          },
-                        ),
-                      ),
-                      style: TextConstants.headingTextStyle1.copyWith(
-                        color: AppColors.searchfield.withOpacity(0.5),
-                        fontSize: MediaQuery.of(context).size.shortestSide < 600
-                            ? 0.022 * screenWidth
-                            : 0.05 * screenWidth,
-                      ),
+                //
+                // SizedBox(
+                //   // width: 245,
+                //   // height: 33,
+                //   // color: Colors.red,
+                //   width: MediaQuery.of(context).size.shortestSide < 600
+                //       ? 0.25 * screenWidth
+                //       : 0.05 * screenWidth,
+                //   height: MediaQuery.of(context).size.shortestSide < 600
+                //       ? 0.08 * screenHeight
+                //       : 0.05 * screenHeight,
+                //
+                //   child: Padding(
+                //     padding: EdgeInsets.only(
+                //       top: 0.007 * screenWidth,
+                //       left: 0.02 * screenWidth,
+                //     ),
+                //     child: TextFormField(
+                //       decoration: InputDecoration(
+                //         hintText: "",
+                //         border: const UnderlineInputBorder(
+                //           borderSide: BorderSide(
+                //               width: 1), // Adjust border width as needed
+                //         ),
+                //         contentPadding: EdgeInsets.symmetric(
+                //           // horizontal: 5, vertical: 5
+                //           horizontal:
+                //               MediaQuery.of(context).size.shortestSide < 600
+                //                   ? 0.001 * screenWidth
+                //                   : 0.03 * screenWidth,
+                //           vertical:
+                //               MediaQuery.of(context).size.shortestSide < 600
+                //                   ? 0.009 * screenWidth
+                //                   : 0.03 * screenWidth,
+                //         ),
+                //         suffixIcon: IconButton(
+                //           visualDensity: const VisualDensity(
+                //             horizontal: -4,
+                //             vertical: -4,
+                //           ),
+                //           padding: const EdgeInsets.only(left: 26),
+                //           icon: const Icon(Icons.search),
+                //           onPressed: () {
+                //             // Add onPressed logic for search button
+                //           },
+                //         ),
+                //       ),
+                //       style: TextConstants.headingTextStyle1.copyWith(
+                //         color: AppColors.searchfield.withOpacity(0.5),
+                //         fontSize: MediaQuery.of(context).size.shortestSide < 600
+                //             ? 0.022 * screenWidth
+                //             : 0.05 * screenWidth,
+                //       ),
+                //     ),
+                //   ),
+                // ),
+                //
+                const SizedBox(
+                  width: 30,
+                ),
+                InkWell(
+                  onTap: () => selectAll(),
+                  child: Text(
+                    "Select All".trr,
+                    style: TextConstants.bodyTextStyle1.copyWith(
+                      fontSize: 14,
                     ),
                   ),
                 ),
                 const SizedBox(
                   width: 30,
                 ),
-                Text(
-                  "All Clear",
+                InkWell(
+                  onTap: () => clearAll(),
+                  child: Text(
+                  "Clear All".trr,
                   style: TextConstants.bodyTextStyle1.copyWith(
                     fontSize: 14,
                   ),
-                ),
+                ),),
               ],
             )
 

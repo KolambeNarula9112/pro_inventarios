@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+import 'package:fabioo/model/inspectionModel/dependencies.dart';
+
+import '../../clean_architecture/core/utils/debugger.dart';
 import '../../utility/constants.dart';
 
 class DependenciesTypes {
@@ -10,6 +13,7 @@ class DependenciesTypes {
   }
 
   DependenciesTypes._internal();
+
   List<DependenciesItems> items = [];
 }
 
@@ -34,18 +38,73 @@ class DependenciesItems {
   }
 }
 
+updateDepType() {
+  Constants.myLocalDB
+      .put('dependenciesType', jsonEncode(DependenciesTypes().items));
+}
+
+addDependency(String name) {
+  Dependencies dependency = Dependencies();
+  // dependency.name =
+  //     '${items[i].cardName} ${items[i].count}';
+  dependency.name = name;
+  dependency.type = name;
+  Constants.inspection.dependencies ??= [];
+  Constants.inspection.dependencies?.add(dependency);
+  Constants.myLocalDB
+      .put(Constants.currentInspectionId, Constants.inspection.toJson());
+}
+
+addArea(String name, int depIndex) {
+  Areas area = Areas();
+  // area.name =
+  //     '${items[i].cardName} ${items[i].count}';
+  area.name = name;
+  area.type = name;
+  Constants.inspection.dependencies?[depIndex].areas ??= [];
+  (Constants.inspection.dependencies?[depIndex].areas?.add(area));
+  Constants.myLocalDB
+      .put(Constants.currentInspectionId, Constants.inspection.toJson());
+}
+
+selectAll({String type = 'dependencies', int depIndex = -1, isTemplate = false}) {
+  DependenciesTypes().items.map((depItem) {
+    if (depItem.inspectionId == Constants.currentInspectionId &&
+        depItem.primaryName?.toLowerCase() == type.toLowerCase() &&
+        (depItem.count ?? 0) == 0) {
+      addDependency(depItem.cardName!);
+      depItem.count = 1;
+    }
+  }).toList();
+  updateDepType();
+}
+
+clearAll({String type = 'dependencies', int depIndex = -1, isTemplate = false}) {
+  DependenciesTypes().items.map((depItem) {
+    if (depItem.inspectionId == Constants.currentInspectionId &&
+        depItem.primaryName?.toLowerCase() == type.toLowerCase()) {
+      depItem.count = 0;
+    }
+  }).toList();
+  updateDepType();
+  type == 'dependencies'
+      ? Constants.inspection.dependencies = null
+      : Constants.inspection.dependencies?[depIndex].areas = null;
+  Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+}
+
 updateDependencyType(String depItemName, {String type = 'dependencies'}) {
   final filteredDepType = DependenciesTypes()
       .items
       .where((depItem) =>
-  depItem.inspectionId == Constants.currentInspectionId &&
-      depItem.cardName == depItemName &&
-      depItem.primaryName?.toLowerCase() == type)
+          depItem.inspectionId == Constants.currentInspectionId &&
+          depItem.cardName == depItemName &&
+          depItem.primaryName?.toLowerCase() == type.toLowerCase())
       .toList();
-  if(filteredDepType.isNotEmpty) {
+  if (filteredDepType.isNotEmpty) {
     int index = DependenciesTypes().items.indexOf(filteredDepType.first);
-    DependenciesTypes().items[index].count = (DependenciesTypes().items[index].count ?? 1) - 1;
-    Constants.myLocalDB
-        .put('dependenciesType', jsonEncode(DependenciesTypes().items));
+    DependenciesTypes().items[index].count =
+        (DependenciesTypes().items[index].count ?? 1) - 1;
+    updateDepType();
   }
 }

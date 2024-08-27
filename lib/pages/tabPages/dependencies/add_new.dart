@@ -177,17 +177,7 @@ class _AddNewState extends State<AddNew> {
                                     jsonEncode(DependenciesTypes().items));
                                 switch (widget.title.toLowerCase()) {
                                   case 'dependencies':
-                                    Dependencies dependency = Dependencies();
-                                    // dependency.name =
-                                    //     '${items[i].cardName} ${items[i].count}';
-                                    dependency.name = '${items[i].cardName}';
-                                    dependency.type = '${items[i].cardName}';
-                                    Constants.inspection.dependencies ??= [];
-                                    Constants.inspection.dependencies
-                                        ?.add(dependency);
-                                    Constants.myLocalDB.put(
-                                        Constants.currentInspectionId,
-                                        Constants.inspection.toJson());
+                                    addDependency('${items[i].cardName}');
                                     // final commonDepIndex = Constants.commonDep
                                     //     .indexWhere((e) =>
                                     //         e.name == dependency.name!.trim());
@@ -205,22 +195,7 @@ class _AddNewState extends State<AddNew> {
 
                                     break;
                                   default:
-                                    Areas area = Areas();
-                                    // area.name =
-                                    //     '${items[i].cardName} ${items[i].count}';
-                                    area.name = '${items[i].cardName}';
-                                    Constants
-                                        .inspection
-                                        .dependencies?[widget.currentIndex]
-                                        .areas ??= [];
-                                    (Constants
-                                        .inspection
-                                        .dependencies?[widget.currentIndex]
-                                        .areas
-                                        ?.add(area));
-                                    Constants.myLocalDB.put(
-                                        Constants.currentInspectionId,
-                                        Constants.inspection.toJson());
+                                    addArea('${items[i].cardName}', widget.currentIndex);
                                   // final commonAreaIndex = Constants.commonArea
                                   //     .indexWhere(
                                   //         (e) => e.name == area.name!.trim());

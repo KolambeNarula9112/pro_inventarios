@@ -248,7 +248,7 @@ class _DependenciesState extends State<Dependencies> {
                                     Debug("dep_index", index);
                                     if (deleteCheckboxStatus[index]) {
                                       updateDependencyType(Constants.inspection
-                                          .dependencies![index].name!);
+                                          .dependencies![index].type!);
                                       Constants.inspection.dependencies
                                           ?.removeAt(index);
                                     }

@@ -24,6 +24,7 @@ import '../../../clean_architecture/core/utils/dialog.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../clean_architecture/features/dependency/edit_non_conformities.dart';
 import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
+import '../../../model/dependenciesModel/dependencies_types_model.dart';
 
 const testData = {
   "surveyor": {
@@ -436,6 +437,7 @@ const testData = {
 
 class DependenciesDetails extends StatefulWidget {
   final int currentIndex;
+
   const DependenciesDetails({required this.currentIndex, Key? key})
       : super(key: key);
 
@@ -456,6 +458,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
       TextEditingController();
 
   callbackFunction() {
+    updateCheckboxList();
     setState(() {});
   }
 
@@ -471,20 +474,20 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
       setState(() {});
     });
     updateCheckboxList();
-    initCommonAreas();
+    //initCommonAreas();
   }
 
-  void initCommonAreas() {
-    final commonAreas = Constants.myLocalDB.get(Constants.commonAreaKey);
-    final List<Areas> commonArea = [];
-    if (commonAreas != null) {
-      final commonAreasJson = jsonDecode(commonAreas);
-      (commonAreasJson as List).map((e) {
-        commonArea.add(Areas.fromJson(e));
-      }).toList();
-    }
-    Constants.commonArea = commonArea;
-  }
+  // void initCommonAreas() {
+  //   final commonAreas = Constants.myLocalDB.get(Constants.commonAreaKey);
+  //   final List<Areas> commonArea = [];
+  //   if (commonAreas != null) {
+  //     final commonAreasJson = jsonDecode(commonAreas);
+  //     (commonAreasJson as List).map((e) {
+  //       commonArea.add(Areas.fromJson(e));
+  //     }).toList();
+  //   }
+  //   Constants.commonArea = commonArea;
+  // }
 
   initializeControllers() {
     cameraDescriptionController.clear();
@@ -495,6 +498,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
   }
 
   String? attachment;
+
   updateCheckboxList() {
     deleteCheckboxStatus = [];
     (Constants.inspection.dependencies?[widget.currentIndex].areas ?? [])
@@ -504,6 +508,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
 
   List<bool> deleteCheckboxStatus = [];
   bool deleteMode = false;
+
   @override
   Widget build(BuildContext context) {
     // debugPrint(
@@ -527,44 +532,43 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                     : 0.05 * screenWidth,
                 child: Column(
                   children: [
-                  Padding(
-                        padding: const EdgeInsets.only(left: 1),
-                        child: ListTile(
-                          tileColor: Bw.deepBlue,
-                          shape: const RoundedRectangleBorder(
-                              borderRadius:
-                              BorderRadius.all(Radius.circular(7))),
-                          contentPadding: EdgeInsetsDirectional.symmetric(
-                            horizontal: 0.02 * screenWidth,
-                            vertical: -0.2 * screenHeight,
-                          ),
-                          visualDensity: const VisualDensity(
-                            horizontal: 0,
-                            vertical: -4,
-                          ),
-                          title: Text(
-                            'Dependencies',
-                            style: TextConstants.headingTextStyle3.copyWith(
-                              fontSize: 0.018 * screenWidth,
-                              color: AppColors.white,
-                            ),
-                          ),
-                          trailing: Image.asset(
-                            color: Bw.deepBlue,
-                            "assets/navigation.png",
-                            height: 0.1 * screenHeight,
-                            width: 0.02 * screenWidth,
+                    Padding(
+                      padding: const EdgeInsets.only(left: 1),
+                      child: ListTile(
+                        tileColor: Bw.deepBlue,
+                        shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(7))),
+                        contentPadding: EdgeInsetsDirectional.symmetric(
+                          horizontal: 0.02 * screenWidth,
+                          vertical: -0.2 * screenHeight,
+                        ),
+                        visualDensity: const VisualDensity(
+                          horizontal: 0,
+                          vertical: -4,
+                        ),
+                        title: Text(
+                          'Dependencies',
+                          style: TextConstants.headingTextStyle3.copyWith(
+                            fontSize: 0.018 * screenWidth,
+                            color: AppColors.white,
                           ),
                         ),
+                        trailing: Image.asset(
+                          color: Bw.deepBlue,
+                          "assets/navigation.png",
+                          height: 0.1 * screenHeight,
+                          width: 0.02 * screenWidth,
+                        ),
                       ),
-
+                    ),
                     Expanded(
                       child: ListView(
                         // shrinkWrap: true,
                         children: [
-
                           for (int i = 0;
-                              i < (Constants.inspection.dependencies ?? []).length;
+                              i <
+                                  (Constants.inspection.dependencies ?? [])
+                                      .length;
                               i++)
                             Column(
                               children: [
@@ -575,7 +579,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                     setState(() {});
                                   },
                                   child: Container(
-                                   height: 30,
+                                    height: 30,
                                     margin: const EdgeInsets.all(5),
                                     decoration: BoxDecoration(
                                         color: i == currentIndex
@@ -590,9 +594,11 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                         vertical: -4,
                                       ),
                                       title: Text(
-                                        Constants.inspection.dependencies?[i].name ??
+                                        Constants.inspection.dependencies?[i]
+                                                .name ??
                                             '',
-                                        style: TextConstants.subheadingTextStyle1
+                                        style: TextConstants
+                                            .subheadingTextStyle1
                                             .copyWith(
                                                 color: i == currentIndex
                                                     ? Bw.pureWhite
@@ -1284,6 +1290,14 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                 int index = deleteCheckboxStatus.indexOf(e);
                                 Debug("dep_index", index);
                                 if (deleteCheckboxStatus[index]) {
+                                  updateDependencyType(
+                                      Constants.inspection.dependencies![index]
+                                          .type!,
+                                      type: (Constants
+                                              .inspection
+                                              .dependencies?[currentIndex]
+                                              .name) ??
+                                          '');
                                   Constants.inspection
                                       .dependencies?[currentIndex].areas
                                       ?.removeAt(index);
@@ -1352,7 +1366,8 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                           deleteMode
                                               ? Checkbox(
                                                   activeColor: Bw.lightBlue,
-                                                  value: deleteCheckboxStatus[i],
+                                                  value:
+                                                      deleteCheckboxStatus[i],
                                                   onChanged: (bool? newValue) =>
                                                       setState(() {
                                                     deleteCheckboxStatus[i] =
@@ -1391,7 +1406,8 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                                                         .inspection
                                                                         .dependencies?[
                                                                             currentIndex]
-                                                                        .areas?[i]
+                                                                        .areas?[
+                                                                            i]
                                                                         .name ??
                                                                     '',
                                                                 onSave: (String
@@ -1438,8 +1454,9 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                                   ),
                                                 )
                                               : Padding(
-                                                  padding: const EdgeInsets.only(
-                                                      right: 20.0),
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          right: 20.0),
                                                   child: Icon(
                                                     Icons.arrow_forward_ios,
                                                     size: 0.015 * screenWidth,
@@ -1594,13 +1611,15 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
         width: 40,
         child: FloatingActionButton(
           onPressed: () {
+
+            //updateDependencyType("Floor",type: "Kitchen");
             nextScreen(
                 context,
                 AddNew(
                     callback: callbackFunction,
                     title:
-                    Constants.inspection.dependencies?[currentIndex].name ??
-                        '',
+                        Constants.inspection.dependencies?[currentIndex].name ??
+                            '',
                     currentIndex: currentIndex));
 
             // showDialog(
