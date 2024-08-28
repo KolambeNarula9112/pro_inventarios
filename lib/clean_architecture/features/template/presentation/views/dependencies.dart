@@ -1,5 +1,6 @@
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/core/utils/text.dart';
 import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/clean_architecture/features/template/data/model/template_model.dart';
 import 'package:fabioo/clean_architecture/features/template/presentation/views/add_new.dart';
@@ -219,9 +220,10 @@ class _DependenciesState extends State<Dependencies> {
                                         vertical: -4,
                                       ),
                                       title: Text(
-                                        Constants.template.dependencies?[i]
-                                                .name ??
-                                            '',
+                                        (Constants.template.dependencies?[i]
+                                                    .name ??
+                                                '')
+                                            .truncate(max: 20, suffix: '...'),
                                         style: TextConstants
                                             .subheadingTextStyle1
                                             .copyWith(
@@ -281,6 +283,7 @@ class _DependenciesState extends State<Dependencies> {
                       nextScreen(
                           context,
                           AddNew(
+                            isTemplate: true,
                             title: 'Dependencies',
                             callback: callbackFunction,
                           ));
@@ -344,13 +347,15 @@ class _DependenciesState extends State<Dependencies> {
                         child: ListView(
                           children: [
                             for (int i = 0;
-                                i <
-                                    (Constants
-                                                .template
-                                                .dependencies?[currentIndex]
-                                                .areas ??
-                                            [])
-                                        .length;
+                                (Constants.template.dependencies ?? [])
+                                        .isNotEmpty &&
+                                    i <
+                                        (Constants
+                                                    .template
+                                                    .dependencies?[currentIndex]
+                                                    .areas ??
+                                                [])
+                                            .length;
                                 i++)
                               Column(
                                 children: [
@@ -432,12 +437,14 @@ class _DependenciesState extends State<Dependencies> {
                                           vertical: -4,
                                         ),
                                         title: Text(
-                                          Constants
-                                                  .template
-                                                  .dependencies?[currentIndex]
-                                                  .areas?[i]
-                                                  .name ??
-                                              '',
+                                          (Constants
+                                                      .template
+                                                      .dependencies?[
+                                                          currentIndex]
+                                                      .areas?[i]
+                                                      .name ??
+                                                  '')
+                                              .truncate(max: 20, suffix: '...'),
                                           style: TextConstants
                                               .subheadingTextStyle1
                                               .copyWith(
@@ -503,6 +510,7 @@ class _DependenciesState extends State<Dependencies> {
                         nextScreen(
                             context,
                             AddNew(
+                                isTemplate: true,
                                 callback: callbackFunction,
                                 title: Constants.template
                                         .dependencies?[currentIndex].name ??

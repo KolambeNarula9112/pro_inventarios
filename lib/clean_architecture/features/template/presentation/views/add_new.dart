@@ -16,11 +16,13 @@ class AddNew extends StatefulWidget {
   final Function callback;
   final int currentIndex;
   final String title;
+  final bool isTemplate;
 
   const AddNew(
       {required this.title,
       required this.callback,
       this.currentIndex = -1,
+      this.isTemplate = false,
       super.key});
 
   @override
@@ -63,7 +65,9 @@ class _AddNewState extends State<AddNew> {
     double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       appBar: AddnewAppBar(
+        isTemplate: widget.isTemplate,
         title: widget.title,
+        depIndex: widget.currentIndex,
         callback: widget.callback,
         refreshParentCallback: () => setState(() {}),
       ),
@@ -141,35 +145,40 @@ class _AddNewState extends State<AddNew> {
                                     jsonEncode(DependenciesTypes().items));
                                 switch (widget.title.toLowerCase()) {
                                   case 'dependencies':
-                                    Dependencies dependency = Dependencies();
-                                    // dependency.name =
-                                    //     '${items[i].cardName} ${items[i].count}';
-                                    dependency.name = '${items[i].cardName}';
-                                    Constants.template.dependencies ??= [];
-                                    Constants.template.dependencies
-                                        ?.add(dependency);
-                                    Constants.myLocalDB.put(
-                                        Constants.currentTemplateId,
-                                        Constants.template.toJson());
+                                    addDependency('${items[i].cardName}',
+                                        isTemplate: true);
+                                    // Dependencies dependency = Dependencies();
+                                    // // dependency.name =
+                                    // //     '${items[i].cardName} ${items[i].count}';
+                                    // dependency.name = '${items[i].cardName}';
+                                    // Constants.template.dependencies ??= [];
+                                    // Constants.template.dependencies
+                                    //     ?.add(dependency);
+                                    // Constants.myLocalDB.put(
+                                    //     Constants.currentTemplateId,
+                                    //     Constants.template.toJson());
 
                                     break;
                                   default:
-                                    Areas area = Areas();
-                                    // area.name =
-                                    //     '${items[i].cardName} ${items[i].count}';
-                                    area.name = '${items[i].cardName}';
-                                    Constants
-                                        .template
-                                        .dependencies?[widget.currentIndex]
-                                        .areas ??= [];
-                                    (Constants
-                                        .template
-                                        .dependencies?[widget.currentIndex]
-                                        .areas
-                                        ?.add(area));
-                                    Constants.myLocalDB.put(
-                                        Constants.currentTemplateId,
-                                        Constants.template.toJson());
+                                    addArea('${items[i].cardName}',
+                                        widget.currentIndex,
+                                        isTemplate: true);
+                                  // Areas area = Areas();
+                                  // // area.name =
+                                  // //     '${items[i].cardName} ${items[i].count}';
+                                  // area.name = '${items[i].cardName}';
+                                  // Constants
+                                  //     .template
+                                  //     .dependencies?[widget.currentIndex]
+                                  //     .areas ??= [];
+                                  // (Constants
+                                  //     .template
+                                  //     .dependencies?[widget.currentIndex]
+                                  //     .areas
+                                  //     ?.add(area));
+                                  // Constants.myLocalDB.put(
+                                  //     Constants.currentTemplateId,
+                                  //     Constants.template.toJson());
                                 }
                                 Constants.myLocalDB.put(
                                     Constants.currentTemplateId,

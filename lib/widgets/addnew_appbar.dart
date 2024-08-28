@@ -8,12 +8,14 @@ import 'package:flutter/material.dart';
 class AddnewAppBar extends StatefulWidget implements PreferredSizeWidget {
   final String title;
   final int depIndex;
+  final bool isTemplate;
   final Function callback;
   final Function refreshParentCallback;
 
   const AddnewAppBar(
       {super.key,
       this.depIndex = -1,
+      this.isTemplate = false,
       required this.title,
       required this.callback,
       required this.refreshParentCallback});
@@ -150,6 +152,7 @@ class _Addnewappbar extends State<AddnewAppBar> {
                 ),
                 InkWell(
                   onTap: () => selectAll(
+                      isTemplate: widget.isTemplate,
                       type: widget.title,
                       depIndex: widget.depIndex,
                       callback: widget.callback,
@@ -166,6 +169,7 @@ class _Addnewappbar extends State<AddnewAppBar> {
                 ),
                 InkWell(
                   onTap: () => clearAll(
+                      isTemplate: widget.isTemplate,
                       type: widget.title,
                       depIndex: widget.depIndex,
                       callback: widget.callback,

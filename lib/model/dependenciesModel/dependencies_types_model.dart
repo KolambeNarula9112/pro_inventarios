@@ -43,29 +43,49 @@ updateDepType() {
       .put('dependenciesType', jsonEncode(DependenciesTypes().items));
 }
 
-addDependency(String name) {
+updateDepTypeTemplate() {
+  Constants.myLocalDB
+      .put('dependenciesTypeTemplate', jsonEncode(DependenciesTypes().items));
+}
+
+addDependency(String name, {bool isTemplate = false}) {
   Dependencies dependency = Dependencies();
   // dependency.name =
   //     '${items[i].cardName} ${items[i].count}';
   dependency.name = name;
   dependency.type = name;
-  Constants.inspection.dependencies ??= [];
+
   Debug("_addDependency", dependency.toJson());
-  Constants.inspection.dependencies?.add(dependency);
-  Constants.myLocalDB
-      .put(Constants.currentInspectionId, Constants.inspection.toJson());
+  if (isTemplate) {
+    Constants.template.dependencies ??= [];
+    Constants.template.dependencies?.add(dependency);
+    Constants.myLocalDB
+        .put(Constants.currentTemplateId, Constants.template.toJson());
+  } else {
+    Constants.inspection.dependencies ??= [];
+    Constants.inspection.dependencies?.add(dependency);
+    Constants.myLocalDB
+        .put(Constants.currentInspectionId, Constants.inspection.toJson());
+  }
 }
 
-addArea(String name, int depIndex) {
+addArea(String name, int depIndex, {bool isTemplate = false}) {
   Areas area = Areas();
   // area.name =
   //     '${items[i].cardName} ${items[i].count}';
   area.name = name;
   area.type = name;
-  Constants.inspection.dependencies?[depIndex].areas ??= [];
-  (Constants.inspection.dependencies?[depIndex].areas?.add(area));
-  Constants.myLocalDB
-      .put(Constants.currentInspectionId, Constants.inspection.toJson());
+  if (isTemplate) {
+    Constants.template.dependencies?[depIndex].areas ??= [];
+    (Constants.template.dependencies?[depIndex].areas?.add(area));
+    Constants.myLocalDB
+        .put(Constants.currentTemplateId, Constants.template.toJson());
+  } else {
+    Constants.inspection.dependencies?[depIndex].areas ??= [];
+    (Constants.inspection.dependencies?[depIndex].areas?.add(area));
+    Constants.myLocalDB
+        .put(Constants.currentInspectionId, Constants.inspection.toJson());
+  }
 }
 
 selectAll(
@@ -74,17 +94,19 @@ selectAll(
     isTemplate = false,
     Function? callback,
     Function? refreshCallback}) {
+  final inspectionId =
+      isTemplate ? Constants.currentTemplateId : Constants.currentInspectionId;
   DependenciesTypes().items.map((depItem) {
-    if (depItem.inspectionId == Constants.currentInspectionId &&
+    if (depItem.inspectionId == inspectionId &&
         depItem.primaryName?.toLowerCase() == type.toLowerCase() &&
         (depItem.count ?? 0) == 0) {
       depIndex == -1
-          ? addDependency(depItem.cardName!)
-          : addArea(depItem.cardName!, depIndex);
+          ? addDependency(depItem.cardName!, isTemplate: isTemplate)
+          : addArea(depItem.cardName!, depIndex, isTemplate: isTemplate);
       depItem.count = 1;
     }
   }).toList();
-  updateDepType();
+  isTemplate ? updateDepTypeTemplate() : updateDepType();
   callback?.call();
   refreshCallback?.call();
 }
@@ -95,18 +117,29 @@ clearAll(
     isTemplate = false,
     Function? callback,
     Function? refreshCallback}) {
+  final inspectionId =
+      isTemplate ? Constants.currentTemplateId : Constants.currentInspectionId;
   DependenciesTypes().items.map((depItem) {
-    if (depItem.inspectionId == Constants.currentInspectionId &&
+    if (depItem.inspectionId == inspectionId &&
         depItem.primaryName?.toLowerCase() == type.toLowerCase()) {
       depItem.count = 0;
     }
   }).toList();
-  updateDepType();
-  depIndex == -1
-      ? Constants.inspection.dependencies = null
-      : Constants.inspection.dependencies?[depIndex].areas = null;
-  Constants.myLocalDB
-      .put(Constants.currentInspectionId, Constants.inspection.toJson());
+  isTemplate ? updateDepTypeTemplate() : updateDepType();
+  if (isTemplate) {
+    depIndex == -1
+        ? Constants.template.dependencies = null
+        : Constants.template.dependencies?[depIndex].areas = null;
+    Constants.myLocalDB
+        .put(Constants.currentTemplateId, Constants.template.toJson());
+  } else {
+    depIndex == -1
+        ? Constants.inspection.dependencies = null
+        : Constants.inspection.dependencies?[depIndex].areas = null;
+    Constants.myLocalDB
+        .put(Constants.currentInspectionId, Constants.inspection.toJson());
+  }
+
   callback?.call();
   refreshCallback?.call();
 }
