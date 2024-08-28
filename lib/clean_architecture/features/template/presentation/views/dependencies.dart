@@ -90,43 +90,43 @@ class _DependenciesState extends State<Dependencies> {
                 child: Column(
                   children: [
                     Padding(
-                        padding: const EdgeInsets.only(left: 1),
-                        child: ListTile(
-                          tileColor: Bw.deepBlue,
-                          shape: const RoundedRectangleBorder(
-                              borderRadius:
-                              BorderRadius.all(Radius.circular(7))),
-                          contentPadding: EdgeInsetsDirectional.symmetric(
-                            horizontal: 0.02 * screenWidth,
-                            vertical: -0.2 * screenHeight,
-                          ),
-                          visualDensity: const VisualDensity(
-                            horizontal: 0,
-                            vertical: -4,
-                          ),
-                          title: Text(
-                            'Dependencies',
-                            style: TextConstants.headingTextStyle3.copyWith(
-                              fontSize: 0.018 * screenWidth,
-                              color: AppColors.white,
-                            ),
-                          ),
-                          trailing: Image.asset(
-                            "assets/navigation.png",
-                            height: 0.1 * screenHeight,
-                            width: 0.02 * screenWidth,
+                      padding: const EdgeInsets.only(left: 1),
+                      child: ListTile(
+                        tileColor: Bw.deepBlue,
+                        shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(7))),
+                        contentPadding: EdgeInsetsDirectional.symmetric(
+                          horizontal: 0.02 * screenWidth,
+                          vertical: -0.2 * screenHeight,
+                        ),
+                        visualDensity: const VisualDensity(
+                          horizontal: 0,
+                          vertical: -4,
+                        ),
+                        title: Text(
+                          'Dependencies',
+                          style: TextConstants.headingTextStyle3.copyWith(
+                            fontSize: 0.018 * screenWidth,
+                            color: AppColors.white,
                           ),
                         ),
+                        trailing: Image.asset(
+                          color: Bw.deepBlue,
+                          "assets/navigation.png",
+                          height: 0.1 * screenHeight,
+                          width: 0.02 * screenWidth,
+                        ),
                       ),
-
+                    ),
                     Expanded(
                       child: ListView(
                         //physics: const NeverScrollableScrollPhysics(),
                         //shrinkWrap: true,
                         children: [
-
                           for (int i = 0;
-                              i < (Constants.template.dependencies ?? []).length;
+                              i <
+                                  (Constants.template.dependencies ?? [])
+                                      .length;
                               i++)
                             Column(
                               children: [
@@ -136,12 +136,13 @@ class _DependenciesState extends State<Dependencies> {
                                         context: context,
                                         builder: (context) => EditDialog(
                                             type: 'dependency',
-                                            value: Constants
-                                                    .template.dependencies?[i].name ??
+                                            value: Constants.template
+                                                    .dependencies?[i].name ??
                                                 '',
                                             onSave: (String updatedValue) {
                                               setState(() {
-                                                Characteristics newCharacteristic =
+                                                Characteristics
+                                                    newCharacteristic =
                                                     Characteristics.fromJson(
                                                         {'name': updatedValue});
                                                 Constants
@@ -152,13 +153,15 @@ class _DependenciesState extends State<Dependencies> {
                                                             element.name ==
                                                             Constants
                                                                 .template
-                                                                .dependencies?[i]
+                                                                .dependencies?[
+                                                                    i]
                                                                 .name)]
                                                     .name = updatedValue;
 
                                                 Constants.myLocalDB.put(
                                                     Constants.currentTemplateId,
-                                                    Constants.template.toJson());
+                                                    Constants.template
+                                                        .toJson());
                                               });
 
                                               popScreen(context);
@@ -169,11 +172,12 @@ class _DependenciesState extends State<Dependencies> {
                                     characteristics = Constants
                                                     .template.dependencies !=
                                                 null &&
-                                            Constants
-                                                .template.dependencies!.isNotEmpty
+                                            Constants.template.dependencies!
+                                                .isNotEmpty
                                         ? Constants
                                                         .template
-                                                        .dependencies![currentIndex]
+                                                        .dependencies![
+                                                            currentIndex]
                                                         .areas !=
                                                     null &&
                                                 Constants
@@ -191,8 +195,8 @@ class _DependenciesState extends State<Dependencies> {
                                         : [];
                                     Debug(
                                         "area_area",
-                                        Constants.template.dependencies?[currentIndex]
-                                            .areas);
+                                        Constants.template
+                                            .dependencies?[currentIndex].areas);
                                     setState(() {});
                                     // debugPrint(
                                     //     '!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
@@ -200,7 +204,8 @@ class _DependenciesState extends State<Dependencies> {
                                     //     context, DependenciesDetails(currentIndex: i));
                                   },
                                   child: Container(
-                                    margin: const EdgeInsets.all(10),
+                                    height: 30,
+                                    margin: const EdgeInsets.all(5),
                                     decoration: BoxDecoration(
                                         color: i == currentIndex
                                             ? Bw.lightBlue
@@ -214,20 +219,22 @@ class _DependenciesState extends State<Dependencies> {
                                         vertical: -4,
                                       ),
                                       title: Text(
-                                        Constants.template.dependencies?[i].name ??
+                                        Constants.template.dependencies?[i]
+                                                .name ??
                                             '',
-                                        style: TextConstants.subheadingTextStyle1
+                                        style: TextConstants
+                                            .subheadingTextStyle1
                                             .copyWith(
                                                 color: i == currentIndex
                                                     ? Bw.pureWhite
                                                     : Bw.lightBlue,
-                                                fontSize: 0.015 * screenWidth,
+                                                fontSize: 0.013 * screenWidth,
                                                 fontWeight: FontWeight.w700),
                                       ),
                                       trailing: Icon(
                                         weight: 5,
                                         Icons.arrow_forward_ios,
-                                        size: 0.015 * screenWidth,
+                                        size: 0.013 * screenWidth,
                                         color: i == currentIndex
                                             ? Bw.pureWhite
                                             : Bw.lightBlue,
@@ -236,7 +243,8 @@ class _DependenciesState extends State<Dependencies> {
                                   ),
                                 ),
                                 if (i + 1 !=
-                                    (Constants.template.dependencies ?? []).length)
+                                    (Constants.template.dependencies ?? [])
+                                        .length)
                                   Divider(
                                     color: Colors.grey[350],
                                     height: 0,
@@ -308,7 +316,7 @@ class _DependenciesState extends State<Dependencies> {
                           tileColor: Bw.deepBlue,
                           shape: const RoundedRectangleBorder(
                               borderRadius:
-                              BorderRadius.all(Radius.circular(7))),
+                                  BorderRadius.all(Radius.circular(7))),
                           contentPadding: EdgeInsetsDirectional.symmetric(
                             horizontal: 0.02 * screenWidth,
                             vertical: -0.2 * screenHeight,
@@ -325,6 +333,7 @@ class _DependenciesState extends State<Dependencies> {
                             ),
                           ),
                           trailing: Image.asset(
+                            color: Bw.deepBlue,
                             "assets/navigation.png",
                             height: 0.1 * screenHeight,
                             width: 0.02 * screenWidth,
@@ -334,10 +343,11 @@ class _DependenciesState extends State<Dependencies> {
                       Expanded(
                         child: ListView(
                           children: [
-
                             for (int i = 0;
                                 i <
-                                    (Constants.template.dependencies?[currentIndex]
+                                    (Constants
+                                                .template
+                                                .dependencies?[currentIndex]
                                                 .areas ??
                                             [])
                                         .length;
@@ -358,29 +368,36 @@ class _DependenciesState extends State<Dependencies> {
                                                   '',
                                               onSave: (String updatedValue) {
                                                 setState(() {
-                                                  Characteristics newCharacteristic =
-                                                      Characteristics.fromJson(
-                                                          {'name': updatedValue});
+                                                  Characteristics
+                                                      newCharacteristic =
+                                                      Characteristics.fromJson({
+                                                    'name': updatedValue
+                                                  });
                                                   Constants
                                                       .template
                                                       .dependencies?[i]
-                                                      .areas?[Constants.template
-                                                          .dependencies![i].areas!
+                                                      .areas?[Constants
+                                                          .template
+                                                          .dependencies![i]
+                                                          .areas!
                                                           .indexWhere((element) =>
                                                               element.name ==
                                                               Constants
                                                                   .template
-                                                                  .dependencies?[i]
+                                                                  .dependencies?[
+                                                                      i]
                                                                   .areas?[
                                                                       areaCurrentIndex]
                                                                   .name)]
                                                       .name = updatedValue;
-                        
+
                                                   Constants.myLocalDB.put(
-                                                      Constants.currentTemplateId,
-                                                      Constants.template.toJson());
+                                                      Constants
+                                                          .currentTemplateId,
+                                                      Constants.template
+                                                          .toJson());
                                                 });
-                        
+
                                                 popScreen(context);
                                               }));
                                     },
@@ -400,7 +417,8 @@ class _DependenciesState extends State<Dependencies> {
                                       //         areaCurrentIndex: i));
                                     },
                                     child: Container(
-                                      margin: const EdgeInsets.all(10),
+                                      height: 30,
+                                      margin: const EdgeInsets.all(5),
                                       decoration: BoxDecoration(
                                           color: i == areaCurrentIndex
                                               ? Bw.lightBlue
@@ -420,18 +438,19 @@ class _DependenciesState extends State<Dependencies> {
                                                   .areas?[i]
                                                   .name ??
                                               '',
-                                          style: TextConstants.subheadingTextStyle1
+                                          style: TextConstants
+                                              .subheadingTextStyle1
                                               .copyWith(
                                                   color: i == areaCurrentIndex
                                                       ? Bw.pureWhite
                                                       : Bw.lightBlue,
-                                                  fontSize: 0.015 * screenWidth,
+                                                  fontSize: 0.013 * screenWidth,
                                                   fontWeight: FontWeight.w700),
                                         ),
                                         trailing: Icon(
                                           weight: 5,
                                           Icons.arrow_forward_ios,
-                                          size: 0.015 * screenWidth,
+                                          size: 0.013 * screenWidth,
                                           color: i == areaCurrentIndex
                                               ? Bw.pureWhite
                                               : Bw.lightBlue,
@@ -440,7 +459,9 @@ class _DependenciesState extends State<Dependencies> {
                                     ),
                                   ),
                                   if (i + 1 !=
-                                      (Constants.template.dependencies?[currentIndex]
+                                      (Constants
+                                                  .template
+                                                  .dependencies?[currentIndex]
                                                   .areas ??
                                               [])
                                           .length)
@@ -468,7 +489,6 @@ class _DependenciesState extends State<Dependencies> {
                     child: FloatingActionButton(
                       heroTag: "areas",
                       onPressed: () {
-
                         // showDialog(
                         //     context: context,
                         //     builder: (context) {
@@ -480,7 +500,7 @@ class _DependenciesState extends State<Dependencies> {
                         //           },
                         //           dependencyCurrentIndex: currentIndex);
                         //     });
-                         nextScreen(
+                        nextScreen(
                             context,
                             AddNew(
                                 callback: callbackFunction,
