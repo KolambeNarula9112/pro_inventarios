@@ -274,7 +274,7 @@ class _InProgressState extends State<InProgress> {
   }
 
   addMasterDepArea({String type = "template"}) {
-   List<String> depType = [];
+    List<String> depType = [];
     dependencyMasterController.depMaster.map((e) {
       DependenciesTypes().items.add(DependenciesItems.fromJson({
             "cardName": e.name,
@@ -287,16 +287,16 @@ class _InProgressState extends State<InProgress> {
       depType.add(e.name);
     }).toList();
 
-    depType.map((dtCardName){
+    depType.map((dtCardName) {
       areaMasterController.areaMaster.map((e) {
         DependenciesTypes().items.add(DependenciesItems.fromJson({
-          "cardName": e.name,
-          "primaryName": dtCardName,
-          "inspectionId": type == 'template'
-              ? Constants.currentTemplateId
-              : Constants.currentInspectionId,
-          "count": 0
-        }));
+              "cardName": e.name,
+              "primaryName": dtCardName,
+              "inspectionId": type == 'template'
+                  ? Constants.currentTemplateId
+                  : Constants.currentInspectionId,
+              "count": 0
+            }));
       }).toList();
     }).toList();
   }
@@ -433,7 +433,7 @@ class _InProgressState extends State<InProgress> {
                                         }
                                         if (currentInspectionDepItemCount ==
                                             0) {
-                                          addMasterDepArea(type: "nonTemplate");
+                                          addMasterDepArea();
                                         }
                                       } else {
                                         addMasterDepArea();
