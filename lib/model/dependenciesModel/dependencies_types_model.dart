@@ -78,7 +78,9 @@ selectAll(
     if (depItem.inspectionId == Constants.currentInspectionId &&
         depItem.primaryName?.toLowerCase() == type.toLowerCase() &&
         (depItem.count ?? 0) == 0) {
-      addDependency(depItem.cardName!);
+      depIndex == -1
+          ? addDependency(depItem.cardName!)
+          : addArea(depItem.cardName!, depIndex);
       depItem.count = 1;
     }
   }).toList();
@@ -100,7 +102,7 @@ clearAll(
     }
   }).toList();
   updateDepType();
-  type == 'dependencies'
+  depIndex == -1
       ? Constants.inspection.dependencies = null
       : Constants.inspection.dependencies?[depIndex].areas = null;
   Constants.myLocalDB

@@ -103,6 +103,7 @@ class _AddNewState extends State<AddNew> {
     return Scaffold(
       appBar: AddnewAppBar(
         title: widget.title,
+        depIndex: widget.currentIndex,
         callback: widget.callback,
         refreshParentCallback: () => setState(() {}),
       ),

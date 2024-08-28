@@ -7,17 +7,19 @@ import 'package:flutter/material.dart';
 
 class AddnewAppBar extends StatefulWidget implements PreferredSizeWidget {
   final String title;
+  final int depIndex;
   final Function callback;
   final Function refreshParentCallback;
 
   const AddnewAppBar(
       {super.key,
+      this.depIndex = -1,
       required this.title,
       required this.callback,
       required this.refreshParentCallback});
 
   @override
-  State<StatefulWidget> createState() => _Addnewappbar();
+  State<AddnewAppBar> createState() => _Addnewappbar();
 
   @override
   Size get preferredSize => const Size.fromHeight(60.0);
@@ -148,6 +150,8 @@ class _Addnewappbar extends State<AddnewAppBar> {
                 ),
                 InkWell(
                   onTap: () => selectAll(
+                      type: widget.title,
+                      depIndex: widget.depIndex,
                       callback: widget.callback,
                       refreshCallback: widget.refreshParentCallback),
                   child: Text(
@@ -162,6 +166,8 @@ class _Addnewappbar extends State<AddnewAppBar> {
                 ),
                 InkWell(
                   onTap: () => clearAll(
+                      type: widget.title,
+                      depIndex: widget.depIndex,
                       callback: widget.callback,
                       refreshCallback: widget.refreshParentCallback),
                   child: Text(
