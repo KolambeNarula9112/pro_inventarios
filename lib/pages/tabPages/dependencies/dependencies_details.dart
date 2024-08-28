@@ -163,7 +163,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                               i++)
                             Column(
                               children: [
-                                GestureDetector(
+                                InkWell(
                                   onTap: () {
                                     currentIndex = i;
                                     initializeControllers();
@@ -833,37 +833,31 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
               ),
             ),
             Card(
-              child: Container(
-                color: Colors.transparent,
-                width: MediaQuery.of(context).size.shortestSide < 600
-                    ? 0.235 * screenWidth
-                    : 0.05 * screenWidth,
-                child: ListView(
-                  children: [
-                    ListTile(
+                child: Container(
+              color: Colors.transparent,
+              width: MediaQuery.of(context).size.shortestSide < 600
+                  ? 0.235 * screenWidth
+                  : 0.05 * screenWidth,
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(right: 1),
+                    child: ListTile(
                       tileColor: Bw.deepBlue,
                       shape: const RoundedRectangleBorder(
                           borderRadius: BorderRadius.all(Radius.circular(7))),
-                      contentPadding: const EdgeInsetsDirectional.symmetric(
-                        horizontal: 12,
-                        vertical: -10,
-                      ),
+                      contentPadding: EdgeInsetsDirectional.symmetric(
+                          horizontal: 0.02 * screenWidth,
+                          vertical: -0.2 * screenHeight),
                       visualDensity: const VisualDensity(
                         horizontal: 0,
                         vertical: -4,
                       ),
-                      title: const Padding(
-                        padding: EdgeInsets.only(left: 30),
-                        child: Center(
-                          child: Text(
-                            'Items',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
+                      title: Text(
+                        "Items",
+                        style: TextConstants.headingTextStyle3.copyWith(
+                            fontSize: 0.018 * screenWidth,
+                            color: AppColors.white),
                       ),
                       trailing: InkWell(
                         onTap: () {
@@ -882,7 +876,10 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                 Debug("dep_index", index);
                                 if (deleteCheckboxStatus[index]) {
                                   updateDependencyType(
-                                      Constants.inspection.dependencies![index]
+                                      Constants
+                                          .inspection
+                                          .dependencies![currentIndex]
+                                          .areas![index]
                                           .type!,
                                       type: (Constants
                                               .inspection
@@ -923,277 +920,273 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                               ),
                       ),
                     ),
-                    SizedBox(
-                      height: screenHeight * 0.62,
-                      child: ReorderableListView(
-                          physics: const ClampingScrollPhysics(),
-                          shrinkWrap: true,
-                          children: [
-                            for (int i = 0;
-                                i <
+                  ),
+                  Expanded(
+                    child: ReorderableListView(
+                        physics: const ClampingScrollPhysics(),
+                        shrinkWrap: true,
+                        children: [
+                          for (int i = 0;
+                              i <
+                                  (Constants
+                                              .inspection
+                                              .dependencies?[currentIndex]
+                                              .areas ??
+                                          [])
+                                      .length;
+                              i++)
+                            Column(
+                              key: ValueKey(i),
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    nextScreen(
+                                        context,
+                                        areas.Areas(
+                                            dependencyCurrentIndex:
+                                                currentIndex,
+                                            areaCurrentIndex: i));
+                                  },
+                                  child: SizedBox(
+                                    height: 40,
+                                    child: Row(
+                                      children: <Widget>[
+                                        deleteMode
+                                            ? Checkbox(
+                                                activeColor: Bw.lightBlue,
+                                                value: deleteCheckboxStatus[i],
+                                                onChanged: (bool? newValue) =>
+                                                    setState(() {
+                                                  deleteCheckboxStatus[i] =
+                                                      newValue ?? false;
+                                                }),
+                                              )
+                                            : const SizedBox(
+                                                width: 20,
+                                                height: 50,
+                                              ),
+                                        Expanded(
+                                            child: Text(
+                                          Constants
+                                                  .inspection
+                                                  .dependencies?[currentIndex]
+                                                  .areas?[i]
+                                                  .name ??
+                                              '',
+                                          style: TextConstants
+                                              .subheadingTextStyle1
+                                              .copyWith(
+                                                  fontWeight: FontWeight.w700,
+                                                  color: Bw.lightBlue,
+                                                  fontSize:
+                                                      0.013 * screenWidth),
+                                        )),
+                                        deleteMode
+                                            ? InkWell(
+                                                onTap: () {
+                                                  showDialog(
+                                                      context: context,
+                                                      builder: (context) =>
+                                                          EditDialog(
+                                                              type: 'area',
+                                                              value: Constants
+                                                                      .inspection
+                                                                      .dependencies?[
+                                                                          currentIndex]
+                                                                      .areas?[i]
+                                                                      .name ??
+                                                                  '',
+                                                              onSave: (String
+                                                                  updatedValue) {
+                                                                setState(() {
+                                                                  Characteristics
+                                                                      newCharacteristic =
+                                                                      Characteristics
+                                                                          .fromJson({
+                                                                    'name':
+                                                                        updatedValue
+                                                                  });
+                                                                  Constants
+                                                                      .inspection
+                                                                      .dependencies?[
+                                                                          currentIndex]
+                                                                      .areas?[Constants
+                                                                          .inspection
+                                                                          .dependencies![
+                                                                              currentIndex]
+                                                                          .areas!
+                                                                          .indexWhere((element) =>
+                                                                              element.name ==
+                                                                              Constants.inspection.dependencies?[currentIndex].areas?[i].name)]
+                                                                      .name = updatedValue;
+
+                                                                  Constants.myLocalDB.put(
+                                                                      Constants
+                                                                          .currentInspectionId,
+                                                                      Constants
+                                                                          .inspection
+                                                                          .toJson());
+                                                                  deleteMode =
+                                                                      false;
+                                                                });
+
+                                                                popScreen(
+                                                                    context);
+                                                              }));
+                                                },
+                                                child: const Icon(
+                                                  Icons.edit_outlined,
+                                                  size: 20,
+                                                ),
+                                              )
+                                            : Padding(
+                                                padding: const EdgeInsets.only(
+                                                    right: 20.0),
+                                                child: Icon(
+                                                  Icons.arrow_forward_ios,
+                                                  size: 0.015 * screenWidth,
+                                                  color: Bw.lightBlue,
+                                                ),
+                                              ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+
+                                //
+                                // GestureDetector(
+                                //   onLongPress: () {
+                                //     showDialog(
+                                //         context: context,
+                                //         builder: (context) => EditDialog(
+                                //             type: 'area',
+                                //             value: Constants
+                                //                     .inspection
+                                //                     .dependencies?[
+                                //                         currentIndex]
+                                //                     .areas?[i]
+                                //                     .name ??
+                                //                 '',
+                                //             onSave: (String updatedValue) {
+                                //               setState(() {
+                                //                 Characteristics
+                                //                     newCharacteristic =
+                                //                     Characteristics.fromJson({
+                                //                   'name': updatedValue
+                                //                 });
+                                //                 Constants
+                                //                     .inspection
+                                //                     .dependencies?[
+                                //                         currentIndex]
+                                //                     .areas?[Constants
+                                //                         .inspection
+                                //                         .dependencies![
+                                //                             currentIndex]
+                                //                         .areas!
+                                //                         .indexWhere((element) =>
+                                //                             element.name ==
+                                //                             Constants
+                                //                                 .inspection
+                                //                                 .dependencies?[
+                                //                                     currentIndex]
+                                //                                 .areas?[i]
+                                //                                 .name)]
+                                //                     .name = updatedValue;
+                                //
+                                //                 Constants.myLocalDB.put(
+                                //                     Constants
+                                //                         .currentInspectionId,
+                                //                     Constants.inspection
+                                //                         .toJson());
+                                //               });
+                                //
+                                //               popScreen(context);
+                                //             }));
+                                //   },
+                                //   onTap: () {
+                                //     nextScreen(
+                                //         context,
+                                //         areas.Areas(
+                                //             dependencyCurrentIndex:
+                                //                 currentIndex,
+                                //             areaCurrentIndex: i));
+                                //   },
+                                //   child: Container(
+                                //     margin: const EdgeInsets.all(10),
+                                //     decoration: const BoxDecoration(
+                                //         // color: i == currentIndex
+                                //         //     ? Bw.lightBlue
+                                //         //     : Colors.transparent,
+                                //         borderRadius: BorderRadius.all(
+                                //             Radius.circular(7))),
+                                //     child: ListTile(
+                                //       minTileHeight: 10,
+                                //       visualDensity: const VisualDensity(
+                                //         horizontal: 0,
+                                //         vertical: -4,
+                                //       ),
+                                //       title: Text(
+                                //         Constants
+                                //                 .inspection
+                                //                 .dependencies?[currentIndex]
+                                //                 .areas?[i]
+                                //                 .name ??
+                                //             '',
+                                //         style: TextConstants
+                                //             .subheadingTextStyle1
+                                //             .copyWith(
+                                //                 color: Bw.lightBlue,
+                                //                 fontSize: 0.015 * screenWidth,
+                                //                 fontWeight: FontWeight.w700),
+                                //       ),
+                                //       trailing: Icon(
+                                //         Icons.arrow_forward_ios,
+                                //         size: 0.015 * screenWidth,
+                                //         color: Bw.lightBlue,
+                                //       ),
+                                //     ),
+                                //   ),
+                                // ),
+                                //
+
+                                if (i + 1 !=
                                     (Constants
                                                 .inspection
                                                 .dependencies?[currentIndex]
                                                 .areas ??
                                             [])
-                                        .length;
-                                i++)
-                              Column(
-                                key: ValueKey(i),
-                                children: [
-                                  InkWell(
-                                    onTap: () {
-                                      nextScreen(
-                                          context,
-                                          areas.Areas(
-                                              dependencyCurrentIndex:
-                                                  currentIndex,
-                                              areaCurrentIndex: i));
-                                    },
-                                    child: SizedBox(
-                                      height: 40,
-                                      child: Row(
-                                        children: <Widget>[
-                                          deleteMode
-                                              ? Checkbox(
-                                                  activeColor: Bw.lightBlue,
-                                                  value:
-                                                      deleteCheckboxStatus[i],
-                                                  onChanged: (bool? newValue) =>
-                                                      setState(() {
-                                                    deleteCheckboxStatus[i] =
-                                                        newValue ?? false;
-                                                  }),
-                                                )
-                                              : const SizedBox(
-                                                  width: 20,
-                                                  height: 50,
-                                                ),
-                                          Expanded(
-                                              child: Text(
-                                            Constants
-                                                    .inspection
-                                                    .dependencies?[currentIndex]
-                                                    .areas?[i]
-                                                    .name ??
-                                                '',
-                                            style: TextConstants
-                                                .subheadingTextStyle1
-                                                .copyWith(
-                                                    fontWeight: FontWeight.w700,
-                                                    color: Bw.lightBlue,
-                                                    fontSize:
-                                                        0.013 * screenWidth),
-                                          )),
-                                          deleteMode
-                                              ? InkWell(
-                                                  onTap: () {
-                                                    showDialog(
-                                                        context: context,
-                                                        builder: (context) =>
-                                                            EditDialog(
-                                                                type: 'area',
-                                                                value: Constants
-                                                                        .inspection
-                                                                        .dependencies?[
-                                                                            currentIndex]
-                                                                        .areas?[
-                                                                            i]
-                                                                        .name ??
-                                                                    '',
-                                                                onSave: (String
-                                                                    updatedValue) {
-                                                                  setState(() {
-                                                                    Characteristics
-                                                                        newCharacteristic =
-                                                                        Characteristics
-                                                                            .fromJson({
-                                                                      'name':
-                                                                          updatedValue
-                                                                    });
-                                                                    Constants
-                                                                        .inspection
-                                                                        .dependencies?[
-                                                                            currentIndex]
-                                                                        .areas?[Constants
-                                                                            .inspection
-                                                                            .dependencies![
-                                                                                currentIndex]
-                                                                            .areas!
-                                                                            .indexWhere((element) =>
-                                                                                element.name ==
-                                                                                Constants.inspection.dependencies?[currentIndex].areas?[i].name)]
-                                                                        .name = updatedValue;
-
-                                                                    Constants.myLocalDB.put(
-                                                                        Constants
-                                                                            .currentInspectionId,
-                                                                        Constants
-                                                                            .inspection
-                                                                            .toJson());
-                                                                    deleteMode =
-                                                                        false;
-                                                                  });
-
-                                                                  popScreen(
-                                                                      context);
-                                                                }));
-                                                  },
-                                                  child: const Icon(
-                                                    Icons.edit_outlined,
-                                                    size: 20,
-                                                  ),
-                                                )
-                                              : Padding(
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                          right: 20.0),
-                                                  child: Icon(
-                                                    Icons.arrow_forward_ios,
-                                                    size: 0.015 * screenWidth,
-                                                    color: Bw.lightBlue,
-                                                  ),
-                                                ),
-                                        ],
-                                      ),
-                                    ),
+                                        .length)
+                                  Divider(
+                                    color: Colors.grey[350],
+                                    height: 0,
                                   ),
+                              ],
+                            ),
+                        ],
+                        onReorder: (int oldIndex, int newIndex) {
+                          setState(() {
+                            if (oldIndex < newIndex) {
+                              newIndex -= 1;
+                            }
+                            final item = Constants
+                                .inspection.dependencies?[currentIndex].areas
+                                ?.removeAt(oldIndex);
 
-                                  //
-                                  // GestureDetector(
-                                  //   onLongPress: () {
-                                  //     showDialog(
-                                  //         context: context,
-                                  //         builder: (context) => EditDialog(
-                                  //             type: 'area',
-                                  //             value: Constants
-                                  //                     .inspection
-                                  //                     .dependencies?[
-                                  //                         currentIndex]
-                                  //                     .areas?[i]
-                                  //                     .name ??
-                                  //                 '',
-                                  //             onSave: (String updatedValue) {
-                                  //               setState(() {
-                                  //                 Characteristics
-                                  //                     newCharacteristic =
-                                  //                     Characteristics.fromJson({
-                                  //                   'name': updatedValue
-                                  //                 });
-                                  //                 Constants
-                                  //                     .inspection
-                                  //                     .dependencies?[
-                                  //                         currentIndex]
-                                  //                     .areas?[Constants
-                                  //                         .inspection
-                                  //                         .dependencies![
-                                  //                             currentIndex]
-                                  //                         .areas!
-                                  //                         .indexWhere((element) =>
-                                  //                             element.name ==
-                                  //                             Constants
-                                  //                                 .inspection
-                                  //                                 .dependencies?[
-                                  //                                     currentIndex]
-                                  //                                 .areas?[i]
-                                  //                                 .name)]
-                                  //                     .name = updatedValue;
-                                  //
-                                  //                 Constants.myLocalDB.put(
-                                  //                     Constants
-                                  //                         .currentInspectionId,
-                                  //                     Constants.inspection
-                                  //                         .toJson());
-                                  //               });
-                                  //
-                                  //               popScreen(context);
-                                  //             }));
-                                  //   },
-                                  //   onTap: () {
-                                  //     nextScreen(
-                                  //         context,
-                                  //         areas.Areas(
-                                  //             dependencyCurrentIndex:
-                                  //                 currentIndex,
-                                  //             areaCurrentIndex: i));
-                                  //   },
-                                  //   child: Container(
-                                  //     margin: const EdgeInsets.all(10),
-                                  //     decoration: const BoxDecoration(
-                                  //         // color: i == currentIndex
-                                  //         //     ? Bw.lightBlue
-                                  //         //     : Colors.transparent,
-                                  //         borderRadius: BorderRadius.all(
-                                  //             Radius.circular(7))),
-                                  //     child: ListTile(
-                                  //       minTileHeight: 10,
-                                  //       visualDensity: const VisualDensity(
-                                  //         horizontal: 0,
-                                  //         vertical: -4,
-                                  //       ),
-                                  //       title: Text(
-                                  //         Constants
-                                  //                 .inspection
-                                  //                 .dependencies?[currentIndex]
-                                  //                 .areas?[i]
-                                  //                 .name ??
-                                  //             '',
-                                  //         style: TextConstants
-                                  //             .subheadingTextStyle1
-                                  //             .copyWith(
-                                  //                 color: Bw.lightBlue,
-                                  //                 fontSize: 0.015 * screenWidth,
-                                  //                 fontWeight: FontWeight.w700),
-                                  //       ),
-                                  //       trailing: Icon(
-                                  //         Icons.arrow_forward_ios,
-                                  //         size: 0.015 * screenWidth,
-                                  //         color: Bw.lightBlue,
-                                  //       ),
-                                  //     ),
-                                  //   ),
-                                  // ),
-                                  //
-
-                                  if (i + 1 !=
-                                      (Constants
-                                                  .inspection
-                                                  .dependencies?[currentIndex]
-                                                  .areas ??
-                                              [])
-                                          .length)
-                                    Divider(
-                                      color: Colors.grey[350],
-                                      height: 0,
-                                    ),
-                                ],
-                              ),
-                          ],
-                          onReorder: (int oldIndex, int newIndex) {
-                            setState(() {
-                              if (oldIndex < newIndex) {
-                                newIndex -= 1;
-                              }
-                              final item = Constants
+                            if (item != null) {
+                              Constants
                                   .inspection.dependencies?[currentIndex].areas
-                                  ?.removeAt(oldIndex);
-
-                              if (item != null) {
-                                Constants.inspection.dependencies?[currentIndex]
-                                    .areas
-                                    ?.insert(newIndex, item);
-                              }
-                              updateCheckboxList();
-                              Constants.myLocalDB.put(
-                                  Constants.currentInspectionId,
-                                  Constants.inspection.toJson());
-                            });
-                          }),
-                    ),
-                  ],
-                ),
+                                  ?.insert(newIndex, item);
+                            }
+                            updateCheckboxList();
+                            Constants.myLocalDB.put(
+                                Constants.currentInspectionId,
+                                Constants.inspection.toJson());
+                          });
+                        }),
+                  ),
+                ],
               ),
-            ),
+            ))
           ],
         ),
       ),
