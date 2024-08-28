@@ -11,7 +11,7 @@ import 'package:get/get_core/src/get_main.dart';
 import '../../widgets/common_drawer.dart';
 
 class EditScreen extends StatefulWidget {
-  EditScreen({super.key});
+  const EditScreen({super.key});
 
   @override
   State<EditScreen> createState() => _EditScreenState();

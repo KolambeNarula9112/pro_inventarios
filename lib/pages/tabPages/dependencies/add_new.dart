@@ -103,6 +103,8 @@ class _AddNewState extends State<AddNew> {
     return Scaffold(
       appBar: AddnewAppBar(
         title: widget.title,
+        callback: widget.callback,
+        refreshParentCallback: () => setState(() {}),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -195,7 +197,8 @@ class _AddNewState extends State<AddNew> {
 
                                     break;
                                   default:
-                                    addArea('${items[i].cardName}', widget.currentIndex);
+                                    addArea('${items[i].cardName}',
+                                        widget.currentIndex);
                                   // final commonAreaIndex = Constants.commonArea
                                   //     .indexWhere(
                                   //         (e) => e.name == area.name!.trim());
@@ -224,7 +227,9 @@ class _AddNewState extends State<AddNew> {
                               decoration: BoxDecoration(
                                 border: Border.all(color: Colors.grey),
                               ),
-                              child: Center(child: Text(items[i].cardName!,textAlign: TextAlign.center)),
+                              child: Center(
+                                  child: Text(items[i].cardName!,
+                                      textAlign: TextAlign.center)),
                             ),
                           ),
                           if (items[i].count! > 0) pos(i),

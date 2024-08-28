@@ -5,17 +5,32 @@ import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
 import 'package:flutter/material.dart';
 
-class AddnewAppBar extends StatelessWidget implements PreferredSizeWidget {
+class AddnewAppBar extends StatefulWidget implements PreferredSizeWidget {
   final String title;
-  const AddnewAppBar({required this.title});
+  final Function callback;
+  final Function refreshParentCallback;
+
+  const AddnewAppBar(
+      {super.key,
+      required this.title,
+      required this.callback,
+      required this.refreshParentCallback});
+
   @override
-  Size get preferredSize =>
-      const Size.fromHeight(60.0); // Set your preferred height
+  State<StatefulWidget> createState() => _Addnewappbar();
+
+  @override
+  Size get preferredSize => const Size.fromHeight(60.0);
+}
+
+class _Addnewappbar extends State<AddnewAppBar> {
+  // Set your preferred height
 
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
+
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -43,7 +58,7 @@ class AddnewAppBar extends StatelessWidget implements PreferredSizeWidget {
                   width: 20,
                 ),
                 Text(
-                  title,
+                  widget.title,
                   style: TextConstants.bodyTextStyle4.copyWith(
                     fontSize: 14,
                     color: Bw.deepBlue,
@@ -132,7 +147,9 @@ class AddnewAppBar extends StatelessWidget implements PreferredSizeWidget {
                   width: 30,
                 ),
                 InkWell(
-                  onTap: () => selectAll(),
+                  onTap: () => selectAll(
+                      callback: widget.callback,
+                      refreshCallback: widget.refreshParentCallback),
                   child: Text(
                     "Select All".trr,
                     style: TextConstants.bodyTextStyle1.copyWith(
@@ -144,13 +161,16 @@ class AddnewAppBar extends StatelessWidget implements PreferredSizeWidget {
                   width: 30,
                 ),
                 InkWell(
-                  onTap: () => clearAll(),
+                  onTap: () => clearAll(
+                      callback: widget.callback,
+                      refreshCallback: widget.refreshParentCallback),
                   child: Text(
-                  "Clear All".trr,
-                  style: TextConstants.bodyTextStyle1.copyWith(
-                    fontSize: 14,
+                    "Clear All".trr,
+                    style: TextConstants.bodyTextStyle1.copyWith(
+                      fontSize: 14,
+                    ),
                   ),
-                ),),
+                ),
               ],
             )
 

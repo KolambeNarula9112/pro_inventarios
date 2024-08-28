@@ -29,6 +29,7 @@ class AddNew extends StatefulWidget {
 
 class _AddNewState extends State<AddNew> {
   late List<DependenciesItems> items = [];
+
   // final DependencyMasterController dependencyMasterController = Get.find();
   // final AreaMasterController areaMasterController = Get.find();
 
@@ -46,8 +47,8 @@ class _AddNewState extends State<AddNew> {
           DependenciesTypes().items[i].primaryName?.toLowerCase() ==
               widget.title.toLowerCase()) {
         items.add(DependenciesTypes().items[i]);
-      }else if (DependenciesTypes().items[i].inspectionId ==
-          Constants.currentTemplateId &&
+      } else if (DependenciesTypes().items[i].inspectionId ==
+              Constants.currentTemplateId &&
           DependenciesTypes().items[i].primaryName?.toLowerCase() ==
               'area_master' &&
           widget.currentIndex != -1) {
@@ -69,6 +70,8 @@ class _AddNewState extends State<AddNew> {
     return Scaffold(
       appBar: AddnewAppBar(
         title: widget.title,
+        callback: widget.callback,
+        refreshParentCallback: () => setState(() {}),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -186,7 +189,9 @@ class _AddNewState extends State<AddNew> {
                               decoration: BoxDecoration(
                                 border: Border.all(color: Colors.grey),
                               ),
-                              child: Center(child: Text(items[i].cardName!,textAlign: TextAlign.center)),
+                              child: Center(
+                                  child: Text(items[i].cardName!,
+                                      textAlign: TextAlign.center)),
                             ),
                           ),
                           if (items[i].count! > 0)

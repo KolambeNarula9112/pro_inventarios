@@ -50,6 +50,7 @@ addDependency(String name) {
   dependency.name = name;
   dependency.type = name;
   Constants.inspection.dependencies ??= [];
+  Debug("_addDependency", dependency.toJson());
   Constants.inspection.dependencies?.add(dependency);
   Constants.myLocalDB
       .put(Constants.currentInspectionId, Constants.inspection.toJson());
@@ -67,7 +68,12 @@ addArea(String name, int depIndex) {
       .put(Constants.currentInspectionId, Constants.inspection.toJson());
 }
 
-selectAll({String type = 'dependencies', int depIndex = -1, isTemplate = false}) {
+selectAll(
+    {String type = 'dependencies',
+    int depIndex = -1,
+    isTemplate = false,
+    Function? callback,
+    Function? refreshCallback}) {
   DependenciesTypes().items.map((depItem) {
     if (depItem.inspectionId == Constants.currentInspectionId &&
         depItem.primaryName?.toLowerCase() == type.toLowerCase() &&
@@ -77,9 +83,16 @@ selectAll({String type = 'dependencies', int depIndex = -1, isTemplate = false})
     }
   }).toList();
   updateDepType();
+  callback?.call();
+  refreshCallback?.call();
 }
 
-clearAll({String type = 'dependencies', int depIndex = -1, isTemplate = false}) {
+clearAll(
+    {String type = 'dependencies',
+    int depIndex = -1,
+    isTemplate = false,
+    Function? callback,
+    Function? refreshCallback}) {
   DependenciesTypes().items.map((depItem) {
     if (depItem.inspectionId == Constants.currentInspectionId &&
         depItem.primaryName?.toLowerCase() == type.toLowerCase()) {
@@ -90,7 +103,10 @@ clearAll({String type = 'dependencies', int depIndex = -1, isTemplate = false}) 
   type == 'dependencies'
       ? Constants.inspection.dependencies = null
       : Constants.inspection.dependencies?[depIndex].areas = null;
-  Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
+  Constants.myLocalDB
+      .put(Constants.currentInspectionId, Constants.inspection.toJson());
+  callback?.call();
+  refreshCallback?.call();
 }
 
 updateDependencyType(String depItemName, {String type = 'dependencies'}) {
