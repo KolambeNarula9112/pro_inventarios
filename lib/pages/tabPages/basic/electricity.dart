@@ -102,122 +102,112 @@ class _ElectricityState extends State<Electricity> {
                 children: [
                   Expanded(
                     flex: 2,
-                    child: Container(
-                      width: getSize(context, 0.22, 0.22, screenWidth),
-                      height: 30,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                          3,
+                    child: TextFormField(
+                      showCursor: true,
+                      readOnly: true,
+                      onTap: () {
+                        fullScreenKeyboard(context, reading1Controller.text,
+                            (text) {
+                          reading1Controller.text = text;
+                          info.reading1 = text;
+                          //Constants.inspection.basicInformation ?? [];
+                          bool found = false;
+                          for (BasicInformation item
+                              in Constants.inspection.basicInformation ??
+                                  []) {
+                            if (item.metertype == 'Electricity') {
+                              item.reading1 = text;
+                              found = true;
+                            }
+                          }
+                          if (!found) {
+                            Constants.inspection.basicInformation
+                                ?.add(info);
+                          }
+                          Constants.myLocalDB.put(
+                              Constants.currentInspectionId,
+                              (Constants.inspection.toJson()));
+                          debugPrint(
+                              '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                        });
+                      },
+                      controller: reading1Controller,
+                      decoration: InputDecoration(
+                        contentPadding: const EdgeInsets.all(5),
+                        isDense: true,
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(color: Colors.grey),
+                          borderRadius: BorderRadius.circular(3),
                         ),
-                        border: Border.all(
-                          color: AppColors.divider,
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(color: Colors.grey),
+                          borderRadius: BorderRadius.circular(3),
                         ),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 5, bottom: 8),
-                        child: TextFormField(
-                          showCursor: true,
-                          readOnly: true,
-                          onTap: () {
-                            fullScreenKeyboard(context, reading1Controller.text,
-                                (text) {
-                              reading1Controller.text = text;
-                              info.reading1 = text;
-                              //Constants.inspection.basicInformation ?? [];
-                              bool found = false;
-                              for (BasicInformation item
-                                  in Constants.inspection.basicInformation ??
-                                      []) {
-                                if (item.metertype == 'Electricity') {
-                                  item.reading1 = text;
-                                  found = true;
-                                }
-                              }
-                              if (!found) {
-                                Constants.inspection.basicInformation
-                                    ?.add(info);
-                              }
-                              Constants.myLocalDB.put(
-                                  Constants.currentInspectionId,
-                                  (Constants.inspection.toJson()));
-                              debugPrint(
-                                  '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                            });
-                          },
-                          controller: reading1Controller,
-                          decoration: InputDecoration(
-                            hintText: 'Write Reading'.trr,
-                            hintStyle: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.text.withOpacity(
-                                0.3,
-                              ),
-                            ),
-                            border: InputBorder.none,
+                        hintText: 'Write Reading'.trr,
+                        hintStyle: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.text.withOpacity(
+                            0.3,
                           ),
                         ),
+                        border: InputBorder.none,
                       ),
                     ),
                   ),
                   const SizedBox(width: 40),
                   Expanded(
                     flex: 2,
-                    child: Container(
-                      width: getSize(context, 0.22, 0.22, screenWidth),
-                      height: 30,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                          3,
+                    child: TextFormField(
+                      showCursor: true,
+                      readOnly: true,
+                      onTap: () {
+                        fullScreenKeyboard(context, reading2Controller.text,
+                            (text) {
+                          reading2Controller.text = text;
+                          info.reading2 = text;
+                          //Constants.inspection.basicInformation ?? [];
+                          bool found = false;
+                          for (BasicInformation item
+                              in Constants.inspection.basicInformation ??
+                                  []) {
+                            if (item.metertype == 'Electricity') {
+                              item.reading2 = text;
+                              found = true;
+                            }
+                          }
+                          if (!found) {
+                            Constants.inspection.basicInformation
+                                ?.add(info);
+                          }
+                          Constants.myLocalDB.put(
+                              Constants.currentInspectionId,
+                              (Constants.inspection.toJson()));
+                          debugPrint(
+                              '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                        });
+                      },
+                      controller: reading2Controller,
+                      decoration: InputDecoration(
+                        contentPadding: const EdgeInsets.all(5),
+                        isDense: true,
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(color: Colors.grey),
+                          borderRadius: BorderRadius.circular(3),
                         ),
-                        border: Border.all(
-                          color: AppColors.divider,
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(color: Colors.grey),
+                          borderRadius: BorderRadius.circular(3),
                         ),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 5, bottom: 8),
-                        child: TextFormField(
-                          showCursor: true,
-                          readOnly: true,
-                          onTap: () {
-                            fullScreenKeyboard(context, reading2Controller.text,
-                                (text) {
-                              reading2Controller.text = text;
-                              info.reading2 = text;
-                              //Constants.inspection.basicInformation ?? [];
-                              bool found = false;
-                              for (BasicInformation item
-                                  in Constants.inspection.basicInformation ??
-                                      []) {
-                                if (item.metertype == 'Electricity') {
-                                  item.reading2 = text;
-                                  found = true;
-                                }
-                              }
-                              if (!found) {
-                                Constants.inspection.basicInformation
-                                    ?.add(info);
-                              }
-                              Constants.myLocalDB.put(
-                                  Constants.currentInspectionId,
-                                  (Constants.inspection.toJson()));
-                              debugPrint(
-                                  '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                            });
-                          },
-                          controller: reading2Controller,
-                          decoration: InputDecoration(
-                            hintText: 'Write Reading'.trr,
-                            hintStyle: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w400,
-                              color: AppColors.text.withOpacity(
-                                0.3,
-                              ),
-                            ),
-                            border: InputBorder.none,
+                        hintText: 'Write Reading'.trr,
+                        hintStyle: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.text.withOpacity(
+                            0.3,
                           ),
                         ),
+                        border: InputBorder.none,
                       ),
                     ),
                   ),
@@ -306,69 +296,62 @@ class _ElectricityState extends State<Electricity> {
                   Expanded(
                     child: Column(
                       children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(
-                              3,
+                        TextFormField(
+                          showCursor: true,
+                          readOnly: true,
+                          keyboardType: TextInputType.multiline,
+                          maxLines: 4,
+                          minLines: 1,
+                          onTap: () {
+                            fullScreenKeyboard(
+                                context, descriptionsController.text,
+                                (text) {
+                              descriptionsController.text = text;
+                              info.description = text;
+                              Constants.inspection.basicInformation ?? [];
+                              bool found = false;
+                              for (BasicInformation item in Constants
+                                      .inspection.basicInformation ??
+                                  []) {
+                                if (item.metertype == 'Electricity') {
+                                  item.description = text;
+                                  found = true;
+                                }
+                              }
+                              if (!found) {
+                                Constants.inspection.basicInformation
+                                    ?.add(info);
+                              }
+                              Constants.myLocalDB.put(
+                                  Constants.currentInspectionId,
+                                  (Constants.inspection.toJson()));
+                            });
+                          },
+                          controller: descriptionsController,
+                          // onChanged: (s) {
+                          //
+                          // },
+                          decoration: InputDecoration(
+                            contentPadding: const EdgeInsets.all(5),
+                            isDense: true,
+                            enabledBorder: OutlineInputBorder(
+                              borderSide: const BorderSide(color: Colors.grey),
+                              borderRadius: BorderRadius.circular(3),
                             ),
-                            border: Border.all(
-                              color: AppColors.divider,
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: const BorderSide(color: Colors.grey),
+                              borderRadius: BorderRadius.circular(3),
                             ),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 5),
-                            child: TextFormField(
-                              showCursor: true,
-                              readOnly: true,
-                              keyboardType: TextInputType.multiline,
-                              maxLines: 4,
-                              minLines: 1,
-                              onTap: () {
-                                fullScreenKeyboard(
-                                    context, descriptionsController.text,
-                                    (text) {
-                                  descriptionsController.text = text;
-                                  info.description = text;
-                                  Constants.inspection.basicInformation ?? [];
-                                  bool found = false;
-                                  for (BasicInformation item in Constants
-                                          .inspection.basicInformation ??
-                                      []) {
-                                    if (item.metertype == 'Electricity') {
-                                      item.description = text;
-                                      found = true;
-                                    }
-                                  }
-                                  if (!found) {
-                                    Constants.inspection.basicInformation
-                                        ?.add(info);
-                                  }
-                                  Constants.myLocalDB.put(
-                                      Constants.currentInspectionId,
-                                      (Constants.inspection.toJson()));
-                                });
-                              },
-                              controller: descriptionsController,
-                              // onChanged: (s) {
-                              //
-                              // },
-                              decoration: InputDecoration(
-                                contentPadding:
-                                    const EdgeInsets.symmetric(vertical: 2),
-                                isDense: true,
-                                // Makes the TextField more compact
 
-                                hintText: 'Observation'.trr,
-                                hintStyle: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w400,
-                                  color: AppColors.text.withOpacity(
-                                    0.3,
-                                  ),
-                                ),
-                                border: InputBorder.none,
+                            hintText: 'Observation'.trr,
+                            hintStyle: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.text.withOpacity(
+                                0.3,
                               ),
                             ),
+                            border: InputBorder.none,
                           ),
                         ),
                       ],
