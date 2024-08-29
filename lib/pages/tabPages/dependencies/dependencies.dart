@@ -169,14 +169,19 @@ class _DependenciesState extends State<Dependencies> {
                     ),
                   ),
                 ),
-                SizedBox(
-                  width: 0.69 * screenWidth,
-                  child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(children: <Widget>[
-                        SizedBox(width: 0.09 * screenWidth),
-                        const CameraModule(tabName: 'Dependencies')
-                      ])),
+
+                Padding(
+                  padding: EdgeInsets.only(
+                    left: 0.09 * screenWidth,
+                  ),
+                  child: SizedBox(
+                    width: 0.65 * screenWidth,
+                    child: CameraModule(
+                      tabName: 'Dependencies',
+                      parentWidth: 0.65 * screenWidth,
+                      gridSize: 5,
+                    ),
+                  ),
                 )
                 // Padding(
                 //   padding: EdgeInsets.only(

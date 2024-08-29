@@ -12,6 +12,7 @@ import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 class Garage extends StatefulWidget {
   // Basicinformation? garageList;
   final String id;
+
   Garage({super.key, required this.id});
 
   @override
@@ -122,7 +123,6 @@ class _GarageState extends State<Garage> {
                 children: [
                   Expanded(
                     child: Container(
-
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(
                           3,
@@ -139,14 +139,15 @@ class _GarageState extends State<Garage> {
                         showCursor: true,
                         readOnly: true,
                         onTap: () {
-                          fullScreenKeyboard(context, descriptionsController.text,
-                              (text) {
+                          fullScreenKeyboard(
+                              context, descriptionsController.text, (text) {
                             descriptionsController.text = text;
                             basicInformation.description = text;
                             Constants.inspection.basicInformation ?? [];
                             bool found = false;
                             for (BasicInformation item
-                                in Constants.inspection.basicInformation ?? []) {
+                                in Constants.inspection.basicInformation ??
+                                    []) {
                               if (item.metertype == 'Garage') {
                                 item.description = text;
                                 found = true;
@@ -156,7 +157,8 @@ class _GarageState extends State<Garage> {
                               Constants.inspection.basicInformation
                                   ?.add(basicInformation);
                             }
-                            Constants.myLocalDB.put(Constants.currentInspectionId,
+                            Constants.myLocalDB.put(
+                                Constants.currentInspectionId,
                                 (Constants.inspection.toJson()));
                           });
                         },
@@ -215,19 +217,19 @@ class _GarageState extends State<Garage> {
             const SizedBox(
               height: 15,
             ),
-            Padding(
-              padding: EdgeInsets.only(left: 0.01 * screenWidth),
-              child: SizedBox(
-                width: MediaQuery.of(context).size.shortestSide < 600
-                    ? 0.700 * screenWidth
-                    : 0.05 * screenWidth,
-                child: const SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
+            Row(
+              children: [
+                const Spacer(),
+                SizedBox(
+                  width: 0.55 * screenWidth,
                   child: CameraModule(
-                  tabName: 'Basics',
-                  sideTabName: 'Garage',
-                ),),
-              ),
+                    tabName: 'Basics',
+                    sideTabName: 'Garage',
+                    parentWidth: 0.55 * screenWidth,
+                    gridSize: 5,
+                  ),
+                ),
+              ],
             ),
 
             // GetBuilder<BasicInformationController>(

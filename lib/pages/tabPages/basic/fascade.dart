@@ -46,154 +46,150 @@ class _FascadeState extends State<Fascade> {
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
+    final descriptionWidth = MediaQuery.of(context).size.shortestSide < 600
+        ? 0.3 * screenWidth
+        : 0.05 * screenWidth;
+    Debug("descriptionWidth", [screenWidth, descriptionWidth]);
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Padding(
-              padding: EdgeInsets.only(
-                left: 0.01 * screenWidth,
-              ),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.3 * screenWidth
-                        : 0.05 * screenWidth,
-                    height: MediaQuery.of(context).size.shortestSide < 600
-                        ? 0.06 * screenHeight
-                        : 0.05 * screenHeight,
-                    child:  Text(
-                      "Description".trr,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.text,
-                      ),
+            Row(
+              children: [
+                const Spacer(),
+                SizedBox(
+                  width: 0.55 * screenWidth,
+                  height: MediaQuery.of(context).size.shortestSide < 600
+                      ? 0.06 * screenHeight
+                      : 0.05 * screenHeight,
+                  child: Text(
+                    "Description".trr,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.text,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-            Padding(
-              padding: EdgeInsets.only(left: 0.01 * screenWidth),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                          3,
-                        ),
-                        border: Border.all(
-                          color: AppColors.divider,
-                        ),
+            Row(
+              children: [
+                const Spacer(),
+                SizedBox(
+                  width: 0.55 * screenWidth,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                        3,
                       ),
-                      child: TextFormField(
-                        onTap: () {
-                          fullScreenKeyboard(context, descriptionController.text,
-                              (text) {
-                            descriptionController.text = text;
-                            basicInformation.description = text;
-                    
-                            //Constants.inspection.basicInformation ?? [];
-                            bool found = false;
-                            for (BasicInformation item
-                                in Constants.inspection.basicInformation ?? []) {
-                              if (item.metertype == 'Fascade') {
-                                item.description = text;
-                                found = true;
-                              }
+                      border: Border.all(
+                        color: AppColors.divider,
+                      ),
+                    ),
+                    child: TextFormField(
+                      onTap: () {
+                        fullScreenKeyboard(context, descriptionController.text,
+                            (text) {
+                          descriptionController.text = text;
+                          basicInformation.description = text;
+
+                          //Constants.inspection.basicInformation ?? [];
+                          bool found = false;
+                          for (BasicInformation item
+                              in Constants.inspection.basicInformation ?? []) {
+                            if (item.metertype == 'Fascade') {
+                              item.description = text;
+                              found = true;
                             }
-                            if (!found) {
-                              Constants.inspection.basicInformation
-                                  ?.add(basicInformation);
-                            }
-                            //Constants.inspection.basicInformation = null;
-                            Constants.myLocalDB.put(Constants.currentInspectionId,
-                                (Constants.inspection.toJson()));
-                            Debug("fascasde_desc", [
-                              Constants.currentInspectionId,
-                              found,
-                              Constants.inspection.toJson()
-                            ]);
-                            //Debug("init_inspection", Inspection().toJson());
-                            Debug.info(
-                                '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                          });
-                        },
-                        showCursor: true,
-                        readOnly: true,
-                        keyboardType: TextInputType.multiline,
-                        maxLines: 4,
-                        minLines: 3,
-                        controller: descriptionController,
-                        // onChanged: (s) {
-                        //   Debug.info("on_change");
-                        //   basicInformation.description = s;
-                        //
-                        //   //Constants.inspection.basicInformation ?? [];
-                        //   bool found = false;
-                        //   for (BasicInformation item
-                        //       in Constants.inspection.basicInformation ?? []) {
-                        //     if (item.metertype == 'Fascade') {
-                        //       item.description = s;
-                        //       found = true;
-                        //     }
-                        //   }
-                        //   if (!found) {
-                        //     Constants.inspection.basicInformation
-                        //         ?.add(basicInformation);
-                        //   }
-                        //   //Constants.inspection.basicInformation = null;
-                        //   Constants.myLocalDB.put(Constants.currentInspectionId,
-                        //       (Constants.inspection.toJson()));
-                        //   Debug("fascasde_desc", [
-                        //     Constants.currentInspectionId,
-                        //     found,
-                        //     Constants.inspection.toJson()
-                        //   ]);
-                        //   //Debug("init_inspection", Inspection().toJson());
-                        //   Debug.info(
-                        //       '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-                        // },
-                        decoration: InputDecoration(
-                          hintText: 'Write Your Text'.trr,
-                          hintStyle: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.text.withOpacity(
-                              0.3,
-                            ),
+                          }
+                          if (!found) {
+                            Constants.inspection.basicInformation
+                                ?.add(basicInformation);
+                          }
+                          //Constants.inspection.basicInformation = null;
+                          Constants.myLocalDB.put(Constants.currentInspectionId,
+                              (Constants.inspection.toJson()));
+                          Debug("fascasde_desc", [
+                            Constants.currentInspectionId,
+                            found,
+                            Constants.inspection.toJson()
+                          ]);
+                          //Debug("init_inspection", Inspection().toJson());
+                          Debug.info(
+                              '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                        });
+                      },
+                      showCursor: true,
+                      readOnly: true,
+                      keyboardType: TextInputType.multiline,
+                      maxLines: 4,
+                      minLines: 3,
+                      controller: descriptionController,
+                      // onChanged: (s) {
+                      //   Debug.info("on_change");
+                      //   basicInformation.description = s;
+                      //
+                      //   //Constants.inspection.basicInformation ?? [];
+                      //   bool found = false;
+                      //   for (BasicInformation item
+                      //       in Constants.inspection.basicInformation ?? []) {
+                      //     if (item.metertype == 'Fascade') {
+                      //       item.description = s;
+                      //       found = true;
+                      //     }
+                      //   }
+                      //   if (!found) {
+                      //     Constants.inspection.basicInformation
+                      //         ?.add(basicInformation);
+                      //   }
+                      //   //Constants.inspection.basicInformation = null;
+                      //   Constants.myLocalDB.put(Constants.currentInspectionId,
+                      //       (Constants.inspection.toJson()));
+                      //   Debug("fascasde_desc", [
+                      //     Constants.currentInspectionId,
+                      //     found,
+                      //     Constants.inspection.toJson()
+                      //   ]);
+                      //   //Debug("init_inspection", Inspection().toJson());
+                      //   Debug.info(
+                      //       '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+                      // },
+                      decoration: InputDecoration(
+                        hintText: 'Write Your Text'.trr,
+                        hintStyle: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.text.withOpacity(
+                            0.3,
                           ),
-                          border: InputBorder.none,
-                          contentPadding: EdgeInsets.only(
-                            left: 0.01 * screenWidth,
-                          ),
+                        ),
+                        border: InputBorder.none,
+                        contentPadding: EdgeInsets.only(
+                          left: 0.01 * screenWidth,
                         ),
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
             const SizedBox(
               height: 15,
             ),
-            Padding(
-              padding: EdgeInsets.only(left: 0.01 * screenWidth),
-              child: SizedBox(
-                width: MediaQuery.of(context).size.shortestSide < 600
-                    ? 0.700 * screenWidth
-                    : 0.05 * screenWidth,
-                child: const SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
+            Row(
+              children: [
+                const Spacer(),
+                SizedBox(
+                  width: 0.55 * screenWidth,
                   child: CameraModule(
                     tabName: 'Basics',
                     sideTabName: 'Fascade',
+                    parentWidth: 0.55 * screenWidth,
+                    gridSize: 5,
                   ),
                 ),
-              ),
+              ],
             ),
 //https://stackoverflow.com/questions/58308754/flutter-how-to-open-full-screen-keyboard-in-landscape-mode
             // GetBuilder<BasicInformationController>(

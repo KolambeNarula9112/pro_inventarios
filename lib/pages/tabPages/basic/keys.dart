@@ -156,21 +156,21 @@ class _KeysState extends State<Keys> {
             const SizedBox(
               height: 15,
             ),
-            Padding(
-              padding: EdgeInsets.only(left: 0.01 * screenWidth),
-              child: SizedBox(
-                width: MediaQuery.of(context).size.shortestSide < 600
-                    ? 0.700 * screenWidth
-                    : 0.05 * screenWidth,
-                child: const SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child:  CameraModule(
-                  tabName: 'Basics',
-                  sideTabName: 'Keys',
-                ),),
-              ),
-            ),
 
+            Row(
+              children: [
+                const Spacer(),
+                SizedBox(
+                  width: 0.55 * screenWidth,
+                  child: CameraModule(
+                    tabName: 'Basics',
+                    sideTabName: 'Keys',
+                    parentWidth: 0.55 * screenWidth,
+                    gridSize: 5,
+                  ),
+                ),
+              ],
+            ),
             // Padding(
             //   padding:  EdgeInsets.only(left: 0.01 * screenWidth),
             //   child: CameraModule(),

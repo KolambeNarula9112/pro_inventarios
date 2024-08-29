@@ -67,7 +67,7 @@ class _ElectricityState extends State<Electricity> {
           children: [
             Padding(
               padding: EdgeInsets.only(left: 0.01 * screenWidth),
-              child:  Row(
+              child: Row(
                 children: [
                   Expanded(
                     flex: 2,
@@ -113,19 +113,16 @@ class _ElectricityState extends State<Electricity> {
                           //Constants.inspection.basicInformation ?? [];
                           bool found = false;
                           for (BasicInformation item
-                              in Constants.inspection.basicInformation ??
-                                  []) {
+                              in Constants.inspection.basicInformation ?? []) {
                             if (item.metertype == 'Electricity') {
                               item.reading1 = text;
                               found = true;
                             }
                           }
                           if (!found) {
-                            Constants.inspection.basicInformation
-                                ?.add(info);
+                            Constants.inspection.basicInformation?.add(info);
                           }
-                          Constants.myLocalDB.put(
-                              Constants.currentInspectionId,
+                          Constants.myLocalDB.put(Constants.currentInspectionId,
                               (Constants.inspection.toJson()));
                           debugPrint(
                               '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
@@ -169,19 +166,16 @@ class _ElectricityState extends State<Electricity> {
                           //Constants.inspection.basicInformation ?? [];
                           bool found = false;
                           for (BasicInformation item
-                              in Constants.inspection.basicInformation ??
-                                  []) {
+                              in Constants.inspection.basicInformation ?? []) {
                             if (item.metertype == 'Electricity') {
                               item.reading2 = text;
                               found = true;
                             }
                           }
                           if (!found) {
-                            Constants.inspection.basicInformation
-                                ?.add(info);
+                            Constants.inspection.basicInformation?.add(info);
                           }
-                          Constants.myLocalDB.put(
-                              Constants.currentInspectionId,
+                          Constants.myLocalDB.put(Constants.currentInspectionId,
                               (Constants.inspection.toJson()));
                           debugPrint(
                               '@1: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
@@ -304,15 +298,14 @@ class _ElectricityState extends State<Electricity> {
                           minLines: 1,
                           onTap: () {
                             fullScreenKeyboard(
-                                context, descriptionsController.text,
-                                (text) {
+                                context, descriptionsController.text, (text) {
                               descriptionsController.text = text;
                               info.description = text;
                               Constants.inspection.basicInformation ?? [];
                               bool found = false;
-                              for (BasicInformation item in Constants
-                                      .inspection.basicInformation ??
-                                  []) {
+                              for (BasicInformation item
+                                  in Constants.inspection.basicInformation ??
+                                      []) {
                                 if (item.metertype == 'Electricity') {
                                   item.description = text;
                                   found = true;
@@ -342,7 +335,6 @@ class _ElectricityState extends State<Electricity> {
                               borderSide: const BorderSide(color: Colors.grey),
                               borderRadius: BorderRadius.circular(3),
                             ),
-
                             hintText: 'Observation'.trr,
                             hintStyle: TextStyle(
                               fontSize: 12,
@@ -363,18 +355,21 @@ class _ElectricityState extends State<Electricity> {
             const SizedBox(
               height: 10,
             ),
-            Padding(
-              padding: const EdgeInsets.only(left: 15),
-              child: SizedBox(
-                width: MediaQuery.of(context).size.shortestSide < 600
-                    ? 0.700 * screenWidth
-                    : 0.05 * screenWidth,
-                child: const CameraModule(
-                  tabName: 'Basics',
-                  sideTabName: 'Electricity',
+            Row(
+              children: [
+                const Spacer(),
+                SizedBox(
+                  width: 0.55 * screenWidth,
+                  child: CameraModule(
+                    tabName: 'Basics',
+                    sideTabName: 'Electricity',
+                    parentWidth: 0.55 * screenWidth,
+                    gridSize: 5,
+                  ),
                 ),
-              ),
+              ],
             ),
+
           ],
         ),
       ),
