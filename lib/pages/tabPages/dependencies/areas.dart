@@ -442,18 +442,13 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                     ),
                                   ),
                                   const SizedBox(height: 10),
-                                  SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    child: Row(
-                                      children: <Widget>[
-                                        CameraModule(
-                                          tabName: 'AreaCamera',
-                                          dependencyCurrentIndex:
-                                              dependencyCurrentIndex,
-                                          areaCurrentIndex: areaCurrentIndex,
-                                        ),
-                                      ],
-                                    ),
+                                  CameraModule(
+                                    tabName: 'AreaCamera',
+                                    dependencyCurrentIndex:
+                                        dependencyCurrentIndex,
+                                    areaCurrentIndex: areaCurrentIndex,
+                                    parentWidth: screenWidth*0.460,
+                                    gridSize: 4,
                                   ),
                                   const SizedBox(height: 20),
                                 ],

@@ -335,63 +335,65 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                     ),
                                   ),
                                   const SizedBox(height: 10),
-                                  TextFormField(
-                                    controller: cameraDescriptionController,
-                                    cursorColor: Colors.black,
-                                    minLines: 4,
-                                    maxLines: 4,
-                                    showCursor: true,
-                                    readOnly: true,
-                                    onTap: () {
-                                      fullScreenKeyboard(context,
-                                          cameraDescriptionController.text,
-                                          (text) {
-                                        cameraDescriptionController.text = text;
-                                        Constants
-                                            .inspection
-                                            .dependencies?[currentIndex]
-                                            .description = text;
-                                        Constants.myLocalDB.put(
-                                            Constants.currentInspectionId,
-                                            Constants.inspection.toJson());
-                                      });
-                                    },
-                                    decoration: InputDecoration(
-                                      hintText: 'Write Description'.trr,
-                                      hintStyle: TextStyle(
-                                        fontSize: 0.015 * screenWidth,
-                                        fontWeight: FontWeight.w400,
-                                        color: Colors.black.withOpacity(0.3),
+
+                                  SizedBox(
+                                    width: screenWidth * 0.460,
+                                    child: TextFormField(
+                                      controller: cameraDescriptionController,
+                                      cursorColor: Colors.black,
+                                      minLines: 4,
+                                      maxLines: 4,
+                                      showCursor: true,
+                                      readOnly: true,
+                                      onTap: () {
+                                        fullScreenKeyboard(context,
+                                            cameraDescriptionController.text,
+                                            (text) {
+                                          cameraDescriptionController.text = text;
+                                          Constants
+                                              .inspection
+                                              .dependencies?[currentIndex]
+                                              .description = text;
+                                          Constants.myLocalDB.put(
+                                              Constants.currentInspectionId,
+                                              Constants.inspection.toJson());
+                                        });
+                                      },
+                                      decoration: InputDecoration(
+                                        hintText: 'Write Description'.trr,
+                                        hintStyle: TextStyle(
+                                          fontSize: 0.015 * screenWidth,
+                                          fontWeight: FontWeight.w400,
+                                          color: Colors.black.withOpacity(0.3),
+                                        ),
+                                        contentPadding:
+                                            const EdgeInsets.symmetric(
+                                                horizontal: 10, vertical: 5),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            borderSide: const BorderSide(
+                                                width: 0.5,
+                                                color: Color.fromRGBO(
+                                                    166, 166, 166, 1))),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            borderSide: const BorderSide(
+                                                width: 0.5,
+                                                color: Color.fromRGBO(
+                                                    166, 166, 166, 1))),
                                       ),
-                                      contentPadding:
-                                          const EdgeInsets.symmetric(
-                                              horizontal: 10, vertical: 5),
-                                      enabledBorder: OutlineInputBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(5),
-                                          borderSide: const BorderSide(
-                                              width: 0.5,
-                                              color: Color.fromRGBO(
-                                                  166, 166, 166, 1))),
-                                      focusedBorder: OutlineInputBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(5),
-                                          borderSide: const BorderSide(
-                                              width: 0.5,
-                                              color: Color.fromRGBO(
-                                                  166, 166, 166, 1))),
                                     ),
                                   ),
                                   const SizedBox(height: 10),
-                                  SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    child: Row(
-                                      children: <Widget>[
-                                        CameraModule(
-                                          tabName: 'DependencyCamera',
-                                          dependencyCurrentIndex: currentIndex,
-                                        ),
-                                      ],
+                                  SizedBox(
+                                    width:  screenWidth*0.460,
+                                    child: CameraModule(
+                                      tabName: 'DependencyCamera',
+                                      dependencyCurrentIndex: currentIndex,
+                                    parentWidth: screenWidth * 0.460,
+                                      gridSize: 4,
                                     ),
                                   ),
                                   const SizedBox(height: 20),
