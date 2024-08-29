@@ -345,6 +345,8 @@ class _DependenciesState extends State<Dependencies> {
                       ),
                       Expanded(
                         child: ListView(
+                          physics: const ClampingScrollPhysics(),
+                          shrinkWrap: true,
                           children: [
                             for (int i = 0;
                                 (Constants.template.dependencies ?? [])
@@ -422,48 +424,92 @@ class _DependenciesState extends State<Dependencies> {
                                       //         areaCurrentIndex: i));
                                     },
                                     child: Container(
-                                      height: 30,
-                                      margin: const EdgeInsets.all(5),
-                                      decoration: BoxDecoration(
-                                          color: i == areaCurrentIndex
-                                              ? Bw.lightBlue
-                                              : Colors.transparent,
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(7))),
-                                      child: ListTile(
-                                        minTileHeight: 10,
-                                        visualDensity: const VisualDensity(
-                                          horizontal: 0,
-                                          vertical: -4,
+                                        height: 30,
+                                        margin: const EdgeInsets.all(5),
+                                        decoration: BoxDecoration(
+                                            color: i == areaCurrentIndex
+                                                ? Bw.lightBlue
+                                                : Colors.transparent,
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                    Radius.circular(7))),
+                                        child: Row(
+                                          children: <Widget>[
+                                            const SizedBox(
+                                              width: 20,
+                                              height: 50,
+                                            ),
+                                            Expanded(
+                                              child: Text(
+                                                (Constants
+                                                        .template
+                                                        .dependencies?[
+                                                            currentIndex]
+                                                        .areas?[i]
+                                                        .name ??
+                                                    '').truncate(max: 25,suffix: '...'),
+                                                style: TextConstants
+                                                    .subheadingTextStyle1
+                                                    .copyWith(
+                                                        color: i ==
+                                                                areaCurrentIndex
+                                                            ? Bw.pureWhite
+                                                            : Bw.lightBlue,
+                                                        fontSize:
+                                                            0.013 * screenWidth,
+                                                        fontWeight:
+                                                            FontWeight.w700),
+                                              ),
+                                            ),
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                  right: 20.0),
+                                              child: Icon(
+                                                Icons.arrow_forward_ios,
+                                                size: 0.015 * screenWidth,
+                                                color: Bw.lightBlue,
+                                              ),
+                                            ),
+
+                                          ],
+                                        )
+
+                                        // ListTile(
+                                        //   minTileHeight: 10,
+                                        //   visualDensity: const VisualDensity(
+                                        //     horizontal: 0,
+                                        //     vertical: -4,
+                                        //   ),
+                                        //   title: Text(
+                                        //     //(
+                                        //         Constants
+                                        //                 .template
+                                        //                 .dependencies?[
+                                        //                     currentIndex]
+                                        //                 .areas?[i]
+                                        //                 .name ??
+                                        //             '',
+                                        //     // )
+                                        //     //     .truncate(max: 20, suffix: '...'),
+                                        //     style: TextConstants
+                                        //         .subheadingTextStyle1
+                                        //         .copyWith(
+                                        //             color: i == areaCurrentIndex
+                                        //                 ? Bw.pureWhite
+                                        //                 : Bw.lightBlue,
+                                        //             fontSize: 0.013 * screenWidth,
+                                        //             fontWeight: FontWeight.w700),
+                                        //   ),
+                                        //   trailing: Icon(
+                                        //     weight: 5,
+                                        //     Icons.arrow_forward_ios,
+                                        //     size: 0.013 * screenWidth,
+                                        //     color: i == areaCurrentIndex
+                                        //         ? Bw.pureWhite
+                                        //         : Bw.lightBlue,
+                                        //   ),
+                                        // ),
                                         ),
-                                        title: Text(
-                                          (Constants
-                                                      .template
-                                                      .dependencies?[
-                                                          currentIndex]
-                                                      .areas?[i]
-                                                      .name ??
-                                                  '')
-                                              .truncate(max: 20, suffix: '...'),
-                                          style: TextConstants
-                                              .subheadingTextStyle1
-                                              .copyWith(
-                                                  color: i == areaCurrentIndex
-                                                      ? Bw.pureWhite
-                                                      : Bw.lightBlue,
-                                                  fontSize: 0.013 * screenWidth,
-                                                  fontWeight: FontWeight.w700),
-                                        ),
-                                        trailing: Icon(
-                                          weight: 5,
-                                          Icons.arrow_forward_ios,
-                                          size: 0.013 * screenWidth,
-                                          color: i == areaCurrentIndex
-                                              ? Bw.pureWhite
-                                              : Bw.lightBlue,
-                                        ),
-                                      ),
-                                    ),
                                   ),
                                   if (i + 1 !=
                                       (Constants
