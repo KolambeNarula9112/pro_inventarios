@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 import 'package:fabioo/clean_architecture/core/base_components/select_control.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
@@ -19,6 +20,8 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../clean_architecture/core/theme/blue_white.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
+
+int gridSize = 4;
 
 class AddNonConformities extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
@@ -72,6 +75,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
 
   @override
   Widget build(BuildContext context) {
+    Debug("depOrAreaPhoto", (depOrAreaPhoto ?? []).length);
     return AlertDialog(
       surfaceTintColor: Colors.white,
       scrollable: true,
@@ -127,57 +131,151 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                 ),
               ),
               const SizedBox(height: 10),
-              Wrap(
-                  spacing: 10,
-                  runSpacing: 15,
-                  children: (depOrAreaPhoto ?? []).map((e) {
-                    int i = depOrAreaPhoto!.indexOf(e);
-                    return SizedBox(
-                      height: 73,
-                      width: 97,
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => ImagePreview(
-                                imagePath: e.image!,
-                              ),
-                            ),
-                          );
-                        },
-                        child: Stack(
-                          children: [
-                            Image.file(
-                              File(e.image!),
-                            ),
-                            Positioned(
-                              top: 0,
-                              right: 0,
-                              child: InkWell(
-                                onTap: () => setState(() {
-                                  photoStatus[i] = !photoStatus[i];
-                                }),
-                                child: photoStatus[i]
-                                    ? const Icon(
-                                        //Icons.circle_outlined,
-                                        Icons.check_circle_outline,
-                                        size: 17,
-                                        //color: Bw.pureWhite,
-                                        color: Colors.greenAccent,
-                                      )
-                                    : const Icon(
-                                        Icons.circle_outlined,
-                                        size: 17,
-                                        color: Bw.pureWhite,
+
+              Column(
+                children: [
+                  for (int i = 0, l = 0;
+                      i < (depOrAreaPhoto ?? []).length;
+                      i += gridSize, l++)
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        for (int j = 0, indexPhoto = 0;
+                            j < gridSize;
+                            j++, indexPhoto = i + j)
+                          if (indexPhoto < (depOrAreaPhoto ?? []).length)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 20),
+                              child: SizedBox(
+                                height: 84,
+                                width: 480 / gridSize - 20,
+                                child: GestureDetector(
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => ImagePreview(
+                                          imagePath: depOrAreaPhoto![indexPhoto]
+                                              .image!,
+                                        ),
                                       ),
+                                    );
+                                  },
+                                  child: Stack(
+                                    children: [
+                                      Image.file(
+                                        fit: BoxFit.contain,
+                                        File(
+                                            depOrAreaPhoto![indexPhoto].image!),
+                                      ),
+                                      Positioned(
+                                        top: 0,
+                                        right: 0,
+                                        child: InkWell(
+                                          onTap: () => setState(() {
+                                            photoStatus[indexPhoto] =
+                                                !photoStatus[indexPhoto];
+                                          }),
+                                          child: photoStatus[indexPhoto]
+                                              ? const Icon(
+                                                  //Icons.circle_outlined,
+                                                  Icons.check_circle_outline,
+                                                  size: 17,
+                                                  //color: Bw.pureWhite,
+                                                  color: Colors.greenAccent,
+                                                )
+                                              : const Icon(
+                                                  Icons.circle_outlined,
+                                                  size: 17,
+                                                  color: Bw.pureWhite,
+                                                ),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
                               ),
+                            ),
+                        if (l ==
+                            (((depOrAreaPhoto ?? []).length) / gridSize)
+                                    .ceil() -
+                                1)
+                          for (int k = 0;
+                              k <
+                                  gridSize *
+                                          (((depOrAreaPhoto ?? []).length) /
+                                                  gridSize)
+                                              .ceil() -
+                                      (((depOrAreaPhoto ?? []).length));
+                              k++)
+
+                            // for(int l = 0;l< widget.gridSize - ((capturedPhotoFiles.length + 1)% widget.gridSize);l++)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 20),
+                              child: SizedBox(
+                                  height: 73, width: 480 / gridSize - 20),
                             )
-                          ],
-                        ),
-                      ),
-                    );
-                  }).toList()),
+                      ],
+                    )
+                ],
+              ),
+              //Text((((depOrAreaPhoto ?? []).length) / 5).ceil().toString()),
+
+              // Wrap(
+              //     spacing: 10,
+              //     runSpacing: 15,
+              //     children: (depOrAreaPhoto ?? []).map((e) {
+              //       int i = depOrAreaPhoto!.indexOf(e);
+              //       return
+              //
+              //         SizedBox(
+              //         height: 73,
+              //         width: 97,
+              //         child: GestureDetector(
+              //           onTap: () {
+              //             Navigator.push(
+              //               context,
+              //               MaterialPageRoute(
+              //                 builder: (context) => ImagePreview(
+              //                   imagePath: e.image!,
+              //                 ),
+              //               ),
+              //             );
+              //           },
+              //           child: Stack(
+              //             children: [
+              //               Image.file(
+              //                 File(e.image!),
+              //               ),
+              //               Positioned(
+              //                 top: 0,
+              //                 right: 0,
+              //                 child: InkWell(
+              //                   onTap: () => setState(() {
+              //                     photoStatus[i] = !photoStatus[i];
+              //                   }),
+              //                   child: photoStatus[i]
+              //                       ? const Icon(
+              //                           //Icons.circle_outlined,
+              //                           Icons.check_circle_outline,
+              //                           size: 17,
+              //                           //color: Bw.pureWhite,
+              //                           color: Colors.greenAccent,
+              //                         )
+              //                       : const Icon(
+              //                           Icons.circle_outlined,
+              //                           size: 17,
+              //                           color: Bw.pureWhite,
+              //                         ),
+              //                 ),
+              //               )
+              //             ],
+              //           ),
+              //         ),
+              //       );
+              //
+              //     }).toList()),
+
               const SizedBox(height: 10),
               if (widget.nonConfPhoto2 != null)
                 Image.file(
@@ -376,6 +474,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
 
 class CameraModule2 extends StatefulWidget {
   final Function callback;
+
   const CameraModule2({super.key, required this.callback});
 
   @override
@@ -385,23 +484,14 @@ class CameraModule2 extends StatefulWidget {
 class _CameraModule2State extends State<CameraModule2> {
   List<PhotosModel> capturedPhotoFiles = [];
   List<PhotosModel> capturedFilesForLocalDB = [];
+  double thumbWidth = (480 / 4) - 20;
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          "Photos".trr,
-          style: const TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: Colors.black,
-          ),
-        ),
-        Wrap(
-          spacing: 10,
-          runSpacing: 15,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             GestureDetector(
               onTap: () async {
@@ -436,74 +526,259 @@ class _CameraModule2State extends State<CameraModule2> {
                   ),
                 );
               },
-              child: Container(
-                height: 73,
-                width: 97,
-                decoration: BoxDecoration(
-                  color: Bw.deepBlue,
-                  borderRadius: BorderRadius.circular(3),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(25.0),
-                  child: Image.asset("assets/camera.png"),
-                ),
+              child: Column(
+                children: [
+                  Text("Photos".trr),
+                  Stack(children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8.0, right: 8.0),
+                      child: Container(
+                        //color: Bw.deepBlue,
+                        height: 85,
+                        width: thumbWidth,
+                        decoration: const BoxDecoration(
+                          color: Bw.deepBlue,
+                          //borderRadius: BorderRadius.circular(3),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(25.0),
+                          child:
+                              // Column(
+                              //   children: [
+                              //     Text(
+                              //         (5 *
+                              //                     (((capturedPhotoFiles
+                              //                                     .length +
+                              //                                 1) /
+                              //                             widget.gridSize)
+                              //                         .ceil()) -
+                              //                 (capturedPhotoFiles.length +
+                              //                     1))
+                              //             .toString(),
+                              //         style:
+                              //             TextStyle(color: Colors.white)),
+                              //     //Text((widget.gridSize - ((capturedPhotoFiles.length + 1)% widget.gridSize)).toString(),style: TextStyle(color: Colors.white))
+                              //   ],
+                              // )
+                              Image.asset("assets/camera.png"),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      top: 0,
+                      right: 0,
+                      child: Image.asset(
+                        color: Colors.transparent,
+                        height: 20,
+                        width: 20,
+                        "assets/delete.png",
+                      ),
+                    ),
+                  ]),
+                ],
               ),
             ),
-            for (PhotosModel file in capturedPhotoFiles)
-              file.image!.endsWith('.mp4')
-                  ? SizedBox(
-                      height: 85,
-                      width: 112,
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => VideoPlayerWidget(
-                                videoPath: file.image!,
-                              ),
-                            ),
-                          );
-                        },
-                        child: Stack(
-                          children: [
-                            VideoPlayerWidget(
-                              videoPath: file.image!,
-                              aspectRatio: 112 / 85,
-                            ),
-                            const Center(
-                              child: Icon(
-                                Icons.play_arrow,
-                                size: 50,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    )
-                  : SizedBox(
-                      height: 85,
-                      width: 112,
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => ImagePreview(
-                                imagePath: file.image!,
-                              ),
-                            ),
-                          );
-                        },
-                        child: Image.file(
-                          File(file.image!),
-                        ),
-                      ),
-                    )
+            for (int i = 0;
+                i < min(gridSize - 1, capturedPhotoFiles.length);
+                i++)
+              _buildMediaWidget(i, capturedPhotoFiles[i]),
+            for (int i = 0; i < gridSize - 1 - capturedPhotoFiles.length; i++)
+              SizedBox(height: 73, width: thumbWidth)
           ],
         ),
+        for (int i = gridSize - 1, k = 0;
+            i < capturedPhotoFiles.length;
+            i += gridSize, k++)
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            for (int j = i;
+                j < min(i + gridSize, capturedPhotoFiles.length);
+                j++)
+              _buildMediaWidget(j, capturedPhotoFiles[i])
+          ]),
+        // Text(
+        //   "Photos".trr,
+        //   style: const TextStyle(
+        //     fontSize: 12,
+        //     fontWeight: FontWeight.w600,
+        //     color: Colors.black,
+        //   ),
+        // ),
+        //
+        // Wrap(
+        //   spacing: 10,
+        //   runSpacing: 15,
+        //   children: [
+        //     GestureDetector(
+        //       onTap: () async {
+        //         await Navigator.push(
+        //           context,
+        //           MaterialPageRoute(
+        //             builder: (context) => CameraPage(
+        //               onCapture: (XFile? capturedImage, XFile? capturedVideo) {
+        //                 setState(() {
+        //                   // Add the captured image file
+        //                   if (capturedImage != null) {
+        //                     //capturedPhotoFiles.add(capturedImage);
+        //                     PhotosModel capturedPhoto = PhotosModel(
+        //                         image: capturedImage.path,
+        //                         dateTime: DateTime.now());
+        //                     capturedPhotoFiles.add(capturedPhoto);
+        //                     capturedFilesForLocalDB.add(capturedPhoto);
+        //                   }
+        //                   // Add the captured video file
+        //                   if (capturedVideo != null) {
+        //                     //capturedFiles.add(capturedVideo);
+        //                     PhotosModel capturedVideoObj = PhotosModel(
+        //                         image: capturedVideo.path,
+        //                         dateTime: DateTime.now());
+        //                     capturedPhotoFiles.add(capturedVideoObj);
+        //                     capturedFilesForLocalDB.add(capturedVideoObj);
+        //                   }
+        //                   widget.callback(capturedFilesForLocalDB);
+        //                 });
+        //               },
+        //             ),
+        //           ),
+        //         );
+        //       },
+        //       child: Container(
+        //         height: 73,
+        //         width: 97,
+        //         decoration: BoxDecoration(
+        //           color: Bw.deepBlue,
+        //           borderRadius: BorderRadius.circular(3),
+        //         ),
+        //         child: Padding(
+        //           padding: const EdgeInsets.all(25.0),
+        //           child: Image.asset("assets/camera.png"),
+        //         ),
+        //       ),
+        //     ),
+        //     for (PhotosModel file in capturedPhotoFiles)
+        //       file.image!.endsWith('.mp4')
+        //           ? SizedBox(
+        //               height: 85,
+        //               width: 112,
+        //               child: GestureDetector(
+        //                 onTap: () {
+        //                   Navigator.push(
+        //                     context,
+        //                     MaterialPageRoute(
+        //                       builder: (context) => VideoPlayerWidget(
+        //                         videoPath: file.image!,
+        //                       ),
+        //                     ),
+        //                   );
+        //                 },
+        //                 child: Stack(
+        //                   children: [
+        //                     VideoPlayerWidget(
+        //                       videoPath: file.image!,
+        //                       aspectRatio: 112 / 85,
+        //                     ),
+        //                     const Center(
+        //                       child: Icon(
+        //                         Icons.play_arrow,
+        //                         size: 50,
+        //                         color: Colors.white,
+        //                       ),
+        //                     ),
+        //                   ],
+        //                 ),
+        //               ),
+        //             )
+        //           : SizedBox(
+        //               height: 85,
+        //               width: 112,
+        //               child: GestureDetector(
+        //                 onTap: () {
+        //                   Navigator.push(
+        //                     context,
+        //                     MaterialPageRoute(
+        //                       builder: (context) => ImagePreview(
+        //                         imagePath: file.image!,
+        //                       ),
+        //                     ),
+        //                   );
+        //                 },
+        //                 child: Image.file(
+        //                   File(file.image!),
+        //                 ),
+        //               ),
+        //             )
+        //   ],
+        // ),
       ],
     );
+  }
+
+  _buildMediaWidget(int i, PhotosModel file) {
+    double thumbWidth = (480 / 4) - 20;
+    return file.image!.endsWith('.mp4')
+        ? Column(children: [
+            const Text(""),
+            Stack(children: [
+              Padding(
+                  padding: const EdgeInsets.only(top: 8.0, right: 8.0),
+                  child: SizedBox(
+                    height: 85,
+                    width: thumbWidth,
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => VideoPlayerWidget(
+                              videoPath: file.image!,
+                            ),
+                          ),
+                        );
+                      },
+                      child: Stack(
+                        children: [
+                          VideoPlayerWidget(
+                            videoPath: file.image!,
+                            aspectRatio: thumbWidth / 85,
+                          ),
+                          const Center(
+                            child: Icon(
+                              Icons.play_arrow,
+                              size: 50,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ))
+            ])
+          ])
+        : Column(children: [
+            const Text(""),
+            Stack(children: [
+              Padding(
+                  padding: const EdgeInsets.only(top: 8.0, right: 8.0),
+                  child: SizedBox(
+                    height: 85,
+                    width: thumbWidth,
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ImagePreview(
+                              imagePath: file.image!,
+                            ),
+                          ),
+                        );
+                      },
+                      child: Image.file(
+                        fit: BoxFit.fill,
+                        File(file.image!),
+                      ),
+                    ),
+                  ))
+            ])
+          ]);
   }
 }

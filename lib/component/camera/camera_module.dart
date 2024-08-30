@@ -46,6 +46,7 @@ class CameraModuleState extends State<CameraModule> {
   bool dataFetched = false;
   late int dependencyCurrentIndex, areaCurrentIndex;
   double thumbWidth = 10;
+
   @override
   void initState() {
     super.initState();
@@ -198,6 +199,7 @@ class CameraModuleState extends State<CameraModule> {
 
   @override
   Widget build(BuildContext context) {
+    //Debug("capturedPhotoFiles1",(capturedPhotoFiles.length+1));
     capturedFilesForLocalDB = [];
     return dataFetched
         ? Column(
@@ -251,7 +253,22 @@ class CameraModuleState extends State<CameraModule> {
                               ),
                               child: Padding(
                                 padding: const EdgeInsets.all(25.0),
-                                child: Image.asset("assets/camera.png"),
+                                child:
+                                    // Column(
+                                    //   children: [
+                                    //     Text(
+                                    //         (widget.gridSize *
+                                    //             (((capturedPhotoFiles.length + 1) /
+                                    //                 widget.gridSize)
+                                    //                 .ceil()) -
+                                    //             (capturedPhotoFiles.length + 1))
+                                    //             .toString(),
+                                    //         style:
+                                    //             TextStyle(color: Colors.white)),
+                                    //     //Text((widget.gridSize - ((capturedPhotoFiles.length + 1)% widget.gridSize)).toString(),style: TextStyle(color: Colors.white))
+                                    //   ],
+                                    // )
+                                    Image.asset("assets/camera.png"),
                               ),
                             ),
                           ),
@@ -271,18 +288,43 @@ class CameraModuleState extends State<CameraModule> {
                   ),
                   //const SizedBox(width: 15),
                   // Display up to 3 items in the first row
-                  for (int i = 0; i < min(widget.gridSize-1, capturedPhotoFiles.length); i++)
+                  for (int i = 0;
+                      i < min(widget.gridSize - 1, capturedPhotoFiles.length);
+                      i++)
                     _buildMediaWidget(i),
+
+                  for (int i = 0;
+                      i < widget.gridSize - 1 - capturedPhotoFiles.length;
+                      i++)
+                    SizedBox(height: 73, width: thumbWidth)
                 ],
               ),
               // Display subsequent rows with up to 4 items each
-              for (int i = widget.gridSize-1; i < capturedPhotoFiles.length; i += widget.gridSize)
+              for (int i = widget.gridSize - 1, k = 0;
+                  i < capturedPhotoFiles.length;
+                  i += widget.gridSize, k++)
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     for (int j = i;
                         j < min(i + widget.gridSize, capturedPhotoFiles.length);
                         j++)
                       _buildMediaWidget(j),
+                    //Debug("capturedPhotoFiles",((capturedPhotoFiles.length+1)/widget.gridSize).ceil()-2);
+                    if (k ==
+                        ((capturedPhotoFiles.length + 1) / widget.gridSize)
+                                .ceil() -
+                            2)
+                      for (int l = 0;
+                          l <
+                              widget.gridSize *
+                                      (((capturedPhotoFiles.length + 1) /
+                                              widget.gridSize)
+                                          .ceil()) -
+                                  (capturedPhotoFiles.length + 1);
+                          l++)
+                        //for(int l = 0;l< widget.gridSize - ((capturedPhotoFiles.length + 1)% widget.gridSize);l++)
+                        SizedBox(height: 73, width: thumbWidth)
                   ],
                 ),
             ],
@@ -375,7 +417,7 @@ class CameraModuleState extends State<CameraModule> {
     bool isFourthColumn = colIndex == 3;
 
     // Determine top padding for the first row
-    double topPadding = index < widget.gridSize-1 ? 14.0 : 10.0;
+    double topPadding = index < widget.gridSize - 1 ? 14.0 : 10.0;
 
     // Determine the left and right padding based on the column index
     double leftPadding = isFirstColumn
@@ -497,8 +539,7 @@ class CameraModuleState extends State<CameraModule> {
                     Stack(
                       children: [
                         Padding(
-                          padding:
-                              const EdgeInsets.only(top: 8.0, right: 8.0),
+                          padding: const EdgeInsets.only(top: 8.0, right: 8.0),
                           child: SizedBox(
                             height: 73,
                             width: thumbWidth,
@@ -540,106 +581,104 @@ class CameraModuleState extends State<CameraModule> {
                 ),
               )
             : Column(
-              children: [
-                Text(""),
-                Stack(
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => ImagePreview(
-                              imagePath: capturedPhotoFiles[index].image!,
-                            ),
-                          ),
-                        );
-                      },
-                      child: Padding(
-                        padding:
-                            const EdgeInsets.only(top: 8.0, right: 8.0),
-                        child: Stack(
-                          children: [
-                            SizedBox(
-                              height: thumbWidth,
-                              width: thumbWidth,
-                              child: Image.file(
-                                fit: BoxFit.fill,
-                                File(capturedPhotoFiles[index].image!),
+                children: [
+                  Text(""),
+                  Stack(
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ImagePreview(
+                                imagePath: capturedPhotoFiles[index].image!,
                               ),
                             ),
-                            if (Constants.inspection.type != null &&
-                                Constants.inspection.type == "check-out" &&
-                                (widget.dependencyCurrentIndex != -1 ||
-                                    widget.areaCurrentIndex != -1))
-                              Positioned(
-                                  bottom: 0,
-                                  right: 0,
-                                  child: InkWell(
-                                    onTap: () async {
-                                      // Open Camera with blurry background
-
-                                      await Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  CompareCameraPage(
-                                                    dependencyCurrentIndex:
-                                                        widget
-                                                            .dependencyCurrentIndex,
-                                                    areaCurrentIndex: widget
-                                                        .areaCurrentIndex,
-                                                    imageToCompare:
-                                                        capturedPhotoFiles[
-                                                            index],
-                                                    onCapture: (XFile?
-                                                            capturedImage,
-                                                        XFile?
-                                                            capturedVideo) {
-                                                      // setState(() {
-                                                      //   // Add the captured image file
-                                                      //   if (capturedImage !=
-                                                      //       null) {
-                                                      //     capturedFiles.add(
-                                                      //         capturedImage);
-                                                      //   }
-                                                      //   // Add the captured video file
-                                                      //   if (capturedVideo !=
-                                                      //       null) {
-                                                      //     capturedFiles.add(
-                                                      //         capturedVideo);
-                                                      //   }
-                                                      // });
-                                                    },
-                                                  )));
-                                    },
-                                    child: Image.asset("assets/compare.png",
-                                        width: 30, height: 30),
-                                  )),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      top: 0,
-                      right: 0,
-                      child: GestureDetector(
-                        onTap: () {
-                          deleteDialog(context, () {
-                            deleteMedia(index);
-                          });
+                          );
                         },
-                        child: Image.asset(
-                          height: 20,
-                          width: 20,
-                          "assets/delete.png",
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 8.0, right: 8.0),
+                          child: Stack(
+                            children: [
+                              SizedBox(
+                                height: thumbWidth,
+                                width: thumbWidth,
+                                child: Image.file(
+                                  fit: BoxFit.fill,
+                                  File(capturedPhotoFiles[index].image!),
+                                ),
+                              ),
+                              if (Constants.inspection.type != null &&
+                                  Constants.inspection.type == "check-out" &&
+                                  (widget.dependencyCurrentIndex != -1 ||
+                                      widget.areaCurrentIndex != -1))
+                                Positioned(
+                                    bottom: 0,
+                                    right: 0,
+                                    child: InkWell(
+                                      onTap: () async {
+                                        // Open Camera with blurry background
+
+                                        await Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    CompareCameraPage(
+                                                      dependencyCurrentIndex: widget
+                                                          .dependencyCurrentIndex,
+                                                      areaCurrentIndex: widget
+                                                          .areaCurrentIndex,
+                                                      imageToCompare:
+                                                          capturedPhotoFiles[
+                                                              index],
+                                                      onCapture: (XFile?
+                                                              capturedImage,
+                                                          XFile?
+                                                              capturedVideo) {
+                                                        // setState(() {
+                                                        //   // Add the captured image file
+                                                        //   if (capturedImage !=
+                                                        //       null) {
+                                                        //     capturedFiles.add(
+                                                        //         capturedImage);
+                                                        //   }
+                                                        //   // Add the captured video file
+                                                        //   if (capturedVideo !=
+                                                        //       null) {
+                                                        //     capturedFiles.add(
+                                                        //         capturedVideo);
+                                                        //   }
+                                                        // });
+                                                      },
+                                                    )));
+                                      },
+                                      child: Image.asset("assets/compare.png",
+                                          width: 30, height: 30),
+                                    )),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                )
-              ],
-            )
+                      Positioned(
+                        top: 0,
+                        right: 0,
+                        child: GestureDetector(
+                          onTap: () {
+                            deleteDialog(context, () {
+                              deleteMedia(index);
+                            });
+                          },
+                          child: Image.asset(
+                            height: 20,
+                            width: 20,
+                            "assets/delete.png",
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                ],
+              )
         : Container();
 
     return Container(
