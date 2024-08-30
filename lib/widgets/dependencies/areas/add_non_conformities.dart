@@ -59,6 +59,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
       capturedFilesForLocalDB = [widget.nonConfPhoto2!];
     }
     descriptionController.text = widget.description ?? '';
+    nonConformities?.description = widget.description;
 
     depOrAreaPhoto = widget.areaCurrentIndex == -1
         ? Constants.inspection.dependencies![widget.dependencyCurrentIndex]

@@ -460,7 +460,7 @@ class _InProgressState extends State<InProgress> {
                                               child: const Text("Cancel",
                                                   style: TextStyle(
                                                       color: Bw.deepBlue)),
-                                              onPressed: () {},
+                                              onPressed: () => Get.back(),
                                             );
                                             Widget continueButton = TextButton(
                                               child: const Text("Continue",

@@ -47,6 +47,7 @@ class _CameraPageState extends State<CameraPage>
   List<String> texts = ['Floors', " Wall ", 'Ceiling'];
   int currentTextIndex = 0;
   final InspectorController inspectionController = Get.find();
+
   void changeTextUpward() {
     setState(() {
       currentTextIndex = (currentTextIndex + 1) % texts.length;
@@ -410,9 +411,9 @@ class _CameraPageState extends State<CameraPage>
                           onTap: () {
                             onSetFlashModeButtonPressed();
                           },
-                          child: const Icon(
+                          child: Icon(
                             Icons.lightbulb,
-                            color: Colors.yellow,
+                            color: isFlashOn ? Colors.white : Colors.yellow,
                             size: 20,
                           ),
                         ),
@@ -639,7 +640,7 @@ class _CameraPageState extends State<CameraPage>
                 //showInSnackBar('Picture saved to ${newFile.path}');
               }
               widget.onCapture(imageFile, null);
-              setFlashMode(FlashMode.off);
+              //setFlashMode(FlashMode.off);
             });
           }
         }
@@ -684,7 +685,9 @@ class _CameraPageState extends State<CameraPage>
 
     setFlashMode(newFlashMode).then((_) {
       if (mounted) {
-        setState(() {});
+        setState(() {
+          isFlashOn = newFlashMode == FlashMode.off ? false : true;
+        });
       }
       showInSnackBar(
           'Flash mode set to ${newFlashMode.toString().split('.').last}');
