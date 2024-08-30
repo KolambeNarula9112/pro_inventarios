@@ -802,6 +802,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                           context: context,
                                           builder: (context) {
                                             return AddNonConformities(
+                                              description: cameraDescriptionController.text,
                                               dependencyCurrentIndex:
                                                   currentIndex,
                                             );

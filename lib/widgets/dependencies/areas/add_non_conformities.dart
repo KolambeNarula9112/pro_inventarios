@@ -24,12 +24,14 @@ import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 int gridSize = 4;
 
 class AddNonConformities extends StatefulWidget {
+  final String? description;
   final int dependencyCurrentIndex, areaCurrentIndex;
   final PhotosModel? nonConfPhoto1;
   final PhotosModel? nonConfPhoto2;
 
   const AddNonConformities(
       {super.key,
+      this.description,
       this.dependencyCurrentIndex = -1,
       this.areaCurrentIndex = -1,
       this.nonConfPhoto1,
@@ -55,6 +57,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
       nonConformities?.type = 'Owner Responsible';
       capturedFilesForLocalDB = [widget.nonConfPhoto2!];
     }
+    descriptionController.text = widget.description ?? '';
 
     depOrAreaPhoto = widget.areaCurrentIndex == -1
         ? Constants.inspection.dependencies![widget.dependencyCurrentIndex]
@@ -106,8 +109,9 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                   });
                 },
                 cursorColor: Colors.black,
-                minLines: 1,
+                keyboardType: TextInputType.multiline,
                 maxLines: 4,
+                minLines: 1,
                 // onChanged: (val) {
                 //   nonConformities?.description = val;
                 // },
