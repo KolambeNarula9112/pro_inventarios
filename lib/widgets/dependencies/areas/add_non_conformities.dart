@@ -377,12 +377,10 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
               setState(() {
                 errorMessage = "Description cannot be empty".trr;
               });
-
               return;
             }
+            nonConformities?.dependenciesConformitiesPhotos ??= [];
             if (capturedFilesForLocalDB.isNotEmpty) {
-              nonConformities?.dependenciesConformitiesPhotos ??= [];
-
               if (widget.nonConfPhoto1 != null) {
                 capturedFilesForLocalDB.map((e) {
                   nonConformities?.dependenciesConformitiesPhotos!.add(
@@ -401,17 +399,18 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                 }).toList();
               }
 
-              (depOrAreaPhoto ?? []).map((e) {
-                int i = depOrAreaPhoto!.indexOf(e);
-                if (photoStatus[i]) {
-                  nonConformities?.dependenciesConformitiesPhotos!
-                      .add(PhotosModel(image: e.image, dateTime: e.dateTime));
-                }
-              }).toList();
-
               // nonConformities?.dependenciesConformitiesPhotos =
               //     capturedFilesForLocalDB;
             }
+
+            (depOrAreaPhoto ?? []).map((e) {
+              int i = depOrAreaPhoto!.indexOf(e);
+              if (photoStatus[i]) {
+                nonConformities?.dependenciesConformitiesPhotos!
+                    .add(PhotosModel(image: e.image, dateTime: e.dateTime));
+              }
+            }).toList();
+
             nonConformities?.resolved = false;
             nonConformities?.checkout =
                 widget.nonConfPhoto2 != null ? true : false;
