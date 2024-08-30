@@ -48,6 +48,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
   NonConformities? nonConformities = NonConformities();
   final TextEditingController descriptionController = TextEditingController();
   final TextEditingController costController = TextEditingController();
+  String errorMessage = "";
 
   @override
   void initState() {
@@ -135,7 +136,12 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
                 ),
               ),
               const SizedBox(height: 10),
-
+              errorMessage.isEmpty
+                  ? const SizedBox()
+                  : Text(
+                      errorMessage,
+                      style: const TextStyle(color: Colors.red),
+                    ),
               Column(
                 children: [
                   for (int i = 0, l = 0;
@@ -366,6 +372,13 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
         const SizedBox(width: 10),
         GestureDetector(
           onTap: () {
+            if (descriptionController.text.trim().isEmpty) {
+              setState(() {
+                errorMessage = "Description cannot be empty".trr;
+              });
+
+              return;
+            }
             if (capturedFilesForLocalDB.isNotEmpty) {
               nonConformities?.dependenciesConformitiesPhotos ??= [];
 
