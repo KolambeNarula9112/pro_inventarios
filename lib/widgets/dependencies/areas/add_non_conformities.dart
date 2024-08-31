@@ -20,6 +20,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../clean_architecture/core/theme/blue_white.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
+import '../../../clean_architecture/features/dependency/common.dart';
 
 int gridSize = 4;
 
@@ -80,7 +81,7 @@ class _AddNonConformitiesState extends State<AddNonConformities> {
 
   @override
   Widget build(BuildContext context) {
-    Debug("depOrAreaPhoto", (depOrAreaPhoto ?? []).length);
+
     return AlertDialog(
       surfaceTintColor: Colors.white,
       scrollable: true,
@@ -595,10 +596,11 @@ class _CameraModule2State extends State<CameraModule2> {
                 ],
               ),
             ),
+
             for (int i = 0;
                 i < min(gridSize - 1, capturedPhotoFiles.length);
                 i++)
-              _buildMediaWidget(i, capturedPhotoFiles[i]),
+              buildMediaWidget(i, capturedPhotoFiles[i],context),
             for (int i = 0; i < gridSize - 1 - capturedPhotoFiles.length; i++)
               SizedBox(height: 73, width: thumbWidth)
           ],
@@ -610,7 +612,7 @@ class _CameraModule2State extends State<CameraModule2> {
             for (int j = i;
                 j < min(i + gridSize, capturedPhotoFiles.length);
                 j++)
-              _buildMediaWidget(j, capturedPhotoFiles[i])
+              buildMediaWidget(j, capturedPhotoFiles[i],context)
           ]),
         // Text(
         //   "Photos".trr,
@@ -729,73 +731,75 @@ class _CameraModule2State extends State<CameraModule2> {
     );
   }
 
-  _buildMediaWidget(int i, PhotosModel file) {
-    double thumbWidth = (480 / 4) - 20;
-    return file.image!.endsWith('.mp4')
-        ? Column(children: [
-            const Text(""),
-            Stack(children: [
-              Padding(
-                  padding: const EdgeInsets.only(top: 8.0, right: 8.0),
-                  child: SizedBox(
-                    height: 85,
-                    width: thumbWidth,
-                    child: GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => VideoPlayerWidget(
-                              videoPath: file.image!,
-                            ),
-                          ),
-                        );
-                      },
-                      child: Stack(
-                        children: [
-                          VideoPlayerWidget(
-                            videoPath: file.image!,
-                            aspectRatio: thumbWidth / 85,
-                          ),
-                          const Center(
-                            child: Icon(
-                              Icons.play_arrow,
-                              size: 50,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ))
-            ])
-          ])
-        : Column(children: [
-            const Text(""),
-            Stack(children: [
-              Padding(
-                  padding: const EdgeInsets.only(top: 8.0, right: 8.0),
-                  child: SizedBox(
-                    height: 85,
-                    width: thumbWidth,
-                    child: GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => ImagePreview(
-                              imagePath: file.image!,
-                            ),
-                          ),
-                        );
-                      },
-                      child: Image.file(
-                        fit: BoxFit.fill,
-                        File(file.image!),
-                      ),
-                    ),
-                  ))
-            ])
-          ]);
-  }
+  // _buildMediaWidget(int i, PhotosModel file) {
+  //   double thumbWidth = (480 / 4) - 20;
+  //   return file.image!.endsWith('.mp4')
+  //       ? Column(children: [
+  //           const Text(""),
+  //           Stack(children: [
+  //             Padding(
+  //                 padding: const EdgeInsets.only(top: 8.0, right: 8.0),
+  //                 child: SizedBox(
+  //                   height: 85,
+  //                   width: thumbWidth,
+  //                   child: GestureDetector(
+  //                     onTap: () {
+  //                       Navigator.push(
+  //                         context,
+  //                         MaterialPageRoute(
+  //                           builder: (context) => VideoPlayerWidget(
+  //                             videoPath: file.image!,
+  //                           ),
+  //                         ),
+  //                       );
+  //                     },
+  //                     child: Stack(
+  //                       children: [
+  //                         VideoPlayerWidget(
+  //                           videoPath: file.image!,
+  //                           aspectRatio: thumbWidth / 85,
+  //                         ),
+  //                         const Center(
+  //                           child: Icon(
+  //                             Icons.play_arrow,
+  //                             size: 50,
+  //                             color: Colors.white,
+  //                           ),
+  //                         ),
+  //                       ],
+  //                     ),
+  //                   ),
+  //                 ))
+  //           ])
+  //         ])
+  //       : Column(children: [
+  //           const Text(""),
+  //           Stack(children: [
+  //             Padding(
+  //                 padding: const EdgeInsets.only(top: 8.0, right: 8.0),
+  //                 child: SizedBox(
+  //                   height: 85,
+  //                   width: thumbWidth,
+  //                   child: GestureDetector(
+  //                     onTap: () {
+  //                       Navigator.push(
+  //                         context,
+  //                         MaterialPageRoute(
+  //                           builder: (context) => ImagePreview(
+  //                             imagePath: file.image!,
+  //                           ),
+  //                         ),
+  //                       );
+  //                     },
+  //                     child: Image.file(
+  //                       fit: BoxFit.fill,
+  //                       File(file.image!),
+  //                     ),
+  //                   ),
+  //                 ))
+  //           ])
+  //         ]);
+  // }
+
+
 }

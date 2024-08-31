@@ -24,6 +24,7 @@ import '../../../widgets/dependencies/areas/characteristics_additional_details_k
 
 class Areas extends StatefulWidget {
   final int dependencyCurrentIndex, areaCurrentIndex;
+
   const Areas(
       {super.key,
       required this.dependencyCurrentIndex,
@@ -45,6 +46,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
   String? selectedItem;
   String? selectedRadioValue;
   List<Characteristics>? characteristics = [];
+
   callBack() {
     characteristics = Constants.inspection.dependencies?[dependencyCurrentIndex]
         .areas?[areaCurrentIndex].characteristics;
@@ -169,12 +171,12 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                     Expanded(
                       child: ListView(
                         children: [
-
                           for (int i = 0;
                               i <
                                   (Constants
                                               .inspection
-                                              .dependencies?[dependencyCurrentIndex]
+                                              .dependencies?[
+                                                  dependencyCurrentIndex]
                                               .areas ??
                                           [])
                                       .length;
@@ -187,7 +189,8 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                       setState(() {
                                         Constants
                                             .inspection
-                                            .dependencies![dependencyCurrentIndex]
+                                            .dependencies![
+                                                dependencyCurrentIndex]
                                             .areas!
                                             .removeAt(i);
                                         Constants.myLocalDB.put(
@@ -220,11 +223,13 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                       title: Text(
                                         Constants
                                                 .inspection
-                                                .dependencies?[dependencyCurrentIndex]
+                                                .dependencies?[
+                                                    dependencyCurrentIndex]
                                                 .areas?[i]
                                                 .name ??
                                             '',
-                                        style: TextConstants.subheadingTextStyle1
+                                        style: TextConstants
+                                            .subheadingTextStyle1
                                             .copyWith(
                                                 color: i == areaCurrentIndex
                                                     ? Bw.pureWhite
@@ -246,7 +251,8 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                 if (i + 1 !=
                                     (Constants
                                                 .inspection
-                                                .dependencies?[dependencyCurrentIndex]
+                                                .dependencies?[
+                                                    dependencyCurrentIndex]
                                                 .areas ??
                                             [])
                                         .length)
@@ -447,7 +453,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                     dependencyCurrentIndex:
                                         dependencyCurrentIndex,
                                     areaCurrentIndex: areaCurrentIndex,
-                                    parentWidth: screenWidth*0.460,
+                                    parentWidth: screenWidth * 0.460,
                                     gridSize: 4,
                                   ),
                                   const SizedBox(height: 20),
@@ -584,13 +590,13 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                           ),
                                         )
                                       else
-                                        for (Characteristics item
-                                            in (Constants
-                                            .inspection
-                                            .dependencies?[
-                                        dependencyCurrentIndex]
-                                            .areas?[areaCurrentIndex]
-                                            .characteristics) ?? [])
+                                        for (Characteristics item in (Constants
+                                                .inspection
+                                                .dependencies?[
+                                                    dependencyCurrentIndex]
+                                                .areas?[areaCurrentIndex]
+                                                .characteristics) ??
+                                            [])
                                           Padding(
                                             padding: const EdgeInsets.only(
                                                 bottom: 10),
@@ -742,15 +748,14 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                 '',
                                             dependencyCurrentIndex:
                                                 widget.dependencyCurrentIndex,
-                                            areaCurrentIndex:
-                                                areaCurrentIndex,
+                                            areaCurrentIndex: areaCurrentIndex,
                                             callBack: () {
                                               characteristics = Constants
                                                   .inspection
                                                   .dependencies?[
                                                       dependencyCurrentIndex]
                                                   .areas?[areaCurrentIndex]
-                                                  .characteristics ;
+                                                  .characteristics;
                                               setState(() {});
                                             },
                                           );
@@ -830,220 +835,125 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                   setState(() {});
                                                 });
                                               },
-                                              child: Container(
-                                                decoration: BoxDecoration(
-                                                    color: const Color.fromRGBO(
-                                                        166, 166, 166, 0.1),
-                                                    border: Border.all(
-                                                        color: Colors
-                                                            .transparent)),
-                                                padding:
-                                                    const EdgeInsets.all(5),
-                                                child: Row(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    if ((item.dependenciesConformitiesPhotos ??
-                                                            [])
-                                                        .isNotEmpty)
-                                                      Row(
+                                              child: Stack(
+                                                children: [
+                                                  Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            top: 5.0,
+                                                            right: 5.0),
+                                                    child: Container(
+                                                      decoration: BoxDecoration(
+                                                          color: const Color
+                                                              .fromRGBO(166,
+                                                              166, 166, 0.1),
+                                                          border: Border.all(
+                                                              color: Colors
+                                                                  .transparent)),
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              5),
+                                                      child: Row(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
                                                         children: [
-                                                          SizedBox(
-                                                            width: 70,
-                                                            height: 70,
-                                                            child: item
-                                                                    .dependenciesConformitiesPhotos![
-                                                                        0]
-                                                                    .image!
-                                                                    .endsWith(
-                                                                        '.mp4')
-                                                                ? GestureDetector(
-                                                                    onTap: () {
-                                                                      Navigator
-                                                                          .push(
-                                                                        context,
-                                                                        MaterialPageRoute(
-                                                                          builder: (context) =>
-                                                                              VideoPlayerWidget(
-                                                                            videoPath:
-                                                                                item.dependenciesConformitiesPhotos![0].image!,
-                                                                          ),
-                                                                        ),
-                                                                      );
-                                                                    },
-                                                                    child:
-                                                                        Stack(
-                                                                      children: [
-                                                                        VideoPlayerWidget(
-                                                                          videoPath: item
-                                                                              .dependenciesConformitiesPhotos![0]
-                                                                              .image!,
-                                                                          aspectRatio:
-                                                                              1.0,
-                                                                        ),
-                                                                        const Center(
-                                                                          child:
-                                                                              Icon(
-                                                                            Icons.play_arrow,
-                                                                            size:
-                                                                                50,
-                                                                            color:
-                                                                                Colors.white,
-                                                                          ),
-                                                                        ),
-                                                                      ],
-                                                                    ),
-                                                                  )
-                                                                : GestureDetector(
-                                                                    onTap: () {
-                                                                      Navigator
-                                                                          .push(
-                                                                        context,
-                                                                        MaterialPageRoute(
-                                                                          builder: (context) =>
-                                                                              ImagePreview(
-                                                                            imagePath:
-                                                                                item.dependenciesConformitiesPhotos![0].image!,
-                                                                          ),
-                                                                        ),
-                                                                      );
-                                                                    },
-                                                                    child: Image
-                                                                        .file(
-                                                                      File(item
+                                                          if ((item.dependenciesConformitiesPhotos ??
+                                                                  [])
+                                                              .isNotEmpty)
+                                                            Row(
+                                                              children: [
+                                                                SizedBox(
+                                                                  width: 70,
+                                                                  height: 70,
+                                                                  child: item
                                                                           .dependenciesConformitiesPhotos![
                                                                               0]
-                                                                          .image!),
-                                                                      fit: BoxFit
-                                                                          .cover,
-                                                                    ),
-                                                                  ),
-                                                          ),
-                                                          const SizedBox(
-                                                              width: 5),
-                                                        ],
-                                                      ),
-                                                    if ((item.dependenciesConformitiesPhotos ??
-                                                                [])
-                                                            .length ==
-                                                        2)
-                                                      SizedBox(
-                                                        width: 70,
-                                                        height: 70,
-                                                        child: item
-                                                                .dependenciesConformitiesPhotos![
-                                                                    1]
-                                                                .image!
-                                                                .endsWith(
-                                                                    '.mp4')
-                                                            ? GestureDetector(
-                                                                onTap: () {
-                                                                  Navigator
-                                                                      .push(
-                                                                    context,
-                                                                    MaterialPageRoute(
-                                                                      builder:
-                                                                          (context) =>
+                                                                          .image!
+                                                                          .endsWith(
+                                                                              '.mp4')
+                                                                      ? GestureDetector(
+                                                                          onTap:
+                                                                              () {
+                                                                            Navigator.push(
+                                                                              context,
+                                                                              MaterialPageRoute(
+                                                                                builder: (context) => VideoPlayerWidget(
+                                                                                  videoPath: item.dependenciesConformitiesPhotos![0].image!,
+                                                                                ),
+                                                                              ),
+                                                                            );
+                                                                          },
+                                                                          child:
+                                                                              Stack(
+                                                                            children: [
                                                                               VideoPlayerWidget(
-                                                                        videoPath: item
-                                                                            .dependenciesConformitiesPhotos![1]
-                                                                            .image!,
-                                                                      ),
-                                                                    ),
-                                                                  );
-                                                                },
-                                                                child: Stack(
-                                                                  children: [
-                                                                    VideoPlayerWidget(
-                                                                      videoPath: item
-                                                                          .dependenciesConformitiesPhotos![
-                                                                              1]
-                                                                          .image!,
-                                                                      aspectRatio:
-                                                                          1.0,
-                                                                    ),
-                                                                    const Center(
-                                                                      child:
-                                                                          Icon(
-                                                                        Icons
-                                                                            .play_arrow,
-                                                                        size:
-                                                                            50,
-                                                                        color: Colors
-                                                                            .white,
-                                                                      ),
-                                                                    ),
-                                                                  ],
+                                                                                videoPath: item.dependenciesConformitiesPhotos![0].image!,
+                                                                                aspectRatio: 1.0,
+                                                                              ),
+                                                                              const Center(
+                                                                                child: Icon(
+                                                                                  Icons.play_arrow,
+                                                                                  size: 50,
+                                                                                  color: Colors.white,
+                                                                                ),
+                                                                              ),
+                                                                            ],
+                                                                          ),
+                                                                        )
+                                                                      : GestureDetector(
+                                                                          onTap:
+                                                                              () {
+                                                                            Navigator.push(
+                                                                              context,
+                                                                              MaterialPageRoute(
+                                                                                builder: (context) => ImagePreview(
+                                                                                  imagePath: item.dependenciesConformitiesPhotos![0].image!,
+                                                                                ),
+                                                                              ),
+                                                                            );
+                                                                          },
+                                                                          child:
+                                                                              Image.file(
+                                                                            File(item.dependenciesConformitiesPhotos![0].image!),
+                                                                            fit:
+                                                                                BoxFit.cover,
+                                                                          ),
+                                                                        ),
                                                                 ),
-                                                              )
-                                                            : GestureDetector(
-                                                                onTap: () {
-                                                                  Navigator
-                                                                      .push(
-                                                                    context,
-                                                                    MaterialPageRoute(
-                                                                      builder:
-                                                                          (context) =>
-                                                                              ImagePreview(
-                                                                        imagePath: item
-                                                                            .dependenciesConformitiesPhotos![1]
-                                                                            .image!,
-                                                                      ),
-                                                                    ),
-                                                                  );
-                                                                },
-                                                                child:
-                                                                    Image.file(
-                                                                  File(item
-                                                                      .dependenciesConformitiesPhotos![
-                                                                          1]
-                                                                      .image!),
-                                                                  fit: BoxFit
-                                                                      .cover,
-                                                                ),
-                                                              ),
-                                                      )
-                                                    else if ((item.dependenciesConformitiesPhotos ??
-                                                                [])
-                                                            .length >
-                                                        2)
-                                                      GestureDetector(
-                                                        onTap: () {
-                                                          List<String> img = [];
-                                                          if (item.dependenciesConformitiesPhotos !=
-                                                              null) {
-                                                            item.dependenciesConformitiesPhotos!
-                                                                .map((e) {
-                                                              if (e.image !=
-                                                                  null) {
-                                                                img.add(
-                                                                    e.image!);
-                                                              }
-                                                            }).toList();
-                                                          }
-
-                                                          nextScreen(
-                                                              context,
-                                                              ViewGallery(
-                                                                  galleryPaths:
-                                                                      img));
-                                                        },
-                                                        child: Stack(
-                                                          alignment:
-                                                              Alignment.center,
-                                                          children: [
+                                                                const SizedBox(
+                                                                    width: 5),
+                                                              ],
+                                                            ),
+                                                          if ((item.dependenciesConformitiesPhotos ??
+                                                                      [])
+                                                                  .length ==
+                                                              2)
                                                             SizedBox(
                                                               width: 70,
                                                               height: 70,
-                                                              child: Opacity(
-                                                                opacity: 0.3,
-                                                                child: item
-                                                                        .dependenciesConformitiesPhotos![
-                                                                            1]
-                                                                        .image!
-                                                                        .endsWith(
-                                                                            '.mp4')
-                                                                    ? Stack(
+                                                              child: item
+                                                                      .dependenciesConformitiesPhotos![
+                                                                          1]
+                                                                      .image!
+                                                                      .endsWith(
+                                                                          '.mp4')
+                                                                  ? GestureDetector(
+                                                                      onTap:
+                                                                          () {
+                                                                        Navigator
+                                                                            .push(
+                                                                          context,
+                                                                          MaterialPageRoute(
+                                                                            builder: (context) =>
+                                                                                VideoPlayerWidget(
+                                                                              videoPath: item.dependenciesConformitiesPhotos![1].image!,
+                                                                            ),
+                                                                          ),
+                                                                        );
+                                                                      },
+                                                                      child:
+                                                                          Stack(
                                                                         children: [
                                                                           VideoPlayerWidget(
                                                                             videoPath:
@@ -1060,49 +970,190 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                                             ),
                                                                           ),
                                                                         ],
-                                                                      )
-                                                                    : Image
-                                                                        .file(
+                                                                      ),
+                                                                    )
+                                                                  : GestureDetector(
+                                                                      onTap:
+                                                                          () {
+                                                                        Navigator
+                                                                            .push(
+                                                                          context,
+                                                                          MaterialPageRoute(
+                                                                            builder: (context) =>
+                                                                                ImagePreview(
+                                                                              imagePath: item.dependenciesConformitiesPhotos![1].image!,
+                                                                            ),
+                                                                          ),
+                                                                        );
+                                                                      },
+                                                                      child: Image
+                                                                          .file(
                                                                         File(item
                                                                             .dependenciesConformitiesPhotos![1]
                                                                             .image!),
                                                                         fit: BoxFit
                                                                             .cover,
                                                                       ),
+                                                                    ),
+                                                            )
+                                                          else if ((item.dependenciesConformitiesPhotos ??
+                                                                      [])
+                                                                  .length >
+                                                              2)
+                                                            GestureDetector(
+                                                              onTap: () {
+                                                                List<String>
+                                                                    img = [];
+                                                                if (item.dependenciesConformitiesPhotos !=
+                                                                    null) {
+                                                                  item.dependenciesConformitiesPhotos!
+                                                                      .map((e) {
+                                                                    if (e.image !=
+                                                                        null) {
+                                                                      img.add(e
+                                                                          .image!);
+                                                                    }
+                                                                  }).toList();
+                                                                }
+
+                                                                nextScreen(
+                                                                    context,
+                                                                    ViewGallery(
+                                                                        galleryPaths:
+                                                                            img));
+                                                              },
+                                                              child: Stack(
+                                                                alignment:
+                                                                    Alignment
+                                                                        .center,
+                                                                children: [
+                                                                  SizedBox(
+                                                                    width: 70,
+                                                                    height: 70,
+                                                                    child:
+                                                                        Opacity(
+                                                                      opacity:
+                                                                          0.3,
+                                                                      child: item
+                                                                              .dependenciesConformitiesPhotos![1]
+                                                                              .image!
+                                                                              .endsWith('.mp4')
+                                                                          ? Stack(
+                                                                              children: [
+                                                                                VideoPlayerWidget(
+                                                                                  videoPath: item.dependenciesConformitiesPhotos![1].image!,
+                                                                                  aspectRatio: 1.0,
+                                                                                ),
+                                                                                const Center(
+                                                                                  child: Icon(
+                                                                                    Icons.play_arrow,
+                                                                                    size: 50,
+                                                                                    color: Colors.white,
+                                                                                  ),
+                                                                                ),
+                                                                              ],
+                                                                            )
+                                                                          : Image.file(
+                                                                              File(item.dependenciesConformitiesPhotos![1].image!),
+                                                                              fit: BoxFit.cover,
+                                                                            ),
+                                                                    ),
+                                                                  ),
+                                                                  Text(
+                                                                    '+ ${(item.dependenciesConformitiesPhotos ?? []).length - 1}',
+                                                                    style: setTextStyle(
+                                                                        22,
+                                                                        FontWeight
+                                                                            .w700),
+                                                                  )
+                                                                ],
                                                               ),
                                                             ),
-                                                            Text(
-                                                              '+ ${(item.dependenciesConformitiesPhotos ?? []).length - 1}',
-                                                              style:
-                                                                  setTextStyle(
-                                                                      22,
-                                                                      FontWeight
-                                                                          .w700),
-                                                            )
-                                                          ],
-                                                        ),
+                                                          Flexible(
+                                                            child: Padding(
+                                                              padding:
+                                                                  const EdgeInsets
+                                                                      .symmetric(
+                                                                      horizontal:
+                                                                          5),
+                                                              child: Text(
+                                                                item.description ??
+                                                                    '',
+                                                                style: setTextStyle(
+                                                                    screenWidth *
+                                                                        0.018,
+                                                                    FontWeight
+                                                                        .w400),
+                                                                maxLines: 4,
+                                                                overflow:
+                                                                    TextOverflow
+                                                                        .ellipsis,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ],
                                                       ),
-                                                    Flexible(
-                                                      child: Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .symmetric(
-                                                                horizontal: 5),
-                                                        child: Text(
-                                                          item.description ??
-                                                              '',
-                                                          style: setTextStyle(
-                                                              screenWidth *
-                                                                  0.018,
-                                                              FontWeight.w400),
-                                                          maxLines: 4,
-                                                          overflow: TextOverflow
-                                                              .ellipsis,
-                                                        ),
+                                                    ),
+                                                  ),
+                                                  Positioned(
+                                                    top: 0,
+                                                    right: 0,
+                                                    child: GestureDetector(
+                                                      onTap: () {
+                                                        deleteDialog(context,
+                                                            () {
+                                                          List<NonConformities>
+                                                              nonConformities =
+                                                              (Constants
+                                                                          .inspection
+                                                                          .dependencies?[
+                                                                              dependencyCurrentIndex]
+                                                                          .areas?[
+                                                                              areaCurrentIndex]
+                                                                          .nonConformities ??
+                                                                      [])
+                                                                  .where((nc) =>
+                                                                      nc.id !=
+                                                                      item.id)
+                                                                  .toList();
+
+                                                          if (nonConformities
+                                                              .isNotEmpty) {
+                                                            Constants
+                                                                    .inspection
+                                                                    .dependencies![
+                                                                        dependencyCurrentIndex]
+                                                                    .areas![
+                                                                        areaCurrentIndex]
+                                                                    .nonConformities =
+                                                                nonConformities;
+                                                          } else {
+                                                            Constants
+                                                                .inspection
+                                                                .dependencies![
+                                                                    dependencyCurrentIndex]
+                                                                .areas![
+                                                                    areaCurrentIndex]
+                                                                .nonConformities = null;
+                                                          }
+                                                          setState(() {
+                                                            Constants.myLocalDB.put(
+                                                                Constants
+                                                                    .currentInspectionId,
+                                                                Constants
+                                                                    .inspection
+                                                                    .toJson());
+                                                          });
+                                                        });
+                                                      },
+                                                      child: Image.asset(
+                                                        height: 20,
+                                                        width: 20,
+                                                        "assets/delete.png",
                                                       ),
-                                                    )
-                                                  ],
-                                                ),
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
                                             ),
                                           ),
@@ -1119,6 +1170,9 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                           context: context,
                                           builder: (context) {
                                             return AddNonConformities(
+                                              description:
+                                                  cameraDescriptionController
+                                                      .text,
                                               dependencyCurrentIndex:
                                                   dependencyCurrentIndex,
                                               areaCurrentIndex:
@@ -1260,8 +1314,8 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
 
     return Theme(
       data: ThemeData(
-        unselectedWidgetColor:
-            radioButtonColor, // Outline color matches the radio button color when not selected
+        unselectedWidgetColor: radioButtonColor,
+        // Outline color matches the radio button color when not selected
         radioTheme: RadioThemeData(
           fillColor: MaterialStateColor.resolveWith((states) {
             if (states.contains(MaterialState.selected)) {

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 import 'package:fabioo/clean_architecture/core/base_components/select_control.dart';
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
@@ -17,11 +18,15 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../core/theme/blue_white.dart';
+import '../../core/utils/full_screen_keyboard.dart';
+import 'common.dart';
+
+int gridSize = 4;
 
 class EditNonConformities extends StatefulWidget {
   final NonConformities nonConf;
-  final int dependencyCurrentIndex, areaCurrentIndex;
-  //final String nonConfPhoto;
+  final int dependencyCurrentIndex;
+  final int areaCurrentIndex;
   final PhotosModel? nonConfPhoto1;
   final PhotosModel? nonConfPhoto2;
   final bool isCheckin;
@@ -31,7 +36,6 @@ class EditNonConformities extends StatefulWidget {
       required this.nonConf,
       this.dependencyCurrentIndex = -1,
       this.areaCurrentIndex = -1,
-      //this.nonConfPhoto = "",
       this.nonConfPhoto1,
       this.nonConfPhoto2,
       this.isCheckin = false});
@@ -46,6 +50,8 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
   final TextEditingController descriptionController = TextEditingController();
   final TextEditingController costController = TextEditingController();
   bool resolved = false;
+  String errorMessage = "";
+
   @override
   void initState() {
     super.initState();
@@ -112,11 +118,19 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
               TextFormField(
                 controller: descriptionController,
                 cursorColor: Colors.black,
+                keyboardType: TextInputType.multiline,
                 minLines: 1,
                 maxLines: 4,
-                onChanged: (val) {
-                  nonConformities?.description = val;
+                onTap: () {
+                  fullScreenKeyboard(context, descriptionController.text,
+                      (text) {
+                    descriptionController.text = text;
+                    nonConformities?.description = text;
+                  });
                 },
+                // onChanged: (val) {
+                //   nonConformities?.description = val;
+                // },
                 decoration: InputDecoration(
                   hintText: 'Write Description'.trr,
                   hintStyle: TextStyle(
@@ -137,6 +151,12 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
                 ),
               ),
               const SizedBox(height: 10),
+              errorMessage.isEmpty
+                  ? const SizedBox()
+                  : Text(
+                      errorMessage,
+                      style: const TextStyle(color: Colors.red),
+                    ),
               if (Constants.inspection.type == "conference")
                 Row(
                   children: [
@@ -219,9 +239,14 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
                 cursorColor: Colors.black,
                 minLines: 1,
                 maxLines: 4,
-                onChanged: (val) {
-                  nonConformities?.cost = int.tryParse(val) ?? 0;
+                onTap: () {
+                  fullScreenKeyboard(context, costController.text, (text) {
+                    costController.text = text;
+                  });
                 },
+                // onChanged: (val) {
+                //   nonConformities?.cost = int.tryParse(val) ?? 0;
+                // },
                 decoration: InputDecoration(
                   hintText: 'Cost',
                   hintStyle: TextStyle(
@@ -363,6 +388,7 @@ class _EditNonConformitiesState extends State<EditNonConformities> {
 class CameraModule2 extends StatefulWidget {
   final List<PhotosModel>? initPhotos;
   final Function callback;
+
   const CameraModule2({super.key, this.initPhotos, required this.callback});
 
   @override
@@ -372,6 +398,7 @@ class CameraModule2 extends StatefulWidget {
 class _CameraModule2State extends State<CameraModule2> {
   List<PhotosModel> capturedPhotoFiles = [];
   List<PhotosModel> capturedFilesForLocalDB = [];
+  double thumbWidth = (480 / 4) - 20;
 
   @override
   void initState() {
@@ -389,19 +416,9 @@ class _CameraModule2State extends State<CameraModule2> {
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          "Photos",
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: Colors.black,
-          ),
-        ),
-        Wrap(
-          spacing: 10,
-          runSpacing: 15,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             GestureDetector(
               onTap: () async {
@@ -413,9 +430,7 @@ class _CameraModule2State extends State<CameraModule2> {
                         setState(() {
                           // Add the captured image file
                           if (capturedImage != null) {
-                            // capturedFiles.add(capturedImage);
-                            // capturedFilesForLocalDB.add(capturedImage.path);
-
+                            //capturedPhotoFiles.add(capturedImage);
                             PhotosModel capturedPhoto = PhotosModel(
                                 image: capturedImage.path,
                                 dateTime: DateTime.now());
@@ -424,8 +439,7 @@ class _CameraModule2State extends State<CameraModule2> {
                           }
                           // Add the captured video file
                           if (capturedVideo != null) {
-                            // capturedFiles.add(capturedVideo);
-                            // capturedFilesForLocalDB.add(capturedVideo.path);
+                            //capturedFiles.add(capturedVideo);
                             PhotosModel capturedVideoObj = PhotosModel(
                                 image: capturedVideo.path,
                                 dateTime: DateTime.now());
@@ -439,73 +453,192 @@ class _CameraModule2State extends State<CameraModule2> {
                   ),
                 );
               },
-              child: Container(
-                height: 77,
-                width: 105,
-                decoration: BoxDecoration(
-                  color: Bw.deepBlue,
-                  borderRadius: BorderRadius.circular(3),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(25.0),
-                  child: Image.asset("assets/camera.png"),
-                ),
+              child: Column(
+                children: [
+                  Text("Photos".trr),
+                  Stack(children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8.0, right: 8.0),
+                      child: Container(
+                        //color: Bw.deepBlue,
+                        height: 85,
+                        width: thumbWidth,
+                        decoration: const BoxDecoration(
+                          color: Bw.deepBlue,
+                          //borderRadius: BorderRadius.circular(3),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(25.0),
+                          child:
+                              // Column(
+                              //   children: [
+                              //     Text(
+                              //         (5 *
+                              //                     (((capturedPhotoFiles
+                              //                                     .length +
+                              //                                 1) /
+                              //                             widget.gridSize)
+                              //                         .ceil()) -
+                              //                 (capturedPhotoFiles.length +
+                              //                     1))
+                              //             .toString(),
+                              //         style:
+                              //             TextStyle(color: Colors.white)),
+                              //     //Text((widget.gridSize - ((capturedPhotoFiles.length + 1)% widget.gridSize)).toString(),style: TextStyle(color: Colors.white))
+                              //   ],
+                              // )
+                              Image.asset("assets/camera.png"),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      top: 0,
+                      right: 0,
+                      child: Image.asset(
+                        color: Colors.transparent,
+                        height: 20,
+                        width: 20,
+                        "assets/delete.png",
+                      ),
+                    ),
+                  ]),
+                ],
               ),
             ),
-            for (PhotosModel file in capturedPhotoFiles)
-              file.image!.endsWith('.mp4')
-                  ? SizedBox(
-                      height: 85,
-                      width: 112,
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => VideoPlayerWidget(
-                                videoPath: file.image!,
-                              ),
-                            ),
-                          );
-                        },
-                        child: Stack(
-                          children: [
-                            VideoPlayerWidget(
-                              videoPath: file.image!,
-                              aspectRatio: 112 / 85,
-                            ),
-                            const Center(
-                              child: Icon(
-                                Icons.play_arrow,
-                                size: 50,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    )
-                  : SizedBox(
-                      height: 85,
-                      width: 112,
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => ImagePreview(
-                                imagePath: file.image!,
-                              ),
-                            ),
-                          );
-                        },
-                        child: Image.file(
-                          File(file.image!),
-                        ),
-                      ),
-                    )
+            for (int i = 0;
+                i < min(gridSize - 1, capturedPhotoFiles.length);
+                i++)
+              buildMediaWidget(i, capturedPhotoFiles[i], context),
+            for (int i = 0; i < gridSize - 1 - capturedPhotoFiles.length; i++)
+              SizedBox(height: 73, width: thumbWidth),
           ],
         ),
+
+        for (int i = gridSize - 1, k = 0;
+            i < capturedPhotoFiles.length;
+            i += gridSize, k++)
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            for (int j = i;
+                j < min(i + gridSize, capturedPhotoFiles.length);
+                j++)
+              buildMediaWidget(j, capturedPhotoFiles[i], context)
+          ]),
+
+        // const Text(
+        //   "Photos",
+        //   style: TextStyle(
+        //     fontSize: 12,
+        //     fontWeight: FontWeight.w600,
+        //     color: Colors.black,
+        //   ),
+        // ),
+        // Wrap(
+        //   spacing: 10,
+        //   runSpacing: 15,
+        //   children: [
+        //     GestureDetector(
+        //       onTap: () async {
+        //         await Navigator.push(
+        //           context,
+        //           MaterialPageRoute(
+        //             builder: (context) => CameraPage(
+        //               onCapture: (XFile? capturedImage, XFile? capturedVideo) {
+        //                 setState(() {
+        //                   // Add the captured image file
+        //                   if (capturedImage != null) {
+        //                     // capturedFiles.add(capturedImage);
+        //                     // capturedFilesForLocalDB.add(capturedImage.path);
+        //
+        //                     PhotosModel capturedPhoto = PhotosModel(
+        //                         image: capturedImage.path,
+        //                         dateTime: DateTime.now());
+        //                     capturedPhotoFiles.add(capturedPhoto);
+        //                     capturedFilesForLocalDB.add(capturedPhoto);
+        //                   }
+        //                   // Add the captured video file
+        //                   if (capturedVideo != null) {
+        //                     // capturedFiles.add(capturedVideo);
+        //                     // capturedFilesForLocalDB.add(capturedVideo.path);
+        //                     PhotosModel capturedVideoObj = PhotosModel(
+        //                         image: capturedVideo.path,
+        //                         dateTime: DateTime.now());
+        //                     capturedPhotoFiles.add(capturedVideoObj);
+        //                     capturedFilesForLocalDB.add(capturedVideoObj);
+        //                   }
+        //                   widget.callback(capturedFilesForLocalDB);
+        //                 });
+        //               },
+        //             ),
+        //           ),
+        //         );
+        //       },
+        //       child: Container(
+        //         height: 77,
+        //         width: 105,
+        //         decoration: BoxDecoration(
+        //           color: Bw.deepBlue,
+        //           borderRadius: BorderRadius.circular(3),
+        //         ),
+        //         child: Padding(
+        //           padding: const EdgeInsets.all(25.0),
+        //           child: Image.asset("assets/camera.png"),
+        //         ),
+        //       ),
+        //     ),
+        //     for (PhotosModel file in capturedPhotoFiles)
+        //       file.image!.endsWith('.mp4')
+        //           ? SizedBox(
+        //               height: 85,
+        //               width: 112,
+        //               child: GestureDetector(
+        //                 onTap: () {
+        //                   Navigator.push(
+        //                     context,
+        //                     MaterialPageRoute(
+        //                       builder: (context) => VideoPlayerWidget(
+        //                         videoPath: file.image!,
+        //                       ),
+        //                     ),
+        //                   );
+        //                 },
+        //                 child: Stack(
+        //                   children: [
+        //                     VideoPlayerWidget(
+        //                       videoPath: file.image!,
+        //                       aspectRatio: 112 / 85,
+        //                     ),
+        //                     const Center(
+        //                       child: Icon(
+        //                         Icons.play_arrow,
+        //                         size: 50,
+        //                         color: Colors.white,
+        //                       ),
+        //                     ),
+        //                   ],
+        //                 ),
+        //               ),
+        //             )
+        //           : SizedBox(
+        //               height: 85,
+        //               width: 112,
+        //               child: GestureDetector(
+        //                 onTap: () {
+        //                   Navigator.push(
+        //                     context,
+        //                     MaterialPageRoute(
+        //                       builder: (context) => ImagePreview(
+        //                         imagePath: file.image!,
+        //                       ),
+        //                     ),
+        //                   );
+        //                 },
+        //                 child: Image.file(
+        //                   File(file.image!),
+        //                 ),
+        //               ),
+        //             )
+        //   ],
+        // ),
       ],
     );
   }
