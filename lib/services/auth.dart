@@ -51,8 +51,8 @@ class Auth {
       final authService = Get.find<AuthService>();
       authService.setAuthToken(jsonData['accessToken']);
       authService.setIsAuthenticated(true);
-      authService.setAuthUserId(user.id);
-      authService.setAuthUserEntityId(user.entityId);
+      authService.setAuthUserId(user.id!);
+      authService.setAuthUserEntityId(user.entityId!);
       return user;
     } on ApiException {
       rethrow;
@@ -99,7 +99,6 @@ class Auth {
           entityId: "",
           createdAt: '',
           updatedAt: '',
-          v: 0,
           fname: '',
           lname: '',
           profilepic: '',

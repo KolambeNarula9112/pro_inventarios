@@ -39,6 +39,14 @@ class _Settings extends State<Settings> {
   TextEditingController locationController = TextEditingController();
   TextEditingController photoController = TextEditingController();
 
+  TextEditingController usernameController = TextEditingController();
+  TextEditingController cityController = TextEditingController();
+  TextEditingController stateController = TextEditingController();
+  TextEditingController neighborhoodController = TextEditingController();
+  TextEditingController complementController = TextEditingController();
+  TextEditingController zipcodeController = TextEditingController();
+  TextEditingController streetController = TextEditingController();
+
   Country country = countries.firstWhere((element) => element.code == 'IN');
 
   final List<String> statusList = [
@@ -82,10 +90,19 @@ class _Settings extends State<Settings> {
     selectedLanguage = Constants.myLocalDB.get(Constants.languageSelected) ??
         Constants.defaultLanguage;
     if (settingsController.userProfile != null) {
-      fNController.text = settingsController.userProfile!.fname;
-      lNController.text = settingsController.userProfile!.lname;
+      fNController.text = settingsController.userProfile!.fname ?? '';
+      lNController.text = settingsController.userProfile!.lname ?? '';
       photoController.text =
           '${Constants.proInventariosUploadsBaseAPI}${settingsController.userProfile!.profilepic}';
+      usernameController.text = settingsController.userProfile!.username ?? '';
+      cityController.text = settingsController.userProfile!.city ?? '';
+      stateController.text = settingsController.userProfile!.state ?? '';
+      neighborhoodController.text =
+          settingsController.userProfile!.neighborhood ?? '';
+      complementController.text =
+          settingsController.userProfile!.complement ?? '';
+      zipcodeController.text = settingsController.userProfile!.zipcode ?? '';
+      streetController.text = settingsController.userProfile!.street ?? '';
       Debug("proto_url",
           [photoController.text, settingsController.userProfile!.profilepic]);
     }
@@ -290,88 +307,154 @@ class _Settings extends State<Settings> {
                               ),
                             ),
                             vGap(15),
+
                             Text(
-                              'Phone No.'.trr,
-                              style: setTextStyle(12, FontWeight.w400),
-                            ),
-                            vGap(5),
-                            Flexible(
-                              child: IntlPhoneField(
-                                controller: phoneNumberController,
-                                initialCountryCode: 'IN',
-                                dropdownIcon: Icon(
-                                  Icons.keyboard_arrow_down_rounded,
-                                  color: appColorGrey,
-                                ),
-                                showCountryFlag: false,
-                                cursorColor: Colors.black,
-                                textAlignVertical: TextAlignVertical.center,
-                                dropdownTextStyle: setTextStyle(
-                                    13, FontWeight.w400, appColorBlackLight),
-                                style: setTextStyle(
-                                    13, FontWeight.w400, appColorBlackLight),
-                                disableLengthCheck: true,
-                                autovalidateMode: AutovalidateMode.disabled,
-                                pickerDialogStyle: PickerDialogStyle(
-                                    countryCodeStyle:
-                                        setTextStyle(13, FontWeight.w500),
-                                    countryNameStyle:
-                                        setTextStyle(13, FontWeight.w500),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 20),
-                                    searchFieldPadding: const EdgeInsets.all(0),
-                                    searchFieldCursorColor: Colors.black,
-                                    listTileDivider: const Divider(
-                                      height: 0,
-                                    )),
-                                decoration: withoutIconInputDecoration(
-                                    hintText: 'Phone Number'.trr),
-                                onChanged: (no) {
-                                  setState(() {});
-                                },
-                                onCountryChanged: (cntry) {
-                                  setState(() {
-                                    if (phoneNumberController.text.length >
-                                        cntry.maxLength) {
-                                      phoneNumberController.text =
-                                          phoneNumberController.text
-                                              .substring(0, cntry.maxLength);
-                                    }
-                                    country = cntry;
-                                  });
-                                },
-                              ),
-                            ),
-                            vGap(15),
-                            Text(
-                              'Email Address'.trr,
+                              'Username'.trr,
                               style: setTextStyle(12, FontWeight.w400),
                             ),
                             vGap(5),
                             Flexible(
                               child: TextFormField(
+                                controller: usernameController,
                                 style: setTextStyle(
                                     13, FontWeight.w400, appColorBlackLight),
-                                controller: emailController,
                                 decoration: withoutIconInputDecoration(
-                                    hintText: 'Email Address'.trr),
+                                    hintText: 'Username'.trr),
                               ),
                             ),
                             vGap(15),
+
                             Text(
-                              'Location'.trr,
+                              'City'.trr,
                               style: setTextStyle(12, FontWeight.w400),
                             ),
                             vGap(5),
                             Flexible(
                               child: TextFormField(
+                                controller: cityController,
                                 style: setTextStyle(
                                     13, FontWeight.w400, appColorBlackLight),
-                                controller: locationController,
                                 decoration: withoutIconInputDecoration(
-                                    hintText: 'Enter Your Location'.trr),
+                                    hintText: 'City'.trr),
                               ),
                             ),
+                            vGap(15),
+
+                            Text(
+                              'Neighbourhood'.trr,
+                              style: setTextStyle(12, FontWeight.w400),
+                            ),
+                            vGap(5),
+                            Flexible(
+                              child: TextFormField(
+                                controller: neighborhoodController,
+                                style: setTextStyle(
+                                    13, FontWeight.w400, appColorBlackLight),
+                                decoration: withoutIconInputDecoration(
+                                    hintText: 'Neighbourhood'.trr),
+                              ),
+                            ),
+                            vGap(15),
+
+                            Text(
+                              'Zipcode'.trr,
+                              style: setTextStyle(12, FontWeight.w400),
+                            ),
+                            vGap(5),
+                            Flexible(
+                              child: TextFormField(
+                                controller: zipcodeController,
+                                style: setTextStyle(
+                                    13, FontWeight.w400, appColorBlackLight),
+                                decoration: withoutIconInputDecoration(
+                                    hintText: 'Zipcode'.trr),
+                              ),
+                            ),
+                            vGap(15),
+
+
+                            // Text(
+                            //   'Phone No.'.trr,
+                            //   style: setTextStyle(12, FontWeight.w400),
+                            // ),
+                            // vGap(5),
+                            // Flexible(
+                            //   child: IntlPhoneField(
+                            //     controller: phoneNumberController,
+                            //     initialCountryCode: 'IN',
+                            //     dropdownIcon: Icon(
+                            //       Icons.keyboard_arrow_down_rounded,
+                            //       color: appColorGrey,
+                            //     ),
+                            //     showCountryFlag: false,
+                            //     cursorColor: Colors.black,
+                            //     textAlignVertical: TextAlignVertical.center,
+                            //     dropdownTextStyle: setTextStyle(
+                            //         13, FontWeight.w400, appColorBlackLight),
+                            //     style: setTextStyle(
+                            //         13, FontWeight.w400, appColorBlackLight),
+                            //     disableLengthCheck: true,
+                            //     autovalidateMode: AutovalidateMode.disabled,
+                            //     pickerDialogStyle: PickerDialogStyle(
+                            //         countryCodeStyle:
+                            //             setTextStyle(13, FontWeight.w500),
+                            //         countryNameStyle:
+                            //             setTextStyle(13, FontWeight.w500),
+                            //         padding: const EdgeInsets.symmetric(
+                            //             horizontal: 20),
+                            //         searchFieldPadding: const EdgeInsets.all(0),
+                            //         searchFieldCursorColor: Colors.black,
+                            //         listTileDivider: const Divider(
+                            //           height: 0,
+                            //         )),
+                            //     decoration: withoutIconInputDecoration(
+                            //         hintText: 'Phone Number'.trr),
+                            //     onChanged: (no) {
+                            //       setState(() {});
+                            //     },
+                            //     onCountryChanged: (cntry) {
+                            //       setState(() {
+                            //         if (phoneNumberController.text.length >
+                            //             cntry.maxLength) {
+                            //           phoneNumberController.text =
+                            //               phoneNumberController.text
+                            //                   .substring(0, cntry.maxLength);
+                            //         }
+                            //         country = cntry;
+                            //       });
+                            //     },
+                            //   ),
+                            // ),
+                            // vGap(15),
+                            // Text(
+                            //   'Email Address'.trr,
+                            //   style: setTextStyle(12, FontWeight.w400),
+                            // ),
+                            // vGap(5),
+                            // Flexible(
+                            //   child: TextFormField(
+                            //     style: setTextStyle(
+                            //         13, FontWeight.w400, appColorBlackLight),
+                            //     controller: emailController,
+                            //     decoration: withoutIconInputDecoration(
+                            //         hintText: 'Email Address'.trr),
+                            //   ),
+                            // ),
+                            // vGap(15),
+                            // Text(
+                            //   'Location'.trr,
+                            //   style: setTextStyle(12, FontWeight.w400),
+                            // ),
+                            // vGap(5),
+                            // Flexible(
+                            //   child: TextFormField(
+                            //     style: setTextStyle(
+                            //         13, FontWeight.w400, appColorBlackLight),
+                            //     controller: locationController,
+                            //     decoration: withoutIconInputDecoration(
+                            //         hintText: 'Enter Your Location'.trr),
+                            //   ),
+                            // ),
                           ],
                         ),
                       ),
@@ -396,160 +479,215 @@ class _Settings extends State<Settings> {
                               ),
                             ),
                             vGap(15),
+
                             Text(
-                              'Status'.trr,
+                              'Street'.trr,
                               style: setTextStyle(12, FontWeight.w400),
                             ),
                             vGap(5),
                             Flexible(
-                              child: Container(
-                                padding:
-                                    const EdgeInsets.only(top: 2, bottom: 2),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(4),
-                                  border: Border.all(color: appColorGrey),
-                                ),
-                                child: DropdownButton2<String>(
-                                  underline: Container(),
-                                  isExpanded: true,
-                                  hint: Text('Status',
-                                      style: setTextStyle(
-                                          14, FontWeight.w400, appColorGrey)),
-                                  items: statusList
-                                      .map((String item) =>
-                                          DropdownMenuItem<String>(
-                                            value: item,
-                                            child: Text(
-                                              item,
-                                              style: setTextStyle(
-                                                  13,
-                                                  FontWeight.w400,
-                                                  appColorBlackLight),
-                                              // overflow: TextOverflow.ellipsis,
-                                            ),
-                                          ))
-                                      .toList(),
-                                  value: selectedStateValue,
-                                  onChanged: (String? value) {
-                                    setState(() {
-                                      selectedStateValue = value;
-                                    });
-                                    print(
-                                        'selectedValue ${selectedStateValue}');
-                                  },
-                                  buttonStyleData: const ButtonStyleData(
-                                    padding:
-                                        EdgeInsets.only(left: 14, right: 14),
-                                    elevation: 2,
-                                  ),
-                                  iconStyleData: const IconStyleData(
-                                    icon: Icon(
-                                      Icons.arrow_drop_down,
-                                    ),
-                                    iconSize: 25,
-                                    iconEnabledColor: Colors.grey,
-                                    iconDisabledColor: Colors.grey,
-                                  ),
-                                  dropdownStyleData: DropdownStyleData(
-                                    //padding: EdgeInsets.only(left: 30,right: 30),
-                                    maxHeight: 200,
-                                    decoration: const BoxDecoration(
-                                      color: Colors.white,
-                                    ),
-                                    scrollbarTheme: ScrollbarThemeData(
-                                      radius: const Radius.circular(40),
-                                      thickness:
-                                          MaterialStateProperty.all<double>(6),
-                                      thumbVisibility:
-                                          MaterialStateProperty.all<bool>(true),
-                                    ),
-                                  ),
-                                  menuItemStyleData: const MenuItemStyleData(
-                                    height: 40,
-                                    padding:
-                                        EdgeInsets.only(left: 14, right: 14),
-                                  ),
-                                ),
+                              child: TextFormField(
+                                controller: streetController,
+                                style: setTextStyle(
+                                    13, FontWeight.w400, appColorBlackLight),
+                                decoration: withoutIconInputDecoration(
+                                    hintText: 'Street'.trr),
                               ),
                             ),
                             vGap(15),
+
                             Text(
-                              'User Type'.trr,
+                              'State'.trr,
                               style: setTextStyle(12, FontWeight.w400),
                             ),
                             vGap(5),
                             Flexible(
-                              child: Container(
-                                padding:
-                                    const EdgeInsets.only(top: 2, bottom: 2),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(4),
-                                  border: Border.all(color: appColorGrey),
-                                ),
-                                child: DropdownButton2<String>(
-                                  underline: Container(),
-                                  isExpanded: true,
-                                  hint: Text('Status',
-                                      style: setTextStyle(
-                                          13, FontWeight.w400, appColorGrey)),
-                                  items: userList
-                                      .map((String item) =>
-                                          DropdownMenuItem<String>(
-                                            value: item,
-                                            child: Text(
-                                              item,
-                                              style: setTextStyle(
-                                                  13,
-                                                  FontWeight.w400,
-                                                  appColorBlackLight),
-                                              // overflow: TextOverflow.ellipsis,
-                                            ),
-                                          ))
-                                      .toList(),
-                                  value: selectedUserTypeValue,
-                                  onChanged: (String? value) {
-                                    setState(() {
-                                      selectedUserTypeValue = value;
-                                    });
-                                    print(
-                                        'selectedValue ${selectedUserTypeValue}');
-                                  },
-                                  buttonStyleData: const ButtonStyleData(
-                                    padding:
-                                        EdgeInsets.only(left: 14, right: 14),
-                                    elevation: 2,
-                                  ),
-                                  iconStyleData: const IconStyleData(
-                                    icon: Icon(
-                                      Icons.arrow_drop_down,
-                                    ),
-                                    iconSize: 25,
-                                    iconEnabledColor: Colors.grey,
-                                    iconDisabledColor: Colors.grey,
-                                  ),
-                                  dropdownStyleData: DropdownStyleData(
-                                    //padding: EdgeInsets.only(left: 30,right: 30),
-                                    maxHeight: 200,
-                                    decoration: const BoxDecoration(
-                                      color: Colors.white,
-                                    ),
-                                    scrollbarTheme: ScrollbarThemeData(
-                                      radius: const Radius.circular(40),
-                                      thickness:
-                                          MaterialStateProperty.all<double>(6),
-                                      thumbVisibility:
-                                          MaterialStateProperty.all<bool>(true),
-                                    ),
-                                  ),
-                                  menuItemStyleData: const MenuItemStyleData(
-                                    height: 40,
-                                    padding:
-                                        EdgeInsets.only(left: 14, right: 14),
-                                  ),
-                                ),
+                              child: TextFormField(
+                                controller: stateController,
+                                style: setTextStyle(
+                                    13, FontWeight.w400, appColorBlackLight),
+                                decoration: withoutIconInputDecoration(
+                                    hintText: 'State'.trr),
                               ),
                             ),
                             vGap(15),
+
+                            Text(
+                              'Complement'.trr,
+                              style: setTextStyle(12, FontWeight.w400),
+                            ),
+                            vGap(5),
+                            Flexible(
+                              child: TextFormField(
+                                controller: complementController,
+                                style: setTextStyle(
+                                    13, FontWeight.w400, appColorBlackLight),
+                                decoration: withoutIconInputDecoration(
+                                    hintText: 'Complement'.trr),
+                              ),
+                            ),
+                            vGap(15),
+
+
+
+
+                            // Text(
+                            //   'Status'.trr,
+                            //   style: setTextStyle(12, FontWeight.w400),
+                            // ),
+                            // vGap(5),
+                            // Flexible(
+                            //   child: Container(
+                            //     padding:
+                            //         const EdgeInsets.only(top: 2, bottom: 2),
+                            //     decoration: BoxDecoration(
+                            //       borderRadius: BorderRadius.circular(4),
+                            //       border: Border.all(color: appColorGrey),
+                            //     ),
+                            //     child: DropdownButton2<String>(
+                            //       underline: Container(),
+                            //       isExpanded: true,
+                            //       hint: Text('Status',
+                            //           style: setTextStyle(
+                            //               14, FontWeight.w400, appColorGrey)),
+                            //       items: statusList
+                            //           .map((String item) =>
+                            //               DropdownMenuItem<String>(
+                            //                 value: item,
+                            //                 child: Text(
+                            //                   item,
+                            //                   style: setTextStyle(
+                            //                       13,
+                            //                       FontWeight.w400,
+                            //                       appColorBlackLight),
+                            //                   // overflow: TextOverflow.ellipsis,
+                            //                 ),
+                            //               ))
+                            //           .toList(),
+                            //       value: selectedStateValue,
+                            //       onChanged: (String? value) {
+                            //         setState(() {
+                            //           selectedStateValue = value;
+                            //         });
+                            //         print(
+                            //             'selectedValue ${selectedStateValue}');
+                            //       },
+                            //       buttonStyleData: const ButtonStyleData(
+                            //         padding:
+                            //             EdgeInsets.only(left: 14, right: 14),
+                            //         elevation: 2,
+                            //       ),
+                            //       iconStyleData: const IconStyleData(
+                            //         icon: Icon(
+                            //           Icons.arrow_drop_down,
+                            //         ),
+                            //         iconSize: 25,
+                            //         iconEnabledColor: Colors.grey,
+                            //         iconDisabledColor: Colors.grey,
+                            //       ),
+                            //       dropdownStyleData: DropdownStyleData(
+                            //         //padding: EdgeInsets.only(left: 30,right: 30),
+                            //         maxHeight: 200,
+                            //         decoration: const BoxDecoration(
+                            //           color: Colors.white,
+                            //         ),
+                            //         scrollbarTheme: ScrollbarThemeData(
+                            //           radius: const Radius.circular(40),
+                            //           thickness:
+                            //               MaterialStateProperty.all<double>(6),
+                            //           thumbVisibility:
+                            //               MaterialStateProperty.all<bool>(true),
+                            //         ),
+                            //       ),
+                            //       menuItemStyleData: const MenuItemStyleData(
+                            //         height: 40,
+                            //         padding:
+                            //             EdgeInsets.only(left: 14, right: 14),
+                            //       ),
+                            //     ),
+                            //   ),
+                            // ),
+                            // vGap(15),
+                            // Text(
+                            //   'User Type'.trr,
+                            //   style: setTextStyle(12, FontWeight.w400),
+                            // ),
+                            // vGap(5),
+                            // Flexible(
+                            //   child: Container(
+                            //     padding:
+                            //         const EdgeInsets.only(top: 2, bottom: 2),
+                            //     decoration: BoxDecoration(
+                            //       borderRadius: BorderRadius.circular(4),
+                            //       border: Border.all(color: appColorGrey),
+                            //     ),
+                            //     child: DropdownButton2<String>(
+                            //       underline: Container(),
+                            //       isExpanded: true,
+                            //       hint: Text('Status',
+                            //           style: setTextStyle(
+                            //               13, FontWeight.w400, appColorGrey)),
+                            //       items: userList
+                            //           .map((String item) =>
+                            //               DropdownMenuItem<String>(
+                            //                 value: item,
+                            //                 child: Text(
+                            //                   item,
+                            //                   style: setTextStyle(
+                            //                       13,
+                            //                       FontWeight.w400,
+                            //                       appColorBlackLight),
+                            //                   // overflow: TextOverflow.ellipsis,
+                            //                 ),
+                            //               ))
+                            //           .toList(),
+                            //       value: selectedUserTypeValue,
+                            //       onChanged: (String? value) {
+                            //         setState(() {
+                            //           selectedUserTypeValue = value;
+                            //         });
+                            //         print(
+                            //             'selectedValue ${selectedUserTypeValue}');
+                            //       },
+                            //       buttonStyleData: const ButtonStyleData(
+                            //         padding:
+                            //             EdgeInsets.only(left: 14, right: 14),
+                            //         elevation: 2,
+                            //       ),
+                            //       iconStyleData: const IconStyleData(
+                            //         icon: Icon(
+                            //           Icons.arrow_drop_down,
+                            //         ),
+                            //         iconSize: 25,
+                            //         iconEnabledColor: Colors.grey,
+                            //         iconDisabledColor: Colors.grey,
+                            //       ),
+                            //       dropdownStyleData: DropdownStyleData(
+                            //         //padding: EdgeInsets.only(left: 30,right: 30),
+                            //         maxHeight: 200,
+                            //         decoration: const BoxDecoration(
+                            //           color: Colors.white,
+                            //         ),
+                            //         scrollbarTheme: ScrollbarThemeData(
+                            //           radius: const Radius.circular(40),
+                            //           thickness:
+                            //               MaterialStateProperty.all<double>(6),
+                            //           thumbVisibility:
+                            //               MaterialStateProperty.all<bool>(true),
+                            //         ),
+                            //       ),
+                            //       menuItemStyleData: const MenuItemStyleData(
+                            //         height: 40,
+                            //         padding:
+                            //             EdgeInsets.only(left: 14, right: 14),
+                            //       ),
+                            //     ),
+                            //   ),
+                            // ),
+                            // vGap(15),
+
+
+
                             Text(
                               'Language'.trr,
                               style: setTextStyle(12, FontWeight.w400),
@@ -558,7 +696,7 @@ class _Settings extends State<Settings> {
                             Flexible(
                               child: Container(
                                 padding:
-                                    const EdgeInsets.only(top: 2, bottom: 2),
+                                    const EdgeInsets.only(top: 1, bottom: 1),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(4),
                                   border: Border.all(color: appColorGrey),
@@ -625,6 +763,7 @@ class _Settings extends State<Settings> {
                                 ),
                               ),
                             ),
+                            vGap(15),
                           ],
                         ),
                       ),
