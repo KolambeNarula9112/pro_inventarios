@@ -73,10 +73,12 @@ class _InProgressState extends State<InProgress> {
     ref.onValue.listen((DatabaseEvent event) {
       final syncPercentageData = event.snapshot.value;
       // Debug("syncPercentageData", syncPercentageData.runtimeType);
-      (syncPercentageData as Map<Object?, Object?>).forEach((k, v) =>
-          syncPercentage[k.toString()] = double.tryParse(v.toString()));
-      setState(() {});
-      Debug("syncPercentageBackend", syncPercentage);
+      if(syncPercentageData != null) {
+        (syncPercentageData as Map<Object?, Object?>).forEach((k, v) =>
+            syncPercentage[k.toString()] = double.tryParse(v.toString()));
+        setState(() {});
+        Debug("syncPercentageBackend", syncPercentage);
+      }
     });
 
     refStatus.onValue.listen((DatabaseEvent event) {

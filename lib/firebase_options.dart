@@ -50,12 +50,12 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyB1EpWqcXAuiWgiCygPFbK9VRk81sj8eqE',
-    appId: '1:98283563028:android:9eacc9e27d6dec23349f01',
-    messagingSenderId: '98283563028',
-    projectId: 'pro-inventarios-3a674',
-    databaseURL: 'https://pro-inventarios-3a674-default-rtdb.asia-southeast1.firebasedatabase.app',
-    storageBucket: 'pro-inventarios-3a674.appspot.com',
+    apiKey: "AIzaSyAmVgflby7lJO_Y-d6H0Az3Dyqsf5qV-pI",
+    appId: "1:556502820247:android:e07ee4e17f305e7f8dd0d2",
+    messagingSenderId: "556502820247",
+    projectId: "pro-inspections",
+    databaseURL: "https://pro-inspections-default-rtdb.firebaseio.com",
+    storageBucket: "pro-inspections.appspot.com",
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
