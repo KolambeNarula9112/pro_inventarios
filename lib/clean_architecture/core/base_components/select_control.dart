@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:flutter/material.dart';
 
 import '../../../theme/color.dart';
@@ -29,12 +30,12 @@ class _SelectControl extends State<SelectControl> {
             borderRadius: BorderRadius.circular(8.0),
           ),
           side: BorderSide(
-              color: (value == index) ? AppColors.primary : Colors.black)),
+              color: (value == index) ? Bw.lightBlue : Colors.black)),
       child: Text(
         text,
         style: TextStyle(
           fontSize: 11,
-          color: (value == index) ? AppColors.primary : Colors.black,
+          color: (value == index) ? Bw.lightBlue : Colors.black,
         ),
       ),
     );

@@ -256,12 +256,12 @@ class _SummaryState extends State<Summary> {
                 child: Column(
                   children: [
                     ...(dep
-                        .sublist(0, (dep.length / 2).round())
+                        .sublist(0, ((dep.length / 2).floor()-1).abs())
                         .map((e) => Column(
                               children: [
                                 const Divider(
                                   color: Colors.transparent,
-                                  height: 6,
+                                  height: 9,
                                 ),
                                 Container(
                                   width: 1,
@@ -269,18 +269,19 @@ class _SummaryState extends State<Summary> {
                                   color: AppColors.divider,
                                 ),
                                 const Divider(
-                                    color: Colors.transparent, height: 2)
+                                    color: Colors.transparent, height: 3),
+                                Container(
+                                  width: 13,
+                                  height: 20,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: AppColors.text.withOpacity(0.1),
+                                  ),
+                                ),
                               ],
                             ))
                         .toList()),
-                    Container(
-                      width: 13,
-                      height: 20,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColors.text.withOpacity(0.1),
-                      ),
-                    ),
+
                     // const Divider(
                     //   color: Colors.transparent,
                     //   height: 6,

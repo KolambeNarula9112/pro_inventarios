@@ -90,7 +90,7 @@ class Dependencies {
 class NonConformities {
   List<PhotosModel>? dependenciesConformitiesPhotos;
   String? description;
-  String? type;
+  String? type; // "Owner Responsible" "Renter Responsible" "Same Condition"
   int? cost;
   bool? resolved;
   bool? checkout;

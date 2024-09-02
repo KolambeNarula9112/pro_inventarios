@@ -459,9 +459,9 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                                             right: 5.0),
                                                     child: Container(
                                                       decoration: BoxDecoration(
-                                                          color: const Color
+                                                          color: item.checkout == null || item.checkout == false ? const Color
                                                               .fromRGBO(166,
-                                                              166, 166, 0.1),
+                                                              166, 166, 0.1) : Bw.lightBlueTranslucent,
                                                           border: Border.all(
                                                               color: Colors
                                                                   .transparent)),
