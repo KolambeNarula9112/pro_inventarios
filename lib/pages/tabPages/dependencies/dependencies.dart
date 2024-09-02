@@ -228,7 +228,7 @@ class _DependenciesState extends State<Dependencies> {
                             vertical: -4,
                           ),
                           title: Text(
-                            'Dependencies',
+                            'Dependencies'.trr,
                             style: TextConstants.headingTextStyle3.copyWith(
                               fontSize: 0.018 * screenWidth,
                               color: AppColors.white,
@@ -275,16 +275,22 @@ class _DependenciesState extends State<Dependencies> {
                               }
                             },
                             child: deleteMode
-                                ? const Icon(
-                                    Icons.delete,
-                                    color: Bw.pureWhite,
-                                    size: 15,
-                                  )
-                                : const Icon(
-                                    Icons.edit,
-                                    color: Bw.pureWhite,
-                                    size: 15,
-                                  ),
+                                ? const Padding(
+                                  padding: EdgeInsets.all(6.0),
+                                  child: Icon(
+                                      Icons.delete,
+                                      color: Bw.pureWhite,
+                                      size: 15,
+                                    ),
+                                )
+                                : const Padding(
+                                  padding: EdgeInsets.all(6.0),
+                                  child: Icon(
+                                      Icons.edit,
+                                      color: Bw.pureWhite,
+                                      size: 15,
+                                    ),
+                                ),
                           ),
                           // trailing: Image.asset(
                           //   color: Bw.deepBlue,

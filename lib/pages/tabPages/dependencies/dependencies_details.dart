@@ -901,7 +901,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                         vertical: -4,
                       ),
                       title: Text(
-                        "Items",
+                        "Items".trr,
                         style: TextConstants.headingTextStyle3.copyWith(
                             fontSize: 0.018 * screenWidth,
                             color: AppColors.white),
@@ -955,16 +955,22 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                           }
                         },
                         child: deleteMode
-                            ? const Icon(
-                                Icons.delete,
-                                color: Bw.pureWhite,
-                                size: 15,
-                              )
-                            : const Icon(
-                                Icons.edit,
-                                color: Bw.pureWhite,
-                                size: 15,
-                              ),
+                            ? const Padding(
+                              padding: EdgeInsets.all(6.0),
+                              child: Icon(
+                                  Icons.delete,
+                                  color: Bw.pureWhite,
+                                  size: 15,
+                                ),
+                            )
+                            : const Padding(
+                              padding: EdgeInsets.all(6.0),
+                              child: Icon(
+                                  Icons.edit,
+                                  color: Bw.pureWhite,
+                                  size: 15,
+                                ),
+                            ),
                       ),
                     ),
                   ),
