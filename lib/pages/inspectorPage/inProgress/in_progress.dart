@@ -88,6 +88,7 @@ class _InProgressState extends State<InProgress> {
         (syncPercentageStatus as Map<Object?, Object?>).forEach((k, v) {
           setState(() {
             syncButtonPress.remove(k.toString());
+            syncPercentage[k.toString()] = 0;
           });
         });
       }
@@ -102,6 +103,7 @@ class _InProgressState extends State<InProgress> {
           Constants.myLocalDB.delete(Constants.currentInspectionId);
           setState(() {
             syncButtonPress.remove(k.toString());
+            syncPercentage[k.toString()] = 0;
           });
           if (Constants.myLocalDB.containsKey('dependenciesType')) {
             List<Map<dynamic, dynamic>> items = [];
@@ -316,6 +318,7 @@ class _InProgressState extends State<InProgress> {
 
   @override
   Widget build(BuildContext context) {
+
     double screenWidth = MediaQuery.of(context).size.width;
     return GetBuilder<InspectorController>(builder: (controller) {
       if (controller.tabIndex == 2) {

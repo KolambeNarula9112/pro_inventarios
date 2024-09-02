@@ -593,14 +593,16 @@ class _GasState extends State<Gas> {
             ),
             Row(
               children: [
-                const Spacer(),
-                SizedBox(
-                  width: 0.55 * screenWidth,
-                  child: CameraModule(
-                    tabName: 'Basics',
-                    sideTabName: 'Gas',
-                    parentWidth: 0.55 * screenWidth,
-                    gridSize: 5,
+                SizedBox(width: 0.01 * screenWidth),
+                Expanded(
+                  child: SizedBox(
+                    //width: 0.55 * screenWidth,
+                    child: CameraModule(
+                      tabName: 'Basics',
+                      sideTabName: 'Gas',
+                      parentWidth: 0.55 * screenWidth,
+                      gridSize: 5,
+                    ),
                   ),
                 ),
               ],

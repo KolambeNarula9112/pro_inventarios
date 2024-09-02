@@ -1,14 +1,14 @@
 {
   "project_info": {
-    "project_number": "556502820247",
-    "firebase_url": "https://pro-inspections-default-rtdb.firebaseio.com",
-    "project_id": "pro-inspections",
-    "storage_bucket": "pro-inspections.appspot.com"
+    "project_number": "98283563028",
+    "firebase_url": "https://pro-inventarios-3a674-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "pro-inventarios-3a674",
+    "storage_bucket": "pro-inventarios-3a674.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:556502820247:android:e07ee4e17f305e7f8dd0d2",
+        "mobilesdk_app_id": "1:98283563028:android:9eacc9e27d6dec23349f01",
         "android_client_info": {
           "package_name": "com.example.fabioo"
         }
@@ -16,7 +16,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAmVgflby7lJO_Y-d6H0Az3Dyqsf5qV-pI"
+          "current_key": "AIzaSyB1EpWqcXAuiWgiCygPFbK9VRk81sj8eqE"
         }
       ],
       "services": {

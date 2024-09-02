@@ -357,14 +357,16 @@ class _ElectricityState extends State<Electricity> {
             ),
             Row(
               children: [
-                const Spacer(),
-                SizedBox(
-                  width: 0.55 * screenWidth,
-                  child: CameraModule(
-                    tabName: 'Basics',
-                    sideTabName: 'Electricity',
-                    parentWidth: 0.55 * screenWidth,
-                    gridSize: 5,
+                SizedBox(width: 0.01 * screenWidth),
+                Expanded(
+                  child: SizedBox(
+                   
+                    child: CameraModule(
+                      tabName: 'Basics',
+                      sideTabName: 'Electricity',
+                      parentWidth: 0.55 * screenWidth,
+                      gridSize: 5,
+                    ),
                   ),
                 ),
               ],

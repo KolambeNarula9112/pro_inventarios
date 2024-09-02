@@ -442,14 +442,16 @@ class _WaterState extends State<Water> {
             ),
             Row(
               children: [
-                const Spacer(),
-                SizedBox(
-                  width: 0.55 * screenWidth,
-                  child: CameraModule(
-                    tabName: 'Basics',
-                    sideTabName: 'Water',
-                    parentWidth: 0.55 * screenWidth,
-                    gridSize: 5,
+                SizedBox(width: 0.01 * screenWidth),
+                Expanded(
+                  child: SizedBox(
+                    //width: 0.55 * screenWidth,
+                    child: CameraModule(
+                      tabName: 'Basics',
+                      sideTabName: 'Water',
+                      parentWidth: 0.55 * screenWidth,
+                      gridSize: 5,
+                    ),
                   ),
                 ),
               ],
