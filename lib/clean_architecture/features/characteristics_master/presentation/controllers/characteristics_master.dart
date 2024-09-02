@@ -22,6 +22,5 @@ class CharacteristicsMasterController extends GetxController {
     final dto = GenericRemoteDatasourceImplementation(client: client);
     charMaster = await dto.getRequest<CharacteristicsMasterModel>(endpoint, '',
         responseDataKey: 'characteristicMasters');
-    Debug("characteristics_master", charMaster);
   }
 }

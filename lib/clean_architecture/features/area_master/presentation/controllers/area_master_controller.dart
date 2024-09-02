@@ -23,6 +23,5 @@ class AreaMasterController extends GetxController {
     final dto = GenericRemoteDatasourceImplementation(client: client);
     areaMaster = await dto.getRequest<AreaMasterModel>(endpoint, '',
         responseDataKey: 'areaMasters');
-    Debug('area_master', areaMaster);
   }
 }

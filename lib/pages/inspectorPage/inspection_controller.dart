@@ -153,8 +153,10 @@ class InspectorController extends GetxController {
 
   void _handleMessageOpenTerminated(RemoteMessage message) =>
       _handleMessageOpen(message);
+
   void _handleMessageOpenBackground(RemoteMessage message) =>
       _handleMessageOpen(message);
+
   void _handleMessageOpen(RemoteMessage message) {
     Debug(message.toString());
   }
@@ -385,14 +387,14 @@ class InspectorController extends GetxController {
 
   Future<void> fetchInspections() async {
     final authService = Get.find<AuthService>();
-    print("test_fetch");
+
     APICalls apiCalls = APICalls(
         path: "${APIPath.getInspections}/${authService.authUserId}", body: {});
-    print("test_fetch_2 ${APIPath.getInspections}/${authService.authUserId}");
+
     inspectionModelLoading = true;
     update();
     dynamic response = await apiCalls.getData(withHeader: true);
-    print("after_get${response.toString()}");
+
     if (response != null) {
       _inspectionData = InspectionModels.fromJson(response);
       // Debug(

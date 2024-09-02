@@ -37,8 +37,6 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
         'Content-Type': 'application/json; charset=UTF-8',
       });
 
-      Debug("patchResponse", [response.statusCode, response.body]);
-
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw ApiException(
             statusCode: response.statusCode, message: response.body);
@@ -109,8 +107,6 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
         },
       );
 
-      Debug("patchResponse", [response.statusCode, response.body]);
-
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw ApiException(
             statusCode: response.statusCode, message: response.body);
@@ -133,7 +129,7 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
     try {
       final response =
           await _client.get(uri, headers: {"apikey": "Config.apiKey"});
-      Debug("__status", {response.statusCode, response.body});
+
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw ApiException(
             statusCode: response.statusCode, message: response.body);
@@ -167,14 +163,12 @@ class GenericRemoteDatasourceImplementation implements GenericRemoteDatasource {
         'Content-Type': 'application/json; charset=UTF-8',
         'Authorization': 'Bearer $token',
       });
-      Debug("__status", {response.statusCode, response.body});
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw ApiException(
             statusCode: response.statusCode, message: response.body);
       }
 
       DataMap responseBody = jsonDecode(response.body);
-      Debug("__status_data", {response.statusCode, response.body});
       dynamic bodyData = responseBody[responseDataKey];
 
       final T responseObj = Generic.fromMap<T>(bodyData);

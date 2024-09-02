@@ -23,6 +23,5 @@ class DependencyMasterController extends GetxController {
     final dto = GenericRemoteDatasourceImplementation(client: client);
     depMaster = await dto.getRequest<DependencyMasterModel>(endpoint, '',
         responseDataKey: 'dependencyMasters');
-    Debug("dependency_master", depMaster);
   }
 }

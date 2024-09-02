@@ -38,7 +38,7 @@ class _InspectorState extends State<Inspector>
     super.initState();
     if (controller.getInspections() == null) {
       controller.fetchInspections().then((val) {
-        controller.inspections = controller.getInspections()!;
+        controller.inspections = controller.getInspections() ?? [];
         controller.filteredItems = controller.getInspections()!;
       });
     }

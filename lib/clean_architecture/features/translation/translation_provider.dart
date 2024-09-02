@@ -23,13 +23,13 @@ class TranslationProvider {
           'Content-Type': 'application/json',
         },
       );
-      Debug("patchResponse", [response.statusCode, response.body]);
+
       if (response.statusCode != 200 && response.statusCode != 201) {
         throw ApiException(
             statusCode: response.statusCode, message: response.body);
       }
       final data = jsonDecode(response.body);
-      Debug("translation_response", data);
+
       Map<String, dynamic> trans = {};
 
       (data['translation'] as List<dynamic>).map((e) {
