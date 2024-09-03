@@ -22,6 +22,7 @@ import 'package:get/get.dart';
 import '../../../clean_architecture/core/utils/debugger.dart';
 import '../../../clean_architecture/core/utils/dialog.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
+import '../../../clean_architecture/core/utils/text.dart';
 import '../../../clean_architecture/features/dependency/edit_non_conformities.dart';
 import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
 import '../../../model/dependenciesModel/dependencies_types_model.dart';
@@ -138,7 +139,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                           vertical: -4,
                         ),
                         title: Text(
-                          'Dependencies',
+                          'Dependencies'.trr,
                           style: TextConstants.headingTextStyle3.copyWith(
                             fontSize: 0.018 * screenWidth,
                             color: AppColors.white,
@@ -184,7 +185,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                         horizontal: 0,
                                         vertical: -4,
                                       ),
-                                      title: Text(
+                                      title: futureText(
                                         Constants.inspection.dependencies?[i]
                                                 .name ??
                                             '',
@@ -1019,7 +1020,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                                 height: 50,
                                               ),
                                         Expanded(
-                                            child: Text(
+                                            child: futureText(
                                           Constants
                                                   .inspection
                                                   .dependencies?[currentIndex]

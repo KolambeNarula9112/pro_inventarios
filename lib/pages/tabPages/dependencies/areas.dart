@@ -18,6 +18,7 @@ import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/theme/color.dart';
 import '../../../clean_architecture/core/utils/dialog.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
+import '../../../clean_architecture/core/utils/text.dart';
 import '../../../component/attachment_view.dart';
 import '../../../widgets/dependencies/areas/characteristics_additional_details.dart';
 import '../../../widgets/dependencies/areas/characteristics_additional_details_kv.dart';
@@ -154,7 +155,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                           vertical: -4,
                         ),
                         title: Text(
-                          'Items',
+                          'Items'.trr,
                           style: TextConstants.headingTextStyle3.copyWith(
                             fontSize: 0.018 * screenWidth,
                             color: AppColors.white,
@@ -206,7 +207,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                             height: 50,
                                           ),
                                           Expanded(
-                                            child: Text(
+                                            child: futureText(
                                               Constants
                                                       .inspection
                                                       .dependencies?[

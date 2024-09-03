@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:fabioo/component/popupmenu/add_new_popup.dart';
 import 'package:get/get.dart';
 
+import '../../../clean_architecture/core/utils/text.dart';
 import '../../../clean_architecture/features/dependency_master/presentation/controllers/dependency_master_controller.dart';
 
 class AddNew extends StatefulWidget {
@@ -229,7 +230,7 @@ class _AddNewState extends State<AddNew> {
                                 border: Border.all(color: Colors.grey),
                               ),
                               child: Center(
-                                  child: Text(items[i].cardName!,
+                                  child: futureText(items[i].cardName!,
                                       textAlign: TextAlign.center)),
                             ),
                           ),

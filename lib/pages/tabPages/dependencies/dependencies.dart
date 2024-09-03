@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/dialog.dart';
+import 'package:fabioo/clean_architecture/core/utils/text.dart';
 import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/clean_architecture/features/dependency_master/presentation/components/AddDependencyDialog.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart' as dep_model;
@@ -354,7 +355,7 @@ class _DependenciesState extends State<Dependencies> {
                                                     height: 50,
                                                   ),
                                             Expanded(
-                                                child: Text(
+                                                child: futureText(
                                               Constants.inspection
                                                       .dependencies?[i].name ??
                                                   '',

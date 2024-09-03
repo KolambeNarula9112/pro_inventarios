@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
+import 'package:google_translate/components/google_translate.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:logging/logging.dart';
 import 'package:syncfusion_localizations/syncfusion_localizations.dart';
@@ -217,6 +218,11 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 void main() async {
   initLogging();
   WidgetsFlutterBinding.ensureInitialized();
+  GoogleTranslate.initialize(
+    apiKey: "AIzaSyDVxUdeRWdzTbgkXWjgiR_dF59PxVhXS8M",
+    sourceLanguage: "en",
+    targetLanguage: "pt",
+  );
 
   //Create instance
   ConnectionUtil connectionStatus = ConnectionUtil.getInstance();
