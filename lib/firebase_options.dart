@@ -50,21 +50,19 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyB1EpWqcXAuiWgiCygPFbK9VRk81sj8eqE',
-    appId: '1:98283563028:android:9eacc9e27d6dec23349f01',
-    messagingSenderId: '98283563028',
-    projectId: 'pro-inventarios-3a674',
-    databaseURL: 'https://pro-inventarios-3a674-default-rtdb.asia-southeast1.firebasedatabase.app',
-    storageBucket: 'pro-inventarios-3a674.appspot.com',
+    apiKey: 'AIzaSyDVxUdeRWdzTbgkXWjgiR_dF59PxVhXS8M',
+    appId: '1:87413916066:android:62f4e732319b6152dbb2fb',
+    messagingSenderId: '87413916066',
+    projectId: 'pro-inventoriew',
+    storageBucket: 'pro-inventoriew.appspot.com',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCVMk8spFSw-HZVrh5pJWmzbSGwQNPL-3Y',
-    appId: '1:98283563028:ios:d8357e41057629fb349f01',
-    messagingSenderId: '98283563028',
-    projectId: 'pro-inventarios-3a674',
-    databaseURL: 'https://pro-inventarios-3a674-default-rtdb.asia-southeast1.firebasedatabase.app',
-    storageBucket: 'pro-inventarios-3a674.appspot.com',
+    apiKey: 'AIzaSyA0IUBN3Q-pE3nNZP98j2eXe402iQsABPo',
+    appId: '1:87413916066:ios:ed35dcfb39076702dbb2fb',
+    messagingSenderId: '87413916066',
+    projectId: 'pro-inventoriew',
+    storageBucket: 'pro-inventoriew.appspot.com',
     iosBundleId: 'com.example.fabioo',
   );
 
