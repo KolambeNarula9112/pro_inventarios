@@ -5,6 +5,8 @@ import 'package:fabioo/routes.dart';
 import 'package:fabioo/services/auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 //import '../../model/login.dart';
 import '../../save_data.dart';
 
@@ -13,16 +15,38 @@ class LoginController extends GetxController {
   final TextEditingController passwordController = TextEditingController();
   bool isPasswordVisible = true;
   RxString errorMessage = "".obs;
+  RxBool rememberMe = false.obs;
+
   @override
   void onInit() {
     // emailController.text = "abhishek@gmail.com";
     // passwordController.text = "123456";
     super.onInit();
+    _loadUserCredentials();
+  }
+
+  void _loadUserCredentials() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    rememberMe.value = prefs.getBool('remember_me') ?? false;
+    if (rememberMe.value) {
+      emailController.text = prefs.getString('username') ?? '';
+      passwordController.text = prefs.getString('password') ?? '';
+    }
   }
 
   void signIn() async {
     String email = emailController.text;
     String password = passwordController.text;
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    if (rememberMe.value) {
+      await prefs.setBool('remember_me', true);
+      await prefs.setString('username', email);
+      await prefs.setString('password', password);
+    } else {
+      await prefs.setBool('remember_me', false);
+      await prefs.remove('username');
+      await prefs.remove('password');
+    }
     Auth authObj = Auth();
     if (email.isNotEmpty && password.isNotEmpty && password.length >= 4) {
       final data = {"email": email, "password": password};

@@ -167,43 +167,46 @@ class LoginPage extends StatelessWidget {
                                     ),
                                   ],
                                 ),
-                                //
-                                // Row(
-                                //   children: [
-                                //     Flexible(
-                                //       child: Theme(
-                                //         data: ThemeData(
-                                //           checkboxTheme:
-                                //               const CheckboxThemeData(
-                                //             shape: RoundedRectangleBorder(
-                                //               side: BorderSide(
-                                //                 color: AppColors.text,
-                                //               ),
-                                //             ),
-                                //           ),
-                                //         ),
-                                //         child: Checkbox(
-                                //           value: false,
-                                //           onChanged: (value) {},
-                                //         ),
-                                //       ),
-                                //     ),
-                                //     Text(
-                                //       "Remember me",
-                                //       style: TextStyle(
-                                //         fontSize: MediaQuery.of(context)
-                                //                     .size
-                                //                     .shortestSide <
-                                //                 600
-                                //             ? 0.02 * screenWidth
-                                //             : 0.015 * screenWidth,
-                                //         color: AppColors.text,
-                                //         fontWeight: FontWeight.w400,
-                                //       ),
-                                //     )
-                                //   ],
-                                // ),
-                                //
+                                Obx(
+                                  () => Row(
+                                    children: [
+                                      Flexible(
+                                        child: Theme(
+                                          data: ThemeData(
+                                            checkboxTheme:
+                                                const CheckboxThemeData(
+                                              shape: RoundedRectangleBorder(
+                                                side: BorderSide(
+                                                  color: AppColors.text,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          child: Checkbox(
+                                            value: controller.rememberMe.value,
+                                            onChanged: (value) {
+                                              controller.rememberMe.value =
+                                                  value ?? false;
+                                            },
+                                          ),
+                                        ),
+                                      ),
+                                      Text(
+                                        "Remember me",
+                                        style: TextStyle(
+                                          fontSize: MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600
+                                              ? 0.02 * screenWidth
+                                              : 0.015 * screenWidth,
+                                          color: AppColors.text,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                )
                               ],
                             ),
                           ),
@@ -350,12 +353,15 @@ class LoginPage extends StatelessWidget {
                     ],
                   ),
                 ),
-            Obx(() =>
-                controller.errorMessage.value.isEmpty
+                Obx(() => controller.errorMessage.value.isEmpty
                     ? const SizedBox()
                     : Padding(
                         padding: const EdgeInsets.only(bottom: 20),
-                        child: Center(child: Text(controller.errorMessage.value,style: const TextStyle(color: Colors.red),)),
+                        child: Center(
+                            child: Text(
+                          controller.errorMessage.value,
+                          style: const TextStyle(color: Colors.red),
+                        )),
                       )),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
