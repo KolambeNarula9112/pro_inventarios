@@ -7,6 +7,7 @@ import 'package:fabioo/component/camera/camera_module.dart';
 import 'package:fabioo/component/camera/imagepreview.dart';
 import 'package:fabioo/component/camera/videoplayback.dart';
 import 'package:fabioo/component/attachment_view.dart';
+import 'package:fabioo/component/popupmenu/popup_dependency.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/pages/tabPages/Dependencies/add_new.dart';
 import 'package:fabioo/pages/tabPages/dependencies/areas.dart' as areas;
@@ -460,9 +461,15 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                                             right: 5.0),
                                                     child: Container(
                                                       decoration: BoxDecoration(
-                                                          color: item.checkout == null || item.checkout == false ? const Color
-                                                              .fromRGBO(166,
-                                                              166, 166, 0.1) : Bw.lightBlueTranslucent,
+                                                          color: item.checkout ==
+                                                                      null ||
+                                                                  item.checkout ==
+                                                                      false
+                                                              ? const Color
+                                                                  .fromRGBO(166,
+                                                                  166, 166, 0.1)
+                                                              : Bw
+                                                                  .lightBlueTranslucent,
                                                           border: Border.all(
                                                               color: Colors
                                                                   .transparent)),
@@ -891,6 +898,29 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                   Padding(
                     padding: const EdgeInsets.only(right: 1),
                     child: ListTile(
+                      leading: deleteMode == true
+                          ? Padding(
+                              padding: const EdgeInsets.all(6.0),
+                              child: InkWell(
+                                onTap: () =>
+                                    PopupMenuWidget.showPopupMenu(context, (
+                                  String title,
+                                ) {
+                                  switch (title) {
+                                    case 'Delete':
+                                      break;
+                                    case 'Duplicate':
+                                      break;
+                                  }
+                                }, isDep: false),
+                                child: const Icon(
+                                  Icons.more_vert_outlined,
+                                  color: Bw.pureWhite,
+                                  size: 15,
+                                ),
+                              ),
+                            )
+                          : null,
                       tileColor: Bw.deepBlue,
                       shape: const RoundedRectangleBorder(
                           borderRadius: BorderRadius.all(Radius.circular(7))),
@@ -957,21 +987,21 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                         },
                         child: deleteMode
                             ? const Padding(
-                              padding: EdgeInsets.all(6.0),
-                              child: Icon(
-                                  Icons.delete,
+                                padding: EdgeInsets.all(6.0),
+                                child: Icon(
+                                  Icons.check_outlined,
                                   color: Bw.pureWhite,
                                   size: 15,
                                 ),
-                            )
+                              )
                             : const Padding(
-                              padding: EdgeInsets.all(6.0),
-                              child: Icon(
+                                padding: EdgeInsets.all(6.0),
+                                child: Icon(
                                   Icons.edit,
                                   color: Bw.pureWhite,
                                   size: 15,
                                 ),
-                            ),
+                              ),
                       ),
                     ),
                   ),
