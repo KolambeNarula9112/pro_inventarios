@@ -8,6 +8,10 @@ extension Truncate on String {
         ? this
         : '${substring(0, substring(0, max - suffix.length).lastIndexOf(" "))}$suffix';
   }
+
+  String truncateE({required int max, String suffix = ''}) {
+    return length < max ? this : '${substring(0, max - suffix.length)}$suffix';
+  }
 }
 
 FutureBuilder<String> futureText(String sourceText,

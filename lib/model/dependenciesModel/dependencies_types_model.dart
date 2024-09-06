@@ -144,7 +144,7 @@ clearAll(
   refreshCallback?.call();
 }
 
-updateDependencyType(String depItemName, {String type = 'dependencies'}) {
+updateDependencyType(String depItemName, {String type = 'dependencies',isRemove = true}) {
   final filteredDepType = DependenciesTypes()
       .items
       .where((depItem) =>
@@ -154,8 +154,9 @@ updateDependencyType(String depItemName, {String type = 'dependencies'}) {
       .toList();
   if (filteredDepType.isNotEmpty) {
     int index = DependenciesTypes().items.indexOf(filteredDepType.first);
+    final value = isRemove ? -1 : 1;
     DependenciesTypes().items[index].count =
-        (DependenciesTypes().items[index].count ?? 1) - 1;
+        (DependenciesTypes().items[index].count ?? 1) + value;
     updateDepType();
   }
 }

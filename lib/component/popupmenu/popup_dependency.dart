@@ -1,3 +1,5 @@
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -11,7 +13,7 @@ enum Options {
 }
 
 class PopupMenuWidget {
-  static void showPopupMenu(BuildContext context) async {
+  static void showPopupMenu(BuildContext context, Function callback) async {
     final RenderBox overlay =
         Overlay.of(context).context.findRenderObject() as RenderBox;
 
@@ -27,49 +29,52 @@ class PopupMenuWidget {
       ),
       items: [
         buildPopupMenuItem(
-          'Editor',
+          'Editor'.trr,
           Icons.more_vert, // Leading icon for Editor
           Icons.check, // Trailing icon for Editor
           Options.copy.index,
+          callback,
           hasTrailingIcon: true,
-          hasLeadingIcon: true,
+          hasLeadingIcon: false,
         ),
         buildPopupMenuItem(
-          'Sale TV',
+          'Delete'.trr,
           null,
           Icons.arrow_forward_ios,
           Options.copyall.index,
-          hasCheckbox: true,
+          callback,
+          hasCheckbox: false,
           hasLeadingIcon: false,
-          hasTrailingIcon: true,
+          hasTrailingIcon: false,
         ),
         buildPopupMenuItem(
-          'Bedroom',
+          'Duplicate'.trr,
           null,
           Icons.arrow_forward_ios,
           Options.copyall.index,
-          hasCheckbox: true,
+          callback,
+          hasCheckbox: false,
           hasLeadingIcon: false,
-          hasTrailingIcon: true,
+          hasTrailingIcon: false,
         ),
-        buildPopupMenuItem(
-          'Kitchen',
-          null,
-          Icons.arrow_forward_ios,
-          Options.copyall.index,
-          hasCheckbox: true,
-          hasLeadingIcon: false,
-          hasTrailingIcon: true,
-        ),
-        buildPopupMenuItem(
-          'Bathroom',
-          null,
-          Icons.arrow_forward_ios,
-          Options.copyall.index,
-          hasCheckbox: true,
-          hasLeadingIcon: false,
-          hasTrailingIcon: true,
-        ),
+        // buildPopupMenuItem(
+        //   'Kitchen',
+        //   null,
+        //   Icons.arrow_forward_ios,
+        //   Options.copyall.index,
+        //   hasCheckbox: true,
+        //   hasLeadingIcon: false,
+        //   hasTrailingIcon: true,
+        // ),
+        // buildPopupMenuItem(
+        //   'Bathroom',
+        //   null,
+        //   Icons.arrow_forward_ios,
+        //   Options.copyall.index,
+        //   hasCheckbox: true,
+        //   hasLeadingIcon: false,
+        //   hasTrailingIcon: true,
+        // ),
       ],
     );
   }
@@ -78,7 +83,8 @@ class PopupMenuWidget {
     String title,
     IconData? leadingIcon,
     IconData? trailingIcon,
-    int position, {
+    int position,
+    Function callback, {
     bool hasTrailingIcon = true,
     bool hasLeadingIcon = false,
     bool hasCheckbox = false,
@@ -86,68 +92,36 @@ class PopupMenuWidget {
     return PopupMenuItem(
       value: position,
       height: 25,
-      child: Column(
-        children: [
-          Row(
-            children: [
-              if (hasCheckbox)
-                const Padding(
-                  padding: EdgeInsets.only(left: 8),
-                  child: Icon(
-                    Icons.check_box_outline_blank,
-                    color: AppColors.white,
-                    size: 10,
-                  ),
-                ),
-              if (hasLeadingIcon)
+      child: InkWell(
+        onTap: () => callback(title),
+        child: Column(
+          children: [
+            Row(
+              children: [
                 Expanded(
-                  flex: 1,
-                  child: Row(
-                    children: [
-                      Icon(
-                        leadingIcon,
-                        color: AppColors.white,
-                      ),
-                      const SizedBox(width: 8),
-                    ],
+                  flex: 2,
+                  child: Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: AppColors.white,
+                      fontSize: title == 'Editor'
+                          ? 12
+                          : 10, // Different font sizes based on title
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
-              Expanded(
-                flex: 2,
-                child: Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: title == 'Editor'
-                        ? 12
-                        : 10, // Different font sizes based on title
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-              if (hasTrailingIcon && trailingIcon != null)
-                Expanded(
-                  flex: 1,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Icon(
-                        trailingIcon,
-                        color: AppColors.white,
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-          Divider(
-            color: title == "Editor" //AppColors.white,
-                ? AppColors.white
-                : AppColors.white.withOpacity(0.5),
-            height: title == "Editor" ? 1 : 0.5,
-          ),
-        ],
+              ],
+            ),
+            Divider(
+              color: title == "Editor" //AppColors.white,
+                  ? AppColors.white
+                  : AppColors.white.withOpacity(0.5),
+              height: title == "Editor" ? 1 : 0.5,
+            ),
+          ],
+        ),
       ),
     );
   }

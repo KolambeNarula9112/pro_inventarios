@@ -20,6 +20,7 @@ import 'package:get/get.dart';
 import '../../../clean_architecture/core/utils/debugger.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
+import '../../../component/popupmenu/popup_dependency.dart';
 import '../../../model/dependenciesModel/dependencies_types_model.dart';
 import '../../../widgets/common_drawer.dart';
 
@@ -221,6 +222,159 @@ class _DependenciesState extends State<Dependencies> {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 1),
                           child: ListTile(
+                            leading: deleteMode == true
+                                ? Padding(
+                                    padding: const EdgeInsets.all(6.0),
+                                    child: InkWell(
+                                      onTap: () =>
+                                          PopupMenuWidget.showPopupMenu(
+                                        context,
+                                        (String title) {
+                                          switch (title) {
+                                            case 'Delete':
+                                              if (deleteMode == true) {
+                                                //deleteCheckboxStatus
+                                                final deleteSelected =
+                                                    deleteCheckboxStatus.where(
+                                                        (e) => e == true);
+                                                if (deleteSelected.isEmpty) {
+                                                  setState(() {
+                                                    deleteMode = !deleteMode;
+                                                  });
+                                                  Get.back();
+                                                  return;
+                                                }
+
+                                                Get.back();
+                                                return deleteDialog(context,
+                                                    () {
+                                                  // deleteCheckboxStatus.map((e) {
+                                                  //   int index =
+                                                  //       deleteCheckboxStatus
+                                                  //           .indexOf(e);
+                                                  //   Debug("dep_index", index);
+                                                  //   if (deleteCheckboxStatus[
+                                                  //       index]) {
+                                                  //     updateDependencyType(
+                                                  //         Constants
+                                                  //             .inspection
+                                                  //             .dependencies![
+                                                  //                 index]
+                                                  //             .type!);
+                                                  //     Constants.inspection
+                                                  //         .dependencies
+                                                  //         ?.removeAt(index);
+                                                  //   }
+                                                  // }).toList();
+
+                                                      Constants.inspection
+                                                          .dependencies =
+                                                      (Constants.inspection
+                                                                  .dependencies ??
+                                                              [])
+                                                          .where((e) {
+                                                    final index = Constants
+                                                        .inspection
+                                                        .dependencies!
+                                                        .indexOf(e);
+                                                    if (deleteCheckboxStatus[
+                                                        index]) {
+                                                      updateDependencyType(
+                                                          Constants
+                                                              .inspection
+                                                              .dependencies![
+                                                                  index]
+                                                              .type!);
+                                                      return false;
+                                                    } else {
+                                                      return true;
+                                                    }
+                                                  }).toList();
+
+                                                  updateCheckboxList();
+
+                                                  Constants.myLocalDB.put(
+                                                      Constants
+                                                          .currentInspectionId,
+                                                      Constants.inspection
+                                                          .toJson());
+                                                  setState(() {
+                                                    deleteMode = !deleteMode;
+                                                  });
+                                                });
+                                              } else {
+                                                setState(() {
+                                                  deleteMode = !deleteMode;
+                                                });
+                                              }
+                                              Get.back();
+                                              break;
+                                            case 'Duplicate':
+                                              final deleteSelected =
+                                                  deleteCheckboxStatus
+                                                      .where((e) => e == true);
+                                              if (deleteSelected.isEmpty) {
+                                                setState(() {
+                                                  deleteMode = !deleteMode;
+                                                });
+                                                Get.back();
+                                                return;
+                                              }
+                                              Constants.inspection
+                                                  .dependencies = (Constants
+                                                          .inspection
+                                                          .dependencies ??
+                                                      [])
+                                                  .expand((e) {
+                                                int index = Constants
+                                                    .inspection.dependencies!
+                                                    .indexOf(e);
+                                                if (deleteCheckboxStatus[
+                                                    index]) {
+                                                  updateDependencyType(
+                                                      Constants
+                                                          .inspection
+                                                          .dependencies![index]
+                                                          .type!,
+                                                      isRemove: false);
+                                                  final newElement =
+                                                      dep_model.Dependencies(
+                                                          name:
+                                                              '${Constants.inspection.dependencies![index].name!} .',
+                                                          type: Constants
+                                                              .inspection
+                                                              .dependencies![
+                                                                  index]
+                                                              .type!);
+                                                  return [e, newElement];
+                                                } else {
+                                                  return [e];
+                                                }
+
+                                              }).toList();
+
+                                              updateCheckboxList();
+
+                                              Constants.myLocalDB.put(
+                                                  Constants.currentInspectionId,
+                                                  Constants.inspection
+                                                      .toJson());
+                                              setState(() {
+                                                deleteMode = !deleteMode;
+                                              });
+                                              Get.back();
+                                              break;
+                                          }
+                                        },
+                                      ),
+                                      child: const Icon(
+                                        Icons.more_vert_outlined,
+                                        color: Bw.pureWhite,
+                                        size: 15,
+                                      ),
+                                    ),
+                                  )
+                                : null,
                             tileColor: Bw.deepBlue,
                             shape: const RoundedRectangleBorder(
                                 borderRadius:
@@ -234,9 +388,13 @@ class _DependenciesState extends State<Dependencies> {
                               vertical: -4,
                             ),
                             title: Text(
-                              'Dependencies'.trr,
+                              deleteMode == true
+                                  ? 'Dependencies'
+                                      .trr
+                                      .truncateE(max: 10, suffix: '...')
+                                  : 'Dependencies'.trr,
                               style: TextConstants.headingTextStyle3.copyWith(
-                                fontSize: 0.018 * screenWidth,
+                                fontSize: 0.015 * screenWidth,
                                 color: AppColors.white,
                               ),
                             ),
