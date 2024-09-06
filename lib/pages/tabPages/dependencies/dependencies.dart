@@ -267,12 +267,12 @@ class _DependenciesState extends State<Dependencies> {
                                                   //   }
                                                   // }).toList();
 
-                                                      Constants.inspection
-                                                          .dependencies =
-                                                      (Constants.inspection
-                                                                  .dependencies ??
-                                                              [])
-                                                          .where((e) {
+                                                  Constants.inspection
+                                                      .dependencies = (Constants
+                                                              .inspection
+                                                              .dependencies ??
+                                                          [])
+                                                      .where((e) {
                                                     final index = Constants
                                                         .inspection
                                                         .dependencies!
@@ -350,7 +350,6 @@ class _DependenciesState extends State<Dependencies> {
                                                 } else {
                                                   return [e];
                                                 }
-
                                               }).toList();
 
                                               updateCheckboxList();
@@ -399,53 +398,14 @@ class _DependenciesState extends State<Dependencies> {
                               ),
                             ),
                             trailing: InkWell(
-                              onTap: () {
-                                if (deleteMode == true) {
-                                  //deleteCheckboxStatus
-                                  final deleteSelected = deleteCheckboxStatus
-                                      .where((e) => e == true);
-                                  if (deleteSelected.isEmpty) {
-                                    setState(() {
-                                      deleteMode = !deleteMode;
-                                    });
-                                    return;
-                                  }
-
-                                  deleteDialog(context, () {
-                                    deleteCheckboxStatus.map((e) {
-                                      int index =
-                                          deleteCheckboxStatus.indexOf(e);
-                                      Debug("dep_index", index);
-                                      if (deleteCheckboxStatus[index]) {
-                                        updateDependencyType(Constants
-                                            .inspection
-                                            .dependencies![index]
-                                            .type!);
-                                        Constants.inspection.dependencies
-                                            ?.removeAt(index);
-                                      }
-                                    }).toList();
-
-                                    updateCheckboxList();
-
-                                    Constants.myLocalDB.put(
-                                        Constants.currentInspectionId,
-                                        Constants.inspection.toJson());
-                                    setState(() {
-                                      deleteMode = !deleteMode;
-                                    });
-                                  });
-                                } else {
-                                  setState(() {
-                                    deleteMode = !deleteMode;
-                                  });
-                                }
-                              },
+                              onTap: () => setState(() {
+                                deleteMode = !deleteMode;
+                              }),
                               child: deleteMode
                                   ? const Padding(
                                       padding: EdgeInsets.all(6.0),
                                       child: Icon(
-                                        Icons.delete,
+                                        Icons.check_outlined,
                                         color: Bw.pureWhite,
                                         size: 15,
                                       ),
