@@ -261,50 +261,56 @@ class LoginPage extends StatelessWidget {
                                                 : 20),
                                         child: SizedBox(
                                           width: passwordfieldContainerWidth,
-                                          child: TextFormField(
-                                            controller:
-                                                controller.passwordController,
-                                            obscureText:
-                                                !controller.isPasswordVisible,
-                                            textAlignVertical:
-                                                TextAlignVertical.bottom,
-                                            decoration: InputDecoration(
-                                              suffixIcon: GestureDetector(
-                                                onTap: () {
-                                                  controller.isPasswordVisible =
-                                                      !controller
-                                                          .isPasswordVisible;
-                                                },
-                                                child: Icon(
-                                                  controller.isPasswordVisible
-                                                      ? Icons
-                                                          .visibility_outlined
-                                                      : Icons
-                                                          .visibility_off_outlined,
+                                          child: Obx(
+                                            () => TextFormField(
+                                              controller:
+                                                  controller.passwordController,
+                                              obscureText: !controller
+                                                  .isPasswordVisible.value,
+                                              textAlignVertical:
+                                                  TextAlignVertical.bottom,
+                                              decoration: InputDecoration(
+                                                suffixIcon: GestureDetector(
+                                                  onTap: () {
+                                                    controller.isPasswordVisible
+                                                            .value =
+                                                        !controller
+                                                            .isPasswordVisible
+                                                            .value;
+                                                  },
+                                                  child: Icon(
+                                                    controller.isPasswordVisible
+                                                            .value
+                                                        ? Icons
+                                                            .visibility_outlined
+                                                        : Icons
+                                                            .visibility_off_outlined,
+                                                  ),
                                                 ),
-                                              ),
-                                              contentPadding:
-                                                  EdgeInsets.symmetric(
-                                                horizontal:
-                                                    MediaQuery.of(context)
-                                                                .size
-                                                                .shortestSide <
-                                                            600
-                                                        ? 0.01 * screenWidth
-                                                        : 0.03 * screenWidth,
-                                                vertical: MediaQuery.of(context)
-                                                            .size
-                                                            .shortestSide <
-                                                        600
-                                                    ? 0.02 * screenWidth
-                                                    : 0.03 * screenWidth,
-                                              ),
-                                              hintText: '  * * * * * * * *',
-                                              border: OutlineInputBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                                borderSide: const BorderSide(
-                                                  color: AppColors.text,
+                                                contentPadding:
+                                                    EdgeInsets.symmetric(
+                                                  horizontal: MediaQuery.of(
+                                                                  context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600
+                                                      ? 0.01 * screenWidth
+                                                      : 0.03 * screenWidth,
+                                                  vertical: MediaQuery.of(
+                                                                  context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600
+                                                      ? 0.02 * screenWidth
+                                                      : 0.03 * screenWidth,
+                                                ),
+                                                hintText: '  * * * * * * * *',
+                                                border: OutlineInputBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
+                                                  borderSide: const BorderSide(
+                                                    color: AppColors.text,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -356,7 +362,7 @@ class LoginPage extends StatelessWidget {
                 Obx(() => controller.errorMessage.value.isEmpty
                     ? const SizedBox()
                     : Padding(
-                        padding: const EdgeInsets.only(bottom: 20),
+                        padding: const EdgeInsets.only(bottom: 10),
                         child: Center(
                             child: Text(
                           controller.errorMessage.value,
@@ -366,34 +372,40 @@ class LoginPage extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    GestureDetector(
-                      onTap: controller.signIn,
-                      child: Container(
-                        width: MediaQuery.of(context).size.shortestSide < 600
-                            ? 0.37 * screenWidth
-                            : 0.37 * screenWidth,
-                        height: MediaQuery.of(context).size.shortestSide < 600
-                            ? 0.07 * screenWidth
-                            : 0.07 * screenWidth,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(30),
-                          color: Bw.lightBlue,
-                        ),
-                        child: Center(
-                          child: Text(
-                            "Sign In".trr,
-                            style: TextStyle(
-                              fontSize:
+                    controller.isSignInLoad.value
+                        ? const CircularProgressIndicator(color: Bw.lightBlue)
+                        : GestureDetector(
+                            onTap: controller.signIn,
+                            child: Container(
+                              width:
                                   MediaQuery.of(context).size.shortestSide < 600
-                                      ? 0.025 * screenWidth
-                                      : 0.035 * screenWidth,
-                              fontWeight: FontWeight.w800,
-                              color: Bw.pureWhite,
+                                      ? 0.37 * screenWidth
+                                      : 0.37 * screenWidth,
+                              height:
+                                  MediaQuery.of(context).size.shortestSide < 600
+                                      ? 0.07 * screenWidth
+                                      : 0.07 * screenWidth,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(30),
+                                color: Bw.lightBlue,
+                              ),
+                              child: Center(
+                                child: Text(
+                                  "Sign In".trr,
+                                  style: TextStyle(
+                                    fontSize: MediaQuery.of(context)
+                                                .size
+                                                .shortestSide <
+                                            600
+                                        ? 0.025 * screenWidth
+                                        : 0.035 * screenWidth,
+                                    fontWeight: FontWeight.w800,
+                                    color: Bw.pureWhite,
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                    ),
                   ],
                 ),
                 Padding(

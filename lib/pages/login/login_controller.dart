@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/model/user.dart';
 import 'package:fabioo/pages/inspectorPage/inspector_page.dart';
@@ -8,14 +10,17 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 //import '../../model/login.dart';
+import '../../clean_architecture/core/utils/exception.dart';
 import '../../save_data.dart';
 
 class LoginController extends GetxController {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  bool isPasswordVisible = true;
+  RxBool isPasswordVisible = false.obs;
   RxString errorMessage = "".obs;
   RxBool rememberMe = false.obs;
+  RxBool isSignInLoad = false.obs;
+
 
   @override
   void onInit() {
@@ -37,6 +42,7 @@ class LoginController extends GetxController {
   void signIn() async {
     String email = emailController.text;
     String password = passwordController.text;
+    isSignInLoad.value = true;
     SharedPreferences prefs = await SharedPreferences.getInstance();
     if (rememberMe.value) {
       await prefs.setBool('remember_me', true);
@@ -50,7 +56,16 @@ class LoginController extends GetxController {
     Auth authObj = Auth();
     if (email.isNotEmpty && password.isNotEmpty && password.length >= 4) {
       final data = {"email": email, "password": password};
-      final User user = await authObj.login(data);
+      try {
+        final User user = await authObj.login(data);
+      } catch (error) {
+        if (error is ApiException) {
+          errorMessage.value = jsonDecode(error.message)['message'];
+        } else {
+          errorMessage.value = error.toString();
+        }
+      }
+
       /* Done by Deepak
       // Save user data to Hive
       User user = User()
@@ -66,6 +81,7 @@ class LoginController extends GetxController {
       // Show an error message or perform other actions for invalid password length
       print(errorMessage.value);
     }
+    isSignInLoad.value = false;
   }
 /* Done by Deepak
   void checkStoredUser() async {
