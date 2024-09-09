@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 
 import '../../clean_architecture/core/utils/ss.dart';
 
@@ -32,11 +33,13 @@ class ImagePreview extends StatelessWidget {
                 padding: EdgeInsets.all(8.0),
                 child: Icon(Icons.arrow_back),
               ),
-            ),
-            SizedBox(width: size.height! / 4),
-            Image.file(
-              File(
-                imagePath,
+            ), //SizedBox(width: size.height! / 4
+            Expanded(
+              child: Image.file(
+                fit: BoxFit.fitHeight,
+                File(
+                  imagePath,
+                ),
               ),
             ),
           ],
