@@ -396,7 +396,7 @@ class _InProgressState extends State<InProgress> {
         if (controller.getTemplates == null ||
             controller.getTemplates!.isEmpty) {
           return Center(
-            child: Text('No data available'.trr),
+            child: Text('No Data Available'.trr),
           );
         }
 

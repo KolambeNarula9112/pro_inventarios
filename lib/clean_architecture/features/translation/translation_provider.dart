@@ -44,6 +44,7 @@ class TranslationProvider {
             trans['fr_FR'] = e['translation'];
             break;
           case 'Português':
+            //Debug("port_trans",e['translation']);
             trans['pt_BR'] = e['translation'];
             break;
           default:
