@@ -81,8 +81,10 @@ class _DependenciesState extends State<Dependencies> {
       appBar: MyAppBar(
         title: "",
         inspection: widget.inspection,
+
       ),
-      drawer: const CommonDrawer(),
+
+      //drawer: const CommonDrawer(),
       body: SafeArea(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
         Container(

@@ -50,7 +50,7 @@ class CameraModuleState extends State<CameraModule> {
   @override
   void initState() {
     super.initState();
-    thumbWidth = (widget.parentWidth / widget.gridSize) - 20;
+    thumbWidth = (widget.parentWidth / widget.gridSize) - 10;
     // Debug("camera_module_type", [
     //   widget.dependencyCurrentIndex,
     //   widget.areaCurrentIndex,
