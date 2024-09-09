@@ -11,6 +11,7 @@ import 'package:fabioo/component/popupmenu/popup_dependency.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 import 'package:fabioo/pages/tabPages/Dependencies/add_new.dart';
 import 'package:fabioo/pages/tabPages/dependencies/areas.dart' as areas;
+import 'package:fabioo/model/inspectionModel/dependencies.dart' as dep_model;
 import 'package:fabioo/pages/tabPages/view_gallery.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/theme/theme.dart';
@@ -908,8 +909,129 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                 ) {
                                   switch (title) {
                                     case 'Delete':
+                                      if (deleteMode == true) {
+                                        final deleteSelected =
+                                            deleteCheckboxStatus
+                                                .where((e) => e == true);
+                                        if (deleteSelected.isEmpty) {
+                                          setState(() {
+                                            deleteMode = !deleteMode;
+                                          });
+                                          Get.back();
+                                          return;
+                                        }
+
+                                        Get.back();
+                                        return deleteDialog(context, () {
+                                          Constants
+                                              .inspection
+                                              .dependencies![currentIndex]
+                                              .areas = (Constants
+                                                      .inspection
+                                                      .dependencies![
+                                                          currentIndex]
+                                                      .areas ??
+                                                  [])
+                                              .where((e) {
+                                            final index = Constants
+                                                .inspection
+                                                .dependencies![currentIndex]
+                                                .areas!
+                                                .indexOf(e);
+                                            if (deleteCheckboxStatus[index]) {
+                                              updateDependencyType(
+                                                  Constants
+                                                      .inspection
+                                                      .dependencies![
+                                                          currentIndex]
+                                                      .areas![index]
+                                                      .type!,
+                                                  type: Constants
+                                                      .inspection
+                                                      .dependencies![
+                                                          currentIndex]
+                                                      .type!);
+                                              return false;
+                                            } else {
+                                              return true;
+                                            }
+                                          }).toList();
+
+                                          updateCheckboxList();
+                                          Constants.myLocalDB.put(
+                                              Constants.currentInspectionId,
+                                              Constants.inspection.toJson());
+                                          setState(() {
+                                            deleteMode = !deleteMode;
+                                          });
+                                        });
+                                      } else {
+                                        setState(() {
+                                          deleteMode = !deleteMode;
+                                        });
+                                      }
+                                      Get.back();
                                       break;
                                     case 'Duplicate':
+                                      final deleteSelected =
+                                          deleteCheckboxStatus
+                                              .where((e) => e == true)
+                                              .toList();
+                                      if (deleteSelected.isEmpty) {
+                                        setState(() {
+                                          deleteMode = !deleteMode;
+                                        });
+                                        Get.back();
+                                        return;
+                                      }
+                                      Constants
+                                          .inspection
+                                          .dependencies![currentIndex]
+                                          .areas = (Constants
+                                                  .inspection
+                                                  .dependencies![currentIndex]
+                                                  .areas ??
+                                              [])
+                                          .expand((e) {
+                                        int index = Constants.inspection
+                                            .dependencies![currentIndex].areas!
+                                            .indexOf(e);
+                                        if (deleteCheckboxStatus[index]) {
+                                          updateDependencyType(
+                                              Constants
+                                                  .inspection
+                                                  .dependencies![currentIndex]
+                                                  .areas![index]
+                                                  .type!,
+                                              type: Constants
+                                                  .inspection
+                                                  .dependencies![currentIndex]
+                                                  .type!,
+                                              isRemove: false);
+                                          final newElement = dep_model.Areas(
+                                              name:
+                                                  '${Constants.inspection.dependencies![currentIndex].areas![index].name!} .',
+                                              type: Constants
+                                                  .inspection
+                                                  .dependencies![currentIndex]
+                                                  .areas![index]
+                                                  .type!);
+                                          return [e, newElement];
+                                        } else {
+                                          return [e];
+                                        }
+                                      }).toList();
+
+                                      updateCheckboxList();
+
+                                      Constants.myLocalDB.put(
+                                          Constants.currentInspectionId,
+                                          Constants.inspection.toJson());
+
+                                      setState(() {
+                                        deleteMode = !deleteMode;
+                                      });
+                                      Get.back();
                                       break;
                                   }
                                 }, isDep: false),

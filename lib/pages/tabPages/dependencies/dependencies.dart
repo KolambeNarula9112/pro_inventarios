@@ -312,7 +312,8 @@ class _DependenciesState extends State<Dependencies> {
                                             case 'Duplicate':
                                               final deleteSelected =
                                                   deleteCheckboxStatus
-                                                      .where((e) => e == true);
+                                                      .where((e) => e == true)
+                                                      .toList();
                                               if (deleteSelected.isEmpty) {
                                                 setState(() {
                                                   deleteMode = !deleteMode;

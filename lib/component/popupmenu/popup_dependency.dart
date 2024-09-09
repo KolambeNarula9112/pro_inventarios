@@ -17,12 +17,12 @@ class PopupMenuWidget {
       {bool isDep = true}) async {
     final RenderBox overlay =
         Overlay.of(context).context.findRenderObject() as RenderBox;
-    final top = isDep ? 88 : 10;
+    double top = isDep ? 88 : 10;
     await showMenu(
       constraints: const BoxConstraints.tightFor(width: 153),
       color: AppColors.dependency,
       context: context,
-      position: const RelativeRect.fromLTRB(
+      position: RelativeRect.fromLTRB(
         500,
         top,
         180,
