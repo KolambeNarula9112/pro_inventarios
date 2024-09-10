@@ -66,7 +66,7 @@ class _AddNewState extends State<AddNew> {
         //   }
         // }
         // if dependency type is area
-        else if(DependenciesTypes().items[i].parentId == widget.parentId){
+        else if (DependenciesTypes().items[i].parentId == widget.parentId) {
           items.add(DependenciesTypes().items[i]);
         }
       }
@@ -78,8 +78,6 @@ class _AddNewState extends State<AddNew> {
   void dispose() {
     super.dispose();
   }
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -153,7 +151,6 @@ class _AddNewState extends State<AddNew> {
                             onTap: () {
                               setState(() {
                                 items[i].count = items[i].count! + 1;
-                                //items[i].parentId = widget.parentId;
                                 for (int j = 0;
                                     j < DependenciesTypes().items.length;
                                     j++) {
@@ -161,8 +158,6 @@ class _AddNewState extends State<AddNew> {
                                       DependenciesTypes().items[j]) {
                                     DependenciesTypes().items[j].count =
                                         items[i].count;
-                                    // DependenciesTypes().items[j].parentId =
-                                    //     items[i].parentId;
                                   }
                                 }
                                 Constants.myLocalDB.put(
@@ -173,7 +168,9 @@ class _AddNewState extends State<AddNew> {
                                     addDependency('${items[i].cardName}',
                                         isTemplate: true,
                                         callback: (depId) => addMasterArea(
-                                            '${items[i].cardName}', depId,areaMasterController.areaMaster));
+                                            '${items[i].cardName}',
+                                            depId,
+                                            areaMasterController.areaMaster));
                                     // Dependencies dependency = Dependencies();
                                     // // dependency.name =
                                     // //     '${items[i].cardName} ${items[i].count}';

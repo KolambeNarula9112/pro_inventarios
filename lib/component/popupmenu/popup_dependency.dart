@@ -23,7 +23,7 @@ class PopupMenuWidget {
       color: AppColors.dependency,
       context: context,
       position: RelativeRect.fromLTRB(
-        500,
+        10,
         top,
         180,
         0,
