@@ -17,11 +17,13 @@ class AddNew extends StatefulWidget {
   final Function callback;
   final int currentIndex;
   final String title;
+  final String? parentId;
 
   const AddNew(
       {required this.title,
       required this.callback,
       this.currentIndex = -1,
+      this.parentId,
       super.key});
 
   @override
@@ -32,8 +34,8 @@ class _AddNewState extends State<AddNew> {
   late List<DependenciesItems> items = [];
 
   //List<int> itemsMaster = [];
-  // final DependencyMasterController dependencyMasterController = Get.find();
-  // final AreaMasterController areaMasterController = Get.find();
+  final DependencyMasterController dependencyMasterController = Get.find();
+  final AreaMasterController areaMasterController = Get.find();
 
   @override
   void initState() {
@@ -45,19 +47,28 @@ class _AddNewState extends State<AddNew> {
     items = [];
     for (int i = 0; i < DependenciesTypes().items.length; i++) {
       if (DependenciesTypes().items[i].inspectionId ==
-              Constants.currentInspectionId &&
-          DependenciesTypes().items[i].primaryName?.toLowerCase() ==
-              widget.title.toLowerCase()) {
-        items.add(DependenciesTypes().items[i]);
+          Constants.currentInspectionId) {
+        if (widget.title.toLowerCase() == 'dependencies') {
+          items.add(DependenciesTypes().items[i]);
+        } else if (DependenciesTypes().items[i].parentId == widget.parentId) {
+          items.add(DependenciesTypes().items[i]);
+        }
       }
-      // else if (DependenciesTypes().items[i].inspectionId ==
-      //         Constants.currentInspectionId &&
-      //     DependenciesTypes().items[i].primaryName?.toLowerCase() ==
-      //         'area_master' &&
-      //     widget.currentIndex != -1) {
-      //   items.add(DependenciesTypes().items[i]);
-      // }
     }
+    // if (DependenciesTypes().items[i].inspectionId ==
+    //         Constants.currentInspectionId &&
+    //     DependenciesTypes().items[i].primaryName?.toLowerCase() ==
+    //         widget.title.toLowerCase()) {
+    //   items.add(DependenciesTypes().items[i]);
+    // }
+    // else if (DependenciesTypes().items[i].inspectionId ==
+    //         Constants.currentInspectionId &&
+    //     DependenciesTypes().items[i].primaryName?.toLowerCase() ==
+    //         'area_master' &&
+    //     widget.currentIndex != -1) {
+    //   items.add(DependenciesTypes().items[i]);
+    // }
+    //}
     // if (widget.title.toLowerCase() == 'dependencies') {
     //   dependencyMasterController.depMaster
     //       .map((e) => itemsMaster.add(0))
@@ -181,7 +192,9 @@ class _AddNewState extends State<AddNew> {
                                     jsonEncode(DependenciesTypes().items));
                                 switch (widget.title.toLowerCase()) {
                                   case 'dependencies':
-                                    addDependency('${items[i].cardName}');
+                                    addDependency('${items[i].cardName}',
+                                        callback: (depId) => addMasterArea(
+                                            '${items[i].cardName}', depId,areaMasterController.areaMaster,type: "nonTemplate"));
                                     // final commonDepIndex = Constants.commonDep
                                     //     .indexWhere((e) =>
                                     //         e.name == dependency.name!.trim());
@@ -201,6 +214,7 @@ class _AddNewState extends State<AddNew> {
                                   default:
                                     addArea('${items[i].cardName}',
                                         widget.currentIndex);
+
                                   // final commonAreaIndex = Constants.commonArea
                                   //     .indexWhere(
                                   //         (e) => e.name == area.name!.trim());

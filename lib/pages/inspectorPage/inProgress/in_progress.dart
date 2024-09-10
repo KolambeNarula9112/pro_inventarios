@@ -295,7 +295,7 @@ class _InProgressState extends State<InProgress> {
   }
 
   addMasterDepArea({String type = "template"}) {
-    List<String> depType = [];
+    //List<String> depType = [];
     dependencyMasterController.depMaster.map((e) {
       DependenciesTypes().items.add(DependenciesItems.fromJson({
         "cardName": e.name,
@@ -305,9 +305,9 @@ class _InProgressState extends State<InProgress> {
             : Constants.currentInspectionId,
         "count": 0
       }));
-      depType.add(e.name);
+      //depType.add(e.name);
     }).toList();
-
+    /*
     depType.map((dtCardName) {
       areaMasterController.areaMaster.map((e) {
         DependenciesTypes().items.add(DependenciesItems.fromJson({
@@ -320,7 +320,10 @@ class _InProgressState extends State<InProgress> {
         }));
       }).toList();
     }).toList();
+    */
   }
+
+
 
   buttonWithProgress(Inspection inspection, double screenWidth,
       {isEmptyButton = false}) {

@@ -9,6 +9,7 @@ import 'package:fabioo/widgets/addnew_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../area_master/domain/entity/area_master.dart';
 import '../../../area_master/presentation/controllers/area_master_controller.dart';
 import '../../../dependency_master/presentation/controllers/dependency_master_controller.dart';
 
@@ -17,12 +18,14 @@ class AddNew extends StatefulWidget {
   final int currentIndex;
   final String title;
   final bool isTemplate;
+  final String? parentId;
 
   const AddNew(
       {required this.title,
       required this.callback,
       this.currentIndex = -1,
       this.isTemplate = false,
+      this.parentId,
       super.key});
 
   @override
@@ -32,8 +35,8 @@ class AddNew extends StatefulWidget {
 class _AddNewState extends State<AddNew> {
   late List<DependenciesItems> items = [];
 
-  // final DependencyMasterController dependencyMasterController = Get.find();
-  // final AreaMasterController areaMasterController = Get.find();
+  final DependencyMasterController dependencyMasterController = Get.find();
+  final AreaMasterController areaMasterController = Get.find();
 
   @override
   void initState() {
@@ -44,11 +47,28 @@ class _AddNewState extends State<AddNew> {
   initializeItems() {
     items = [];
     for (int i = 0; i < DependenciesTypes().items.length; i++) {
+      // if (DependenciesTypes().items[i].inspectionId ==
+      //         Constants.currentTemplateId &&
+      //     DependenciesTypes().items[i].primaryName?.toLowerCase() ==
+      //         widget.title.toLowerCase()) {
+      //   items.add(DependenciesTypes().items[i]);
+      // }
+      // if dependency type is dependency
       if (DependenciesTypes().items[i].inspectionId ==
-              Constants.currentTemplateId &&
-          DependenciesTypes().items[i].primaryName?.toLowerCase() ==
-              widget.title.toLowerCase()) {
-        items.add(DependenciesTypes().items[i]);
+          Constants.currentTemplateId) {
+        if (widget.title.toLowerCase() == 'dependencies') {
+          items.add(DependenciesTypes().items[i]);
+        }
+        // else if (widget.parentId == null) {
+        //   if (DependenciesTypes().items[i].primaryName?.toLowerCase() ==
+        //       widget.title.toLowerCase()) {
+        //         items.add(DependenciesTypes().items[i]);
+        //   }
+        // }
+        // if dependency type is area
+        else if(DependenciesTypes().items[i].parentId == widget.parentId){
+          items.add(DependenciesTypes().items[i]);
+        }
       }
     }
     setState(() {});
@@ -58,6 +78,8 @@ class _AddNewState extends State<AddNew> {
   void dispose() {
     super.dispose();
   }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -131,6 +153,7 @@ class _AddNewState extends State<AddNew> {
                             onTap: () {
                               setState(() {
                                 items[i].count = items[i].count! + 1;
+                                //items[i].parentId = widget.parentId;
                                 for (int j = 0;
                                     j < DependenciesTypes().items.length;
                                     j++) {
@@ -138,6 +161,8 @@ class _AddNewState extends State<AddNew> {
                                       DependenciesTypes().items[j]) {
                                     DependenciesTypes().items[j].count =
                                         items[i].count;
+                                    // DependenciesTypes().items[j].parentId =
+                                    //     items[i].parentId;
                                   }
                                 }
                                 Constants.myLocalDB.put(
@@ -146,7 +171,9 @@ class _AddNewState extends State<AddNew> {
                                 switch (widget.title.toLowerCase()) {
                                   case 'dependencies':
                                     addDependency('${items[i].cardName}',
-                                        isTemplate: true);
+                                        isTemplate: true,
+                                        callback: (depId) => addMasterArea(
+                                            '${items[i].cardName}', depId,areaMasterController.areaMaster));
                                     // Dependencies dependency = Dependencies();
                                     // // dependency.name =
                                     // //     '${items[i].cardName} ${items[i].count}';
@@ -157,6 +184,7 @@ class _AddNewState extends State<AddNew> {
                                     // Constants.myLocalDB.put(
                                     //     Constants.currentTemplateId,
                                     //     Constants.template.toJson());
+                                    // add area for dependency
 
                                     break;
                                   default:

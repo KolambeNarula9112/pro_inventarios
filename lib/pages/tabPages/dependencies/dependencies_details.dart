@@ -1406,9 +1406,11 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                 context,
                 AddNew(
                     callback: callbackFunction,
+
                     title:
                         Constants.inspection.dependencies?[currentIndex].name ??
                             '',
+                    parentId: Constants.inspection.dependencies?[currentIndex].id,
                     currentIndex: currentIndex));
 
             // showDialog(

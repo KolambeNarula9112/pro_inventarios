@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:fabioo/model/inspectionModel/dependencies.dart';
 
 import '../../clean_architecture/core/utils/debugger.dart';
+import '../../clean_architecture/features/area_master/domain/entity/area_master.dart';
 import '../../utility/constants.dart';
 
 class DependenciesTypes {
@@ -18,13 +19,14 @@ class DependenciesTypes {
 }
 
 class DependenciesItems {
-  String? inspectionId, primaryName, cardName;
+  String? inspectionId, primaryName, cardName, parentId;
   int? count;
 
   DependenciesItems.fromJson(Map<dynamic, dynamic> json) {
     inspectionId = json['inspectionId'];
     primaryName = json['primaryName'];
     cardName = json['cardName'];
+    parentId = json['parentId'];
     count = json['count'];
   }
 
@@ -33,6 +35,7 @@ class DependenciesItems {
     data['inspectionId'] = inspectionId;
     data['primaryName'] = primaryName;
     data['cardName'] = cardName;
+    data['parentId'] = parentId;
     data['count'] = count;
     return data;
   }
@@ -48,7 +51,23 @@ updateDepTypeTemplate() {
       .put('dependenciesTypeTemplate', jsonEncode(DependenciesTypes().items));
 }
 
-addDependency(String name, {bool isTemplate = false}) {
+addMasterArea(String depName, String parentId, List<AreaMaster> areaMaster,
+    {String type = "template"}) {
+  areaMaster.map((e) {
+    Debug(e.name, parentId);
+    DependenciesTypes().items.add(DependenciesItems.fromJson({
+          "cardName": e.name,
+          "primaryName": depName,
+          "parentId": parentId,
+          "inspectionId": type == 'template'
+              ? Constants.currentTemplateId
+              : Constants.currentInspectionId,
+          "count": 0
+        }));
+  }).toList();
+}
+
+addDependency(String name, {bool isTemplate = false, Function? callback}) {
   Dependencies dependency = Dependencies();
   // dependency.name =
   //     '${items[i].cardName} ${items[i].count}';
@@ -67,6 +86,7 @@ addDependency(String name, {bool isTemplate = false}) {
     Constants.myLocalDB
         .put(Constants.currentInspectionId, Constants.inspection.toJson());
   }
+  callback?.call(dependency.id);
 }
 
 addArea(String name, int depIndex, {bool isTemplate = false}) {
@@ -144,11 +164,14 @@ clearAll(
   refreshCallback?.call();
 }
 
-updateDependencyType(String depItemName, {String type = 'dependencies',isRemove = true}) {
+updateDependencyType(String depItemName,
+    {String type = 'dependencies', isRemove = true, isTemplate = false}) {
+  String inspectionId =
+      isTemplate ? Constants.currentTemplateId : Constants.currentInspectionId;
   final filteredDepType = DependenciesTypes()
       .items
       .where((depItem) =>
-          depItem.inspectionId == Constants.currentInspectionId &&
+          depItem.inspectionId == inspectionId &&
           depItem.cardName == depItemName &&
           depItem.primaryName?.toLowerCase() == type.toLowerCase())
       .toList();
