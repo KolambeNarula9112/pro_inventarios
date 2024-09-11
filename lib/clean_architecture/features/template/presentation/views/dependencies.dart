@@ -1885,10 +1885,31 @@ class _DependenciesState extends State<Dependencies> {
                                               )
                                             ],
                                           ),
-                                          Text(
-                                            item.value!,
-                                            style: black14w200,
-                                          )
+                                          Row(children: [
+                                            Text(
+                                              item.value!,
+                                              style: black14w200,
+                                            ),
+                                            InkWell(
+                                              onTap: () {
+                                                deleteDialog(context, () {
+                                                  // Constants
+                                                  //     .template
+                                                  //     .dependencies![currentIndex]
+                                                  //     .areas![areaCurrentIndex]
+                                                  //     .characteristics.remove(in)
+                                                });
+                                              },
+                                              child: Padding(
+                                                padding: const EdgeInsets.all(5.0),
+                                                child: Image.asset(
+                                                  height: 15,
+                                                  width: 15,
+                                                  "assets/delete.png",
+                                                ),
+                                              ),
+                                            )
+                                          ])
                                         ],
                                       )),
                                 ),
