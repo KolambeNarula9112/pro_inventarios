@@ -14,19 +14,19 @@ enum Options {
 
 class PopupMenuWidget {
   static void showPopupMenu(BuildContext context, Function callback,
-      {bool isDep = true}) async {
+      {double left = 10,double top = 88,double right = 180,double bottom = 0}) async {
     final RenderBox overlay =
         Overlay.of(context).context.findRenderObject() as RenderBox;
-    double top = isDep ? 88 : 10;
+
     await showMenu(
       constraints: const BoxConstraints.tightFor(width: 153),
       color: AppColors.dependency,
       context: context,
       position: RelativeRect.fromLTRB(
-        10,
+        left,
         top,
-        180,
-        0,
+        left+1,
+        top+1,
       ),
       items: [
         buildPopupMenuItem(

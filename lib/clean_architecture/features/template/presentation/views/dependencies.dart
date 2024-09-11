@@ -243,6 +243,7 @@ class _DependenciesState extends State<Dependencies> {
                                       break;
                                   }
                                 },
+                             left: screenWidth * 0.02
                               ),
                               child: const Icon(
                                 Icons.more_vert_outlined,
@@ -667,7 +668,7 @@ class _DependenciesState extends State<Dependencies> {
                       Padding(
                         padding: const EdgeInsets.only(left: 1),
                         child: ListTile(
-                          leading: deleteModeDep == true
+                          leading: deleteModeArea == true
                               ? Padding(
                                   padding: const EdgeInsets.all(6.0),
                                   child: InkWell(
@@ -735,6 +736,11 @@ class _DependenciesState extends State<Dependencies> {
                                                             .dependencies![
                                                                 currentIndex]
                                                             .areas![index]
+                                                            .name!,
+                                                        type: Constants
+                                                            .template
+                                                            .dependencies![
+                                                        currentIndex]
                                                             .type!,
                                                         isTemplate: true);
                                                     return false;
@@ -743,7 +749,7 @@ class _DependenciesState extends State<Dependencies> {
                                                   }
                                                 }).toList();
 
-                                                //updateCheckboxListArea(index);
+                                                updateCheckboxListArea(currentIndex);
 
                                                 Constants.myLocalDB.put(
                                                     Constants.currentTemplateId,
@@ -818,6 +824,7 @@ class _DependenciesState extends State<Dependencies> {
                                             break;
                                         }
                                       },
+                                    left: 0.265 * screenWidth
                                     ),
                                     child: const Icon(
                                       Icons.more_vert_outlined,
@@ -871,6 +878,322 @@ class _DependenciesState extends State<Dependencies> {
                         ),
                       ),
                       Expanded(
+                        child: ReorderableListView(
+                          physics: const ClampingScrollPhysics(),
+                          shrinkWrap: true,
+                          onReorder: (int oldIndex, int newIndex) {
+                            setState(() {
+                              if (oldIndex < newIndex) {
+                                newIndex -= 1;
+                              }
+                              final item = Constants
+                                  .template.dependencies?[currentIndex].areas
+                                  ?.removeAt(oldIndex);
+                              if (item != null) {
+                                Constants
+                                    .template.dependencies![currentIndex].areas
+                                    ?.insert(newIndex, item);
+                              }
+                              updateCheckboxListArea(currentIndex);
+                              Constants.myLocalDB.put(
+                                  Constants.currentTemplateId,
+                                  Constants.template.toJson());
+                            });
+                          },
+                          children: [
+                            for (int i = 0;
+                                (Constants.template.dependencies ?? [])
+                                        .isNotEmpty &&
+                                    i <
+                                        (Constants
+                                                    .template
+                                                    .dependencies?[currentIndex]
+                                                    .areas ??
+                                                [])
+                                            .length;
+                                i++)
+                              Column(
+                                key: ValueKey(i),
+                                children: [
+                                  InkWell(
+                                      onTap: () {
+                                        areaCurrentIndex = i;
+
+                                        setState(() {});
+                                        characteristics = Constants
+                                                .template
+                                                .dependencies?[currentIndex]
+                                                .areas?[areaCurrentIndex]
+                                                .characteristics ??
+                                            [];
+                                        // nextScreen(
+                                        //     context,
+                                        //     AreasDetail(
+                                        //         dependencyCurrentIndex: currentIndex,
+                                        //         areaCurrentIndex: i));
+                                      },
+                                      child: Container(
+                                        height: 30,
+                                        margin: const EdgeInsets.all(5),
+                                        decoration: BoxDecoration(
+                                            color: i == areaCurrentIndex
+                                                ? Bw.lightBlue
+                                                : Colors.transparent,
+                                            borderRadius:
+                                                const BorderRadius.all(
+                                                    Radius.circular(7))),
+                                        child: Row(
+                                          children: <Widget>[
+                                            deleteModeArea
+                                                ? Checkbox(
+                                                    activeColor: Bw.lightBlue,
+                                                    value:
+                                                        deleteCheckboxStatusArea[
+                                                            i],
+                                                    onChanged:
+                                                        (bool? newValue) =>
+                                                            setState(() {
+                                                      deleteCheckboxStatusArea[
+                                                              i] =
+                                                          newValue ?? false;
+                                                    }),
+                                                  )
+                                                : const SizedBox(
+                                                    width: 20,
+                                                    height: 50,
+                                                  ),
+                                            Expanded(
+                                                child: futureText(
+                                              (Constants
+                                                          .template
+                                                          .dependencies?[
+                                                              currentIndex]
+                                                          .areas?[i]
+                                                          .name ??
+                                                      '')
+                                                  .truncate(
+                                                      max: 25, suffix: '...'),
+                                              style: TextConstants
+                                                  .subheadingTextStyle1
+                                                  .copyWith(
+                                                      color:
+                                                          i == areaCurrentIndex
+                                                              ? Bw.pureWhite
+                                                              : Bw.lightBlue,
+                                                      fontSize:
+                                                          0.013 * screenWidth,
+                                                      fontWeight:
+                                                          FontWeight.w700),
+                                            )),
+                                            deleteModeArea
+                                                ? InkWell(
+                                                    onTap: () {},
+                                                    child: const Icon(
+                                                      Icons.edit_outlined,
+                                                      size: 20,
+                                                    ),
+                                                  )
+                                                : Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            right: 20.0),
+                                                    child: Icon(
+                                                      Icons.arrow_forward_ios,
+                                                      size: 0.015 * screenWidth,
+                                                      color: Bw.lightBlue,
+                                                    ),
+                                                  ),
+                                          ],
+                                        ),
+                                      )
+/*
+                                    ListTile(
+                                      minTileHeight: 10,
+                                      visualDensity: const VisualDensity(
+                                        horizontal: 0,
+                                        vertical: -4,
+                                      ),
+                                      title: Text(
+                                        (Constants.template.dependencies?[i]
+                                            .name ??
+                                            '')
+                                            .truncate(max: 20, suffix: '...'),
+                                        style: TextConstants
+                                            .subheadingTextStyle1
+                                            .copyWith(
+                                            color: i == currentIndex
+                                                ? Bw.pureWhite
+                                                : Bw.lightBlue,
+                                            fontSize: 0.013 * screenWidth,
+                                            fontWeight: FontWeight.w700),
+                                      ),
+                                      trailing: Icon(
+                                        weight: 5,
+                                        Icons.arrow_forward_ios,
+                                        size: 0.013 * screenWidth,
+                                        color: i == currentIndex
+                                            ? Bw.pureWhite
+                                            : Bw.lightBlue,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                if (i + 1 !=
+                                    (Constants.template.dependencies ?? [])
+                                        .length)
+                                  Divider(
+                                    color: Colors.grey[350],
+                                    height: 0,
+                                  )
+                              ],
+                            )
+                        ])
+*/
+/*
+    ListView(
+      //physics: const NeverScrollableScrollPhysics(),
+      //shrinkWrap: true,
+      children: [
+        for (int i = 0;
+            i <
+                (Constants.template.dependencies ?? [])
+                    .length;
+            i++)
+          Column(
+            children: [
+              InkWell(
+                onLongPress: () {
+                  showDialog(
+                      context: context,
+                      builder: (context) => EditDialog(
+                          type: 'dependency',
+                          value: Constants.template
+                                  .dependencies?[i].name ??
+                              '',
+                          onSave: (String updatedValue) {
+                            setState(() {
+                              Characteristics
+                                  newCharacteristic =
+                                  Characteristics.fromJson(
+                                      {'name': updatedValue});
+                              Constants
+                                  .template
+                                  .dependencies![Constants
+                                      .template.dependencies!
+                                      .indexWhere((element) =>
+                                          element.name ==
+                                          Constants
+                                              .template
+                                              .dependencies?[
+                                                  i]
+                                              .name)]
+                                  .name = updatedValue;
+
+                              Constants.myLocalDB.put(
+                                  Constants.currentTemplateId,
+                                  Constants.template
+                                      .toJson());
+                            });
+
+                            popScreen(context);
+                          }));
+                },
+                onTap: () {
+                  currentIndex = i;
+                  characteristics = Constants
+                                  .template.dependencies !=
+                              null &&
+                          Constants.template.dependencies!
+                              .isNotEmpty
+                      ? Constants
+                                      .template
+                                      .dependencies![
+                                          currentIndex]
+                                      .areas !=
+                                  null &&
+                              Constants
+                                  .template
+                                  .dependencies![currentIndex]
+                                  .areas!
+                                  .isNotEmpty
+                          ? Constants
+                                  .template
+                                  .dependencies![currentIndex]
+                                  .areas![areaCurrentIndex]
+                                  .characteristics ??
+                              []
+                          : []
+                      : [];
+                  Debug(
+                      "area_area",
+                      Constants.template
+                          .dependencies?[currentIndex].areas);
+                  setState(() {});
+                  // debugPrint(
+                  //     '!@#2 ${Constants.myLocalDB.get('dependencies')[i]}');
+                  // nextScreen(
+                  //     context, DependenciesDetails(currentIndex: i));
+                },
+                child: Container(
+                  height: 30,
+                  margin: const EdgeInsets.all(5),
+                  decoration: BoxDecoration(
+                      color: i == currentIndex
+                          ? Bw.lightBlue
+                          : Colors.transparent,
+                      borderRadius: const BorderRadius.all(
+                          Radius.circular(7))),
+                  child: ListTile(
+                    minTileHeight: 10,
+                    visualDensity: const VisualDensity(
+                      horizontal: 0,
+                      vertical: -4,
+                    ),
+                    title: Text(
+                      (Constants.template.dependencies?[i]
+                                  .name ??
+                              '')
+                          .truncate(max: 20, suffix: '...'),
+                      style: TextConstants
+                          .subheadingTextStyle1
+                          .copyWith(
+                              color: i == currentIndex
+                                  ? Bw.pureWhite
+                                  : Bw.lightBlue,
+                              fontSize: 0.013 * screenWidth,
+                              fontWeight: FontWeight.w700),
+                    ),
+                    trailing: Icon(
+                      weight: 5,
+                      Icons.arrow_forward_ios,
+                      size: 0.013 * screenWidth,
+                      color: i == currentIndex
+                          ? Bw.pureWhite
+                          : Bw.lightBlue,
+                    ),
+                  ),
+                ),
+              ),
+              if (i + 1 !=
+                  (Constants.template.dependencies ?? [])
+                      .length)
+                Divider(
+                  color: Colors.grey[350],
+                  height: 0,
+                )
+            ],
+          ),
+      ],
+    ),
+*/
+
+                                      ),
+                                ],
+                              ),
+                          ],
+                        ),
+
+                        /*
                         child: ListView(
                           physics: const ClampingScrollPhysics(),
                           shrinkWrap: true,
@@ -1054,6 +1377,7 @@ class _DependenciesState extends State<Dependencies> {
                               ),
                           ],
                         ),
+                      */
                       ),
                     ],
                   ),
@@ -1085,7 +1409,10 @@ class _DependenciesState extends State<Dependencies> {
                             context,
                             AddNew(
                                 isTemplate: true,
-                                callback: callbackFunction,
+                                callback: () {
+                                  updateCheckboxListArea(currentIndex);
+                                  setState(() {});
+                                },
                                 title: Constants.template
                                         .dependencies?[currentIndex].name ??
                                     '',

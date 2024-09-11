@@ -368,7 +368,8 @@ class _DependenciesState extends State<Dependencies> {
                                               break;
                                           }
                                         },
-                                      ),
+                                      left: screenWidth * 0.78
+                                          ),
                                       child: const Icon(
                                         Icons.more_vert_outlined,
                                         color: Bw.pureWhite,

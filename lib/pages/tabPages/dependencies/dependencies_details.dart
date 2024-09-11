@@ -903,10 +903,8 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                           ? Padding(
                               padding: const EdgeInsets.all(6.0),
                               child: InkWell(
-                                onTap: () =>
-                                    PopupMenuWidget.showPopupMenu(context, (
-                                  String title,
-                                ) {
+                                onTap: () => PopupMenuWidget.showPopupMenu(
+                                    context, (String title) {
                                   switch (title) {
                                     case 'Delete':
                                       if (deleteMode == true) {
@@ -1034,7 +1032,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                       Get.back();
                                       break;
                                   }
-                                }, isDep: false),
+                                }, left: screenWidth * 0.78,top: screenHeight * 0.14),
                                 child: const Icon(
                                   Icons.more_vert_outlined,
                                   color: Bw.pureWhite,
@@ -1406,11 +1404,11 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                 context,
                 AddNew(
                     callback: callbackFunction,
-
                     title:
                         Constants.inspection.dependencies?[currentIndex].name ??
                             '',
-                    parentId: Constants.inspection.dependencies?[currentIndex].id,
+                    parentId:
+                        Constants.inspection.dependencies?[currentIndex].id,
                     currentIndex: currentIndex));
 
             // showDialog(
