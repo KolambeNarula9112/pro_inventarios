@@ -66,7 +66,7 @@ class _AddNewState extends State<AddNew> {
         //   }
         // }
         // if dependency type is area
-        else if (DependenciesTypes().items[i].parentId == widget.parentId) {
+        else if (widget.title.isNotEmpty && DependenciesTypes().items[i].parentId == widget.parentId) {
           items.add(DependenciesTypes().items[i]);
         }
       }

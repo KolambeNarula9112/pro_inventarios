@@ -175,11 +175,14 @@ updateDependencyType(String depItemName,
           depItem.cardName == depItemName &&
           depItem.primaryName?.toLowerCase() == type.toLowerCase())
       .toList();
+  filteredDepType.map((e)=> Debug(
+    "_updateDependencyType3",e.toJson() )).toList();
+
   if (filteredDepType.isNotEmpty) {
     int index = DependenciesTypes().items.indexOf(filteredDepType.first);
     final value = isRemove ? -1 : 1;
     DependenciesTypes().items[index].count =
         (DependenciesTypes().items[index].count ?? 1) + value;
-    updateDepType();
+    isTemplate ? updateDepTypeTemplate() : updateDepType();
   }
 }

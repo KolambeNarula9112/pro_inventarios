@@ -19,6 +19,8 @@ import 'package:fabioo/widgets/appbar.dart';
 import 'package:get/get.dart';
 import '../../../clean_architecture/core/utils/debugger.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
+import '../../../clean_architecture/features/area_master/presentation/controllers/area_master_controller.dart';
+import '../../../clean_architecture/features/dependency_master/presentation/controllers/dependency_master_controller.dart';
 import '../../../clean_architecture/features/template/utility/edit_dialog.dart';
 import '../../../component/popupmenu/popup_dependency.dart';
 import '../../../model/dependenciesModel/dependencies_types_model.dart';
@@ -35,6 +37,8 @@ class Dependencies extends StatefulWidget {
 
 class _DependenciesState extends State<Dependencies> {
   InspectorController inspectorController = InspectorController();
+  final DependencyMasterController dependencyMasterController = Get.find();
+  final AreaMasterController areaMasterController = Get.find();
 
   @override
   void initState() {
@@ -340,15 +344,17 @@ class _DependenciesState extends State<Dependencies> {
                                                           .dependencies![index]
                                                           .type!,
                                                       isRemove: false);
+                                                  final cardName = Constants.inspection
+                                                      .dependencies![index].name!;
+                                                  final cardType = Constants.inspection
+                                                      .dependencies![index].type!;
                                                   final newElement =
                                                       dep_model.Dependencies(
                                                           name:
-                                                              '${Constants.inspection.dependencies![index].name!} .',
-                                                          type: Constants
-                                                              .inspection
-                                                              .dependencies![
-                                                                  index]
-                                                              .type!);
+                                                          cardName,
+                                                          type: cardType);
+                                                  addMasterArea(cardType, newElement.id!,
+                                                      areaMasterController.areaMaster);
                                                   return [e, newElement];
                                                 } else {
                                                   return [e];

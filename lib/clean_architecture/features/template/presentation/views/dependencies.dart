@@ -21,7 +21,9 @@ import '../../../../../component/popupmenu/popup_dependency.dart';
 import '../../../../../model/dependenciesModel/dependencies_types_model.dart';
 import '../../../../core/utils/dialog.dart';
 import '../../../area_master/presentation/components/AddAreaDialog.dart';
+import '../../../area_master/presentation/controllers/area_master_controller.dart';
 import '../../../dependency_master/presentation/components/AddDependencyDialog.dart';
+import '../../../dependency_master/presentation/controllers/dependency_master_controller.dart';
 import '../../utility/edit_dialog.dart';
 import 'add_template_characteristics.dart';
 import 'package:fabioo/model/inspectionModel/dependencies.dart' as dep_model;
@@ -36,6 +38,9 @@ class Dependencies extends StatefulWidget {
 }
 
 class _DependenciesState extends State<Dependencies> {
+  final DependencyMasterController dependencyMasterController = Get.find();
+  final AreaMasterController areaMasterController = Get.find();
+
   updateCheckboxListDep() {
     deleteCheckboxStatusDep = [];
     (Constants.template.dependencies ?? [])
@@ -67,8 +72,11 @@ class _DependenciesState extends State<Dependencies> {
             : []
         : [];
     super.initState();
+    Debug("current_state", [Constants.template.dependencies, currentIndex]);
     updateCheckboxListDep();
-    updateCheckboxListArea(currentIndex);
+    if ((Constants.template.dependencies ?? []).isNotEmpty) {
+      updateCheckboxListArea(currentIndex);
+    }
     Debug("characteristics", characteristics);
   }
 
@@ -120,87 +128,14 @@ class _DependenciesState extends State<Dependencies> {
                             padding: const EdgeInsets.all(6.0),
                             child: InkWell(
                               onTap: () => PopupMenuWidget.showPopupMenu(
-                                context,
-                                (String title) {
-                                  switch (title) {
-                                    case 'Delete':
-                                      if (deleteModeDep == true) {
-                                        //deleteCheckboxStatus
-                                        final deleteSelected =
-                                            deleteCheckboxStatusDep
-                                                .where((e) => e == true);
-                                        if (deleteSelected.isEmpty) {
-                                          setState(() {
-                                            deleteModeDep = !deleteModeDep;
-                                          });
-                                          Get.back();
-                                          return;
-                                        }
-
-                                        Get.back();
-                                        return deleteDialog(context, () {
-                                          // deleteCheckboxStatus.map((e) {
-                                          //   int index =
-                                          //       deleteCheckboxStatus
-                                          //           .indexOf(e);
-                                          //   Debug("dep_index", index);
-                                          //   if (deleteCheckboxStatus[
-                                          //       index]) {
-                                          //     updateDependencyType(
-                                          //         Constants
-                                          //             .inspection
-                                          //             .dependencies![
-                                          //                 index]
-                                          //             .type!);
-                                          //     Constants.inspection
-                                          //         .dependencies
-                                          //         ?.removeAt(index);
-                                          //   }
-                                          // }).toList();
-
-                                          Constants.template.dependencies =
-                                              (Constants.template
-                                                          .dependencies ??
-                                                      [])
-                                                  .where((e) {
-                                            final index = Constants
-                                                .template.dependencies!
-                                                .indexOf(e);
-                                            if (deleteCheckboxStatusDep[
-                                                index]) {
-                                              updateDependencyType(
-                                                  Constants
-                                                      .template
-                                                      .dependencies![index]
-                                                      .type!,
-                                                  isTemplate: true);
-                                              return false;
-                                            } else {
-                                              return true;
-                                            }
-                                          }).toList();
-
-                                          updateCheckboxListDep();
-
-                                          Constants.myLocalDB.put(
-                                              Constants.currentTemplateId,
-                                              Constants.template.toJson());
-                                          setState(() {
-                                            deleteModeDep = !deleteModeDep;
-                                          });
-                                        });
-                                      } else {
-                                        setState(() {
-                                          deleteModeDep = !deleteModeDep;
-                                        });
-                                      }
-                                      Get.back();
-                                      break;
-                                    case 'Duplicate':
+                                  context, (String title) {
+                                switch (title) {
+                                  case 'Delete':
+                                    if (deleteModeDep == true) {
+                                      //deleteCheckboxStatus
                                       final deleteSelected =
                                           deleteCheckboxStatusDep
-                                              .where((e) => e == true)
-                                              .toList();
+                                              .where((e) => e == true);
                                       if (deleteSelected.isEmpty) {
                                         setState(() {
                                           deleteModeDep = !deleteModeDep;
@@ -208,43 +143,122 @@ class _DependenciesState extends State<Dependencies> {
                                         Get.back();
                                         return;
                                       }
-                                      Constants.inspection.dependencies =
-                                          (Constants.inspection.dependencies ??
-                                                  [])
-                                              .expand((e) {
-                                        int index = Constants
-                                            .inspection.dependencies!
-                                            .indexOf(e);
-                                        if (deleteCheckboxStatusDep[index]) {
-                                          updateDependencyType(
-                                              Constants.inspection
-                                                  .dependencies![index].type!,
-                                              isRemove: false);
-                                          final newElement = dep_model.Dependencies(
-                                              name:
-                                                  '${Constants.inspection.dependencies![index].name!} .',
-                                              type: Constants.inspection
-                                                  .dependencies![index].type!);
-                                          return [e, newElement];
-                                        } else {
-                                          return [e];
-                                        }
-                                      }).toList();
 
-                                      updateCheckboxListDep();
+                                      Get.back();
+                                      return deleteDialog(context, () {
+                                        // deleteCheckboxStatus.map((e) {
+                                        //   int index =
+                                        //       deleteCheckboxStatus
+                                        //           .indexOf(e);
+                                        //   Debug("dep_index", index);
+                                        //   if (deleteCheckboxStatus[
+                                        //       index]) {
+                                        //     updateDependencyType(
+                                        //         Constants
+                                        //             .inspection
+                                        //             .dependencies![
+                                        //                 index]
+                                        //             .type!);
+                                        //     Constants.inspection
+                                        //         .dependencies
+                                        //         ?.removeAt(index);
+                                        //   }
+                                        // }).toList();
 
-                                      Constants.myLocalDB.put(
-                                          Constants.currentInspectionId,
-                                          Constants.inspection.toJson());
+                                        Constants.template.dependencies =
+                                            (Constants.template.dependencies ??
+                                                    [])
+                                                .where((e) {
+                                          final index = Constants
+                                              .template.dependencies!
+                                              .indexOf(e);
+                                          if (deleteCheckboxStatusDep[index]) {
+                                            updateDependencyType(
+                                                Constants.template
+                                                    .dependencies![index].type!,
+                                                isTemplate: true);
+                                            return false;
+                                          } else {
+                                            return true;
+                                          }
+                                        }).toList();
+
+                                        updateCheckboxListDep();
+
+                                        Constants.myLocalDB.put(
+                                            Constants.currentTemplateId,
+                                            Constants.template.toJson());
+                                        setState(() {
+                                          deleteModeDep = !deleteModeDep;
+                                        });
+                                        currentIndex = 0;
+                                        areaCurrentIndex = 0;
+                                      });
+                                    } else {
+                                      setState(() {
+                                        deleteModeDep = !deleteModeDep;
+                                      });
+                                    }
+                                    Get.back();
+                                    break;
+                                  case 'Duplicate':
+                                    final deleteSelected =
+                                        deleteCheckboxStatusDep
+                                            .where((e) => e == true)
+                                            .toList();
+                                    if (deleteSelected.isEmpty) {
                                       setState(() {
                                         deleteModeDep = !deleteModeDep;
                                       });
                                       Get.back();
-                                      break;
-                                  }
-                                },
-                             left: screenWidth * 0.02
-                              ),
+                                      return;
+                                    }
+                                    Constants.template.dependencies =
+                                        (Constants.template.dependencies ?? [])
+                                            .expand((e) {
+                                      int index = Constants
+                                          .template.dependencies!
+                                          .indexOf(e);
+                                      if (deleteCheckboxStatusDep[index]) {
+                                        updateDependencyType(
+                                            Constants.template
+                                                .dependencies![index].type!,
+                                            type: 'dependencies',
+                                            isRemove: false,
+                                            isTemplate: true);
+
+                                        final cardName = Constants.template
+                                            .dependencies![index].name!;
+                                        final cardType = Constants.template
+                                            .dependencies![index].type!;
+
+                                        final newElement =
+                                            dep_model.Dependencies(
+                                          name: cardName,
+                                          type: cardType,
+                                        );
+
+                                        addMasterArea(cardType, newElement.id!,
+                                            areaMasterController.areaMaster);
+
+                                        return [e, newElement];
+                                      } else {
+                                        return [e];
+                                      }
+                                    }).toList();
+
+                                    updateCheckboxListDep();
+
+                                    Constants.myLocalDB.put(
+                                        Constants.currentTemplateId,
+                                        Constants.template.toJson());
+                                    setState(() {
+                                      deleteModeDep = !deleteModeDep;
+                                    });
+                                    Get.back();
+                                    break;
+                                }
+                              }, left: screenWidth * 0.02),
                               child: const Icon(
                                 Icons.more_vert_outlined,
                                 color: Bw.pureWhite,
@@ -673,106 +687,14 @@ class _DependenciesState extends State<Dependencies> {
                                   padding: const EdgeInsets.all(6.0),
                                   child: InkWell(
                                     onTap: () => PopupMenuWidget.showPopupMenu(
-                                      context,
-                                      (String title) {
-                                        switch (title) {
-                                          case 'Delete':
-                                            if (deleteModeArea == true) {
-                                              //deleteCheckboxStatus
-                                              final deleteSelected =
-                                                  deleteCheckboxStatusArea
-                                                      .where((e) => e == true);
-                                              if (deleteSelected.isEmpty) {
-                                                setState(() {
-                                                  deleteModeArea =
-                                                      !deleteModeArea;
-                                                });
-                                                Get.back();
-                                                return;
-                                              }
-
-                                              Get.back();
-                                              return deleteDialog(context, () {
-                                                // deleteCheckboxStatus.map((e) {
-                                                //   int index =
-                                                //       deleteCheckboxStatus
-                                                //           .indexOf(e);
-                                                //   Debug("dep_index", index);
-                                                //   if (deleteCheckboxStatus[
-                                                //       index]) {
-                                                //     updateDependencyType(
-                                                //         Constants
-                                                //             .inspection
-                                                //             .dependencies![
-                                                //                 index]
-                                                //             .type!);
-                                                //     Constants.inspection
-                                                //         .dependencies
-                                                //         ?.removeAt(index);
-                                                //   }
-                                                // }).toList();
-
-                                                Constants
-                                                    .template
-                                                    .dependencies?[currentIndex]
-                                                    .areas = (Constants
-                                                            .template
-                                                            .dependencies?[
-                                                                currentIndex]
-                                                            .areas ??
-                                                        [])
-                                                    .where((e) {
-                                                  final index = Constants
-                                                      .template
-                                                      .dependencies![
-                                                          currentIndex]
-                                                      .areas!
-                                                      .indexOf(e);
-                                                  if (deleteCheckboxStatusArea[
-                                                      index]) {
-                                                    updateDependencyType(
-                                                        Constants
-                                                            .template
-                                                            .dependencies![
-                                                                currentIndex]
-                                                            .areas![index]
-                                                            .name!,
-                                                        type: Constants
-                                                            .template
-                                                            .dependencies![
-                                                        currentIndex]
-                                                            .type!,
-                                                        isTemplate: true);
-                                                    return false;
-                                                  } else {
-                                                    return true;
-                                                  }
-                                                }).toList();
-
-                                                updateCheckboxListArea(currentIndex);
-
-                                                Constants.myLocalDB.put(
-                                                    Constants.currentTemplateId,
-                                                    Constants.template
-                                                        .toJson());
-                                                setState(() {
-                                                  deleteModeArea =
-                                                      !deleteModeArea;
-                                                });
-                                              });
-                                            } else {
-                                              setState(() {
-                                                deleteModeArea =
-                                                    !deleteModeArea;
-                                              });
-                                            }
-                                            Get.back();
-                                            break;
-                                          case 'Duplicate':
+                                        context, (String title) {
+                                      switch (title) {
+                                        case 'Delete':
+                                          if (deleteModeArea == true) {
+                                            //deleteCheckboxStatus
                                             final deleteSelected =
                                                 deleteCheckboxStatusArea
-                                                    .where((e) => e == true)
-                                                    .toList();
+                                                    .where((e) => e == true);
                                             if (deleteSelected.isEmpty) {
                                               setState(() {
                                                 deleteModeArea =
@@ -781,51 +703,190 @@ class _DependenciesState extends State<Dependencies> {
                                               Get.back();
                                               return;
                                             }
-                                            Constants.inspection.dependencies =
-                                                (Constants.inspection
-                                                            .dependencies ??
-                                                        [])
-                                                    .expand((e) {
-                                              int index = Constants
-                                                  .inspection.dependencies!
-                                                  .indexOf(e);
-                                              if (deleteCheckboxStatusDep[
-                                                  index]) {
-                                                updateDependencyType(
+
+                                            Get.back();
+                                            return deleteDialog(context, () {
+                                              // deleteCheckboxStatus.map((e) {
+                                              //   int index =
+                                              //       deleteCheckboxStatus
+                                              //           .indexOf(e);
+                                              //   Debug("dep_index", index);
+                                              //   if (deleteCheckboxStatus[
+                                              //       index]) {
+                                              //     updateDependencyType(
+                                              //         Constants
+                                              //             .inspection
+                                              //             .dependencies![
+                                              //                 index]
+                                              //             .type!);
+                                              //     Constants.inspection
+                                              //         .dependencies
+                                              //         ?.removeAt(index);
+                                              //   }
+                                              // }).toList();
+
+                                              Constants
+                                                  .template
+                                                  .dependencies?[currentIndex]
+                                                  .areas = (Constants
+                                                          .template
+                                                          .dependencies?[
+                                                              currentIndex]
+                                                          .areas ??
+                                                      [])
+                                                  .where((e) {
+                                                final index = Constants
+                                                    .template
+                                                    .dependencies![currentIndex]
+                                                    .areas!
+                                                    .indexOf(e);
+                                                Debug(
+                                                    "_updateDependencyType1", [
+                                                  currentIndex,
+                                                  Constants
+                                                      .template
+                                                      .dependencies![
+                                                          currentIndex]
+                                                      .areas![index]
+                                                      .type!,
+                                                  Constants
+                                                      .template
+                                                      .dependencies![
+                                                          currentIndex]
+                                                      .type!,
+                                                  deleteCheckboxStatusArea
+                                                ]);
+                                                if (deleteCheckboxStatusArea[
+                                                    index]) {
+                                                  Debug(
+                                                      "_updateDependencyType", [
+                                                    currentIndex,
                                                     Constants
-                                                        .inspection
-                                                        .dependencies![index]
+                                                        .template
+                                                        .dependencies![
+                                                            currentIndex]
+                                                        .areas![index]
                                                         .type!,
-                                                    isRemove: false);
-                                                final newElement =
-                                                    dep_model.Dependencies(
-                                                        name:
-                                                            '${Constants.inspection.dependencies![index].name!} .',
-                                                        type: Constants
-                                                            .inspection
-                                                            .dependencies![
-                                                                index]
-                                                            .type!);
-                                                return [e, newElement];
-                                              } else {
-                                                return [e];
-                                              }
-                                            }).toList();
+                                                    Constants
+                                                        .template
+                                                        .dependencies![
+                                                            currentIndex]
+                                                        .type!
+                                                  ]);
+                                                  updateDependencyType(
+                                                      Constants
+                                                          .template
+                                                          .dependencies![
+                                                              currentIndex]
+                                                          .areas![index]
+                                                          .type!,
+                                                      type: Constants
+                                                          .template
+                                                          .dependencies![
+                                                              currentIndex]
+                                                          .type!,
+                                                      isTemplate: true);
+                                                  return false;
+                                                } else {
+                                                  return true;
+                                                }
+                                              }).toList();
 
-                                            updateCheckboxListDep();
+                                              updateCheckboxListArea(
+                                                  currentIndex);
 
-                                            Constants.myLocalDB.put(
-                                                Constants.currentInspectionId,
-                                                Constants.inspection.toJson());
+                                              Constants.myLocalDB.put(
+                                                  Constants.currentTemplateId,
+                                                  Constants.template.toJson());
+                                              setState(() {
+                                                deleteModeArea =
+                                                    !deleteModeArea;
+                                              });
+                                              areaCurrentIndex = 0;
+                                            });
+                                          } else {
                                             setState(() {
-                                              deleteModeDep = !deleteModeDep;
+                                              deleteModeArea = !deleteModeArea;
+                                            });
+                                          }
+                                          Get.back();
+                                          break;
+                                        case 'Duplicate':
+                                          final deleteSelected =
+                                              deleteCheckboxStatusArea
+                                                  .where((e) => e == true)
+                                                  .toList();
+                                          if (deleteSelected.isEmpty) {
+                                            setState(() {
+                                              deleteModeArea = !deleteModeArea;
                                             });
                                             Get.back();
-                                            break;
-                                        }
-                                      },
-                                    left: 0.265 * screenWidth
-                                    ),
+                                            return;
+                                          }
+                                          Constants
+                                              .template
+                                              .dependencies?[currentIndex]
+                                              .areas = (Constants
+                                                      .template
+                                                      .dependencies?[
+                                                          currentIndex]
+                                                      .areas ??
+                                                  [])
+                                              .expand((e) {
+                                            int index = Constants
+                                                .template
+                                                .dependencies![currentIndex]
+                                                .areas!
+                                                .indexOf(e);
+                                            if (deleteCheckboxStatusArea[
+                                                index]) {
+                                              updateDependencyType(
+                                                  Constants
+                                                      .template
+                                                      .dependencies![
+                                                          currentIndex]
+                                                      .areas![index]
+                                                      .type!,
+                                                  type: Constants
+                                                      .template
+                                                      .dependencies![
+                                                          currentIndex]
+                                                      .type!,
+                                                  isRemove: false,
+                                                  isTemplate: true);
+
+                                              final cardName = Constants
+                                                  .template
+                                                  .dependencies![currentIndex]
+                                                  .areas![index]
+                                                  .name!;
+                                              final cardType = Constants
+                                                  .template
+                                                  .dependencies![currentIndex]
+                                                  .areas![index]
+                                                  .type!;
+                                              final newElement =
+                                                  dep_model.Areas(
+                                                      name: cardName,
+                                                      type: cardType);
+                                              return [e, newElement];
+                                            } else {
+                                              return [e];
+                                            }
+                                          }).toList();
+
+                                          updateCheckboxListArea(currentIndex);
+
+                                          Constants.myLocalDB.put(
+                                              Constants.currentTemplateId,
+                                              Constants.template.toJson());
+                                          setState(() {
+                                            deleteModeArea = !deleteModeArea;
+                                          });
+                                          Get.back();
+                                          break;
+                                      }
+                                    }, left: 0.265 * screenWidth),
                                     child: const Icon(
                                       Icons.more_vert_outlined,
                                       color: Bw.pureWhite,
@@ -1413,11 +1474,19 @@ class _DependenciesState extends State<Dependencies> {
                                   updateCheckboxListArea(currentIndex);
                                   setState(() {});
                                 },
-                                title: Constants.template
-                                        .dependencies?[currentIndex].name ??
-                                    '',
-                                parentId: Constants
-                                    .template.dependencies?[currentIndex].id,
+                                title: Constants.template.dependencies ==
+                                            null ||
+                                        Constants.template.dependencies!.isEmpty
+                                    ? ''
+                                    : Constants.template
+                                            .dependencies![currentIndex].type ??
+                                        '',
+                                parentId: Constants.template.dependencies ==
+                                            null ||
+                                        Constants.template.dependencies!.isEmpty
+                                    ? null
+                                    : Constants.template
+                                        .dependencies![currentIndex].id,
                                 currentIndex: currentIndex));
                       },
                       backgroundColor: Bw.lightBlue,
