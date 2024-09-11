@@ -1893,15 +1893,28 @@ class _DependenciesState extends State<Dependencies> {
                                             InkWell(
                                               onTap: () {
                                                 deleteDialog(context, () {
-                                                  // Constants
-                                                  //     .template
-                                                  //     .dependencies![currentIndex]
-                                                  //     .areas![areaCurrentIndex]
-                                                  //     .characteristics.remove(in)
+                                                  Constants
+                                                      .template
+                                                      .dependencies?[
+                                                          currentIndex]
+                                                      .areas?[areaCurrentIndex]
+                                                      .characteristics = (Constants
+                                                              .template
+                                                              .dependencies?[
+                                                                  currentIndex]
+                                                              .areas?[
+                                                                  areaCurrentIndex]
+                                                              .characteristics ??
+                                                          [])
+                                                      .where((e) =>
+                                                          e.id != item.id)
+                                                      .toList();
+                                                  setState(() {});
                                                 });
                                               },
                                               child: Padding(
-                                                padding: const EdgeInsets.all(5.0),
+                                                padding:
+                                                    const EdgeInsets.all(5.0),
                                                 child: Image.asset(
                                                   height: 15,
                                                   width: 15,
