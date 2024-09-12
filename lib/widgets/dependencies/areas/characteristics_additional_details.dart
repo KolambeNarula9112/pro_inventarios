@@ -167,7 +167,7 @@ class _CharacteristicsAdditionalDetailsState
                                   Constants.currentInspectionId,
                                   Constants.inspection.toJson());
                               if (widget.isEdit == false) Get.back();
-                              Get.back();
+                              //Get.back();
                               widget.callBack.call();
                             }),
                         const SizedBox(width: 10),

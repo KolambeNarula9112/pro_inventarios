@@ -743,10 +743,58 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                           )
                                                         ],
                                                       ),
-                                                      Text(
-                                                        item.value!,
-                                                        style: black14w200,
-                                                      )
+                                                      Row(children: [
+                                                        Text(
+                                                          item.value!,
+                                                          style: black14w200,
+                                                        ),
+                                                        InkWell(
+                                                          onTap: () {
+                                                            deleteDialog(
+                                                                context, () {
+                                                              characteristics = (Constants
+                                                                          .inspection
+                                                                          .dependencies?[
+                                                                              dependencyCurrentIndex]
+                                                                          .areas?[
+                                                                              areaCurrentIndex]
+                                                                          .characteristics ??
+                                                                      [])
+                                                                  .where((e) =>
+                                                                      e.id !=
+                                                                      item.id)
+                                                                  .toList();
+
+                                                              Constants
+                                                                  .inspection
+                                                                  .dependencies?[
+                                                                      dependencyCurrentIndex]
+                                                                  .areas?[
+                                                                      areaCurrentIndex]
+                                                                  .characteristics = characteristics;
+
+                                                              Constants.myLocalDB.put(
+                                                                  Constants
+                                                                      .currentTemplateId,
+                                                                  Constants
+                                                                      .inspection
+                                                                      .toJson());
+
+                                                              setState(() {});
+                                                            });
+                                                          },
+                                                          child: Padding(
+                                                            padding:
+                                                                const EdgeInsets
+                                                                    .all(5.0),
+                                                            child: Image.asset(
+                                                              height: 15,
+                                                              width: 15,
+                                                              "assets/delete.png",
+                                                            ),
+                                                          ),
+                                                        )
+                                                      ])
                                                     ],
                                                   )),
                                             ),
