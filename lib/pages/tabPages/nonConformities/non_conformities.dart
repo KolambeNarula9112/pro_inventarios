@@ -55,12 +55,19 @@ class _NonConformitiesState extends State<NonConformities> {
           child: Column(
             children: [
               if (nonConformities.isEmpty)
-                Center(
-                  child: Text(
-                    'No Data Available'.trr,
-                    style: TextConstants.headingTextStyle1.copyWith(
-                        fontSize: 34,
-                        color: const Color.fromRGBO(35, 35, 35, 0.2)),
+                SizedBox(
+                  height: screenHeight * 0.50,
+                  child: Center(
+                    child: Text(
+                      'No Data Available'.trr,
+                      style: TextConstants
+                          .headingTextStyle1
+                          .copyWith(
+                          fontSize: 34,
+                          color:
+                          const Color.fromRGBO(
+                              35, 35, 35, 0.2)),
+                    ),
                   ),
                 )
               else

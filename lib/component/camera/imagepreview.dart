@@ -26,7 +26,7 @@ class ImagePreview extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(width: size.height! * 0.1),
+            SizedBox(width: size.width! * 0.1),
             InkWell(
               onTap: () => Get.back(),
               child: const Padding(
@@ -42,6 +42,8 @@ class ImagePreview extends StatelessWidget {
                 ),
               ),
             ),
+            SizedBox(width: 40),
+            SizedBox(width: size.width! * 0.1),
           ],
         ),
       ),

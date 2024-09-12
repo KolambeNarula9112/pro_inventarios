@@ -1,5 +1,4 @@
 import 'dart:ui' as ui;
-
 import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/inspectorPage/inspection_controller.dart';
@@ -7,7 +6,6 @@ import 'package:fabioo/theme/color.dart';
 import 'package:fabioo/utility/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-
 import '../../../clean_architecture/core/utils/debugger.dart';
 import '../../../clean_architecture/core/utils/full_screen_keyboard.dart';
 
@@ -104,6 +102,7 @@ class GeneralInformation extends StatelessWidget {
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.zero,
+          // padding: EdgeInsets.only(
           // padding: EdgeInsets.only(
           //   left: MediaQuery.of(context).size.width * .09,
           //   right: MediaQuery.of(context).size.width * .09,
@@ -204,8 +203,8 @@ class GeneralInformation extends StatelessWidget {
                                     onTap: () {
                                       if (Constants.inspection.propertyId !=
                                           null) {
-                                        if (Constants.inspection.propertyId !=
-                                            null) {
+                                        if (Constants.inspection.propertyId!.sId !=
+                                            'null') {
                                           fullScreenKeyboard(
                                               context,
                                               inspectionController

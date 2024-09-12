@@ -17,6 +17,7 @@ import 'package:get/get.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:fabioo/routes.dart';
 import '../../clean_architecture/core/utils/full_screen_keyboard.dart';
+import '../../main.dart';
 import '../../model/inspectionModel/inspections_model.dart';
 import 'inspection_controller.dart';
 
@@ -50,6 +51,7 @@ class _InspectorState extends State<Inspector>
   }
 
   late TabController _tabController;
+
   @override
   void dispose() {
     // Clean up the controller when the widget is disposed
@@ -127,7 +129,7 @@ class _InspectorState extends State<Inspector>
         ));
   }
 
-  AlertDialog chooseOptionDialog() {
+  AlertDialog chooseOptionDialog(BuildContext context) {
     return AlertDialog(
       backgroundColor: Colors.white,
       surfaceTintColor: Colors.transparent,
@@ -170,11 +172,12 @@ class _InspectorState extends State<Inspector>
                       onTap: () {
                         controller.createInspection().then((value) {
                           Get.back();
-                          Get.dialog(const AlertDialog(
-                              title: Text(
-                            "Inspection created successfully",
-                            style: TextStyle(fontSize: 10),
-                          )));
+                          // Get.dialog(const AlertDialog(
+                          //     title: Text(
+                          //   "Inspection created successfully",
+                          //   style: TextStyle(fontSize: 10),
+                          // )));
+                          Get.offNamed(RoutesClass.inspectorpage,preventDuplicates: false);
                         });
                       },
                       child: Image.asset(
@@ -196,6 +199,7 @@ class _InspectorState extends State<Inspector>
   }
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -319,7 +323,7 @@ class _InspectorState extends State<Inspector>
                     ),
                     child: InkWell(
                         onTap: () {
-                          Get.dialog(chooseOptionDialog());
+                          Get.dialog(chooseOptionDialog(context));
                         },
                         child: Text(
                           "Create New".trr,

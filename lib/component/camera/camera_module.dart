@@ -541,11 +541,12 @@ class CameraModuleState extends State<CameraModule> {
                         Padding(
                           padding: const EdgeInsets.only(top: 8.0, right: 8.0),
                           child: SizedBox(
-                            height: 73,
+                            height: thumbWidth,
                             width: thumbWidth,
                             child: Stack(
                               children: [
                                 VideoPlayerWidget(
+                                  aspectRatio: 1,
                                   videoPath: capturedPhotoFiles[index].image!,
                                 ),
                                 const Center(
