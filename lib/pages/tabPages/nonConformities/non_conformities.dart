@@ -21,6 +21,7 @@ class NonConformities extends StatefulWidget {
 
 class _NonConformitiesState extends State<NonConformities> {
   List<dep.NonConformities> nonConformities = [];
+
   @override
   void initState() {
     if (Constants.inspection.dependencies != null &&
@@ -28,9 +29,17 @@ class _NonConformitiesState extends State<NonConformities> {
       Constants.inspection.dependencies!.map((d) {
         int index = Constants.inspection.dependencies!.indexOf(d);
         Constants.inspection.dependencies![index].nonConformities ??= [];
-        return Constants.inspection.dependencies![index].nonConformities!
+        Constants.inspection.dependencies![index].nonConformities!
             .map((nc) => nonConformities.add(nc))
             .toList();
+        (Constants.inspection.dependencies![index].areas! ?? []).map((ar) {
+          int indexAr =
+              Constants.inspection.dependencies![index].areas!.indexOf(ar);
+          Constants
+              .inspection.dependencies![index].areas![indexAr].nonConformities!
+              .map((nc) => nonConformities.add(nc))
+              .toList();
+        }).toList();
       }).toList();
     }
 
@@ -60,26 +69,21 @@ class _NonConformitiesState extends State<NonConformities> {
                   child: Center(
                     child: Text(
                       'No Data Available'.trr,
-                      style: TextConstants
-                          .headingTextStyle1
-                          .copyWith(
+                      style: TextConstants.headingTextStyle1.copyWith(
                           fontSize: 34,
-                          color:
-                          const Color.fromRGBO(
-                              35, 35, 35, 0.2)),
+                          color: const Color.fromRGBO(35, 35, 35, 0.2)),
                     ),
                   ),
                 )
               else
-
                 for (dep.NonConformities item in nonConformities)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
                     child: Container(
                       decoration: BoxDecoration(
-                          color: item.checkout == null || item.checkout == false ? const Color
-                              .fromRGBO(166,
-                              166, 166, 0.1) : Bw.lightBlueTranslucent,
+                          color: item.checkout == null || item.checkout == false
+                              ? const Color.fromRGBO(166, 166, 166, 0.1)
+                              : Bw.lightBlueTranslucent,
                           border: Border.all(color: Colors.transparent)),
                       padding: const EdgeInsets.all(5),
                       child: Row(
@@ -92,9 +96,7 @@ class _NonConformitiesState extends State<NonConformities> {
                                 SizedBox(
                                   width: 70,
                                   height: 70,
-
-                                  child: item
-                                          .dependenciesConformitiesPhotos![0]
+                                  child: item.dependenciesConformitiesPhotos![0]
                                           .image!
                                           .endsWith('.mp4')
                                       ? GestureDetector(
@@ -164,8 +166,8 @@ class _NonConformitiesState extends State<NonConformities> {
                             SizedBox(
                               width: 70,
                               height: 70,
-                              child: item.dependenciesConformitiesPhotos![1]
-                                      .image!
+                              child: item
+                                      .dependenciesConformitiesPhotos![1].image!
                                       .endsWith('.mp4')
                                   ? GestureDetector(
                                       onTap: () {
@@ -206,8 +208,7 @@ class _NonConformitiesState extends State<NonConformities> {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                            builder: (context) =>
-                                                ImagePreview(
+                                            builder: (context) => ImagePreview(
                                               imagePath: item
                                                   .dependenciesConformitiesPhotos![
                                                       1]
@@ -218,8 +219,7 @@ class _NonConformitiesState extends State<NonConformities> {
                                       },
                                       child: Image.file(
                                         dio.File(item
-                                            .dependenciesConformitiesPhotos![
-                                                1]
+                                            .dependenciesConformitiesPhotos![1]
                                             .image!),
                                         fit: BoxFit.cover,
                                       ),
@@ -301,8 +301,7 @@ class _NonConformitiesState extends State<NonConformities> {
                       ),
                     ),
                   ),
-
-      ],
+            ],
           ),
         ),
 

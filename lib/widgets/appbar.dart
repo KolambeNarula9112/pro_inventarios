@@ -19,7 +19,9 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
     double screenHeight = MediaQuery.of(context).size.height;
 
     return AppBar(
-      leading: IconButton(icon: const Icon(Icons.menu, color: Colors.white), onPressed: () {}),
+      leading: IconButton(
+          icon: const Icon(Icons.menu, color: Colors.transparent),
+          onPressed: () {}),
       toolbarHeight: 35,
       // backgroundColor: Colors.green,
       title: SingleChildScrollView(
