@@ -37,24 +37,25 @@ class _SummaryState extends State<Summary> {
         .items
         .where((e) =>
             e.primaryName?.toLowerCase() == "dependencies" &&
-            e.inspectionId == Constants.currentInspectionId)
+            e.inspectionId == Constants.currentInspectionId &&
+            e.count != 0)
         .toList();
     Debug("_summary", dep);
-    debugPrint('summary: ${Constants.inspection.summaryTab}');
-    debugPrint(
-        'changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
-    if (Constants.inspection.summaryTab != null) {
-      bedRoomController.text = Constants.inspection.summaryTab!.bedroom ?? '';
-      livingRoomController.text =
-          Constants.inspection.summaryTab!.livingroom ?? '';
-      bathRoomController.text = Constants.inspection.summaryTab!.bathroom ?? '';
-      suiteController.text = Constants.inspection.summaryTab!.suite ?? '';
-      terraceController.text = Constants.inspection.summaryTab!.terrace ?? '';
-      verandaController.text = Constants.inspection.summaryTab!.veranda ?? '';
-      sm = Constants.inspection.summaryTab!;
-    } else {
-      bathRoomController = TextEditingController();
-    }
+    // debugPrint('summary: ${Constants.inspection.summaryTab}');
+    // debugPrint(
+    //     'changeData: ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+    // if (Constants.inspection.summaryTab != null) {
+    //   bedRoomController.text = Constants.inspection.summaryTab!.bedroom ?? '';
+    //   livingRoomController.text =
+    //       Constants.inspection.summaryTab!.livingroom ?? '';
+    //   bathRoomController.text = Constants.inspection.summaryTab!.bathroom ?? '';
+    //   suiteController.text = Constants.inspection.summaryTab!.suite ?? '';
+    //   terraceController.text = Constants.inspection.summaryTab!.terrace ?? '';
+    //   verandaController.text = Constants.inspection.summaryTab!.veranda ?? '';
+    //   sm = Constants.inspection.summaryTab!;
+    // } else {
+    //   bathRoomController = TextEditingController();
+    // }
   }
 
   @override
@@ -256,7 +257,7 @@ class _SummaryState extends State<Summary> {
                 child: Column(
                   children: [
                     ...(dep
-                        .sublist(0, ((dep.length / 2).floor()-1).abs())
+                        .sublist(0, ((dep.length / 2).floor() - 1).abs())
                         .map((e) => Column(
                               children: [
                                 const Divider(
@@ -414,8 +415,7 @@ class _SummaryState extends State<Summary> {
                               left: 10,
                             ),
                             child: Row(
-                              mainAxisAlignment:
-                                  MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 const Expanded(
                                   flex: 1,

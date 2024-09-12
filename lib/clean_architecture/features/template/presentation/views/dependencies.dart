@@ -1893,12 +1893,7 @@ class _DependenciesState extends State<Dependencies> {
                                             InkWell(
                                               onTap: () {
                                                 deleteDialog(context, () {
-                                                  Constants
-                                                      .template
-                                                      .dependencies?[
-                                                          currentIndex]
-                                                      .areas?[areaCurrentIndex]
-                                                      .characteristics = (Constants
+                                                  characteristics = (Constants
                                                               .template
                                                               .dependencies?[
                                                                   currentIndex]
@@ -1909,6 +1904,21 @@ class _DependenciesState extends State<Dependencies> {
                                                       .where((e) =>
                                                           e.id != item.id)
                                                       .toList();
+
+                                                  Constants
+                                                          .template
+                                                          .dependencies?[
+                                                              currentIndex]
+                                                          .areas?[areaCurrentIndex]
+                                                          .characteristics =
+                                                      characteristics;
+
+                                                  Constants.myLocalDB.put(
+                                                      Constants
+                                                          .currentTemplateId,
+                                                      Constants.template
+                                                          .toJson());
+
                                                   setState(() {});
                                                 });
                                               },
