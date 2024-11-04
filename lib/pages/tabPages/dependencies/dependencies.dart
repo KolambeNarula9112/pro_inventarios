@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
 import 'package:fabioo/clean_architecture/core/utils/dialog.dart';
 import 'package:fabioo/clean_architecture/core/utils/text.dart';
@@ -396,7 +397,7 @@ class _DependenciesState extends State<Dependencies> {
                               horizontal: 0,
                               vertical: -4,
                             ),
-                            title: Text(
+                            title: AutoSizeText(
                               deleteMode == true
                                   ? 'Dependencies'
                                       .trr
@@ -406,6 +407,7 @@ class _DependenciesState extends State<Dependencies> {
                                 fontSize: 0.015 * screenWidth,
                                 color: AppColors.white,
                               ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                             trailing: InkWell(
                               onTap: () => setState(() {

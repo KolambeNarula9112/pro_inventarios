@@ -812,7 +812,10 @@ class _Settings extends State<Settings> {
                         settingsController.updateUserProfile(data).then((val) {
                           Get.dialog(AlertDialog(
                               content:
-                                  Text("Profile updated successfully".trr)));
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8),
+                                child: Text("Profile updated successfully".trr,textAlign: TextAlign.center,),
+                              )));
                         }).onError((error, stackTrace) {
                           Debug("profile_update_error", error);
                           Get.dialog(AlertDialog(

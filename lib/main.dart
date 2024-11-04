@@ -241,7 +241,7 @@ void main() async {
   await Hand.openBox('myLocalDB');
   Debug.info('Starting services');
   await Get.putAsync(() => StorageService().initStorage());
-  await Get.putAsync(() => AuthService().init());
+  await Get.putAsync(() => AuthService().init(token));
   Debug.info("All services started");
   final translationProvider = TranslationProvider();
   final translations = await translationProvider.getTranslations();
