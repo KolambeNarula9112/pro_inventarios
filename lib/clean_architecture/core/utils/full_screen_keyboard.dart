@@ -26,44 +26,52 @@ void fullScreenKeyboard(
       TextEditingController txtCtrl = TextEditingController();
       txtCtrl.text = initText;
       return Scaffold(
-          body: Column(
-        children: [
-          //Expanded(child: Container()),
-          Row(
-            children: [
-              //const SizedBox(width: 10),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 10.0),
-                  child: TextField(
-                    textCapitalization: TextCapitalization.sentences,
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                    ),
-                    maxLines: null,
-                    autofocus: true,
-                    controller: txtCtrl,
-                  ),
-                ),
+          body: Padding(
+            padding: const EdgeInsets.all(0.1),
+            child: Container(
+              decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey.shade600, width: 3),
+                  borderRadius: BorderRadius.circular(5)),
+              child: Column(
+                children: [
+                  //Expanded(child: Container()),
+                  Row(
+                    children: [
+                      //const SizedBox(width: 10),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 10.0),
+                          child: TextField(
+                            textCapitalization: TextCapitalization.sentences,
+                            decoration: const InputDecoration(
+                              border: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                            ),
+                            maxLines: null,
+                            autofocus: true,
+                            controller: txtCtrl,
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(20.0),
+                        child: TextButton(
+                            onPressed: () {
+                              callBack.call(txtCtrl.text);
+                              Get.back();
+                            },
+                            child: const Text(
+                              'Done',
+                              style: TextStyle(color: Bw.deepBlue),
+                            )),
+                      ),
+                      //const SizedBox(width: 200),
+                    ],
+                  )
+                ],
               ),
-              Padding(
-                padding: const EdgeInsets.all(20.0),
-                child: TextButton(
-                    onPressed: () {
-                      callBack.call(txtCtrl.text);
-                      Get.back();
-                    },
-                    child: const Text(
-                      'Done',
-                      style: TextStyle(color: Bw.deepBlue),
-                    )),
-              ),
-              //const SizedBox(width: 200),
-            ],
-          )
-        ],
-      ));
+            ),
+          ));
     },
   );
 }
