@@ -19,7 +19,7 @@ class PopupMenuWidget {
         Overlay.of(context).context.findRenderObject() as RenderBox;
 
     await showMenu(
-      constraints: const BoxConstraints.tightFor(width: 153),
+      constraints: const BoxConstraints.tightFor(width: 163),
       color: AppColors.dependency,
       context: context,
       position: RelativeRect.fromLTRB(
@@ -107,8 +107,8 @@ class PopupMenuWidget {
                     style: TextStyle(
                       color: AppColors.white,
                       fontSize: title == 'Editor'
-                          ? 12
-                          : 10, // Different font sizes based on title
+                          ? 14
+                          : 12, // Different font sizes based on title
                       fontWeight: FontWeight.w500,
                     ),
                   ),

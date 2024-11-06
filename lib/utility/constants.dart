@@ -5,12 +5,12 @@ import 'package:hive/hive.dart';
 import '../model/inspectionModel/dependencies.dart';
 
 class Constants {
-  // static const String proInventariosBaseAPI = 'https://api.prohouseinspection.com/api/';
-  // static const String proInventariosUploadsBaseAPI =
-  //     'https://api.prohouseinspection.com/uploads/';
-  static const String proInventariosBaseAPI = 'http://10.0.2.2:8180/api/';
+  static const String proInventariosBaseAPI = 'https://api.prohouseinspection.com/api/';
   static const String proInventariosUploadsBaseAPI =
-      'http://10.0.2.2:8000/uploads/';
+      'https://api.prohouseinspection.com/uploads/';
+  // static const String proInventariosBaseAPI = 'http://10.0.2.2:8180/api/';
+  // static const String proInventariosUploadsBaseAPI =
+  //     'http://10.0.2.2:8000/uploads/';
   static String languageSelected = "selected_language_key";
   static String defaultLanguage = "en_US";
   static String fallbackLanguage = "en_US";
