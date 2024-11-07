@@ -85,6 +85,7 @@ dependencies:
   connectivity_plus: ^6.0.4
   google_translate: ^0.0.3
   auto_size_text: ^3.0.0
+  carousel_slider: ^5.0.0
 
 dev_dependencies:
   flutter_test:
