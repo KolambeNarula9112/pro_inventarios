@@ -185,16 +185,16 @@ class _FascadeState extends State<Fascade> {
               children: [
                 SizedBox(width: 0.01 * screenWidth),
                 Expanded(
-                  child: SizedBox(
-                    //width: 0.55 * screenWidth,
-                    child: CameraModule(
+                  child: LayoutBuilder(builder: (context,constraints){
+                    var width = constraints.constrainWidth();
+                    return CameraModule(
                       tabName: 'Basics',
                       sideTabName: 'Fascade',
-                      parentWidth: 0.55 * screenWidth,
+                      parentWidth: width,
                       gridSize: 5,
-                    ),
+                    ); }),
                   ),
-                ),
+
               ],
             ),
 //https://stackoverflow.com/questions/58308754/flutter-how-to-open-full-screen-keyboard-in-landscape-mode

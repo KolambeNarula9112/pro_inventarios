@@ -16,47 +16,6 @@ final List<String> imgList = [
   'https://images.unsplash.com/photo-1508704019882-f9cf40e475b4?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=8c6e5e3aba713b17aa1fe71ab4f0ae5b&auto=format&fit=crop&w=1352&q=80',
   'https://images.unsplash.com/photo-1519985176271-adb1088fa94c?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=a0c8d632e977f94e5d312d9893258f59&auto=format&fit=crop&w=1355&q=80'
 ];
-final List<Widget> imageSliders = imgList
-    .map((item) => Container(
-          child: Container(
-            margin: EdgeInsets.all(5.0),
-            child: ClipRRect(
-                borderRadius: BorderRadius.all(Radius.circular(5.0)),
-                child: Stack(
-                  children: <Widget>[
-                    Image.network(item, fit: BoxFit.cover, width: 1000.0),
-                    Positioned(
-                      bottom: 0.0,
-                      left: 0.0,
-                      right: 0.0,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              Color.fromARGB(200, 0, 0, 0),
-                              Color.fromARGB(0, 0, 0, 0)
-                            ],
-                            begin: Alignment.bottomCenter,
-                            end: Alignment.topCenter,
-                          ),
-                        ),
-                        padding: EdgeInsets.symmetric(
-                            vertical: 10.0, horizontal: 20.0),
-                        child: Text(
-                          'No. ${imgList.indexOf(item)} image',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 20.0,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                )),
-          ),
-        ))
-    .toList();
 
 class ImagePreview extends StatefulWidget {
   final String imagePath;
@@ -79,6 +38,7 @@ class _ImagePreview extends State<ImagePreview> {
   List<PhotosModel> capturedPhotoFiles = [];
   late int dependencyCurrentIndex, areaCurrentIndex;
   bool dataFetched = false;
+  int initialPhoto = 0;
 
   @override
   void initState() {
@@ -86,6 +46,11 @@ class _ImagePreview extends State<ImagePreview> {
     dependencyCurrentIndex = widget.dependencyCurrentIndex;
     areaCurrentIndex = widget.areaCurrentIndex;
     getPhotos();
+    Debug("image_preview_capturedPhotoFiles", capturedPhotoFiles);
+    //capturedPhotoFiles.where((e)=> e.image == widget.imagePath).
+    int index =
+        capturedPhotoFiles.indexWhere((e) => e.image == widget.imagePath);
+    initialPhoto = index == -1 ? 0 : index;
   }
 
   getPhotos() {
@@ -160,26 +125,23 @@ class _ImagePreview extends State<ImagePreview> {
               ),
             ), //SizedBox(width: size.height! / 4
             Expanded(
-              child: Container(
-                  child: CarouselSlider(
-                    options: CarouselOptions(),
-                    items: imgList
-                        .map((item) => Container(
-                      child: Center(
-                          child:
-                          Image.file(File(widget.imagePath), fit: BoxFit.cover, width: 1000)),
-                    ))
-                        .toList(),
-                  ))
-
-              // Image.file(
-              //   fit: BoxFit.fitHeight,
-              //   File(
-              //     widget.imagePath,
-              //   ),
-              // ),
+              child: capturedPhotoFiles.isNotEmpty
+                  ? CarouselSlider(
+                      options: CarouselOptions(initialPage: initialPhoto),
+                      items: capturedPhotoFiles
+                          .map((item) => Center(
+                              child: Image.file(File(item.image!),
+                                  fit: BoxFit.cover, width: 1000)))
+                          .toList(),
+                    )
+                  : Image.file(
+                      fit: BoxFit.fitHeight,
+                      File(
+                        widget.imagePath,
+                      ),
+                    ),
             ),
-            SizedBox(width: 40),
+            const SizedBox(width: 40),
             SizedBox(width: size.width! * 0.1),
           ],
         ),

@@ -592,6 +592,11 @@ class CameraModuleState extends State<CameraModule> {
                             context,
                             MaterialPageRoute(
                               builder: (context) => ImagePreview(
+                                tabName: widget.tabName,
+                                sideTabName: widget.sideTabName,
+                                dependencyCurrentIndex:
+                                    widget.dependencyCurrentIndex,
+                                areaCurrentIndex: widget.areaCurrentIndex,
                                 imagePath: capturedPhotoFiles[index].image!,
                               ),
                             ),
