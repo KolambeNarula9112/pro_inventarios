@@ -41,6 +41,7 @@ import 'package:json_store/json_store.dart';
 
 import '../../../clean_architecture/features/area_master/presentation/controllers/area_master_controller.dart';
 import '../../../clean_architecture/features/dependency_master/presentation/controllers/dependency_master_controller.dart';
+import '../../../routes.dart';
 
 class InProgress extends StatefulWidget {
   const InProgress({super.key});
@@ -100,23 +101,23 @@ class _InProgressState extends State<InProgress> {
         (syncPercentageStatus as Map<Object?, Object?>).forEach((k, v) {
           inspectionController.inspectionStatusUpdate(
               context, k.toString(), {"status": "Finalized"});
-          Constants.myLocalDB.delete(Constants.currentInspectionId);
+          //Constants.myLocalDB.delete(Constants.currentInspectionId);
           setState(() {
             syncButtonPress.remove(k.toString());
             syncPercentage[k.toString()] = 0;
           });
-          if (Constants.myLocalDB.containsKey('dependenciesType')) {
-            List<Map<dynamic, dynamic>> items = [];
-            for (var item
-            in jsonDecode((Constants.myLocalDB.get('dependenciesType')))) {
-              // filter dep and area other than the current inspection that's getting finalized
-              final depItem = DependenciesItems.fromJson(item);
-              if (depItem.inspectionId != k.toString()) {
-                items.add(item);
-              }
-            }
-            Constants.myLocalDB.put('dependenciesType', jsonEncode(items));
-          }
+          // if (Constants.myLocalDB.containsKey('dependenciesType')) {
+          //   List<Map<dynamic, dynamic>> items = [];
+          //   for (var item
+          //   in jsonDecode((Constants.myLocalDB.get('dependenciesType')))) {
+          //     // filter dep and area other than the current inspection that's getting finalized
+          //     final depItem = DependenciesItems.fromJson(item);
+          //     if (depItem.inspectionId != k.toString()) {
+          //       items.add(item);
+          //     }
+          //   }
+          //   Constants.myLocalDB.put('dependenciesType', jsonEncode(items));
+          // }
         });
       }
     });
@@ -1806,6 +1807,8 @@ class _InProgressState extends State<InProgress> {
                                               Inspection.fromJson(Constants
                                                   .myLocalDB
                                                   .get(progressItem.sId));
+                                          Constants.inspection.status=  'Assigned';
+                                          Constants.myLocalDB.put(progressItem.sId, Constants.inspection.toJson());
                                         }
                                         DependenciesTypes().items = [];
 
@@ -1859,7 +1862,7 @@ class _InProgressState extends State<InProgress> {
                                         controller.setCurrentInspection(
                                             progressItem.sId);
                                         Debug.info("edit_screen");
-                                        Get.to(EditScreen());
+                                        Get.to(const EditScreen())!.then((onValue) => Debug.info("finalize back"));
                                         //});
                                       },
                                       child: Container(

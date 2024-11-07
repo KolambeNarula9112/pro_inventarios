@@ -8,8 +8,8 @@ import 'package:get/get.dart';
 
 class AuthService extends GetxService {
   @override
-  Future<AuthService> init(String? authToken) async {
-    String? token = authToken ?? StorageService.get().authToken;
+  Future<AuthService> init() async {
+    String? token = StorageService.get().authToken;
     String? userId = StorageService.get().authUserId;
     String? entityId = StorageService.get().authUserEntityId;
     if (token != null &&

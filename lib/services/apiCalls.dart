@@ -22,7 +22,7 @@ class APICalls {
   Future<dynamic> getData({bool withHeader = false}) async {
     print(
         "test_get ${Constants.proInventariosBaseAPI + path} ${auth.authToken}");
-    debugPrint(Auth.authToken);
+
     try {
       if (withHeader) {
         response = await http.get(
