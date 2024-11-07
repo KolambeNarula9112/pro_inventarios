@@ -36,7 +36,7 @@ import 'package:uuid/uuid.dart';
 import 'package:workmanager/workmanager.dart';
 import 'package:http/http.dart' as http;
 import 'package:fabioo/clean_architecture/features/template/presentation/views/dependencies.dart'
-as dep;
+    as dep;
 import 'package:json_store/json_store.dart';
 
 import '../../../clean_architecture/features/area_master/presentation/controllers/area_master_controller.dart';
@@ -70,13 +70,13 @@ class _InProgressState extends State<InProgress> {
     DatabaseReference ref = FirebaseDatabase.instance.ref('sync_percentage');
     DatabaseReference refStatus = FirebaseDatabase.instance.ref('final_done');
     DatabaseReference refSyncStatus =
-    FirebaseDatabase.instance.ref('sync_done');
+        FirebaseDatabase.instance.ref('sync_done');
     ref.onValue.listen((DatabaseEvent event) {
       final syncPercentageData = event.snapshot.value;
       // Debug("syncPercentageData", syncPercentageData.runtimeType);
       if (syncPercentageData != null) {
         (syncPercentageData as Map<Object?, Object?>).forEach((k, v) =>
-        syncPercentage[k.toString()] = double.tryParse(v.toString()));
+            syncPercentage[k.toString()] = double.tryParse(v.toString()));
         setState(() {});
         Debug("syncPercentageBackend", syncPercentage);
       }
@@ -134,8 +134,7 @@ class _InProgressState extends State<InProgress> {
     final inspectionUpTime = await Hand.get(
         '${Constants.currentInspectionId}_up_time'); // last sync upload time
     final inspectionDownTime = await Hand.get(
-        '${Constants
-            .currentInspectionId}_down_time'); // last sync download time
+        '${Constants.currentInspectionId}_down_time'); // last sync download time
 
     if ((progressItem.type == 'check-out' && inspectionDownTime == null) ||
         (progressItem.type == 'conference' && inspectionDownTime == null) ||
@@ -159,8 +158,7 @@ class _InProgressState extends State<InProgress> {
     final inspectionUpTime = Hand.get(
         '${Constants.currentInspectionId}_up_time'); // last sync upload time
     final inspectionDownTime = Hand.get(
-        '${Constants
-            .currentInspectionId}_down_time'); // last sync download time
+        '${Constants.currentInspectionId}_down_time'); // last sync download time
 
     if (Constants.currentInspectionId.isNotEmpty) {
       /**************************/
@@ -217,7 +215,7 @@ class _InProgressState extends State<InProgress> {
           JsonStore jsonStore = JsonStore(dbName: 'pro_inventarios_inspection');
           dynamic inspectionData = "";
           if ((progressItem.type == 'check-out' &&
-              inspectionDownTime == null) ||
+                  inspectionDownTime == null) ||
               (progressItem.type == 'conference' &&
                   inspectionDownTime == null) ||
               (progressItem.type == 'additional' &&
@@ -227,8 +225,7 @@ class _InProgressState extends State<InProgress> {
                 .onError((error, stackTrace) {
               syncButtonPress.remove(progressItem.sId);
               Debug("storage_exception", [error, stackTrace]);
-            }
-            );
+            });
           } else {
             // inspectionData =
             //     jsonEncode(Constants
@@ -239,7 +236,7 @@ class _InProgressState extends State<InProgress> {
               await jsonStore.setItem(
                   'inspectionData',
                   Inspection.fromJson(Constants.myLocalDB
-                      .get(Constants.currentInspectionId))
+                          .get(Constants.currentInspectionId))
                       .toJson());
 
               if (progressItem.status != null &&
@@ -299,13 +296,13 @@ class _InProgressState extends State<InProgress> {
     //List<String> depType = [];
     dependencyMasterController.depMaster.map((e) {
       DependenciesTypes().items.add(DependenciesItems.fromJson({
-        "cardName": e.name,
-        "primaryName": "dependencies",
-        "inspectionId": type == 'template'
-            ? Constants.currentTemplateId
-            : Constants.currentInspectionId,
-        "count": 0
-      }));
+            "cardName": e.name,
+            "primaryName": "dependencies",
+            "inspectionId": type == 'template'
+                ? Constants.currentTemplateId
+                : Constants.currentInspectionId,
+            "count": 0
+          }));
       //depType.add(e.name);
     }).toList();
     /*
@@ -324,77 +321,63 @@ class _InProgressState extends State<InProgress> {
     */
   }
 
-
-
   buttonWithProgress(Inspection inspection, double screenWidth,
       {isEmptyButton = false}) {
     String inspectionId = inspection.sId!;
     return syncPercentage[inspectionId] != null &&
-        syncPercentage[inspectionId] != 0
+            syncPercentage[inspectionId] != 0
         ? Center(
-        child: CircularPercentIndicator(
-          radius: 12.0,
-          lineWidth: 2.0,
-          percent: syncPercentage[inspectionId] / 100,
-          center: Text(syncPercentage[inspectionId].floor().toString(),
-              style: const TextStyle(fontSize: 10)),
-          progressColor: AppColors.primary,
-        ))
+            child: CircularPercentIndicator(
+            radius: 12.0,
+            lineWidth: 2.0,
+            percent: syncPercentage[inspectionId] / 100,
+            center: Text(syncPercentage[inspectionId].floor().toString(),
+                style: const TextStyle(fontSize: 10)),
+            progressColor: AppColors.primary,
+          ))
         : syncButtonPress.contains(inspectionId)
-        ? const Center(
-        child: SizedBox(
-            height: 20,
-            width: 20,
-            child: CircularProgressIndicator(color: AppColors.primary)))
-        : isEmptyButton
-        ? const SizedBox()
-        : InkWell(
-      onTap: () async {
-        sequenceCheck(inspection, type: 'finalize');
+            ? const Center(
+                child: SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: CircularProgressIndicator(color: AppColors.primary)))
+            : isEmptyButton
+                ? const SizedBox()
+                : InkWell(
+                    onTap: () async {
+                      sequenceCheck(inspection, type: 'finalize');
 
-        await syncInspection(inspection, type: 'finalized');
-      },
-      child: Container(
-        width: MediaQuery
-            .of(context)
-            .size
-            .shortestSide < 600
-            ? 0.1 * screenWidth
-            : 0.05 * screenWidth,
-        height: (MediaQuery
-            .of(context)
-            .size
-            .shortestSide < 600)
-            ? 0.03 * screenWidth
-            : 0.2 * screenWidth,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(5),
-          color: AppColors.primary.withOpacity(0.1),
-        ),
-        child: Center(
-          child: Text(
-            "Finalize".trr,
-            style: TextConstants.headingTextStyle5.copyWith(
-              fontSize:
-              MediaQuery
-                  .of(context)
-                  .size
-                  .shortestSide < 600
-                  ? 0.011 * screenWidth
-                  : 0.05 * screenWidth,
-            ),
-          ),
-        ),
-      ),
-    );
+                      await syncInspection(inspection, type: 'finalized');
+                    },
+                    child: Container(
+                      width: MediaQuery.of(context).size.shortestSide < 600
+                          ? 0.1 * screenWidth
+                          : 0.05 * screenWidth,
+                      height: (MediaQuery.of(context).size.shortestSide < 600)
+                          ? 0.03 * screenWidth
+                          : 0.2 * screenWidth,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(5),
+                        color: AppColors.primary.withOpacity(0.1),
+                      ),
+                      child: Center(
+                        child: Text(
+                          "Finalize".trr,
+                          style: TextConstants.headingTextStyle5.copyWith(
+                            fontSize:
+                                MediaQuery.of(context).size.shortestSide < 600
+                                    ? 0.011 * screenWidth
+                                    : 0.05 * screenWidth,
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
   }
 
   @override
   Widget build(BuildContext context) {
-    double screenWidth = MediaQuery
-        .of(context)
-        .size
-        .width;
+    double screenWidth = MediaQuery.of(context).size.width;
     return GetBuilder<InspectorController>(builder: (controller) {
       if (controller.tabIndex == 2) {
         if (controller.getTemplates == null ||
@@ -413,7 +396,7 @@ class _InProgressState extends State<InProgress> {
               itemCount: controller.templateFilteredItems.length,
               itemBuilder: (context, index) {
                 TemplateModel template =
-                controller.templateFilteredItems[index];
+                    controller.templateFilteredItems[index];
 
                 return Padding(
                   padding: EdgeInsets.only(
@@ -424,16 +407,10 @@ class _InProgressState extends State<InProgress> {
                     bottom: 0.01 * screenWidth,
                   ),
                   child: Container(
-                    width: MediaQuery
-                        .of(context)
-                        .size
-                        .shortestSide < 600
+                    width: MediaQuery.of(context).size.shortestSide < 600
                         ? 0.83 * screenWidth
                         : 0.05 * screenWidth,
-                    height: (MediaQuery
-                        .of(context)
-                        .size
-                        .shortestSide < 600)
+                    height: (MediaQuery.of(context).size.shortestSide < 600)
                         ? 0.09 * screenWidth
                         : 0.2 * screenWidth,
                     decoration: BoxDecoration(
@@ -460,11 +437,10 @@ class _InProgressState extends State<InProgress> {
                                     template.name!,
                                     style: TextConstants.headingTextStyle4
                                         .copyWith(
-                                      fontSize: MediaQuery
-                                          .of(context)
-                                          .size
-                                          .shortestSide <
-                                          600
+                                      fontSize: MediaQuery.of(context)
+                                                  .size
+                                                  .shortestSide <
+                                              600
                                           ? 0.014 * screenWidth
                                           : 0.05 * screenWidth,
                                     ),
@@ -495,7 +471,7 @@ class _InProgressState extends State<InProgress> {
                                     if (value == "Edit") {
                                       Debug.info("Edit");
                                       Constants.currentTemplateId =
-                                      template.id!;
+                                          template.id!;
                                       if (Constants.myLocalDB.keys
                                           .contains(template.id!)) {
                                         dynamic temp = Constants.myLocalDB
@@ -520,7 +496,7 @@ class _InProgressState extends State<InProgress> {
                                             (Constants.myLocalDB.get(
                                                 'dependenciesTypeTemplate')))) {
                                           final depItem =
-                                          DependenciesItems.fromJson(item);
+                                              DependenciesItems.fromJson(item);
                                           if (depItem.inspectionId ==
                                               Constants.currentTemplateId) {
                                             currentInspectionDepItemCount++;
@@ -730,15 +706,12 @@ class _InProgressState extends State<InProgress> {
                                 DateFormat('dd, MMM, yyyy')
                                     .format(template.addedAt!),
                                 style:
-                                TextConstants.subheadingTextStyle1.copyWith(
+                                    TextConstants.subheadingTextStyle1.copyWith(
                                   fontSize:
-                                  MediaQuery
-                                      .of(context)
-                                      .size
-                                      .shortestSide <
-                                      600
-                                      ? 0.014 * screenWidth
-                                      : 0.05 * screenWidth,
+                                      MediaQuery.of(context).size.shortestSide <
+                                              600
+                                          ? 0.014 * screenWidth
+                                          : 0.05 * screenWidth,
                                 ),
                               ),
                             ),
@@ -784,16 +757,10 @@ class _InProgressState extends State<InProgress> {
                 bottom: 0.01 * screenWidth,
               ),
               child: Container(
-                width: MediaQuery
-                    .of(context)
-                    .size
-                    .shortestSide < 600
+                width: MediaQuery.of(context).size.shortestSide < 600
                     ? 0.83 * screenWidth
                     : 0.05 * screenWidth,
-                height: (MediaQuery
-                    .of(context)
-                    .size
-                    .shortestSide < 600)
+                height: (MediaQuery.of(context).size.shortestSide < 600)
                     ? 0.13 * screenWidth
                     : 0.2 * screenWidth,
                 decoration: BoxDecoration(
@@ -864,35 +831,31 @@ class _InProgressState extends State<InProgress> {
                                 top: 0.01 * screenWidth,
                               ),
                               child: progressItem.propertyId == null ||
-                                  progressItem.propertyId?.uniqueId ==
-                                      "null"
+                                      progressItem.propertyId?.uniqueId ==
+                                          "null"
                                   ? Text("${progressItem.uniqueId}",
-                                  style: TextConstants.headingTextStyle4
-                                      .copyWith(
-                                    fontSize: MediaQuery
-                                        .of(context)
-                                        .size
-                                        .shortestSide <
-                                        600
-                                        ? 0.014 * screenWidth
-                                        : 0.05 * screenWidth,
-                                  ))
+                                      style: TextConstants.headingTextStyle4
+                                          .copyWith(
+                                        fontSize: MediaQuery.of(context)
+                                                    .size
+                                                    .shortestSide <
+                                                600
+                                            ? 0.014 * screenWidth
+                                            : 0.05 * screenWidth,
+                                      ))
                                   : Text(
-                                // "${progressItem?.propertyId?.sId}",
-                                "${progressItem.uniqueId} ${progressItem
-                                    .propertyId?.uniqueId.truncate(
-                                    max: 30, suffix: "...")}",
-                                style: TextConstants.headingTextStyle4
-                                    .copyWith(
-                                  fontSize: MediaQuery
-                                      .of(context)
-                                      .size
-                                      .shortestSide <
-                                      600
-                                      ? 0.014 * screenWidth
-                                      : 0.05 * screenWidth,
-                                ),
-                              ),
+                                      // "${progressItem?.propertyId?.sId}",
+                                      "${progressItem.uniqueId} ${progressItem.propertyId?.uniqueId.truncate(max: 30, suffix: "...")}",
+                                      style: TextConstants.headingTextStyle4
+                                          .copyWith(
+                                        fontSize: MediaQuery.of(context)
+                                                    .size
+                                                    .shortestSide <
+                                                600
+                                            ? 0.014 * screenWidth
+                                            : 0.05 * screenWidth,
+                                      ),
+                                    ),
                             ),
                           ],
                         ),
@@ -928,7 +891,7 @@ class _InProgressState extends State<InProgress> {
                                             title: Text(
                                               syncLog,
                                               style:
-                                              const TextStyle(fontSize: 14),
+                                                  const TextStyle(fontSize: 14),
                                             ),
                                           ));
                                         } else {
@@ -1013,18 +976,14 @@ class _InProgressState extends State<InProgress> {
                           ),
                           child: Text(
                             (progressItem.surveyor!.surveyorDate != null)
-                                ? DateFormat('dd-MMM-yyyy').format(
-                                DateTime.parse(
+                                ? DateFormat('dd-MMM-yyyy').format(DateTime.parse(
                                     '${progressItem.surveyor!.surveyorDate}'))
                                 : '',
                             style: TextConstants.subheadingTextStyle1.copyWith(
                               fontSize:
-                              MediaQuery
-                                  .of(context)
-                                  .size
-                                  .shortestSide < 600
-                                  ? 0.014 * screenWidth
-                                  : 0.05 * screenWidth,
+                                  MediaQuery.of(context).size.shortestSide < 600
+                                      ? 0.014 * screenWidth
+                                      : 0.05 * screenWidth,
                             ),
                           ),
                         ),
@@ -1056,34 +1015,25 @@ class _InProgressState extends State<InProgress> {
                                     children: [
                                       TextSpan(
                                           text:
-                                          "${progressItem.propertyId
-                                              ?.complement ?? ''} ${progressItem
-                                              .propertyId?.roadno ??
-                                              ''}  ${progressItem.propertyId
-                                              ?.street ?? ''} \n",
+                                              "${progressItem.propertyId?.complement ?? ''} ${progressItem.propertyId?.roadno ?? ''}  ${progressItem.propertyId?.street ?? ''} \n",
                                           style: TextConstants.headingTextStyle1
                                               .copyWith(
-                                            fontSize: MediaQuery
-                                                .of(context)
-                                                .size
-                                                .shortestSide <
-                                                600
+                                            fontSize: MediaQuery.of(context)
+                                                        .size
+                                                        .shortestSide <
+                                                    600
                                                 ? 0.014 * screenWidth
                                                 : 0.05 * screenWidth,
                                           )),
                                       TextSpan(
                                           text:
-                                          "${progressItem.propertyId?.city ??
-                                              ''} ${progressItem.propertyId
-                                              ?.state ?? ''} ${progressItem
-                                              .propertyId?.pincode ?? ''} ",
+                                              "${progressItem.propertyId?.city ?? ''} ${progressItem.propertyId?.state ?? ''} ${progressItem.propertyId?.pincode ?? ''} ",
                                           style: TextConstants.headingTextStyle1
                                               .copyWith(
-                                            fontSize: MediaQuery
-                                                .of(context)
-                                                .size
-                                                .shortestSide <
-                                                600
+                                            fontSize: MediaQuery.of(context)
+                                                        .size
+                                                        .shortestSide <
+                                                    600
                                                 ? 0.014 * screenWidth
                                                 : 0.05 * screenWidth,
                                           )),
@@ -1095,11 +1045,10 @@ class _InProgressState extends State<InProgress> {
                                           style: TextConstants
                                               .subheadingTextStyle3
                                               .copyWith(
-                                            fontSize: MediaQuery
-                                                .of(context)
-                                                .size
-                                                .shortestSide <
-                                                600
+                                            fontSize: MediaQuery.of(context)
+                                                        .size
+                                                        .shortestSide <
+                                                    600
                                                 ? 0.01 * screenWidth
                                                 : 0.05 * screenWidth,
                                             color: AppColors.primary,
@@ -1135,25 +1084,23 @@ class _InProgressState extends State<InProgress> {
                                           //     RoutesClass.editscreen);
                                         },
                                         child: Container(
-                                          width: MediaQuery
-                                              .of(context)
-                                              .size
-                                              .shortestSide <
-                                              600
+                                          width: MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600
                                               ? 0.1 * screenWidth
                                               : 0.05 * screenWidth,
-                                          height: (MediaQuery
-                                              .of(context)
-                                              .size
-                                              .shortestSide <
-                                              600)
+                                          height: (MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600)
                                               ? 0.03 * screenWidth
                                               : 0.2 * screenWidth,
                                           // width: 91,
                                           // height: 24,
                                           decoration: BoxDecoration(
                                             borderRadius:
-                                            BorderRadius.circular(5),
+                                                BorderRadius.circular(5),
                                             color: AppColors.primary
                                                 .withOpacity(0.1),
                                           ),
@@ -1163,11 +1110,10 @@ class _InProgressState extends State<InProgress> {
                                               style: TextConstants
                                                   .subheadingTextStyle4
                                                   .copyWith(
-                                                fontSize: MediaQuery
-                                                    .of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                    600
+                                                fontSize: MediaQuery.of(context)
+                                                            .size
+                                                            .shortestSide <
+                                                        600
                                                     ? 0.012 * screenWidth
                                                     : 0.05 * screenWidth,
                                               ),
@@ -1177,31 +1123,29 @@ class _InProgressState extends State<InProgress> {
                                       ),
                                       const SizedBox(width: 10),
                                       Container(
-                                        width: MediaQuery
-                                            .of(context)
-                                            .size
-                                            .shortestSide <
-                                            600
+                                        width: MediaQuery.of(context)
+                                                    .size
+                                                    .shortestSide <
+                                                600
                                             ? 0.08 * screenWidth
                                             : 0.05 * screenWidth,
-                                        height: (MediaQuery
-                                            .of(context)
-                                            .size
-                                            .shortestSide <
-                                            600)
+                                        height: (MediaQuery.of(context)
+                                                    .size
+                                                    .shortestSide <
+                                                600)
                                             ? 0.03 * screenWidth
                                             : 0.2 * screenWidth,
                                         // width: 70,
                                         // height: 24,
                                         decoration: BoxDecoration(
                                           borderRadius:
-                                          BorderRadius.circular(5),
+                                              BorderRadius.circular(5),
                                           color:
-                                          AppColors.reject.withOpacity(0.1),
+                                              AppColors.reject.withOpacity(0.1),
                                         ),
                                         child: Row(
                                           mainAxisAlignment:
-                                          MainAxisAlignment.center,
+                                              MainAxisAlignment.center,
                                           children: [
                                             Center(
                                               child: Image.asset(
@@ -1214,15 +1158,14 @@ class _InProgressState extends State<InProgress> {
                                               style: TextConstants
                                                   .subheadingTextStyle4
                                                   .copyWith(
-                                                  fontSize: MediaQuery
-                                                      .of(
-                                                      context)
-                                                      .size
-                                                      .shortestSide <
-                                                      600
-                                                      ? 0.012 * screenWidth
-                                                      : 0.05 * screenWidth,
-                                                  color: AppColors.reject),
+                                                      fontSize: MediaQuery.of(
+                                                                      context)
+                                                                  .size
+                                                                  .shortestSide <
+                                                              600
+                                                          ? 0.012 * screenWidth
+                                                          : 0.05 * screenWidth,
+                                                      color: AppColors.reject),
                                             ),
                                           ],
                                         ),
@@ -1234,34 +1177,32 @@ class _InProgressState extends State<InProgress> {
                                               progressItem.sId);
                                           inspectionController
                                               .inspectionStatusUpdate(
-                                              context,
-                                              progressItem.sId,
-                                              {"status": "Accepted"});
+                                                  context,
+                                                  progressItem.sId,
+                                                  {"status": "Accepted"});
                                         },
                                         child: Container(
-                                          width: MediaQuery
-                                              .of(context)
-                                              .size
-                                              .shortestSide <
-                                              600
+                                          width: MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600
                                               ? 0.08 * screenWidth
                                               : 0.05 * screenWidth,
-                                          height: (MediaQuery
-                                              .of(context)
-                                              .size
-                                              .shortestSide <
-                                              600)
+                                          height: (MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600)
                                               ? 0.03 * screenWidth
                                               : 0.2 * screenWidth,
                                           decoration: BoxDecoration(
                                             borderRadius:
-                                            BorderRadius.circular(5),
+                                                BorderRadius.circular(5),
                                             color: AppColors.accept
                                                 .withOpacity(0.1),
                                           ),
                                           child: Row(
                                             mainAxisAlignment:
-                                            MainAxisAlignment.center,
+                                                MainAxisAlignment.center,
                                             children: [
                                               Center(
                                                 child: Image.asset(
@@ -1274,12 +1215,11 @@ class _InProgressState extends State<InProgress> {
                                                 style: TextConstants
                                                     .subheadingTextStyle4
                                                     .copyWith(
-                                                  fontSize: MediaQuery
-                                                      .of(
-                                                      context)
-                                                      .size
-                                                      .shortestSide <
-                                                      600
+                                                  fontSize: MediaQuery.of(
+                                                                  context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600
                                                       ? 0.012 * screenWidth
                                                       : 0.05 * screenWidth,
                                                   color: AppColors.accept,
@@ -1559,23 +1499,19 @@ class _InProgressState extends State<InProgress> {
 
                                           Constants.inspection = Inspection();
                                           await Case.prefs.reload();
-                                          final inspectionUpTime = await Hand
-                                              .get(
-                                              '${Constants
-                                                  .currentInspectionId}_up_time'); // last sync upload time
-                                          final inspectionDownTime = await Hand
-                                              .get(
-                                              '${Constants
-                                                  .currentInspectionId}_down_time'); // last sync download time
+                                          final inspectionUpTime = await Hand.get(
+                                              '${Constants.currentInspectionId}_up_time'); // last sync upload time
+                                          final inspectionDownTime = await Hand.get(
+                                              '${Constants.currentInspectionId}_down_time'); // last sync download time
 
                                           if ((progressItem.type ==
-                                              'check-out' &&
-                                              inspectionDownTime == null) ||
-                                              (progressItem.type ==
-                                                  'conference' &&
+                                                      'check-out' &&
                                                   inspectionDownTime == null) ||
                                               (progressItem.type ==
-                                                  'additional' &&
+                                                      'conference' &&
+                                                  inspectionDownTime == null) ||
+                                              (progressItem.type ==
+                                                      'additional' &&
                                                   inspectionDownTime == null)) {
                                             Get.dialog(const AlertDialog(
                                               title: Text(
@@ -1587,7 +1523,7 @@ class _InProgressState extends State<InProgress> {
                                           }
 
                                           if (progressItem.type ==
-                                              'check-out' ||
+                                                  'check-out' ||
                                               progressItem.type ==
                                                   'conference' ||
                                               progressItem.type ==
@@ -1597,7 +1533,7 @@ class _InProgressState extends State<InProgress> {
                                             final inspectionInHive = Constants
                                                 .myLocalDB
                                                 .get(Constants
-                                                .currentInspectionId);
+                                                    .currentInspectionId);
                                             Debug("inspectionInCase", [
                                               Constants.currentInspectionId,
                                               inspectionInCase
@@ -1635,13 +1571,13 @@ class _InProgressState extends State<InProgress> {
                                           if (Constants.myLocalDB.containsKey(
                                               'dependenciesType')) {
                                             int currentInspectionDepItemCount =
-                                            0;
+                                                0;
                                             for (var item in jsonDecode(
                                                 (Constants.myLocalDB.get(
                                                     'dependenciesType')))) {
                                               final depItem =
-                                              DependenciesItems.fromJson(
-                                                  item);
+                                                  DependenciesItems.fromJson(
+                                                      item);
                                               if (depItem.inspectionId ==
                                                   Constants
                                                       .currentInspectionId) {
@@ -1676,19 +1612,13 @@ class _InProgressState extends State<InProgress> {
                                           // }).toList();
 
                                           debugPrint(
-                                              'material 12 ! ${(Constants
-                                                  .currentInspectionId)}');
+                                              'material 12 ! ${(Constants.currentInspectionId)}');
                                           debugPrint(
-                                              'material 12 ! ${(Constants
-                                                  .myLocalDB.keys)}');
+                                              'material 12 ! ${(Constants.myLocalDB.keys)}');
                                           debugPrint(
-                                              'material 123 ${Constants
-                                                  .myLocalDB.get(
-                                                  'dependenciesType')}');
+                                              'material 123 ${Constants.myLocalDB.get('dependenciesType')}');
                                           debugPrint(
-                                              'material 12 ${Constants.myLocalDB
-                                                  .get(Constants
-                                                  .currentInspectionId)}');
+                                              'material 12 ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
                                           print("**********************");
                                           // debugPrint(
                                           //     jsonEncode(
@@ -1701,7 +1631,7 @@ class _InProgressState extends State<InProgress> {
                                           debugPrint(
                                               jsonEncode(Constants.myLocalDB
                                                   .get(Constants
-                                                  .currentInspectionId)),
+                                                      .currentInspectionId)),
                                               wrapWidth: 1000);
                                           print("**********************");
                                           // Constants.inspection.dependencyPhotos = [];
@@ -1713,43 +1643,40 @@ class _InProgressState extends State<InProgress> {
                                           Get.to(EditScreen());
                                         },
                                         child: Container(
-                                          width: MediaQuery
-                                              .of(context)
-                                              .size
-                                              .shortestSide <
-                                              600
+                                          width: MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600
                                               ? 0.07 * screenWidth
                                               : 0.05 * screenWidth,
-                                          height: (MediaQuery
-                                              .of(context)
-                                              .size
-                                              .shortestSide <
-                                              600)
+                                          height: (MediaQuery.of(context)
+                                                      .size
+                                                      .shortestSide <
+                                                  600)
                                               ? 0.03 * screenWidth
                                               : 0.2 * screenWidth,
                                           // width: 50,
                                           // height: 24,
                                           decoration: BoxDecoration(
                                             borderRadius:
-                                            BorderRadius.circular(5),
+                                                BorderRadius.circular(5),
                                             color:
-                                            AppColors.edit.withOpacity(0.2),
+                                                AppColors.edit.withOpacity(0.2),
                                           ),
                                           child: Row(
                                             mainAxisAlignment:
-                                            MainAxisAlignment.center,
+                                                MainAxisAlignment.center,
                                             children: [
                                               Text(
                                                 "Edit".trr,
                                                 style: TextConstants
                                                     .headingTextStyle5
                                                     .copyWith(
-                                                  fontSize: MediaQuery
-                                                      .of(
-                                                      context)
-                                                      .size
-                                                      .shortestSide <
-                                                      600
+                                                  fontSize: MediaQuery.of(
+                                                                  context)
+                                                              .size
+                                                              .shortestSide <
+                                                          600
                                                       ? 0.01 * screenWidth
                                                       : 0.05 * screenWidth,
                                                 ),
@@ -1769,7 +1696,7 @@ class _InProgressState extends State<InProgress> {
                                     GestureDetector(
                                       onTap: () async {
                                         Sync.createFolderInAppDocDir(
-                                            Constants.currentInspectionId)
+                                                Constants.currentInspectionId)
                                             .then((inspectionDirPath) {});
                                         Constants.currentInspectionId =
                                             progressItem.sId ?? '';
@@ -1777,20 +1704,17 @@ class _InProgressState extends State<InProgress> {
 
                                         await Case.prefs.reload();
                                         final inspectionUpTime = await Hand.get(
-                                            '${Constants
-                                                .currentInspectionId}_up_time'); // last sync upload time
-                                        final inspectionDownTime = await Hand
-                                            .get(
-                                            '${Constants
-                                                .currentInspectionId}_down_time'); // last sync download time
+                                            '${Constants.currentInspectionId}_up_time'); // last sync upload time
+                                        final inspectionDownTime = await Hand.get(
+                                            '${Constants.currentInspectionId}_down_time'); // last sync download time
 
                                         if ((progressItem.type == 'check-out' &&
-                                            inspectionDownTime == null) ||
-                                            (progressItem.type ==
-                                                'conference' &&
                                                 inspectionDownTime == null) ||
                                             (progressItem.type ==
-                                                'additional' &&
+                                                    'conference' &&
+                                                inspectionDownTime == null) ||
+                                            (progressItem.type ==
+                                                    'additional' &&
                                                 inspectionDownTime == null)) {
                                           Get.dialog(const AlertDialog(
                                             title: Text(
@@ -1807,9 +1731,8 @@ class _InProgressState extends State<InProgress> {
                                               Inspection.fromJson(Constants
                                                   .myLocalDB
                                                   .get(progressItem.sId));
-                                          Constants.inspection.status=  'Assigned';
-                                          Constants.myLocalDB.put(progressItem.sId, Constants.inspection.toJson());
                                         }
+
                                         DependenciesTypes().items = [];
 
                                         if (Constants.myLocalDB
@@ -1819,8 +1742,8 @@ class _InProgressState extends State<InProgress> {
                                               .myLocalDB
                                               .get('dependenciesType')))) {
                                             final depItem =
-                                            DependenciesItems.fromJson(
-                                                item);
+                                                DependenciesItems.fromJson(
+                                                    item);
                                             if (depItem.inspectionId ==
                                                 progressItem.sId) {
                                               currentInspectionDepItemCount++;
@@ -1842,66 +1765,65 @@ class _InProgressState extends State<InProgress> {
                                           addMasterDepArea(type: "nonTemplate");
                                         }
                                         debugPrint(
-                                            'material 12 ! ${(Constants
-                                                .currentInspectionId)}');
+                                            'material 12 ! ${(Constants.currentInspectionId)}');
                                         debugPrint(
-                                            'material 12 ! ${(Constants
-                                                .myLocalDB.keys)}');
+                                            'material 12 ! ${(Constants.myLocalDB.keys)}');
                                         debugPrint(
-                                            'material 123 ${Constants.myLocalDB
-                                                .get('dependenciesType')}');
+                                            'material 123 ${Constants.myLocalDB.get('dependenciesType')}');
                                         debugPrint(
-                                            'material 12 ${Constants.myLocalDB
-                                                .get(Constants
-                                                .currentInspectionId)}');
-                                        Debug("test_inspection",
-                                            Constants.inspection);
+                                            'material 12 ${Constants.myLocalDB.get(Constants.currentInspectionId)}');
+
                                         // Constants.inspection.dependencyPhotos = [];
                                         // Constants.inspection.dependencies?[1].nonConformities?.removeAt(5);
                                         // Constants.myLocalDB.put(Constants.currentInspectionId, Constants.inspection.toJson());
                                         controller.setCurrentInspection(
                                             progressItem.sId);
-                                        Debug.info("edit_screen");
-                                        Get.to(const EditScreen())!.then((onValue) => Debug.info("finalize back"));
+
+                                        inspectionController.inspectionStatusUpdate(
+                                            context, progressItem.sId, {"status": "Accepted"});
+                                        Constants.inspection.status =
+                                            'Accepted';
+                                        Constants.myLocalDB.put(
+                                            progressItem.sId,
+                                            Constants.inspection.toJson());
+                                        Debug('status_changed',Constants.inspection.toJson());
+                                        Get.to(const EditScreen());
                                         //});
                                       },
                                       child: Container(
-                                        width: MediaQuery
-                                            .of(context)
-                                            .size
-                                            .shortestSide <
-                                            600
+                                        width: MediaQuery.of(context)
+                                                    .size
+                                                    .shortestSide <
+                                                600
                                             ? 0.07 * screenWidth
                                             : 0.05 * screenWidth,
-                                        height: (MediaQuery
-                                            .of(context)
-                                            .size
-                                            .shortestSide <
-                                            600)
+                                        height: (MediaQuery.of(context)
+                                                    .size
+                                                    .shortestSide <
+                                                600)
                                             ? 0.03 * screenWidth
                                             : 0.2 * screenWidth,
                                         // width: 50,
                                         // height: 24,
                                         decoration: BoxDecoration(
                                           borderRadius:
-                                          BorderRadius.circular(5),
+                                              BorderRadius.circular(5),
                                           color:
-                                          AppColors.edit.withOpacity(0.2),
+                                              AppColors.edit.withOpacity(0.2),
                                         ),
                                         child: Row(
                                           mainAxisAlignment:
-                                          MainAxisAlignment.center,
+                                              MainAxisAlignment.center,
                                           children: [
                                             Text(
                                               "Edit".trr,
                                               style: TextConstants
                                                   .headingTextStyle5
                                                   .copyWith(
-                                                fontSize: MediaQuery
-                                                    .of(context)
-                                                    .size
-                                                    .shortestSide <
-                                                    600
+                                                fontSize: MediaQuery.of(context)
+                                                            .size
+                                                            .shortestSide <
+                                                        600
                                                     ? 0.01 * screenWidth
                                                     : 0.05 * screenWidth,
                                               ),
