@@ -425,7 +425,10 @@ class _CameraPageState extends State<CameraPage>
                   ),
                   // Adjust the spacing between buttons
                   (controller != null && controller!.value.isTakingPicture)
-                      ? const CircularProgressIndicator()
+                      ? const SizedBox(
+                      width: 67,
+                      height: 67,
+                      child: CircularProgressIndicator())
                       : InkWell(
                           onTap: () {
                             if (controller != null &&

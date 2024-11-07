@@ -209,7 +209,7 @@ class APICalls {
           body: convert.jsonEncode(body),
           headers: withHeader
               ? {
-                  'Authorization': 'Bearer ${Auth.authToken}',
+                  'Authorization': 'Bearer ${auth.authToken}',
                   'Content-Type': 'application/json'
                 }
               : {'Content-Type': 'application/json'});

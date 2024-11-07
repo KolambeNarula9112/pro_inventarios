@@ -2,6 +2,7 @@ class APIPath {
   // Inspections
   static const String getInspections = 'inspection/get-userInspection';
   static const String updateInspections = 'inspection/update';
+  static const String deleteInspection = 'inspection/delete';
   static const String updateInspectionsDetails = 'inspection/updateappdetail';
   static const String uploadInspectionMedia = 'upload-file';
   static const String getTranslation = 'translation/get';

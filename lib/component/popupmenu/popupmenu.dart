@@ -26,23 +26,23 @@ void showPopupMenu(BuildContext context, Function callback) async {
       overlay.size.height * 2, // adjust this value to change vertical position
     ),
     items: [
-      buildPopupMenuItem('Copy', Icons.search, Options.copy.index, callback),
-      buildPopupMenuItem(
-          'Copy All', Icons.upload, Options.copyall.index, callback),
+      // buildPopupMenuItem('Copy', Icons.search, Options.copy.index, callback),
+      // buildPopupMenuItem(
+      //     'Copy All', Icons.upload, Options.copyall.index, callback),
       buildPopupMenuItem('Create Template', Icons.copy,
           Options.createtemplate.index, callback),
       buildPopupMenuItem('Assign Template', Icons.exit_to_app,
           Options.assigntemplate.index, callback),
-      buildPopupMenuItem('See report in pdf', Icons.exit_to_app,
-          Options.seereport.index, callback),
+      // buildPopupMenuItem('See report in pdf', Icons.exit_to_app,
+      //     Options.seereport.index, callback),
       buildPopupMenuItem(
           'Sync', Icons.exit_to_app, Options.send.index, callback),
       buildPopupMenuItem(
           'Sync Log', Icons.exit_to_app, Options.send.index, callback),
       buildPopupMenuItem(
-          'Send', Icons.exit_to_app, Options.send.index, callback),
+          'Delete', Icons.exit_to_app, Options.send.index, callback),
       buildPopupMenuItem(
-          'Delete', Icons.exit_to_app, Options.delete.index, callback),
+          'Delete Local', Icons.exit_to_app, Options.delete.index, callback),
     ],
   );
 }

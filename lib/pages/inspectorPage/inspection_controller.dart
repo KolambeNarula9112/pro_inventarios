@@ -286,6 +286,34 @@ class InspectorController extends GetxController {
     return templates;
   }
 
+  deleteInspection(
+      context,
+      id
+      ) async {
+    APICalls apiCalls = APICalls(
+        path: '${APIPath.deleteInspection}/$id',body: {});
+    inspectionModelLoading = true;
+    update();
+    dynamic response = await apiCalls.deleteData(withHeader: true);
+    print(('deleteME@@ ${response}'));
+    if (response["status"] == "success") {
+      // showSnackbar(context, response['message']);
+      print('INSPECTION DELETE: CALLING GETINSPECTIONS()');
+      await fetchInspections().then((value) {
+        inspections = getInspections()!;
+        filteredItems = getInspections()!;
+        inspectionModelError = null;
+        inspectionModelLoading = false;
+        update();
+      });
+    } else {
+      print('ERROR:');
+      inspectionModelError = 'ERROR';
+      inspectionModelLoading = false;
+      update();
+    }
+  }
+
   Future<bool> deleteAllTemplate() {
     final caseHand = Hand.box();
     templates = [];

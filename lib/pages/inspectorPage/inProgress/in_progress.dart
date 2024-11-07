@@ -549,8 +549,9 @@ class _InProgressState extends State<InProgress> {
                                             // set up the AlertDialog
                                             AlertDialog alert = AlertDialog(
                                               title: const Text("Delete"),
-                                              content: const Text(
-                                                  "Are you sure you want to delete this template?"),
+                                              content: Text(
+                                                  "Are you sure you want to delete this template?"
+                                                      .trr),
                                               actions: [
                                                 cancelButton,
                                                 continueButton,
@@ -871,8 +872,47 @@ class _InProgressState extends State<InProgress> {
                                 Get.back();
                                 switch (type) {
                                   case 'Delete':
+                                    showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          Widget cancelButton = TextButton(
+                                            child: const Text("Cancel",
+                                                style: TextStyle(
+                                                    color: Bw.deepBlue)),
+                                            onPressed: () => Get.back(),
+                                          );
+                                          Widget continueButton = TextButton(
+                                            child: const Text("Continue",
+                                                style: TextStyle(
+                                                    color: Bw.deepBlue)),
+                                            onPressed: () {
+                                              inspectionController
+                                                  .deleteInspection(context,
+                                                      progressItem.sId);
+                                              Get.back();
+                                            },
+                                          );
+                                          // set up the AlertDialog
+                                          AlertDialog alert = AlertDialog(
+                                            title: const Text("Delete"),
+                                            content: Text(
+                                                "Are you sure you want to delete this inspection?"
+                                                    .trr),
+                                            actions: [
+                                              cancelButton,
+                                              continueButton,
+                                            ],
+                                          );
+
+                                          return alert;
+                                        });
+
+                                    break;
+                                  case 'Delete Local':
                                     Constants.myLocalDB
                                         .delete(progressItem.sId);
+                                    Get.offNamed(RoutesClass.inspectorpage,
+                                        preventDuplicates: false);
                                     break;
                                   case 'Sync':
                                     await syncInspection(progressItem);
@@ -1779,14 +1819,18 @@ class _InProgressState extends State<InProgress> {
                                         controller.setCurrentInspection(
                                             progressItem.sId);
 
-                                        inspectionController.inspectionStatusUpdate(
-                                            context, progressItem.sId, {"status": "Accepted"});
+                                        inspectionController
+                                            .inspectionStatusUpdate(
+                                                context,
+                                                progressItem.sId,
+                                                {"status": "Accepted"});
                                         Constants.inspection.status =
                                             'Accepted';
                                         Constants.myLocalDB.put(
                                             progressItem.sId,
                                             Constants.inspection.toJson());
-                                        Debug('status_changed',Constants.inspection.toJson());
+                                        Debug('status_changed',
+                                            Constants.inspection.toJson());
                                         Get.to(const EditScreen());
                                         //});
                                       },

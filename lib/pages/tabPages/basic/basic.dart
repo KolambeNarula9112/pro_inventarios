@@ -1,4 +1,5 @@
 import 'package:fabioo/clean_architecture/core/theme/blue_white.dart';
+import 'package:fabioo/clean_architecture/core/utils/debugger.dart';
 import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/model/inspectionModel/inspections_model.dart';
 import 'package:fabioo/pages/tabPages/basic/garage.dart';
@@ -43,7 +44,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
   final InspectorController controller = Get.put(InspectorController());
 
   final BasicInformationController basicInfo =
-      Get.put(BasicInformationController());
+  Get.put(BasicInformationController());
 
   @override
   void initState() {
@@ -58,89 +59,145 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
     });
   }
 
+  ScrollController _scrollController = ScrollController();
+
   @override
   Widget build(BuildContext context) {
-    double screenWidth = MediaQuery.of(context).size.width;
-    double screenHeight = MediaQuery.of(context).size.height;
-    return Row(
+    double screenWidth = MediaQuery
+        .of(context)
+        .size
+        .width;
+    double screenHeight = MediaQuery
+        .of(context)
+        .size
+        .height;
+    return Stack(
       children: [
-        SizedBox(
-          //width: getSize(context, 0.3, 0.05, screenWidth),
-          height: 500,
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                _buildTab(0),
-                SizedBox(
-                  height: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.01 * screenHeight
-                      : 0.05 * screenHeight,
-                ),
-                _buildTab(1),
-                SizedBox(
-                  height: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.01 * screenHeight
-                      : 0.05 * screenHeight,
-                ),
-                _buildTab(2),
-                SizedBox(
-                  height: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.01 * screenHeight
-                      : 0.05 * screenHeight,
-                ),
-                _buildTab(3),
-                SizedBox(
-                  height: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.01 * screenHeight
-                      : 0.05 * screenHeight,
-                ),
-                _buildTab(4),
-                SizedBox(
-                  height: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.01 * screenHeight
-                      : 0.05 * screenHeight,
-                ),
-                _buildTab(5),
-                SizedBox(
-                  height: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.01 * screenHeight
-                      : 0.05 * screenHeight,
-                ),
-                _buildTab(6),
-                SizedBox(
-                  height: MediaQuery.of(context).size.shortestSide < 600
-                      ? 0.01 * screenHeight
-                      : 0.05 * screenHeight,
-                ),
-              ],
+    Row(
+    children: [
+    SizedBox(
+    //width: getSize(context, 0.3, 0.05, screenWidth),
+    height: 500,
+      child: SingleChildScrollView(
+        controller: _scrollController,
+        child: Column(
+          children: [
+            _buildTab(0),
+            SizedBox(
+              height: MediaQuery
+                  .of(context)
+                  .size
+                  .shortestSide < 600
+                  ? 0.01 * screenHeight
+                  : 0.05 * screenHeight,
             ),
-          ),
+            _buildTab(1),
+            SizedBox(
+              height: MediaQuery
+                  .of(context)
+                  .size
+                  .shortestSide < 600
+                  ? 0.01 * screenHeight
+                  : 0.05 * screenHeight,
+            ),
+            _buildTab(2),
+            SizedBox(
+              height: MediaQuery
+                  .of(context)
+                  .size
+                  .shortestSide < 600
+                  ? 0.01 * screenHeight
+                  : 0.05 * screenHeight,
+            ),
+            _buildTab(3),
+            SizedBox(
+              height: MediaQuery
+                  .of(context)
+                  .size
+                  .shortestSide < 600
+                  ? 0.01 * screenHeight
+                  : 0.05 * screenHeight,
+            ),
+            _buildTab(4),
+            SizedBox(
+              height: MediaQuery
+                  .of(context)
+                  .size
+                  .shortestSide < 600
+                  ? 0.01 * screenHeight
+                  : 0.05 * screenHeight,
+            ),
+            _buildTab(5),
+            SizedBox(
+              height: MediaQuery
+                  .of(context)
+                  .size
+                  .shortestSide < 600
+                  ? 0.01 * screenHeight
+                  : 0.05 * screenHeight,
+            ),
+            _buildTab(6),
+            SizedBox(
+              height: MediaQuery
+                  .of(context)
+                  .size
+                  .shortestSide < 600
+                  ? 0.01 * screenHeight
+                  : 0.05 * screenHeight,
+            ),
+          ],
         ),
-        SizedBox(
-          width: 0.02 * screenWidth,
-        ),
-        Expanded(
-          child: SizedBox(
-            height: MediaQuery.of(context).size.shortestSide < 600
-                ? 0.9 * screenHeight
-                : 0.05 * screenHeight,
-            // /color: Colors.blue,
-            child: _buildTabViewContent(selectedTabIndex),
-          ),
-        ),
-      ],
+      ),
+    ),
+    SizedBox(
+    width: 0.02 * screenWidth,
+    ),
+    Expanded(
+    child: SizedBox(
+    height: MediaQuery.of(context).size.shortestSide < 600
+    ? 0.9 * screenHeight
+        : 0.05 * screenHeight,
+    // /color: Colors.blue,
+    child: _buildTabViewContent(selectedTabIndex),
+    ),
+    ),
+    ],
+    ),
+    Positioned(
+    left: 90,
+    bottom: 0,
+    child: InkWell(
+    onTap: () => _scrollController.animateTo(_scrollController.position.maxScrollExtent,
+    duration: const Duration(milliseconds: 500), curve: Curves.ease),
+    child: Container(
+    height: 30,
+    width: 30,
+    decoration: const BoxDecoration(color: Colors.white70,shape: BoxShape.circle),
+    child: const Icon(Icons.arrow_downward,color: Colors.black26)),
+    )),
+    ]
+    ,
     );
   }
 
   Widget _buildTab(int index) {
-    double screenWidth = MediaQuery.of(context).size.width;
-    double screenHeight = MediaQuery.of(context).size.height;
+    double screenWidth = MediaQuery
+        .of(context)
+        .size
+        .width;
+    double screenHeight = MediaQuery
+        .of(context)
+        .size
+        .height;
     return InkWell(
       onTap: () {
         tabController.animateTo(index);
       },
       child: Container(
-        height: MediaQuery.of(context).size.shortestSide < 600
+        height: MediaQuery
+            .of(context)
+            .size
+            .shortestSide < 600
             ? 0.095 * screenHeight
             : 0.05 * screenHeight,
         width: 200,
@@ -149,8 +206,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
           border: Border.all(
             color: selectedTabIndex == index ? Bw.deepBlue : Bw.borderColor,
           ),
-          color:
-              selectedTabIndex == index ? Bw.deepBlue : AppColors.container,
+          color: selectedTabIndex == index ? Bw.deepBlue : AppColors.container,
         ),
         child: Row(
           children: [
@@ -165,9 +221,8 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
                   fontWeight: selectedTabIndex == index
                       ? FontWeight.w500
                       : FontWeight.w400,
-                  color: selectedTabIndex == index
-                      ? Bw.pureWhite
-                      : Bw.labelBlack,
+                  color:
+                  selectedTabIndex == index ? Bw.pureWhite : Bw.labelBlack,
                 ),
               ),
             ),
@@ -226,7 +281,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
 
     switch (index) {
       case 0:
-        //return Text("fhkfhklfhg");
+      //return Text("fhkfhklfhg");
         return Fascade();
 
       case 1:
@@ -257,7 +312,7 @@ class _BasicState extends State<Basic> with TickerProviderStateMixin {
     return controller.allInspections != null &&
         controller.selectedInspectionIndex != null &&
         controller.allInspections![controller.selectedInspectionIndex!]
-                .basicInformation !=
+            .basicInformation !=
             null &&
         controller.allInspections![controller.selectedInspectionIndex!]
             .basicInformation!
