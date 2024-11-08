@@ -76,7 +76,7 @@ class _AddNewState extends State<AddNew> {
     // } else {
     //   areaMasterController.areaMaster.map((e) => itemsMaster.add(0)).toList();
     // }
-
+    //items.sort((a, b) => a.cardName!.compareTo(b.cardName!));
     setState(() {});
   }
 
@@ -194,7 +194,10 @@ class _AddNewState extends State<AddNew> {
                                   case 'dependencies':
                                     addDependency('${items[i].cardName}',
                                         callback: (depId) => addMasterArea(
-                                            '${items[i].cardName}', depId,areaMasterController.areaMaster,type: "nonTemplate"));
+                                            '${items[i].cardName}',
+                                            depId,
+                                            areaMasterController.areaMaster,
+                                            type: "nonTemplate"));
                                     // final commonDepIndex = Constants.commonDep
                                     //     .indexWhere((e) =>
                                     //         e.name == dependency.name!.trim());

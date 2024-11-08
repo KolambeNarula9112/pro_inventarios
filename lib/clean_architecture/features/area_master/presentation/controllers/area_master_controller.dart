@@ -21,7 +21,9 @@ class AreaMasterController extends GetxController {
         '${Constants.proInventariosBaseAPI}${APIPath.getAreaMaster}';
     final http.Client client = http.Client();
     final dto = GenericRemoteDatasourceImplementation(client: client);
-    areaMaster = await dto.getRequest<AreaMasterModel>(endpoint, '',
+   List<AreaMaster>  am = await dto.getRequest<AreaMasterModel>(endpoint, '',
         responseDataKey: 'areaMasters');
+    am.sort((a, b) => a.name.compareTo(b.name));
+    areaMaster = am;
   }
 }

@@ -305,6 +305,7 @@ class _InProgressState extends State<InProgress> {
           }));
       //depType.add(e.name);
     }).toList();
+    //DependenciesTypes().items.sort((a, b) => a.cardName!.compareTo(b.cardName!));
     /*
     depType.map((dtCardName) {
       areaMasterController.areaMaster.map((e) {

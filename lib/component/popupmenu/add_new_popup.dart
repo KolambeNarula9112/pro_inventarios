@@ -55,7 +55,16 @@ class MyPopupContent extends StatelessWidget {
             onTap: () {
               // onAdd(textController.text);
               bool found = false;
+              List<DependenciesItems> otherList = [];
+              List<DependenciesItems> itemToBeAddedList = [];
               for (var item in DependenciesTypes().items) {
+                if (item.primaryName == title &&
+                    item.inspectionId == Constants.currentInspectionId) {
+                  itemToBeAddedList.add(item);
+                } else {
+                  otherList.add(item);
+                }
+
                 if (item.cardName?.toLowerCase() ==
                         textController.text.toLowerCase() &&
                     item.primaryName == title &&
@@ -70,7 +79,23 @@ class MyPopupContent extends StatelessWidget {
                   "cardName": textController.text,
                   "count": 0
                 };
-                DependenciesTypes().items.add(DependenciesItems.fromJson(json));
+                itemToBeAddedList.add(DependenciesItems.fromJson(json));
+                itemToBeAddedList
+                    .sort((a, b) => a.cardName!.compareTo(b.cardName!));
+                // DependenciesTypes().items.add(DependenciesItems.fromJson(json));
+                // DependenciesTypes().items.sort((a, b) {
+                //   if (a.inspectionId == Constants.currentInspectionId &&
+                //       b.inspectionId == Constants.currentInspectionId) {
+                //     return a.cardName!.compareTo(b.cardName!);
+                //   } else {
+                //     return 0;
+                //   }
+                // });
+                itemToBeAddedList.addAll(otherList);
+                // itemToBeAddedList
+                //     .map((toElement) => Debug("d_i", toElement.cardName))
+                //     .toList();
+                DependenciesTypes().items = itemToBeAddedList;
                 Constants.myLocalDB.put(
                     'dependenciesType', jsonEncode(DependenciesTypes().items));
                 initializeItemsCallback();

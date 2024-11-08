@@ -118,6 +118,7 @@ class _Settings extends State<Settings> {
     return Scaffold(
       drawer: const CommonDrawer(),
       appBar: AppBar(
+        forceMaterialTransparency: true,
         title: Row(
           children: [
             GestureDetector(

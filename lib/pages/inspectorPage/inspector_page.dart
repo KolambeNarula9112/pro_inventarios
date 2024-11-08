@@ -209,6 +209,7 @@ class _InspectorState extends State<Inspector>
       drawer: const CommonDrawer(),
       key: _scaffoldKey,
       appBar: AppBar(
+        forceMaterialTransparency: true,
         leading: InkWell(
           onTap: () => _scaffoldKey.currentState!.openDrawer(),
           child: const Padding(
