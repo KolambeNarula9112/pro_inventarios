@@ -1,26 +1,20 @@
 import 'dart:io';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../clean_architecture/core/utils/debugger.dart';
+import '../../clean_architecture/core/utils/dialog.dart';
 import '../../clean_architecture/core/utils/ss.dart';
 import '../../model/inspectionModel/inspections_model.dart';
 import '../../model/photos_model.dart';
 import '../../utility/constants.dart';
 
-final List<String> imgList = [
-  'https://images.unsplash.com/photo-1520342868574-5fa3804e551c?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=6ff92caffcdd63681a35134a6770ed3b&auto=format&fit=crop&w=1951&q=80',
-  'https://images.unsplash.com/photo-1522205408450-add114ad53fe?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=368f45b0888aeb0b7b08e3a1084d3ede&auto=format&fit=crop&w=1950&q=80',
-  'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=94a1e718d89ca60a6337a6008341ca50&auto=format&fit=crop&w=1950&q=80',
-  'https://images.unsplash.com/photo-1523205771623-e0faa4d2813d?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=89719a0d55dd05e2deae4120227e6efc&auto=format&fit=crop&w=1953&q=80',
-  'https://images.unsplash.com/photo-1508704019882-f9cf40e475b4?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=8c6e5e3aba713b17aa1fe71ab4f0ae5b&auto=format&fit=crop&w=1352&q=80',
-  'https://images.unsplash.com/photo-1519985176271-adb1088fa94c?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=a0c8d632e977f94e5d312d9893258f59&auto=format&fit=crop&w=1355&q=80'
-];
-
 class ImagePreview extends StatefulWidget {
   final String imagePath;
   final String? tabName, sideTabName;
   final int dependencyCurrentIndex, areaCurrentIndex;
+  final Function? callback;
 
   const ImagePreview(
       {super.key,
@@ -28,7 +22,8 @@ class ImagePreview extends StatefulWidget {
       this.areaCurrentIndex = -1,
       required this.imagePath,
       this.tabName,
-      this.sideTabName});
+      this.sideTabName,
+      this.callback});
 
   @override
   State<ImagePreview> createState() => _ImagePreview();
@@ -37,8 +32,8 @@ class ImagePreview extends StatefulWidget {
 class _ImagePreview extends State<ImagePreview> {
   List<PhotosModel> capturedPhotoFiles = [];
   late int dependencyCurrentIndex, areaCurrentIndex;
-  bool dataFetched = false;
-  int initialPhoto = 0;
+  int currentPhoto = 0;
+  CarouselSliderController? carouselController;
 
   @override
   void initState() {
@@ -50,7 +45,7 @@ class _ImagePreview extends State<ImagePreview> {
     //capturedPhotoFiles.where((e)=> e.image == widget.imagePath).
     int index =
         capturedPhotoFiles.indexWhere((e) => e.image == widget.imagePath);
-    initialPhoto = index == -1 ? 0 : index;
+    currentPhoto = index == -1 ? 0 : index;
   }
 
   getPhotos() {
@@ -98,7 +93,101 @@ class _ImagePreview extends State<ImagePreview> {
         break;
       default:
     }
-    dataFetched = true;
+
+    setState(() {});
+  }
+
+  // deletePhoto(PhotosModel itemToRemove) {
+  //   List<PhotosModel> deletePhotoFiles = [];
+  //   switch (widget.tabName) {
+  //     case 'Dependencies':
+  //       for (PhotosModel path
+  //           in (Constants.inspection.dependencyPhotos ?? [])) {
+  //         //capturedFiles.add(XFile(path.image!));
+  //         if (itemToRemove.image != path.image) deletePhotoFiles.add(path);
+  //       }
+  //       Constants.inspection.dependencyPhotos = deletePhotoFiles;
+  //       break;
+  //     case 'DependencyCamera':
+  //       for (PhotosModel path in (Constants.inspection
+  //               .dependencies?[dependencyCurrentIndex].dependenciesPhotos ??
+  //           [])) {
+  //         //capturedFiles.add(XFile(path.image!));
+  //         if (itemToRemove.image != path.image) deletePhotoFiles.add(path);
+  //       }
+  //       Constants.inspection.dependencies?[dependencyCurrentIndex]
+  //           .dependenciesPhotos = deletePhotoFiles;
+  //       break;
+  //     case 'AreaCamera':
+  //       for (PhotosModel path in (Constants
+  //               .inspection
+  //               .dependencies?[dependencyCurrentIndex]
+  //               .areas?[areaCurrentIndex]
+  //               .areasPhotos ??
+  //           [])) {
+  //         //capturedFiles.add(XFile(path.image!));
+  //         if (itemToRemove.image != path.image) deletePhotoFiles.add(path);
+  //       }
+  //       Constants.inspection.dependencies?[dependencyCurrentIndex]
+  //           .areas?[areaCurrentIndex].areasPhotos = deletePhotoFiles;
+  //       break;
+  //     case 'Basics':
+  //       for (BasicInformation basicInfo
+  //           in Constants.inspection.basicInformation ?? []) {
+  //         if (basicInfo.metertype == widget.sideTabName) {
+  //           int? index =
+  //               Constants.inspection.basicInformation?.indexOf(basicInfo);
+  //           for (PhotosModel path in basicInfo.basicPhotos ?? []) {
+  //             //capturedFiles.add(XFile(path.image!));
+  //             if (itemToRemove.image != path.image) {
+  //               deletePhotoFiles.add(path);
+  //             }
+  //           }
+  //
+  //           if (index != null) {
+  //             Constants.inspection.basicInformation?[index].basicPhotos =
+  //                 deletePhotoFiles;
+  //             Debug("basic_info_photo",
+  //                 Constants.inspection.basicInformation?[index].basicPhotos);
+  //           }
+  //           break;
+  //         }
+  //       }
+  //       break;
+  //     default:
+  //   }
+  //   Debug("compare", [capturedPhotoFiles, deletePhotoFiles]);
+  //   capturedPhotoFiles = deletePhotoFiles;
+  //   Constants.myLocalDB
+  //       .put(Constants.currentInspectionId, Constants.inspection.toJson());
+  //   Debug("inspection_after_delete", Constants.inspection.basicInformation?[0].basicPhotos?.length);
+  //   setState(() {});
+  // }
+  deleteMedia(int index) {
+    switch (widget.tabName) {
+      case 'Dependencies':
+        capturedPhotoFiles.removeAt(index);
+        break;
+      case 'DependencyCamera':
+        capturedPhotoFiles.removeAt(index);
+        break;
+      case 'AreaCamera':
+        capturedPhotoFiles.removeAt(index);
+        Constants.inspection.dependencies?[dependencyCurrentIndex]
+            .areas?[areaCurrentIndex].areasPhotos
+            ?.removeAt(index);
+        break;
+      case 'Basics':
+        for (BasicInformation basicInfo
+            in Constants.inspection.basicInformation ?? []) {
+          if (basicInfo.metertype == widget.sideTabName) {
+            capturedPhotoFiles.removeAt(index);
+            break;
+          }
+        }
+        break;
+      default:
+    }
     setState(() {});
   }
 
@@ -125,23 +214,42 @@ class _ImagePreview extends State<ImagePreview> {
               ),
             ), //SizedBox(width: size.height! / 4
             Expanded(
-              child: capturedPhotoFiles.isNotEmpty
-                  ? CarouselSlider(
-                      options: CarouselOptions(initialPage: initialPhoto),
-                      items: capturedPhotoFiles
-                          .map((item) => Center(
-                              child: Image.file(File(item.image!),
-                                  fit: BoxFit.cover, width: 1000)))
-                          .toList(),
-                    )
-                  : Image.file(
-                      fit: BoxFit.fitHeight,
-                      File(
-                        widget.imagePath,
-                      ),
-                    ),
-            ),
-            const SizedBox(width: 40),
+                child: capturedPhotoFiles.isNotEmpty
+                    ? CarouselSlider(
+                        carouselController: carouselController,
+                        options: CarouselOptions(
+                            initialPage: currentPhoto,
+                            onPageChanged: (index, reason) {
+                              currentPhoto = index;
+                              Debug.info(currentPhoto.toString());
+                            }),
+                        items: capturedPhotoFiles
+                            .map((item) => Center(
+                                child: Image.file(File(item.image!),
+                                    fit: BoxFit.cover, width: 1000)))
+                            .toList(),
+                      )
+                    : Center(child: Text('No image to preview'.trr))
+                // Image.file(
+                //         fit: BoxFit.fitHeight,
+                //         File(
+                //           widget.imagePath,
+                //         ),
+                //       ),
+                ),
+          capturedPhotoFiles.isNotEmpty ?  InkWell(
+              onTap: () {
+                //deletePhoto(capturedPhotoFiles[currentPhoto]);
+                deleteDialog(context, () {
+                  deleteMedia(currentPhoto);
+                  widget.callback?.call(currentPhoto);
+                });
+              },
+              child: const Padding(
+                padding: EdgeInsets.all(8.0),
+                child: Icon(Icons.close),
+              ),
+            ): const SizedBox(),
             SizedBox(width: size.width! * 0.1),
           ],
         ),
