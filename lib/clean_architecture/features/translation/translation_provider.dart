@@ -45,6 +45,13 @@ class TranslationProvider {
             break;
           case 'Português':
             //Debug("port_trans",e['translation']);
+            // Map<String, dynamic> uniqueMap = {};
+            // Set<dynamic> seenValues = {};
+            // e['translation'].forEach((key, value) {
+            //   if (seenValues.add(key)) {
+            //     uniqueMap[key] = value;
+            //   }
+            // });
             trans['pt_BR'] = e['translation'];
             break;
           default:
