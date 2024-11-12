@@ -1169,7 +1169,7 @@ class _AreasState extends State<Areas> with TickerProviderStateMixin {
                                                                         0.018,
                                                                     FontWeight
                                                                         .w400),
-                                                                maxLines: 4,
+                                                                maxLines: 3,
                                                                 overflow:
                                                                     TextOverflow
                                                                         .ellipsis,
