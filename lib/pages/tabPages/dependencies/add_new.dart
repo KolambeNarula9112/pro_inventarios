@@ -45,10 +45,14 @@ class _AddNewState extends State<AddNew> {
 
   initializeItems() {
     items = [];
+    //Debug("pt_pt",[widget.parentId,widget.title]);
+
     for (int i = 0; i < DependenciesTypes().items.length; i++) {
       if (DependenciesTypes().items[i].inspectionId ==
           Constants.currentInspectionId) {
-        if (widget.title.toLowerCase() == 'dependencies') {
+        if (widget.title.toLowerCase() == 'dependencies' &&
+            DependenciesTypes().items[i].primaryName?.toLowerCase() ==
+                'dependencies') {
           items.add(DependenciesTypes().items[i]);
         } else if (DependenciesTypes().items[i].parentId == widget.parentId) {
           items.add(DependenciesTypes().items[i]);
@@ -148,6 +152,7 @@ class _AddNewState extends State<AddNew> {
                             return MyPopupContent(
                               title: widget.title,
                               initializeItemsCallback: initializeItems,
+                              parentId: widget.parentId,
                             );
                           },
                         );
@@ -188,8 +193,10 @@ class _AddNewState extends State<AddNew> {
                                         items[i].count;
                                   }
                                 }
+
                                 Constants.myLocalDB.put('dependenciesType',
                                     jsonEncode(DependenciesTypes().items));
+
                                 switch (widget.title.toLowerCase()) {
                                   case 'dependencies':
                                     addDependency('${items[i].cardName}',

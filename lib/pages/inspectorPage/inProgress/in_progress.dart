@@ -915,8 +915,8 @@ class _InProgressState extends State<InProgress> {
                                     Constants.myLocalDB
                                         .delete(progressItem.sId);
 
-                                    // Get.offNamed(RoutesClass.inspectorpage,
-                                    //     preventDuplicates: false);
+                                    Get.offNamed(RoutesClass.inspectorpage,
+                                        preventDuplicates: false);
                                     break;
                                   case 'Sync':
                                     await syncInspection(progressItem);

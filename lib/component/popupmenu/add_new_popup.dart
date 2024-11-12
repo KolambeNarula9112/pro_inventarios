@@ -13,15 +13,18 @@ import '../../clean_architecture/core/utils/full_screen_keyboard.dart';
 class MyPopupContent extends StatelessWidget {
   final String title;
   final Function initializeItemsCallback;
+  final String? parentId;
 
   const MyPopupContent(
-      {Key? key, required this.title, required this.initializeItemsCallback})
+      {Key? key,
+      required this.title,
+      required this.initializeItemsCallback,
+      this.parentId})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     final textController = TextEditingController();
-
     return AlertDialog(
       scrollable: true,
       title: const Text(
@@ -72,17 +75,22 @@ class MyPopupContent extends StatelessWidget {
                   found = true;
                 }
               }
+
               if (!found) {
                 var json = {
                   "inspectionId": Constants.currentInspectionId,
                   "primaryName": title,
                   "cardName": textController.text,
+                  "parentId": parentId,
                   "count": 0
                 };
 
                 itemToBeAddedList.add(DependenciesItems.fromJson(json));
-                itemToBeAddedList
-                    .sort((a, b) => a.cardName!.compareTo(b.cardName!));
+                itemToBeAddedList.sort((a, b) => a.cardName!
+                    .toLowerCase()
+                    .compareTo(b.cardName!.toLowerCase()));
+                Debug.list('_Dependencies_Types1', itemToBeAddedList);
+                Debug.list('_Dependencies_Types2', otherList);
                 // DependenciesTypes().items.add(DependenciesItems.fromJson(json));
                 // DependenciesTypes().items.sort((a, b) {
                 //   if (a.inspectionId == Constants.currentInspectionId &&

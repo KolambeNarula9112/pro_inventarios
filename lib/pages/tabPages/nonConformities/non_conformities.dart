@@ -32,7 +32,7 @@ class _NonConformitiesState extends State<NonConformities> {
         Constants.inspection.dependencies![index].nonConformities!
             .map((nc) => nonConformities.add(nc))
             .toList();
-        (Constants.inspection.dependencies![index].areas! ?? []).map((ar) {
+        (Constants.inspection.dependencies![index].areas ?? []).map((ar) {
           int indexAr =
               Constants.inspection.dependencies![index].areas!.indexOf(ar);
           Constants
