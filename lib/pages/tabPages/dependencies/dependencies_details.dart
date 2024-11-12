@@ -248,7 +248,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                             )),
                         const Expanded(child: SizedBox()),
                         Text(
-                          'Photos',
+                          'Photos'.trr,
                           style: TextConstants.bodyTextStyle4.copyWith(
                             fontSize: 0.02 * screenWidth,
                           ),
@@ -331,7 +331,7 @@ class _DependenciesDetailsState extends State<DependenciesDetails>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Description',
+                                    'Description'.trr,
                                     style: TextConstants.headingTextStyle1
                                         .copyWith(
                                       fontSize: 0.015 * screenWidth,

@@ -36,6 +36,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
   StorageSpace? _storageSpace;
   TextEditingController userName = TextEditingController();
   TextEditingController userProfilePic = TextEditingController();
+
   @override
   void initState() {
     final SettingsController settingsController = Get.find();
@@ -277,7 +278,7 @@ class _CommonDrawerState extends State<CommonDrawer> {
                 Padding(
                   padding: const EdgeInsets.only(right: 45.0, top: 5),
                   child: Text(
-                    "Version No. : 1.0.17".trr,
+                    "${"Version No.".trr} : 1.0.17",
                     style: TextConstants.headingTextStyle4.copyWith(
                       fontSize: 10,
                       color: Bw.deepBlue,

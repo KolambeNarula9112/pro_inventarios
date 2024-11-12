@@ -14,6 +14,10 @@ class Debug {
   static const white = useColor ? "\x1B[47m" : '';
   static const ending = useColor ? "\x1B[0m" : '';
 
+  static void list(String identifier, List<dynamic> data) {
+    data.map((e) => Debug(identifier, e.toJson())).toList();
+  }
+
   Debug(String identifier, [Object? value = "~~~"]) {
     if (devMode) {
       DateTime currentDate = DateTime.now();
@@ -26,6 +30,7 @@ class Debug {
       }
     }
   }
+
   static void info(String identifier) {
     if (devMode) {
       DateTime currentDate = DateTime.now();

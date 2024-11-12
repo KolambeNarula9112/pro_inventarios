@@ -909,11 +909,14 @@ class _InProgressState extends State<InProgress> {
                                         });
 
                                     break;
-                                  case 'Delete Local':
+                                  case 'Delete local':
+                                    Constants.myLocalDB
+                                        .delete('dependenciesType');
                                     Constants.myLocalDB
                                         .delete(progressItem.sId);
-                                    Get.offNamed(RoutesClass.inspectorpage,
-                                        preventDuplicates: false);
+
+                                    // Get.offNamed(RoutesClass.inspectorpage,
+                                    //     preventDuplicates: false);
                                     break;
                                   case 'Sync':
                                     await syncInspection(progressItem);

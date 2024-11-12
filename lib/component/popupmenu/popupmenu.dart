@@ -1,3 +1,4 @@
+import 'package:fabioo/clean_architecture/core/utils/typedef.dart';
 import 'package:fabioo/theme/color.dart';
 import 'package:flutter/material.dart';
 
@@ -29,20 +30,20 @@ void showPopupMenu(BuildContext context, Function callback) async {
       // buildPopupMenuItem('Copy', Icons.search, Options.copy.index, callback),
       // buildPopupMenuItem(
       //     'Copy All', Icons.upload, Options.copyall.index, callback),
-      buildPopupMenuItem('Create Template', Icons.copy,
+      buildPopupMenuItem('Create Template'.trr, Icons.copy,
           Options.createtemplate.index, callback),
-      buildPopupMenuItem('Assign Template', Icons.exit_to_app,
+      buildPopupMenuItem('Assign Template'.trr, Icons.exit_to_app,
           Options.assigntemplate.index, callback),
       // buildPopupMenuItem('See report in pdf', Icons.exit_to_app,
       //     Options.seereport.index, callback),
       buildPopupMenuItem(
-          'Sync', Icons.exit_to_app, Options.send.index, callback),
+          'Sync'.trr, Icons.exit_to_app, Options.send.index, callback),
       buildPopupMenuItem(
-          'Sync Log', Icons.exit_to_app, Options.send.index, callback),
+          'Sync Log'.trr, Icons.exit_to_app, Options.send.index, callback),
       buildPopupMenuItem(
-          'Delete', Icons.exit_to_app, Options.send.index, callback),
+          'Delete'.trr, Icons.exit_to_app, Options.send.index, callback),
       buildPopupMenuItem(
-          'Delete Local', Icons.exit_to_app, Options.delete.index, callback),
+          'Delete Local'.trr, Icons.exit_to_app, Options.delete.index, callback),
     ],
   );
 }

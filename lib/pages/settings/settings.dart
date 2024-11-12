@@ -138,9 +138,9 @@ class _Settings extends State<Settings> {
             const SizedBox(
               width: 20,
             ),
-            const Text(
-              "Settings",
-              style: TextStyle(
+             Text(
+              "Settings".trr,
+              style: const TextStyle(
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
               ),
@@ -342,7 +342,7 @@ class _Settings extends State<Settings> {
                             vGap(15),
 
                             Text(
-                              'Neighbourhood'.trr,
+                              'Neighborhood'.trr,
                               style: setTextStyle(12, FontWeight.w400),
                             ),
                             vGap(5),

@@ -58,7 +58,7 @@ class MyPopupContent extends StatelessWidget {
               List<DependenciesItems> otherList = [];
               List<DependenciesItems> itemToBeAddedList = [];
               for (var item in DependenciesTypes().items) {
-                if (item.primaryName == title &&
+                if (item.primaryName?.toLowerCase() == title.toLowerCase() &&
                     item.inspectionId == Constants.currentInspectionId) {
                   itemToBeAddedList.add(item);
                 } else {
@@ -79,6 +79,7 @@ class MyPopupContent extends StatelessWidget {
                   "cardName": textController.text,
                   "count": 0
                 };
+
                 itemToBeAddedList.add(DependenciesItems.fromJson(json));
                 itemToBeAddedList
                     .sort((a, b) => a.cardName!.compareTo(b.cardName!));
