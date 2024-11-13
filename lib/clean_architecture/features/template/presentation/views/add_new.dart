@@ -56,7 +56,9 @@ class _AddNewState extends State<AddNew> {
       // if dependency type is dependency
       if (DependenciesTypes().items[i].inspectionId ==
           Constants.currentTemplateId) {
-        if (widget.title.toLowerCase() == 'dependencies') {
+        if (widget.title.toLowerCase() == 'dependencies' &&
+            DependenciesTypes().items[i].primaryName?.toLowerCase() ==
+                'dependencies') {
           items.add(DependenciesTypes().items[i]);
         }
         // else if (widget.parentId == null) {
@@ -120,6 +122,7 @@ class _AddNewState extends State<AddNew> {
                             return MyPopupContent(
                               title: widget.title,
                               initializeItemsCallback: initializeItems,
+                              parentId: widget.parentId,
                             );
                           },
                         );

@@ -11,9 +11,13 @@ import 'package:flutter/material.dart';
 class MyPopupContent extends StatelessWidget {
   final String title;
   final Function initializeItemsCallback;
+  final String? parentId;
 
   const MyPopupContent(
-      {Key? key, required this.title, required this.initializeItemsCallback})
+      {Key? key,
+      required this.title,
+      required this.initializeItemsCallback,
+      this.parentId})
       : super(key: key);
 
   @override
@@ -46,7 +50,16 @@ class MyPopupContent extends StatelessWidget {
             onTap: () {
               // onAdd(textController.text);
               bool found = false;
+              List<DependenciesItems> itemToBeAddedList = [];
+              List<DependenciesItems> otherList = [];
               for (var item in DependenciesTypes().items) {
+                if (item.primaryName?.toLowerCase() == title.toLowerCase() &&
+                    item.inspectionId == Constants.currentTemplateId) {
+                  itemToBeAddedList.add(item);
+                } else {
+                  otherList.add(item);
+                }
+
                 if (item.cardName?.toLowerCase() ==
                         textController.text.toLowerCase() &&
                     item.primaryName == title &&
@@ -60,10 +73,18 @@ class MyPopupContent extends StatelessWidget {
                   "inspectionId": Constants.currentTemplateId,
                   "primaryName": title,
                   "cardName": textController.text,
+                  "parentId": parentId,
                   "count": 0
                 };
 
-                DependenciesTypes().items.add(DependenciesItems.fromJson(json));
+                itemToBeAddedList.add(DependenciesItems.fromJson(json));
+                itemToBeAddedList.sort((a, b) => a.cardName!
+                    .toLowerCase()
+                    .compareTo(b.cardName!.toLowerCase()));
+                itemToBeAddedList.addAll(otherList);
+
+                DependenciesTypes().items = itemToBeAddedList;
+                //DependenciesTypes().items.add(DependenciesItems.fromJson(json));
                 Constants.myLocalDB.put('dependenciesTypeTemplate',
                     jsonEncode(DependenciesTypes().items));
                 initializeItemsCallback();
