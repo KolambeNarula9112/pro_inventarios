@@ -109,6 +109,7 @@ class CameraModuleState extends State<CameraModule> {
         break;
       default:
     }
+
     dataFetched = true;
     setState(() {});
   }
@@ -196,6 +197,8 @@ class CameraModuleState extends State<CameraModule> {
   //     ],
   //   );
   // }
+  List<bool> deleteSelection = [];
+  bool deleteMode = false;
 
   @override
   Widget build(BuildContext context) {
@@ -209,36 +212,59 @@ class CameraModuleState extends State<CameraModule> {
                 children: [
                   GestureDetector(
                     onTap: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => CameraPage(
-                            onCapture:
-                                (XFile? capturedImage, XFile? capturedVideo) {
-                              setState(() {
-                                // Add the captured image file
-                                if (capturedImage != null) {
-                                  //capturedFiles.add(capturedImage);
-                                  capturedPhotoFiles.add(PhotosModel(
-                                      image: capturedImage.path,
-                                      dateTime: DateTime.now()));
-                                }
-                                // Add the captured video file
-                                if (capturedVideo != null) {
-                                  //capturedFiles.add(capturedVideo);
-                                  capturedPhotoFiles.add(PhotosModel(
-                                      image: capturedVideo.path,
-                                      dateTime: DateTime.now()));
-                                }
-                              });
-                            },
+                      if (!deleteMode) {
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => CameraPage(
+                              onCapture:
+                                  (XFile? capturedImage, XFile? capturedVideo) {
+                                setState(() {
+                                  // Add the captured image file
+                                  if (capturedImage != null) {
+                                    //capturedFiles.add(capturedImage);
+                                    capturedPhotoFiles.add(PhotosModel(
+                                        image: capturedImage.path,
+                                        dateTime: DateTime.now()));
+                                  }
+                                  // Add the captured video file
+                                  if (capturedVideo != null) {
+                                    //capturedFiles.add(capturedVideo);
+                                    capturedPhotoFiles.add(PhotosModel(
+                                        image: capturedVideo.path,
+                                        dateTime: DateTime.now()));
+                                  }
+                                });
+                              },
+                            ),
                           ),
-                        ),
-                      );
+                        );
+                      }
                     },
                     child: Column(
                       children: [
-                        Text("Photos".trr),
+                        deleteMode && deleteSelection.contains(true)
+                            ? InkWell(
+                                onTap: () {
+                                  Debug("deleted_entry_", deleteSelection);
+                                  deleteDialog(context, () {
+                                    for (int i = deleteSelection.length - 1;
+                                        i >= 0;
+                                        i--) {
+                                      if (deleteSelection[i]) deleteMedia(i);
+                                    }
+
+                                    if (capturedPhotoFiles.length <
+                                        deleteSelection.length) {
+                                      deleteMode = false;
+                                      deleteSelection = List.filled(
+                                          capturedPhotoFiles.length, false);
+                                    }
+                                  });
+                                },
+                                child: const Icon(Icons.delete,
+                                    size: 20, color: Bw.deepBlue))
+                            : Text("Photos".trr),
                         Stack(children: [
                           Padding(
                             padding:
@@ -559,6 +585,14 @@ class CameraModuleState extends State<CameraModule> {
                   Stack(
                     children: [
                       GestureDetector(
+                        onLongPress: () {
+                          deleteSelection =
+                              List.filled(capturedPhotoFiles.length, false);
+                          setState(() {
+                            deleteMode = !deleteMode;
+                          });
+                          //activate delete mode
+                        },
                         onTap: () {
                           Navigator.push(
                             context,
@@ -570,11 +604,11 @@ class CameraModuleState extends State<CameraModule> {
                                     widget.dependencyCurrentIndex,
                                 areaCurrentIndex: widget.areaCurrentIndex,
                                 imagePath: capturedPhotoFiles[index].image!,
-                                callback: (index) =>  deleteMedia(index),
+                                callback: (index) => deleteMedia(index),
                               ),
                             ),
                           );
-                              //.then((onValue) => setState(() {}));
+                          //.then((onValue) => setState(() {}));
                         },
                         child: Padding(
                           padding: const EdgeInsets.only(top: 8.0, right: 8.0),
@@ -598,7 +632,6 @@ class CameraModuleState extends State<CameraModule> {
                                     child: InkWell(
                                       onTap: () async {
                                         // Open Camera with blurry background
-
                                         await Navigator.push(
                                             context,
                                             MaterialPageRoute(
@@ -639,22 +672,58 @@ class CameraModuleState extends State<CameraModule> {
                           ),
                         ),
                       ),
-                      Positioned(
-                        top: 0,
-                        right: 0,
-                        child: GestureDetector(
-                          onTap: () {
-                            deleteDialog(context, () {
-                              deleteMedia(index);
-                            });
-                          },
-                          child: Image.asset(
-                            height: 20,
-                            width: 20,
-                            "assets/delete.png",
-                          ),
-                        ),
-                      ),
+                      deleteMode
+                          ? const SizedBox()
+                          : Positioned(
+                              top: 0,
+                              right: 0,
+                              child: GestureDetector(
+                                onTap: () {
+                                  deleteDialog(context, () {
+                                    deleteMedia(index);
+                                  });
+                                },
+                                child: Image.asset(
+                                  height: 20,
+                                  width: 20,
+                                  "assets/delete.png",
+                                ),
+                              ),
+                            ),
+                      deleteMode
+                          ? Positioned(
+                              top: 7,
+                              left: 0,
+                              child: GestureDetector(
+                                onTap: () {},
+                                child: SizedBox(
+                                  height: 24,
+                                  width: 24,
+                                  child: Checkbox(
+                                    value: deleteSelection[index],
+                                    onChanged: (bool? value) {
+                                      setState(() {
+                                        deleteSelection[index] = value!;
+                                      });
+                                      Debug('deleteSelection', deleteSelection);
+                                      // setState(() {
+                                      // if (value == true) {
+                                      // selectedItems.add(index);
+                                      // } else {
+                                      // selectedItems.remove(index);
+                                      // }
+                                      // });
+                                    },
+                                  ),
+                                ),
+                                // Image.asset(
+                                //   height: 20,
+                                //   width: 20,
+                                //   "assets/delete.png",
+                                // ),
+                              ),
+                            )
+                          : const SizedBox(),
                     ],
                   )
                 ],
