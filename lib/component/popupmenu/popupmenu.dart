@@ -30,20 +30,20 @@ void showPopupMenu(BuildContext context, Function callback) async {
       // buildPopupMenuItem('Copy', Icons.search, Options.copy.index, callback),
       // buildPopupMenuItem(
       //     'Copy All', Icons.upload, Options.copyall.index, callback),
-      buildPopupMenuItem('Create Template'.trr, Icons.copy,
-          Options.createtemplate.index, callback),
-      buildPopupMenuItem('Assign Template'.trr, Icons.exit_to_app,
+      // buildPopupMenuItem('Create Template'.trr, Icons.copy,
+      //     Options.createtemplate.index, callback),
+      buildPopupMenuItem('Assign Template', Icons.exit_to_app,
           Options.assigntemplate.index, callback),
       // buildPopupMenuItem('See report in pdf', Icons.exit_to_app,
       //     Options.seereport.index, callback),
       buildPopupMenuItem(
-          'Sync'.trr, Icons.exit_to_app, Options.send.index, callback),
+          'Sync', Icons.exit_to_app, Options.send.index, callback),
       buildPopupMenuItem(
-          'Sync Log'.trr, Icons.exit_to_app, Options.send.index, callback),
+          'Sync Log', Icons.exit_to_app, Options.send.index, callback),
       buildPopupMenuItem(
-          'Delete'.trr, Icons.exit_to_app, Options.send.index, callback),
+          'Delete', Icons.exit_to_app, Options.send.index, callback),
       buildPopupMenuItem(
-          'Delete Local'.trr, Icons.exit_to_app, Options.delete.index, callback),
+          'Delete Local', Icons.exit_to_app, Options.delete.index, callback),
     ],
   );
 }
@@ -62,7 +62,7 @@ PopupMenuItem buildPopupMenuItem(
           Row(
             children: [
               Text(
-                title,
+                title.trr,
               ),
             ],
           ),

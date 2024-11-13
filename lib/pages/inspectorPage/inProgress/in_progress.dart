@@ -870,6 +870,8 @@ class _InProgressState extends State<InProgress> {
                           child: GestureDetector(
                             onTap: () {
                               showPopupMenu(context, (String type) async {
+                                Debug('assign_template', type);
+
                                 Get.back();
                                 switch (type) {
                                   case 'Delete':
@@ -909,7 +911,7 @@ class _InProgressState extends State<InProgress> {
                                         });
 
                                     break;
-                                  case 'Delete local':
+                                  case 'Delete Local':
                                     Constants.myLocalDB
                                         .delete('dependenciesType');
                                     Constants.myLocalDB
